@@ -483,11 +483,15 @@ function bookState(slug, root = ROOT) {
   const evidenceOf = (r) => { if (!evOf.has(r.label)) evOf.set(r.label, EI.runEvidence({ root, slug, run: r })); return evOf.get(r.label); };
   const passOf = (r) => (r.totals.WRONG || 0) <= Math.floor((W * r.n) / 30) && (r.totals.NONE || 0) <= Math.floor((D * r.n) / 30) && evidenceOf(r).ok;
   const isFresh = (r) => (r.sample ? r.sample === "fresh" : !r.vs);
+  // two scopes (2026-11-30, american-psycho): the CURRENT pin's `at` (moved by every maintenance-upgrade) scopes only
+  // stale open labels; the fix-round budget and this production's runs count from the PRODUCTION start
+  // (lib/mute-verdict.js productionStartOf), so a repin inside one production never resets the rounds
   const scopeFrom = pin && pin.at ? Date.parse(pin.at) || 0 : 0;
-  const inScope = mt.filter((r) => r.totals && (Date.parse(r.date) || 0) >= scopeFrom);
+  const frc = require("./lib/mute-verdict").fixRoundCount(root, slug, { pin: pin || null, runs: mt });
+  const inScope = mt.filter((r) => r.totals && (Date.parse(r.date) || 0) >= frc.from.ms);
   // a holdout ATTEMPT = any tallied run that is not a diagnostic (--vs / --frames-from); a reused-sample attempt
   // counts as a round too (else a short book could draw holdouts forever), but only a fresh one is a verdict
-  const attempts = inScope.filter((r) => !r.vs && !(metaOf.get(r.label) || {}).framesFrom).map((r) => ({ ...r, pass: passOf(r), fresh: isFresh(r) }));
+  const attempts = frc.attempts.filter((r) => !(metaOf.get(r.label) || {}).framesFrom).map((r) => ({ ...r, pass: passOf(r), fresh: isFresh(r) }));
   st.mute = inScope.map((r) => ({ label: r.label, WRONG: r.totals.WRONG || 0, dead: r.totals.NONE || 0, ADDS: r.totals.ADDS || 0, EXPLAINS: r.totals.EXPLAINS || 0, n: r.n, fresh: isFresh(r), pass: passOf(r), date: r.date }));
   if (!all.some((x) => x.sealed) && !attempts.length) {
     stage("seal", "todo", "no sealed holdout");
@@ -530,7 +534,7 @@ function bookState(slug, root = ROOT) {
   // the limit is the runbook's 2 unless the operator approved more rounds for THIS attempt (never fewer)
   const roundsAppr = latestOf("fixRounds");
   const maxRounds = Math.max(MAX_FIX_ROUNDS, roundsAppr ? roundsAppr.limits.max : 0);
-  st.fixRounds = { used: attempts.length - 1, max: maxRounds, ...(roundsAppr && roundsAppr.limits.max > MAX_FIX_ROUNDS ? { approval: roundsAppr.id } : {}) };
+  st.fixRounds = { used: attempts.length - 1, max: maxRounds, ...(roundsAppr && roundsAppr.limits.max > MAX_FIX_ROUNDS ? { approval: roundsAppr.id } : {}), since: frc.from.at, sinceSource: frc.from.source };
   const filmChanged = filmM > lastTally;
   // the last attempt measured nothing (template-generated blind/judge files): not a fix round — the same frames are read
   // again by FRESH agents and tallied again under the same label
@@ -611,7 +615,7 @@ function print(st) {
   console.log(`── preview state · ${st.slug}${st.engine ? ` [${st.engine}]` : ""} → ${st.state}`);
   if (st.procedureDrift) console.log(`   ⓘ ${st.procedureDrift.note}`);
   for (const s of st.stages) console.log(`   ${{ done: "✓", "n/a": "·", todo: "→", failed: "✗", blocked: "✗", missing: "✗", elsewhere: "↗", stale: "✗" }[s.status] || "?"} ${s.key.padEnd(9)} ${s.status.padEnd(7)} ${s.detail}`);
-  if (st.fixRounds) console.log(`   fix rounds used ${st.fixRounds.used}/${st.fixRounds.max}${st.fixRounds.approval ? ` (operator approval ${st.fixRounds.approval})` : ""}`);
+  if (st.fixRounds) console.log(`   fix rounds used ${st.fixRounds.used}/${st.fixRounds.max}${st.fixRounds.approval ? ` (operator approval ${st.fixRounds.approval})` : ""} — counted since ${st.fixRounds.since ? `the production start ${String(st.fixRounds.since).slice(0, 16)}` : "the book's first run"} (${st.fixRounds.sinceSource}); a repin does not reset them`);
   // what the operator already approved for this attempt — a new session reads it here instead of asking again
   if (st.approvals && (st.approvals.matches.length || st.approvals.stale.length)) {
     const OA = require("./lib/operator-approvals");
@@ -708,7 +712,8 @@ if (CMD === "pin") {
     process.exit(0);
   }
   fs.mkdirSync(B, { recursive: true });
-  fs.writeFileSync(file, JSON.stringify({ productionBase: head, from: "origin/god-mode", at: new Date().toISOString(), worktree: path.basename(ROOT), ...(args.min ? { minimum: String(args.min) } : {}) }, null, 2) + "\n");
+  const at0 = new Date().toISOString();   // productionStartAt: a NEW production starts here; maintenance-upgrade never moves it
+  fs.writeFileSync(file, JSON.stringify({ productionBase: head, from: "origin/god-mode", at: at0, productionStartAt: at0, worktree: path.basename(ROOT), ...(args.min ? { minimum: String(args.min) } : {}) }, null, 2) + "\n");
   console.log(`✓ books/${SLUG}/production-base.json → ${head.slice(0, 8)}`);
   process.exit(0);
 }
@@ -765,7 +770,8 @@ if (CMD === "worktree") {
   if (exists(bsrc)) for (const f of fs.readdirSync(bsrc)) cp(`books/${SLUG}/${f}`);
   fs.mkdirSync(path.dirname(PIN), { recursive: true });
   const allowBehind = (process.env.PRODUCTION_ALLOW_BEHIND || "").trim();
-  fs.writeFileSync(PIN, JSON.stringify({ productionBase: base, from: "origin/god-mode", at: new Date().toISOString(), worktree: path.basename(WT), ...(args.min ? { minimum: String(args.min) } : {}), ...(allowBehind ? { allowBehind } : {}) }, null, 2) + "\n");
+  const at0 = new Date().toISOString();   // productionStartAt: a NEW production starts here; maintenance-upgrade never moves it
+  fs.writeFileSync(PIN, JSON.stringify({ productionBase: base, from: "origin/god-mode", at: at0, productionStartAt: at0, worktree: path.basename(WT), ...(args.min ? { minimum: String(args.min) } : {}), ...(allowBehind ? { allowBehind } : {}) }, null, 2) + "\n");
   console.log(`✓ ${WT} @ ${base.slice(0, 8)} (detached${registered ? ", resumed" : ""}) · node_modules → main (junction) · copied: ${copied.join(", ") || "nothing"}`);
   console.log(`  Continue THERE: cd "${WT}" && node scripts/preview-state.js status --slug=${SLUG}`);
   console.log(`  LOCKED: git refuses 'git worktree remove' (with the junction inside it would empty the main node_modules). Removal is the operator's cleanup, after: node scripts/preview-state.js unlink --slug=${SLUG}`);
@@ -802,8 +808,14 @@ if (CMD === "approve") {
   else if (args.limit != null && sc === "images") limits = { beats: String(args.beats || "").split(",").map((x) => x.trim()).filter(Boolean), maxCalls: Number(args.limit) };
   if (!SLUG || !args.scope || typeof words !== "string" || (limits === undefined && !/^(quality|render|production|final|upload|publish|clean|purge)/i.test(String(args.scope)))) { console.error("Usage: node scripts/preview-state.js approve --slug=<s> --scope=fixRounds|images|engineKeep|technicalFix --limits='<json>' --words=\"<the operator's words, verbatim>\"   (aliases: --scope=fix-rounds|image-calls|engine-confirm, --limit=N [--beats=a,b], --reason=)"); process.exit(1); }
   try {
-    const rec = require("./lib/operator-approvals").record(ROOT, SLUG, { scope: String(args.scope), limits: limits === undefined ? {} : limits, words });
+    const OA1 = require("./lib/operator-approvals");
+    const ww = OA1.wordsWarning(words);
+    if (ww) console.warn(`⚠ ${ww}`);
+    const rec = OA1.record(ROOT, SLUG, { scope: String(args.scope), limits: limits === undefined ? {} : limits, words });
     console.log(`✓ books/${SLUG}/operator-approvals.json ← ${rec.id}`);
+    // fixRounds: max is the production TOTAL — say how many are used and how many this leaves (american-psycho: "3rd
+    // round" recorded as max 3 acted as 3 MORE once a repin had reset the count)
+    if (rec.scope === "fixRounds" && Number.isInteger(rec.usedAtApproval)) console.log(`  fix rounds: used ${rec.usedAtApproval} in this production, total allowed ${rec.limits.max} → ${Math.max(0, rec.limits.max - rec.usedAtApproval)} round(s) left${rec.limits.max <= rec.usedAtApproval ? " (this approval allows no further round)" : ""}`);
     console.log(JSON.stringify(rec, null, 2));
     process.exit(0);
   } catch (e) { console.error(`❌ not recorded: ${e.message}`); process.exit(1); }

@@ -21,7 +21,7 @@ try {
   fs.mkdirSync(MAIN); g(MAIN, "init", "-q"); g(MAIN, "config", "user.email", "t@t"); g(MAIN, "config", "user.name", "t"); g(MAIN, "config", "core.autocrlf", "false");
   // the real tool and its libs, committed into the fixture so every commit carries them
   const REPO = path.join(__dirname, "..");
-  for (const f of ["maintenance-upgrade.js", "lib/run-lock.js", "lib/render-preflight.js", "lib/render-input.js", "lib/render-accounts.js"]) { fs.mkdirSync(path.dirname(path.join(MAIN, "scripts", f)), { recursive: true }); fs.copyFileSync(path.join(REPO, "scripts", f), path.join(MAIN, "scripts", f)); }
+  for (const f of ["maintenance-upgrade.js", "lib/run-lock.js", "lib/render-preflight.js", "lib/render-input.js", "lib/render-accounts.js", "lib/mute-verdict.js", "lib/mute-ids.js", "lib/operator-approvals.js"]) { fs.mkdirSync(path.dirname(path.join(MAIN, "scripts", f)), { recursive: true }); fs.copyFileSync(path.join(REPO, "scripts", f), path.join(MAIN, "scripts", f)); }
   W(path.join(MAIN, "scripts", "preview-ready.js"), "// v1: head undefined\n");
   W(path.join(MAIN, "src", "engine.ts"), "export const v = 1;\n");
   W(path.join(MAIN, "src", "books.generated.ts"), "export const BOOKS = [];\n");
@@ -40,7 +40,8 @@ try {
   g(MAIN, "fetch", "-q", "origin");
   // the pinned book worktree
   g(MAIN, "worktree", "add", "-q", "--detach", WT, PIN);
-  W(path.join(WT, "books", SLUG, "production-base.json"), { productionBase: PIN, from: "origin/god-mode", worktree: path.basename(WT) });
+  const PIN_AT = "2026-11-27T17:06:05.535Z";   // a legacy pin: no productionStartAt yet (its `at` IS the production start)
+  W(path.join(WT, "books", SLUG, "production-base.json"), { productionBase: PIN, from: "origin/god-mode", at: PIN_AT, worktree: path.basename(WT) });
   W(path.join(WT, "books", SLUG, "config.vox.json"), { meta: { fps: 30, audio: `audio/${SLUG}.mp3`, totalFrames: 300 }, beats: [{ id: "b" }] });
   W(path.join(WT, "books", SLUG, "preview-ready.json"), { ready: true });
   W(path.join(WT, "public", "captions", `${SLUG}.vtt`), "WEBVTT\n");
@@ -74,12 +75,16 @@ try {
   // the real upgrade
   const before = fs.readFileSync(path.join(WT, "books", SLUG, "config.vox.json"), "utf8") + fs.readFileSync(path.join(WT, "public", "captions", `${SLUG}.vtt`), "utf8");
   r = run([`--from=${PIN}`, `--to=${MAINT}`, "--operator-approved=Operator: preview-ready record fix only"]);
+  const r0out = r.stdout;
   const p = pinNow();
   t("maintenance upgrade: HEAD = new pin, previous pin kept, kind maintenance + the operator's reason", r.status === 0 && g(WT, "rev-parse", "HEAD") === MAINT && p.productionBase === MAINT && p.previousProductionBase === PIN && p.repin.kind === "maintenance" && /record fix only/.test(p.repin.reason) && p.pinHistory[0].productionBase === PIN, r.stdout + r.stderr);
   t("…the book's inputs are byte-identical and the render input did not move", before === fs.readFileSync(path.join(WT, "books", SLUG, "config.vox.json"), "utf8") + fs.readFileSync(path.join(WT, "public", "captions", `${SLUG}.vtt`), "utf8") && /render input \S+ unchanged/.test(r.stdout));
   const audit = fs.readFileSync(path.join(WT, "books", SLUG, "pin-history.jsonl"), "utf8").trim().split("\n").map(JSON.parse);
   t("…audit line appended (from, to, files, inputs hash, reason)", audit.length === 1 && audit[0].from === PIN && audit[0].to === MAINT && audit[0].files.includes("scripts/preview-ready.js") && audit[0].inputsSha256 && audit[0].reason);
   t("…the new code is in place (preview-ready v2)", /v2/.test(fs.readFileSync(path.join(WT, "scripts", "preview-ready.js"), "utf8")));
+  // the production start is kept: the fix-round budget belongs to the production, not the pin (american-psycho 2026-11-30)
+  t("…productionStartAt = the pre-upgrade `at` (a legacy pin's start); `at` is the upgrade time; the history row keeps its own at", p.productionStartAt === PIN_AT && p.at !== PIN_AT && p.pinHistory[0].at === PIN_AT, JSON.stringify(p));
+  t("…the audit line records fixRoundsUsedAtUpgrade (0: no tallied run yet) and the upgrade prints it", audit[0].fixRoundsUsedAtUpgrade === 0 && audit[0].fixRoundsMax === 2 && /fix rounds used 0\/2 in this production .* the upgrade does not reset them/.test(r0out), r0out);
   r = run([`--from=${PIN}`, `--to=${MAINT}`, "--operator-approved=again"]);
   t("a second run with the old --from → refused (the pin moved; exact old SHA required)", r.status === 2 && /is not the book's pin/.test(r.stderr));
   // --before-preview (dracula, 2026-11-16): engine / planner code for a book whose picture was never judged
@@ -87,7 +92,10 @@ try {
   t("--before-preview on a book that HAS a preview verdict → refused; HEAD stays", r.status === 2 && /already has a PASSED preview-ready\.json/.test(r.stderr) && g(WT, "rev-parse", "HEAD") === MAINT, r.stderr);
   // a FAILED verdict accepted nothing: it does not hold the book on its pin
   W(path.join(WT, "books", SLUG, "preview-ready.json"), { ready: false, failed: ["blind mute test"] });
-  W(path.join(WT, "books", SLUG, "mute-test.json"), { runs: [{ label: "final", pass: false }] });
+  // three fresh FAILs of this production = 2 fix rounds used (the runbook's limit): the upgrade is still allowed, but it
+  // states the count and does not give the rounds back
+  const fail = (label, date) => ({ label, date, n: 30, totals: { CORRECT: 24, WRONG: 4, NONE: 2, ADDS: 20 }, sample: "fresh", pass: false });
+  W(path.join(WT, "books", SLUG, "mute-test.json"), { runs: [fail("final", "2026-11-28T14:29:00Z"), fail("run2", "2026-11-30T05:49:00Z"), fail("run3", "2026-11-30T06:15:00Z")] });
   r = run([`--from=${MAINT}`, `--to=${FEAT}`, "--operator-approved=x"]);
   t("…without the flag the same upgrade is still a refused FEATURE", r.status === 2 && /FEATURE upgrade/.test(r.stderr), r.stderr);
   r = run([`--from=${MAINT}`, `--to=${FEAT}`, "--before-preview"]);
@@ -95,6 +103,12 @@ try {
   r = run([`--from=${MAINT}`, `--to=${FEAT}`, "--before-preview", "--operator-approved=Operator: told 1.1 fix, no preview yet"]);
   const p2 = pinNow();
   t("--before-preview, no verdict / film / render: the engine moves, kind before-preview recorded, inputs identical", r.status === 0 && g(WT, "rev-parse", "HEAD") === FEAT && p2.productionBase === FEAT && p2.repin.kind === "before-preview" && /told 1\.1/.test(p2.repin.reason) && /re-plan/i.test(r.stdout), r.stdout + r.stderr);
+  const audit2 = fs.readFileSync(path.join(WT, "books", SLUG, "pin-history.jsonl"), "utf8").trim().split("\n").map(JSON.parse);
+  t("…a FAILed book may still move (unchanged), and the audit line records fixRoundsUsedAtUpgrade = 2 (printed 2/2)", audit2.length === 2 && audit2[1].fixRoundsUsedAtUpgrade === 2 && /fix rounds used 2\/2 in this production/.test(r.stdout), JSON.stringify(audit2[1]) + r.stdout);
+  t("…productionStartAt survives the second upgrade (still the first pin's at)", p2.productionStartAt === PIN_AT && p2.pinHistory.length === 2, JSON.stringify(p2));
+  const MV = require("./lib/mute-verdict");
+  const bud = MV.fixRoundBudget(WT, SLUG);
+  t("…after the upgrade the budget still reads 2/2 with 3 attempts (preview-state: FIX_ROUNDS_EXHAUSTED, not a reset to 0)", bud.used === 2 && bud.max === 2 && bud.attempts === 3 && bud.from.at === PIN_AT, JSON.stringify(bud));
 } finally {
   try { execFileSync("git", ["worktree", "prune"], { cwd: path.join(tmp, "main"), stdio: "ignore" }); } catch {}
   fs.rmSync(tmp, { recursive: true, force: true });

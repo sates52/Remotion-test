@@ -186,7 +186,7 @@ if (ENGINE === "antidote") {
         ? Math.min(25, Number(args["image-max-calls"]) || defaultCap)
         : Math.min(90, Number(args["image-max-calls"]) || defaultCap);
       step(1.45, isMinorHarm ? "Antidote 10x sembolik varlık üretimi (minorHarm safe Flux <=25)" : "Antidote 10x varlık üretimi (Flux + cutout)",
-        `node scripts/antidote-10x-assets.js --slug=${SLUG} --max-calls=${cap}${args["images-dry-run"] ? " --dry-run" : ""}`);
+        `node scripts/antidote-10x-assets.js --slug=${SLUG} --max-calls=${cap}${args["images-dry-run"] ? " --dry-run" : ""}${args["allow-missing-images"] ? " --allow-missing" : ""}`); // a still-missing Flux image stops here, named (2026-11-30); --allow-missing-images = the operator lets it render without
     }
   } else if (!fs.existsSync(path.join(ROOT, ACFG))) {
     console.error(`❌ --skip-plan ama ${ACFG} yok.`); process.exit(1);

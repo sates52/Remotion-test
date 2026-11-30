@@ -916,6 +916,7 @@ function prep() {
     }
     // told v3: the people — two drawn alike, or (once the book has taken up the blind "who is this?" test) one nobody has seen
     const peopleProblems = OD.peopleProblems(OWN_DRAWINGS.people, OWN_DRAWINGS.entities);
+    for (const w of peopleProblems.warnings || []) console.warn(`  ⚠ ${w}`); // 2026-11-30: a reading that fits 2+ people names nobody (cast-sheet prints it too)
     if (peopleProblems.length && !args["skip-own-people"]) {
       peopleProblems.forEach((m) => console.error(`  ✗ ${m}`));
       console.error(`❌ ${peopleProblems.length} problem(s) with the people of books/${SLUG}/storyboard/entities.json (told.md "People"; --skip-own-people="<why>" only with a reason).`);
@@ -1066,6 +1067,7 @@ function merge() {
     arr.forEach((b) => { authored.set(b.i, b); owner.set(b.i, f); });
   }
   const problems = [], warnings = [];
+  let placeAuditWarnings = []; // lib/place-audit.js (2026-11-30): printed after the warnings, WARN only, never a problem
   const shared = { own: 0, library: 0, by: {} }, OWN_ICON_KEYS = new Set(Object.keys(ownMotifs()).map((k) => k.toLowerCase())); // Film Flow 6: whose icons the figure beats use
   const nowhere = { all: 0, none: 0 }; // Film Flow 6: figure beats, and those that stand at no place of the book
   // 2026-11-23 (Then She Was Gone: 81 % of the film in the kitchen, 17 % empty rooms): which beat the narration puts
@@ -1394,7 +1396,7 @@ function merge() {
       if (a.place != null && a.told) P(i, `place: a told beat's place is its stage's "at" ("stage": { …, "at": "${a.place}" })`);
       else if (a.place != null && !isPlaceDrawn(TOLD_ENTITIES[a.place])) P(i, `place "${a.place}" — a place of entities.json that has a drawing (see rules.md, "Where it happens")`);
       if (a.told) OD.usedBy(a.told).forEach((id) => { if (!toldUses.has(id)) toldUses.set(id, i); });
-      watchTold(a.told || null).forEach((m) => warnings.push(`${i}: ${m}`));
+      watchTold(a.told || null, a.told ? narration : undefined).forEach((m) => warnings.push(`${i}: ${m}`)); // told v5: narration feeds the late-anchor / sameness / carries hints
       if (!a.told) sbFields.forEach((k) => { if (!sb[k]) P(i, `storyboard.${k} missing`); });
       if (!a.told && !has10x && !a.callout && !a.diagram && !a.concept && !a.cast && !a.stageRelationship) warnings.push(`${i}: no callout/diagram/icon/staging`);
       // EXPERIMENT: relationship staging is an AUTHORED decision. The author selects it
@@ -1458,6 +1460,11 @@ function merge() {
         fs.writeFileSync(path.join(SB, "places.json"), JSON.stringify({ note: "Where each beat stands after merge (an unset beat stays where the film was). setPlace: beats whose narration names a place they do not stand in. empty: beats with nobody and nothing of the book. partOpens: where each part of the form opens. Reports only (storyboard.js merge, 2026-11-23).", at: new Date().toISOString(), beats: out.length, byPlace: Object.fromEntries(top), setPlace: placeTodo, empty: emptyBeats, partOpens, partRepeats: repeats.map((p) => p.n) }, null, 2));
       }
     }
+    // PLACE AUDIT (2026-11-30, American Psycho run5 169/179: "We are in a deafeningly noisy upscale nightclub" stood in
+    // Harry's bar, carried from 168): the place the narration establishes vs the place the beat STANDS in, following
+    // at events and continue chains — a place the book never drew (P2), a different drawn place (P1). Never refused.
+    try { placeAuditWarnings = require("./lib/place-audit").placeAudit({ beats: out, entities: TOLD_ENTITIES }).warnings; }
+    catch (e) { placeAuditWarnings = [{ msg: `place-audit could not run: ${e.message}` }]; }
     // FILM FLOW 6 — said once, never refused: how much of the book stands in a generic set although it drew its places
     if (Object.values(TOLD_ENTITIES).some(isPlaceDrawn) && nowhere.all && nowhere.none / nowhere.all > 0.5) warnings.push(`places: ${nowhere.none} of ${nowhere.all} beats that are not told stand at no place of the book (the generic set is drawn) — write "place": "<place id>" where the narration is there (rules.md, "Where it happens")`);
     { const ST = require("./lib/own-drawings").channelStaples(), worn = Object.entries(shared.by).filter(([k, c]) => ST.has(k) && c >= 3).sort((x, y) => y[1] - x[1]);
@@ -1525,6 +1532,7 @@ function merge() {
   console.log(`problems (${problems.length})`); problems.slice(0, 60).forEach((x) => console.log("  ✗ " + x));
   if (problems.length > 60) console.log(`  … ${problems.length - 60} more (all of them: storyboard/merge-report.json)`);
   if (warnings.length) { console.log(`warnings (${warnings.length})`); warnings.slice(0, 20).forEach((x) => console.log("  ⚠ " + x)); }
+  if (placeAuditWarnings.length) { console.log(`place-audit warnings (${placeAuditWarnings.length}) — the narration is somewhere the beat does not stand (WARN only, never blocks)`); placeAuditWarnings.forEach((w) => console.log("  ⚠ " + w.msg)); }
   if (review.length) {
     console.log(`REVIEW_REQUIRED (${review.length}) — not a failure: check each against its narration (readcheck reads them blind; a confirmed WRONG goes to the fix round)`);
     review.slice(0, 15).forEach((x) => console.log(`  ? ${x.i}: ${x.code} — ${x.why}`));

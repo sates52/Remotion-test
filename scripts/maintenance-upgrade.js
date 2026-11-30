@@ -113,6 +113,12 @@ console.log(`maintenance-upgrade ${SLUG}: ${FROM.slice(0, 8)} → ${TO.slice(0, 
 console.log(`  diff: ${files.length} file(s) — ${files.length - feature.length} maintenance${feature.length ? `, ${feature.length} FEATURE` : ""}`);
 for (const f of files.slice(0, 30)) console.log(`    ${feature.includes(f) ? (BEFORE_PREVIEW ? "! feature    " : "✗ feature    ") : "· maintenance"} ${f}`);
 if (BEFORE_PREVIEW && feature.length && !judged.length) console.log(`  --before-preview: ${feature.length} feature file(s) accepted — ${SLUG} has no PASSED preview verdict or mute test, no film and no render`);
+// the fix-round budget belongs to the PRODUCTION, not to the pin (2026-11-30, american-psycho: four repins each reset
+// preview-state's count to 0, and a 4th fix round was drawn without the operator). The upgrade keeps productionStartAt;
+// the operator approving the move sees how many rounds the book has used — the move does not give them back.
+const rounds = (() => { try { return require("./lib/mute-verdict").fixRoundBudget(WT, SLUG, { pin }); } catch { return null; } })();
+const startAt = (() => { try { return pin.productionStartAt || require("./lib/mute-verdict").productionStartOf(WT, SLUG, pin).at || null; } catch { return pin.productionStartAt || null; } })();
+if (rounds) console.log(`  fix rounds used ${rounds.used}/${rounds.max} in this production (since ${rounds.from.at ? rounds.from.at.slice(0, 16) : "the book's first run"}) — the upgrade does not reset them`);
 if (problems.length) { for (const p of problems) console.error(`❌ ${p}`); process.exit(2); }
 if (CHECK) { console.log((BEFORE_PREVIEW && feature.length ? "✓ CHECK: a before-preview feature upgrade" : "✓ CHECK: a maintenance upgrade") + " — nothing changed (run again with --operator-approved=\"<reason>\" and without --check)"); process.exit(0); }
 
@@ -125,10 +131,11 @@ if (afterInputs !== beforeInputs || afterRender !== beforeRender) {
 }
 const at = new Date().toISOString();
 const KIND = BEFORE_PREVIEW && feature.length ? "before-preview" : "maintenance";
-const entry = { at, kind: KIND, from: FROM, to: TO, reason, files, inputsSha256: beforeInputs, renderInputHash: beforeRender, worktree: path.basename(WT) };
-const next = { ...pin, productionBase: TO, at, previousProductionBase: FROM,
+const entry = { at, kind: KIND, from: FROM, to: TO, reason, files, inputsSha256: beforeInputs, renderInputHash: beforeRender, worktree: path.basename(WT), ...(rounds ? { fixRoundsUsedAtUpgrade: rounds.used, fixRoundsMax: rounds.max } : {}) };
+// productionStartAt: never moved by an upgrade (the same production); `at` stays "the code last moved"
+const next = { ...pin, productionBase: TO, at, ...(startAt ? { productionStartAt: startAt } : {}), previousProductionBase: FROM,
   repin: { kind: KIND, approvedByOperator: true, reason, scope: KIND === "maintenance" ? "technical files only (maintenance-upgrade.js)" : "engine / planner code, before any preview verdict (maintenance-upgrade.js --before-preview)", files: files.length },
-  pinHistory: [...(pin.pinHistory || []), { productionBase: FROM, until: at, ...(pin.repin ? { repin: pin.repin } : {}) }] };
+  pinHistory: [...(pin.pinHistory || []), { productionBase: FROM, ...(pin.at ? { at: pin.at } : {}), until: at, ...(pin.repin ? { repin: pin.repin } : {}) }] };
 const tmp = `${PIN}.${process.pid}.tmp`;
 fs.writeFileSync(tmp, JSON.stringify(next, null, 2) + "\n");
 fs.renameSync(tmp, PIN);

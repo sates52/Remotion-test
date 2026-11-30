@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * test-place-continuity.js — a beat that names no place stays where the film was (V5S books), the measures that say
- * where a film stands, and the narration's place words (2026-11-23, Then She Was Gone: 82 % of the film in the kitchen).
+ * where a film stands, and the narration's place words (2026-11-23, Then She Was Gone: 82 % of the film in the kitchen);
+ * the place audit: the narrated place vs the staged (carried) place, WARN only (2026-11-30, American Psycho 169/179).
  *   node scripts/test-place-continuity.js
  */
 const A = require("./lib/told-apply");
@@ -79,6 +80,90 @@ check("plural and multi-word readings match", SS.placesNamedIn("They search the 
   check("V5S: …and in the woods when the figure beat between them stood there", at(v5moved.stages[2]) === "woodland", JSON.stringify(v5moved.stages[2] && v5moved.stages[2].backdrops));
   const old = compileTold(beats, OLD, {});
   check("a wash book: the stage without 'at' goes home as before", at(old.stages[2]) === "kitchen", JSON.stringify(old.stages[2] && old.stages[2].backdrops));
+}
+
+// 8. PLACE AUDIT (2026-11-30, lib/place-audit.js; American Psycho run5 169/179): the place the narration is in vs the
+// place the beat STANDS in — following stage.at, `at` events and continue chains. WARN only.
+{
+  const PA = require("./lib/place-audit");
+  const told = (i, narration, t) => ({ i, narration, told: t });
+  const W = (beats, ent = ENT) => PA.placeAudit({ beats, entities: ent }).warnings;
+  // (1) a continue beat that narrates a different DRAWN place while carried → P1 (strong: it establishes it)
+  let b = [told(0, "Ellie sits at home.", { stage: { layout: "solo", who: ["library"], at: "library" } }), told(1, "Later we are deep in the woods, alone.", { events: [{ on: "woods", do: "title", text: "Alone" }] })];
+  let w = W(b);
+  check("P1: a carried beat that is in a different drawn place is warned", w.length === 1 && w[0].rule === "P1" && w[0].named === "woodland" && !w[0].weak && w[0].from === "intro", JSON.stringify(w));
+  const rows = PA.stagedFromBeats(b, ENT);
+  check("the staged place and how it was set: stage.at, then CARRIED from the scene that set it", rows[0].how === "stage.at" && rows[1].how === "carried" && rows[1].place === "library" && rows[1].from === "intro", JSON.stringify(rows));
+  // (2) the same beat with an `at` event to the woods stands there: no warning (places.json beat-80 false positive)
+  b = [b[0], told(1, "Later we are deep in the woods, alone.", { events: [{ on: "woods", do: "at", who: "woodland" }] })];
+  check("an at event moves the beat: no warning", W(b).length === 0 && PA.stagedFromBeats(b, ENT)[1].how === "at-event", JSON.stringify(W(b)));
+  // (3) an undrawn place established ("We are in a deafening nightclub") while carried → P2 naming it, with the chain
+  b = [told(0, "Back at the library.", { stage: { layout: "solo", who: ["library"], at: "library" } }), told(1, "We are in a deafeningly noisy upscale nightclub.", { events: [] }), told(2, "The bass thumps.", { events: [] }), { i: 3, narration: "He is left standing in the club, shaking.", cast: [] }];
+  w = W(b);
+  check("P2: an undrawn nightclub established in a carried beat is warned, with the carried scenes after it", w.some((x) => x.rule === "P2" && x.i === 1 && x.noun === "nightclub" && x.chain === 2 && x.from === "intro"), JSON.stringify(w));
+  check("P2: a figure beat carried in the library that stands 'in the club' is warned too", w.some((x) => x.rule === "P2" && x.i === 3 && x.noun === "club"), JSON.stringify(w));
+  // (4) a wash book (no sky): nothing is carried, so neither rule applies
+  check("a wash book: no place warnings (no place continuity)", W(b, OLD).length === 0 && PA.stagedFromBeats(b, OLD).every((r) => r.how !== "carried"), JSON.stringify(W(b, OLD)));
+  // (5) an AUTHORED stage.at is the author's decision even when the narration is elsewhere (invariant 1)
+  b = [told(0, "We are in a nightclub.", { stage: { layout: "solo", who: ["library"], at: "library" } })];
+  check("an authored stage.at is never warned", W(b).length === 0);
+  // (6) somebody else's room is not the drawn one; non-place words never count
+  const ENT2 = { ...ENT, flat: place("BATEMAN'S APARTMENT", { reads: ["apartment"] }) };
+  b = [told(0, "Home.", { stage: { layout: "solo", who: ["library"], at: "flat" } }), told(1, "We are standing at the threshold of Paul Owen's apartment on the Upper East Side.", { events: [] }), told(2, "He is in love. She is on the phone. They are at a loss.", { events: [] })];
+  w = W(b, ENT2);
+  check("P2: Paul Owen's apartment is not the drawn BATEMAN'S APARTMENT", w.length === 1 && w[0].rule === "P2" && w[0].i === 1 && w[0].phrase === "paul owen's apartment", JSON.stringify(w));
+  check("establishing patterns ignore 'in love' / 'on the phone' / 'at a loss'", PA.establishedPlaces("He is in love. She is on the phone. They are at a loss.", PA.placeIndex(ENT2)).length === 0);
+  // (7) a mention only (talking ABOUT a place) is a weak P1
+  b = [told(0, "x", { stage: { layout: "solo", who: ["library"], at: "kitchen" } }), told(1, "She dreams of the library she lost.", { events: [] })];
+  w = W(b);
+  check("a mention of another drawn place is a weak P1", w.length === 1 && w[0].rule === "P1" && w[0].weak === true, JSON.stringify(w));
+  // (8) the compiled config: the backdrop live at mid-beat, the scene that set it, full-stage devices skipped
+  const cfgP = { scenes: [
+    { id: "intro", durationFrames: 100, told: { v: 5, items: [], backdrops: [{ id: "kitchen", exit: { at: 20, dur: 12 } }, { id: "library", enter: { at: 20, dur: 12 } }] } },
+    { id: "scene-01", durationFrames: 100, told: { v: 5, items: [], backdrops: [{ id: "library" }] } },
+    { id: "scene-02", durationFrames: 100, annotatedScene: { title: "x" }, bg: { set: "none", own: { id: "library" } } },
+    { id: "scene-03", durationFrames: 100, bg: { set: "none", own: { id: "library" } } },
+  ] };
+  const bP = [told(0, "Off to the library.", { stage: { layout: "solo", who: ["library"], at: "library" } }), told(1, "We are in the woods now.", { events: [] }), { i: 2, narration: "We are in a nightclub.", annotatedScene: { title: "x" } }, { i: 3, narration: "He waits in the deli.", cast: [] }];
+  const rP = PA.placeAudit({ beats: bP, entities: ENT, config: cfgP });
+  check("config: the place live at mid-beat, carried scenes name where it was set", rP.source === "config" && rP.rows[0].place === "library" && rP.rows[0].how === "stage.at" && rP.rows[1].how === "carried" && rP.rows[1].from === "intro" && rP.rows[3].from === "intro", JSON.stringify(rP.rows));
+  check("config: a full-stage 10x device is skipped; P1 on 1, P2 (deli) on 3", rP.rows[2].kind === "10x" && rP.warnings.map((x) => `${x.rule}@${x.i}`).join() === "P1@1,P2@3", JSON.stringify(rP.warnings));
+  check("a config that is not these beats is not used", PA.placeAudit({ beats: bP.slice(0, 3), entities: ENT, config: cfgP }).source === "beats");
+  // (9) a wash book's COMPILED config: repeated home stages / figure scenes are not "carried" (no place continuity there)
+  const cfgW = { scenes: [
+    { id: "intro", durationFrames: 100, told: { v: 4, items: [], backdrops: [{ id: "kitchen" }] } },
+    { id: "scene-01", durationFrames: 100, told: { v: 4, items: [], backdrops: [{ id: "kitchen" }] } },
+    { id: "scene-02", durationFrames: 100, bg: { set: "none", own: { id: "kitchen" } } },
+  ] };
+  const bW = [told(0, "Home.", { stage: { layout: "solo", who: ["library"] } }), told(1, "We are in the woods now.", { stage: { layout: "solo", who: ["library"] } }), { i: 2, narration: "He waits in the deli.", cast: [] }];
+  const rW = PA.placeAudit({ beats: bW, entities: OLD, config: cfgW });
+  check("a wash book's config: nothing carried, no warnings, no readcheck place line", rW.source === "config" && rW.rows.every((r) => r.how !== "carried") && rW.warnings.length === 0 && rW.rows.every((r) => PA.placeLine(r, OLD) === null), JSON.stringify(rW));
+  // (10) missing optional inputs never crash (raw JSON, no defaults)
+  let okNull = true; try { PA.placeAudit({ beats: bP, entities: null }); PA.placeAudit({ beats: [], entities: {}, config: { scenes: [{ id: "intro" }] } }); PA.placeAudit({ beats: [{ i: 0 }], entities: ENT, config: { scenes: [{ id: "intro", told: {} }] } }); } catch (e) { okNull = e.message; }
+  check("null entities / scenes without backdrops / beats without narration do not crash", okNull === true, String(okNull));
+  check("the readcheck line of a carried scene says what is drawn and where it was set", PA.placeLine(rP.rows[1], ENT) === "library — drawn as a library (carried from intro)" && PA.placeLine(rP.rows[0], ENT) === null, PA.placeLine(rP.rows[1], ENT));
+}
+
+// 9. readcheck shows the carried place to the blind reader (the real prep, --root=<temp>)
+{
+  const os = require("os"), fs = require("fs"), path = require("path");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "place-rc-")), B = path.join(tmp, "books", "zz-place");
+  const Wf = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(v)); };
+  try {
+    Wf(path.join(B, "storyboard", "entities.json"), ENT);
+    Wf(path.join(B, "story-bible.json"), { cast: {} });
+    Wf(path.join(B, "art.json"), { beats: [
+      { i: 0, narration: "Off to the library.", told: { stage: { layout: "solo", who: ["library"], at: "library" } } },
+      { i: 1, narration: "We are in a deafeningly noisy upscale nightclub.", continue: true, told: { events: [{ on: "noisy", do: "title", text: "Noise" }] } },
+      { i: 2, narration: "He stands there.", cast: [], concept: null, diagram: null, callout: null },
+    ] });
+    const r = require("child_process").spawnSync(process.execPath, [path.join(__dirname, "readcheck.js"), "prep", "--slug=zz-place", `--root=${tmp}`], { encoding: "utf8" });
+    const vis = JSON.parse(fs.readFileSync(path.join(B, "storyboard", "readcheck", "visible-1.json"), "utf8"));
+    check("readcheck: a continued told beat shows its carried place", vis[1].place === "library — drawn as a library (carried from intro)", JSON.stringify(vis[1]) + r.stderr);
+    check("readcheck: a carried figure beat shows it too; the stage beat that set it shows its stage", /carried from intro/.test(vis[2].place || "") && !vis[0].place && /at library/.test(vis[0].stage), JSON.stringify(vis));
+    check("readcheck prep lists the place-audit warnings (P2 nightclub)", /place-audit \(1, WARN only/.test(r.stdout) && /P2 the narration is in "deafeningly noisy upscale nightclub"/.test(r.stdout), r.stdout);
+    check("the blind reader is never given the narration", !JSON.stringify(vis).includes("nightclub"));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 // the band folds by default for new books (operator "tamam" on the stills, 2026-11-24)

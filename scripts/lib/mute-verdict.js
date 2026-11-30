@@ -119,4 +119,61 @@ function staleOpenReason({ root, slug, label, scopeFrom = 0, configSha256 = null
   return null;
 }
 
-module.exports = { currentVerdict, staleOpenReason, labelStatus, labelIdentity, currentIdentity, runMatches, statusFile, sealHolds, RETIRED };
+
+/**
+ * When THIS production started (2026-11-30, american-psycho): the fix-round budget is counted from here, not from the
+ * current pin's `at`. maintenance-upgrade.js (incl. --before-preview) rewrites `at` on every repin, so counting from
+ * it reset the budget to 0 after each upgrade: run4 printed "round 1 of 3" when it was the book's 3rd fix round, and
+ * run5 (an unapproved 4th) was drawn. A repin inside one production is the SAME production; only book-start
+ * (new start / --restart / --adopt) starts a new one.
+ *   1. production-base.json productionStartAt (written by preview-state pin/worktree and book-start; kept by
+ *      maintenance-upgrade)
+ *   2. legacy pins (written before the field): the latest restarted-from.json / adopted-from.json `at` (never later
+ *      than the pin's own `at`) — a book-start restart/adopt started this production;
+ *   3. else a pin that was already moved (pinHistory) counts every run of the book (its start was never recorded);
+ *   4. else the pin's `at` (a pin that never moved: its `at` IS the production start).
+ * -> { ms, at, source }   (ms 0 = every run counts)
+ */
+function productionStartOf(root, slug, pin) {
+  const B = path.join(root, "books", slug);
+  if (pin === undefined) pin = readJSON(path.join(B, "production-base.json"), null);
+  if (!pin || typeof pin !== "object") return { ms: 0, at: null, source: "no production pin: every run counts" };
+  const own = Date.parse(pin.productionStartAt || "");
+  if (own) return { ms: own, at: new Date(own).toISOString(), source: "productionStartAt" };
+  const pinAt = Date.parse(pin.at || "") || 0;
+  const starts = ["restarted-from.json", "adopted-from.json"].map((f) => readJSON(path.join(B, f), null)).map((j) => (j && Date.parse(j.at || "")) || 0).filter(Boolean);
+  if (starts.length) { const ms = pinAt ? Math.min(Math.max(...starts), pinAt) : Math.max(...starts); return { ms, at: new Date(ms).toISOString(), source: "legacy: book-start restart/adopt record" }; }
+  if (Array.isArray(pin.pinHistory) && pin.pinHistory.length) return { ms: 0, at: null, source: "legacy: pin moved before productionStartAt existed — every run of this book counts" };
+  return pinAt ? { ms: pinAt, at: new Date(pinAt).toISOString(), source: "pin.at (the pin never moved)" } : { ms: 0, at: null, source: "pin without a date: every run counts" };
+}
+
+const MAX_FIX_ROUNDS = 2;     // STORYBOARD_RUNBOOK.md §4 (operator-approved 2026-10-17); preview-state's own constant
+
+/**
+ * The fix rounds THIS production has used: a holdout ATTEMPT is any tallied mute run of this production that is not a
+ * diagnostic (--vs / --frames-from); a reused-sample attempt counts too. used = attempts - 1. Read-only.
+ * -> { attempts: [run rows of mute-test.json, oldest first], used, from: productionStartOf(...) }
+ */
+function fixRoundCount(root, slug, { pin, runs } = {}) {
+  const B = path.join(root, "books", slug);
+  const from = productionStartOf(root, slug, pin);
+  const list = runs || ((readJSON(path.join(B, "mute-test.json"), {}) || {}).runs || []);
+  const framesFrom = (label) => !!(readJSON(path.join(muteDir(root, slug), String(label), "sample-meta.json"), {}) || {}).framesFrom;
+  const attempts = list.filter((r) => r && r.totals && (Date.parse(r.date) || 0) >= from.ms && !r.vs && !framesFrom(r.label))
+    .sort((a, b) => (Date.parse(a.date) || 0) - (Date.parse(b.date) || 0));
+  return { attempts, used: Math.max(0, attempts.length - 1), from };
+}
+
+/**
+ * The budget: used vs the runbook's 2 or the operator's recorded total (operator-approvals fixRounds, never fewer).
+ * -> { used, max, left, approval (id|null), from }
+ */
+function fixRoundBudget(root, slug, opts = {}) {
+  const c = fixRoundCount(root, slug, opts);
+  let appr = null;
+  if (fs.existsSync(path.join(root, "books", slug, "operator-approvals.json"))) { try { appr = require("./operator-approvals").latest(root, slug, "fixRounds"); } catch {} }
+  const max = Math.max(MAX_FIX_ROUNDS, appr && appr.limits ? Number(appr.limits.max) || 0 : 0);
+  return { used: c.used, attempts: c.attempts.length, max, left: Math.max(0, max - c.used), approval: appr && appr.limits && appr.limits.max > MAX_FIX_ROUNDS ? appr.id : null, from: c.from };
+}
+
+module.exports = { productionStartOf, fixRoundCount, fixRoundBudget, MAX_FIX_ROUNDS, currentVerdict, staleOpenReason, labelStatus, labelIdentity, currentIdentity, runMatches, statusFile, sealHolds, RETIRED };

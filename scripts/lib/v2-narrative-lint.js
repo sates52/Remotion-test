@@ -62,6 +62,28 @@ function extractNumbers(text) {
   return matches.map((m) => m.replace(/,/g, ""));
 }
 
+/**
+ * Every image file a CONFIG scene references (public/-relative): build-10x-prompts' collectReferencedImages (the
+ * merge-time list of 10x image fields, written for art beats) plus the config's own bg.image.path (beats say bgImage).
+ * One list for the lint's asset check and preview-ready's "every referenced image exists" row (2026-11-30).
+ */
+function referencedImages(scene) {
+  if (!scene || typeof scene !== "object") return [];
+  const refs = new Set(require("./build-10x-prompts").collectReferencedImages([scene]));
+  const bg = scene.bg?.image?.path;
+  if (typeof bg === "string" && bg.trim()) refs.add(bg.trim());
+  return [...refs];
+}
+
+/** {scene, rel}[] for every referenced image missing under assetRoot (public/) */
+function missingImages(config, assetRoot) {
+  const out = [];
+  for (const s of Array.isArray(config?.scenes) ? config.scenes : []) {
+    for (const rel of referencedImages(s)) if (!fs.existsSync(path.join(assetRoot, rel))) out.push({ scene: s.id, rel });
+  }
+  return out;
+}
+
 function analyzeNarrative(config, opts = {}) {
   const scenes = Array.isArray(config?.scenes) ? config.scenes : [];
   const captions = Array.isArray(config?.captions) ? config.captions : [];
@@ -436,16 +458,10 @@ function analyzeNarrative(config, opts = {}) {
 
     // 6. Optional Asset & RGBA integrity check
     if (opts.assetRoot) {
-      const imgs = [
-        s.bg?.image?.path,
-        s.annotatedScene?.image,
-        s.editorialSpread?.image,
-        s.upClose?.image,
-        s.cutoutStage?.backdrop?.image,
-        s.hookPoster?.beforeImage,
-        s.hookPoster?.afterImage,
-        ...(s.cutoutStage?.actors ?? []).map((a) => a.image),
-      ].filter(Boolean);
+      // the ONE list of image-bearing fields (referencedImages): the old hand list missed beforeAfterWipe,
+      // comparisonGrid, evidenceBoard, comicStrip, visualEquation, realAnchor, cohortGrid and cutoutStage.props
+      // (american-psycho scene-114: ap-clones-booth.png in beforeAfterWipe.before was never checked)
+      const imgs = referencedImages(s);
       for (const rel of imgs) {
         const full = path.join(opts.assetRoot, rel);
         if (!fs.existsSync(full)) {
@@ -467,4 +483,4 @@ function assertNarrativeQuality(config, opts = {}) {
   return res;
 }
 
-module.exports = { analyzeNarrative, assertNarrativeQuality, contrastRatio };
+module.exports = { analyzeNarrative, assertNarrativeQuality, contrastRatio, referencedImages, missingImages };

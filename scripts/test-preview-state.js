@@ -223,11 +223,90 @@ try {
   Wt(path.join(B, "mute-test.json"), { runs: [runRow("final", 3, 2), runRow("run2", 2, 0), runRow("run3", 0, 6, { sample: "reused" })] });
   s = state(R);
   t("a reused-sample attempt counts as a round: 2 rounds, still no fresh PASS -> OPERATOR FIX_ROUNDS_EXHAUSTED", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && s.operator.evidence.length === 3 && /reused frames: not a verdict/.test(s.operator.evidence[2]), JSON.stringify(s.operator));
-  // runs of an earlier production (before this book's pin) are not this film's verdicts
-  Wt(path.join(B, "production-base.json"), { productionBase: "x", at: new Date(clock * 1000 + 30000).toISOString() });
+  // runs of an earlier production (a book-start restart / new start: a new pin whose productionStartAt is after them)
+  // are not this production's rounds
+  const PB = path.join(B, "production-base.json"), RF = path.join(B, "restarted-from.json");
+  const pinAt = new Date(clock * 1000 + 30000).toISOString();
+  Wt(PB, { productionBase: "x", at: pinAt });
   s = state(R);
   t("runs before the production pin are out of scope -> the open sealed label / a new holdout, not EXHAUSTED", s.state === "CONTINUE" && s.next.stage === "mute", JSON.stringify(s.next));
-  fs.rmSync(path.join(B, "production-base.json"));
+  Wt(PB, { productionBase: "x", at: pinAt, productionStartAt: pinAt });
+  s = state(R);
+  t("a RESTART (new pin, productionStartAt = its at, no pinHistory) starts the fix rounds at 0 -> CONTINUE", s.state === "CONTINUE" && s.next.stage === "mute", JSON.stringify(s.next));
+  // …but a maintenance / --before-preview REPIN inside the same production keeps the count (american-psycho
+  // 2026-11-30: four repins each reset it to 0 and run5, an unapproved 4th fix round, was drawn)
+  const mtRuns = JSON.parse(fs.readFileSync(path.join(B, "mute-test.json"), "utf8")).runs;
+  const startAt = new Date(Date.parse(mtRuns[0].date) - 60000).toISOString();
+  const repinned = (extra = {}) => ({ productionBase: "y", from: "origin/god-mode", at: pinAt, previousProductionBase: "x",
+    repin: { kind: "before-preview", approvedByOperator: true, reason: "engine fix", scope: "engine / planner code", files: 3 },
+    pinHistory: [{ productionBase: "x", at: startAt, until: pinAt }], ...extra });
+  Wt(PB, repinned({ productionStartAt: startAt }));
+  s = state(R);
+  t("a repin (maintenance-upgrade shape, productionStartAt kept) does NOT reset the rounds -> OPERATOR FIX_ROUNDS_EXHAUSTED, used 2/2", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && s.fixRounds.used === 2 && s.fixRounds.max === 2 && s.fixRounds.since === startAt, JSON.stringify({ op: s.operator, fr: s.fixRounds }));
+  t("status says where the rounds are counted from and that a repin does not reset them", /fix rounds used 2\/2 — counted since the production start .* a repin does not reset them/.test(human(R)), human(R));
+  Wt(path.join(B, "mute-test.json"), { runs: [...mtRuns, { ...runRow("run4", 2, 1), date: new Date(Date.parse(pinAt) + 60000).toISOString() }] });
+  s = state(R);
+  t("a run drawn after the repin is one more round of the same production -> still EXHAUSTED, used 3", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && s.fixRounds.used === 3, JSON.stringify(s.fixRounds));
+  Wt(path.join(B, "mute-test.json"), { runs: mtRuns });
+  Wt(PB, repinned());
+  s = state(R);
+  t("legacy repinned pin (no productionStartAt, pinHistory): every run of the book counts -> EXHAUSTED", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && s.fixRounds.used === 2 && /every run/.test(s.fixRounds.sinceSource), JSON.stringify(s.fixRounds));
+  Wt(RF, { reason: "restart", at: startAt });
+  s = state(R);
+  t("legacy repinned pin + restarted-from.json before the runs: counted from the restart -> EXHAUSTED", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && s.fixRounds.since === startAt && /restart/.test(s.fixRounds.sinceSource), JSON.stringify(s.fixRounds));
+  Wt(RF, { reason: "restart", at: new Date(Date.parse(pinAt) - 1000).toISOString() });
+  s = state(R);
+  t("legacy: a restart AFTER those runs -> they belong to the earlier production -> CONTINUE", s.state === "CONTINUE", JSON.stringify(s.fixRounds || s.operator));
+  fs.rmSync(RF); fs.rmSync(PB);
+  // the holdout stays fresh across a repin: mute-test.js excludes every earlier label's units, never scoped by pin or
+  // date (guard against "fixing" consistency by pin-scoping seenUnits)
+  { const src = fs.readFileSync(path.join(__dirname, "mute-test.js"), "utf8"); const m = src.match(/function seenUnits\(\) \{[\s\S]*?\n\}/);
+    t("mute-test seenUnits reads every earlier label (no pin / date / production scope)", !!m && /readdirSync\(root\)/.test(m[0]) && !/production-base|pin|Date\.parse|mtime|productionStart/.test(m[0]), m ? m[0] : "seenUnits not found"); }
+  // the real american-psycho shape (2026-11-30, copied from books/american-psycho, read-only): 4 repins, the last after
+  // run3; restarted-from 2026-11-27T17:06; 5 fresh FAILs. Counted per pin, run4 read "round 1 of 3"; per production,
+  // run5 was attempt 5 (4 fix rounds) against the operator's total of 3.
+  {
+    const AR = path.join(tmp, "ap"), AB = path.join(AR, "books", "zz-ap");
+    W(path.join(AB, "restarted-from.json"), { reason: "restart", at: "2026-11-27T17:06:05.535Z" });
+    const apPin = { productionBase: "f9d42cfd", at: "2026-11-30T07:52:55.220Z", previousProductionBase: "82312f0c",
+      repin: { kind: "before-preview", approvedByOperator: true },
+      pinHistory: [{ productionBase: "15390fb2", until: "2026-11-28T08:18:34.823Z" }, { productionBase: "fe729256", until: "2026-11-28T12:22:49.362Z", repin: { kind: "before-preview", approvedByOperator: true } },
+        { productionBase: "ad8a2ef3", until: "2026-11-28T14:19:05.829Z", repin: { kind: "maintenance", approvedByOperator: true } }, { productionBase: "82312f0c", until: "2026-11-30T07:52:55.220Z", repin: { kind: "before-preview", approvedByOperator: true } }] };
+    W(path.join(AB, "production-base.json"), apPin);
+    const tot = (w, d) => ({ CORRECT: 30 - w - d, WRONG: w, NONE: d, ADDS: 20 });
+    W(path.join(AB, "mute-test.json"), { runs: [["final", "2026-11-28T14:29:00Z", 5, 3], ["run2", "2026-11-30T05:49:00Z", 4, 2], ["run3", "2026-11-30T06:15:00Z", 4, 3], ["run4", "2026-11-30T11:24:00Z", 1, 6], ["run5", "2026-11-30T11:50:00Z", 2, 2]]
+      .map(([label, date, w, d]) => ({ label, date, n: 30, totals: tot(w, d), sample: "fresh" })) });
+    const MV = require("./lib/mute-verdict");
+    const c = MV.fixRoundCount(AR, "zz-ap");
+    t("american-psycho: fix rounds counted final..run5 -> run5 was attempt 5 (4 rounds used), from the restart", c.attempts.map((r) => r.label).join() === "final,run2,run3,run4,run5" && c.used === 4 && c.from.at === "2026-11-27T17:06:05.535Z", JSON.stringify({ a: c.attempts.map((r) => r.label), u: c.used, f: c.from }));
+    const perPin = JSON.parse(fs.readFileSync(path.join(AB, "mute-test.json"), "utf8")).runs.filter((r) => Date.parse(r.date) >= Date.parse(apPin.at)).length;
+    t("…the old per-pin scope saw only run4/run5 (the reset this fixes)", perPin === 2);
+    t("…after run4 (attempt 4) the operator's total of 3 was already used up", MV.fixRoundCount(AR, "zz-ap", { runs: JSON.parse(fs.readFileSync(path.join(AB, "mute-test.json"), "utf8")).runs.slice(0, 4) }).used === 3);
+    W(path.join(AB, "production-base.json"), { ...apPin, productionStartAt: "2026-11-27T17:06:05.535Z" });
+    t("…the same with productionStartAt recorded", MV.fixRoundCount(AR, "zz-ap").used === 4);
+  }
+  // preview-ready helpers (2026-11-30): one shared image list (a beforeAfterWipe image was never checked) and the
+  // narrative lint as one summary line
+  {
+    const NL = require("./lib/v2-narrative-lint");
+    const PUB = path.join(tmp, "pub"); W(path.join(PUB, "scenes", "zz", "bg.png"), "x"); W(path.join(PUB, "scenes", "zz", "after.png"), "x");
+    const cfgImg = { scenes: [{ id: "scene-114", fromFrame: 3000, durationInFrames: 90, bg: { image: { path: "scenes/zz/bg.png" } },
+      beforeAfterWipe: { before: { image: "scenes/zz/booth.png" }, after: { image: "scenes/zz/after.png" } }, comparisonGrid: { columns: [{ image: "scenes/zz/col.png" }] } }] };
+    const refs = NL.referencedImages(cfgImg.scenes[0]);
+    t("referencedImages: bg.image + every 10x field (beforeAfterWipe, comparisonGrid …)", ["scenes/zz/bg.png", "scenes/zz/booth.png", "scenes/zz/after.png", "scenes/zz/col.png"].every((x) => refs.includes(x)) && refs.length === 4, JSON.stringify(refs));
+    const miss = NL.missingImages(cfgImg, PUB);
+    t("missingImages names the missing beforeAfterWipe / comparisonGrid images, not the present ones", miss.map((m) => m.rel).sort().join() === "scenes/zz/booth.png,scenes/zz/col.png" && miss.every((m) => m.scene === "scene-114"), JSON.stringify(miss));
+    const nrA = NL.analyzeNarrative(cfgImg, { assetRoot: PUB });
+    t("analyzeNarrative with assetRoot uses the same list (beforeAfterWipe.before missing -> error)", nrA.errors.some((e) => /scene-114: missing asset scenes\/zz\/booth\.png/.test(e)), JSON.stringify(nrA.errors));
+    const PRsrc = fs.readFileSync(path.join(__dirname, "preview-ready.js"), "utf8");
+    const fnSrc = (PRsrc.match(/\/\/ narrativeSummary BEGIN[^\n]*\n([\s\S]*?)\/\/ narrativeSummary END/) || [])[1];
+    // eslint-disable-next-line no-new-func
+    const narrativeSummary = fnSrc ? new Function(`${fnSrc}; return narrativeSummary;`)() : null;
+    const ns = narrativeSummary && narrativeSummary({ errors: [], warnings: ["scene-10: 240-frame (8.0s) local-action drought (camera/caption excluded; limit 6s)", "scene-12: 300-frame (10.0s) local-action drought (camera/caption excluded; limit 6s)", "scene-14: 260-frame (8.7s) motion gap exceeds 8s"] });
+    t("preview-ready narrative row: one summary line ('local-action droughts: N scenes, longest Xs'), no per-scene list", !!ns && ns.line === "narrativeErrors=0, local-action droughts: 2 scene(s), longest 10.0s, other warnings 1" && !/scene-10/.test(ns.line), ns && ns.line);
+    t("preview-ready writes the full list to books/<slug>/narrative-lint.json", /narrative-lint\.json/.test(PRsrc) && /warnings: nr\.warnings/.test(PRsrc));
+    t("preview-ready: 'every referenced image exists' is a blocking technical row; the fix-round row is advisory", /check\("every referenced image exists"/.test(PRsrc) && /name: "fix rounds \(advisory[^"]*", advisory: true/.test(PRsrc));
+  }
 
   // ── transient retry budget ────────────────────────────────────────────────
   Wt(path.join(B, "mute-test.json"), { runs: [runRow("final", 3, 2)] });

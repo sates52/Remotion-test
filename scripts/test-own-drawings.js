@@ -371,4 +371,131 @@ t("round 2 · a held drawing sits IN the hand of the rig's hold pose, not beside
   assert.ok(held.w <= mina.w * 0.5);
 });
 
+// ── 2026-11-30 (american-psycho): function words, readings that name nobody, inline raw drawings ─────────────────────
+t("an article (a, an, the) is not content on either side — the whole-word and plural rules stay", () => {
+  assert.ok(OD.readsAs("Man in brown trench coat and fedora", ["man in a brown coat"]));
+  assert.ok(OD.readsAs("man in maroon suit holding phone", ["man in a suit"]));
+  assert.ok(OD.readsAs("man in navy suit", ["man in a suit"]) && OD.readsAs("a man in a navy suit", ["man in suit"]));
+  assert.ok(OD.readsAs("bottle of wine", ["a bottle of wine"]) && OD.readsAs("old man with cane", ["old man with a cane"]));
+  // only the articles: "of" / "with" / "and" stay words a reading asks for (the audit's verified fix)
+  assert.deepStrictEqual([...OD.STOP].sort(), ["a", "an", "the"]);
+  assert.ok(!OD.readsAs("bottle wine", ["a bottle of wine"]) && !OD.readsAs("old man, cane", ["old man with a cane"]));
+  assert.ok(!OD.readsAs("shipping label", ["a ship"]) && !OD.readsAs("shipping label", ["ship"]), "a shipping label is still not a ship");
+  assert.ok(!OD.readsAs("toaster", ["casserole", "dish"]) && !OD.readsAs("woman", ["man in a suit"]) && !OD.readsAs("man in brown coat", ["man in a grey coat"]));
+  assert.ok(!OD.readsAs("a", ["the"]) && !OD.readsAs("the", ["a"]) && !OD.readsAs("", ["a"]), "a reading made of articles never matches everything");
+  assert.ok(OD.readsAs("the", ["the"]), "…it is kept whole and must be said");
+  // the stored readings stay as written: gate compares them as written, an existing verdict stays valid
+  const { drawings } = OD.resolveEntities({ x: { label: "X", kind: "object", reads: ["a sailing ship"], paths: good() } }, { palette: PAL });
+  assert.deepStrictEqual(drawings[0].accepted, ["a sailing ship"]);
+  const v = OD.judge(drawings, { 1: "sailing ship" });
+  assert.ok(v.drawings.x.ok); assert.deepStrictEqual(OD.gate(drawings, v), []);
+});
+
+t("american-psycho's four dropped heads are accepted on the answers already recorded (fixture of own-people.verdict.json)", () => {
+  // the verdict of 2026-11-27 (read-only copy): named 2 of 6, four fallbacks — each a miss on the "a" of the reading
+  const REC = {
+    "patrick-bateman": [["businessman in navy suit", "banker", "yuppie", "man in a suit", "wall street man"], "Young man in navy suit, red tie", false],
+    evelyn: [["blonde woman", "woman with pearls", "rich woman", "socialite", "woman in a dress"], "blonde woman, red dress, pearls", true],
+    "paul-owen": [["businessman in grey suit", "banker", "yuppie", "man in a suit"], "Man in grey suit holding briefcase", false],
+    "donald-kimball": [["detective", "private investigator", "man in a brown coat", "tired middle aged man", "cop"], "Man in brown trench coat and fedora", false],
+    "harold-carnes": [["lawyer", "older man with glasses", "grey haired businessman", "man in glasses"], "gray-haired man in suit, glasses", true],
+    "marcus-halberstam": [["businessman in maroon suit", "banker", "yuppie", "man in a suit", "wall street man"], "Man in maroon suit holding phone", false],
+  };
+  const people = Object.entries(REC).map(([id, [accepted]]) => ({ key: `person:${id}`, entity: id, intended: id, accepted, hash: id }));
+  const answers = Object.fromEntries(Object.entries(REC).map(([id, [, a]]) => [`person:${id}`, a]));
+  for (const [id, [acc, a, was]] of Object.entries(REC)) assert.strictEqual(OD.readsAs(a, acc), true, `${id} (recorded ok: ${was})`);
+  const v = OD.judge(people, answers);
+  assert.strictEqual(v.named, 6); assert.strictEqual(v.fallbacks, 0);
+  // …and the cast is told that three of its readings name nobody (said, never refused)
+  const w = OD.sharedReads(people);
+  assert.ok(w.some((m) => /^reads "man in a suit" fits patrick-bateman, paul-owen, marcus-halberstam — it names nobody/.test(m)), w.join("\n"));
+  assert.ok(w.some((m) => /"banker"/.test(m)) && w.some((m) => /"yuppie"/.test(m)));
+  assert.ok(!w.some((m) => /"detective"|"blonde woman"|"man in glasses"/.test(m)), "a reading only one person fits is not flagged");
+});
+
+t("peopleProblems WARNS (never refuses) a reading that fits two or more people; one implied by another's reading fits too", () => {
+  const ent = {
+    a: { label: "ALAN", kind: "person", look: { outfit: "suit", suit: "#1f2a44" }, reads: ["man in a suit", "man in navy suit"] },
+    b: { label: "BEN", kind: "person", look: { outfit: "suit", suit: "#4a4a52" }, reads: ["man in a suit", "man in grey suit"] },
+    c: { label: "CAL", kind: "person", look: { outfit: "coat" }, reads: ["man in coat"] },
+  };
+  const people = OD.peopleOf(ent), probs = OD.peopleProblems(people, ent);
+  assert.deepStrictEqual([...probs], [], "a shared reading is not an error");
+  assert.ok(Array.isArray(probs.warnings) && probs.warnings.length === 1 && /^reads "man in a suit" fits a, b/.test(probs.warnings[0]), JSON.stringify(probs.warnings));
+  assert.ok(!Object.keys(probs).includes("warnings"), "callers that iterate the problems see no warnings");
+  // implied: "man in navy suit" (a) fits b's only reading "man in suit" → b has no reading of their own
+  const p2 = OD.peopleOf({ a: ent.a, b: { ...ent.b, reads: ["man in suit"] }, c: ent.c });
+  const w2 = OD.sharedReads(p2);
+  assert.ok(w2.some((m) => /fits a, b/.test(m) && /No reading of their own: b/.test(m)), w2.join("\n"));
+  assert.deepStrictEqual(OD.sharedReads(OD.peopleOf({ c: ent.c, d: { label: "DEB", kind: "person", look: { outfit: "dress" }, reads: ["woman in dress"] } })), []);
+});
+
+t("an inline raw drawing with paths is collected (raw:<id>, hashed), put on the sheet and gated until named blind; engine kinds are exempt", () => {
+  const doorway = { id: "dark-doorway", kind: "icon", viewBox: "0 0 520 520", w: 420, x: 560, y: 412, s: 1, paths: good() };
+  const told = { stage: { layout: "solo", who: ["mina"] }, events: [{ at: 0, do: "raw", reads: ["doorway", "dark door"], item: doorway }, { at: 5, do: "raw", item: { kind: "spark", x: 10, y: 10 } }] };
+  const used = OD.usedBy(told);
+  assert.ok(used.has("mina") && used.has("raw:dark-doorway"));
+  assert.ok(![...used].some((k) => k.startsWith("raw:") && k !== "raw:dark-doorway"), "a raw item without paths is the engine's own kind: no blind name");
+  assert.deepStrictEqual([...OD.usedBy({ stage: { who: ["mina"] } })], ["mina"], "a beat without raw items is read as before");
+  const beats = [{ i: 7, told }, { i: 8, told: { events: [{ do: "raw", reads: ["doorway", "dark door"], item: doorway }] } }];
+  const raw = OD.rawDrawings(beats, { palette: PAL });
+  assert.strictEqual(raw.length, 1, "the same id drawn the same way twice is one drawing");
+  const d = raw[0];
+  assert.deepStrictEqual([d.key, d.entity, d.raw, d.beat, d.accepted], ["raw:dark-doorway", "raw:dark-doorway", true, 7, ["doorway", "dark door"]]);
+  assert.strictEqual(d.hash, OD.sha({ viewBox: "0 0 520 520", paths: doorway.paths }));
+  assert.strictEqual(d.paths[0].fill, PAL.ink, "on the sheet in the book's colours");
+  assert.deepStrictEqual(OD.drawingProblems(raw), [], "prep is not refused for an author's raw drawing; the sheet and merge ask for it");
+  // merge: refused until a verdict row with the drawing's hash names it as intended
+  const { drawings: ents } = OD.resolveEntities(ENT, { palette: PAL });
+  const all = [...ents, ...raw], use = new Set(["raw:dark-doorway"]);
+  assert.ok(/^drawing "raw:dark-doorway" has not been named blind/.test(OD.gate(all, null, use)[0]));
+  const v = OD.judge(all, { [String(all.length)]: "dark doorway" });
+  assert.ok(v.drawings["raw:dark-doorway"].ok);
+  assert.deepStrictEqual(OD.gate(all, v, use), []);
+  const miss = OD.judge(all, { [String(all.length)]: "wardrobe" });
+  assert.ok(/^drawing "raw:dark-doorway" was read as "wardrobe"/.test(OD.gate(all, miss, use)[0]));
+  assert.deepStrictEqual(OD.applyFallbacks(ENT, { drawings: { "raw:dark-doorway": { ...miss.drawings["raw:dark-doorway"], rounds: 2, fallback: true } } }).applied, [], "a raw drawing has no fallback in the data");
+  const redrawn = OD.rawDrawings([{ i: 7, told: { events: [{ do: "raw", reads: ["doorway", "dark door"], item: { ...doorway, paths: other() } }] } }]);
+  assert.ok(/changed after it was named blind/.test(OD.gate([...ents, ...redrawn], v, use)[0]));
+  // no reads → said at merge; one id drawn two ways → refused
+  const bare = OD.rawDrawings([{ i: 3, told: { events: [{ do: "raw", item: doorway }] } }]);
+  assert.ok(/^drawing "raw:dark-doorway" \(an inline raw drawing of beat 3\) has no "reads"/.test(OD.gate(bare, null)[0]));
+  const twice = OD.rawDrawings([{ i: 1, told: { events: [{ do: "raw", reads: ["door"], item: doorway }] } }, { i: 2, told: { events: [{ do: "raw", reads: ["door"], item: { ...doorway, paths: other() } }] } }]);
+  assert.ok(/^drawing "raw:dark-doorway" is drawn differently in two beats \(beats 1 and 2\)/.test(OD.gate(twice, null)[0]));
+  // "reads" live on the event only: an item's own "reads" (copied into the config as written) is not taken
+  assert.deepStrictEqual(OD.rawDrawings([{ i: 4, told: { events: [{ do: "raw", item: { ...doorway, reads: ["door"] } }] } }])[0].accepted, []);
+  // an entity drawing that is not used is still skipped; a raw drawing that is not used is skipped too
+  assert.deepStrictEqual(OD.gate(all, null, new Set(["nobody"])), []);
+});
+
+t("readBook lists the told beats' raw drawings after the entities' (authored-K.json; art.json when there are none)", () => {
+  const os = require("os"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "own-raw-")), sb = path.join(dir, "storyboard");
+  try {
+    fs.mkdirSync(sb);
+    fs.writeFileSync(path.join(sb, "entities.json"), JSON.stringify({ box: ENT.box }));
+    const ev = (id) => ({ do: "raw", reads: [id], item: { id, kind: "icon", paths: good() } });
+    fs.writeFileSync(path.join(dir, "art.json"), JSON.stringify({ beats: [{ i: 0, told: { events: [ev("from-art")] } }] }));
+    let own = OD.readBook(dir);
+    assert.deepStrictEqual(own.drawings.map((d) => d.key), ["box", "raw:from-art"]);
+    fs.writeFileSync(path.join(sb, "authored-10.json"), JSON.stringify([{ i: 9, told: { events: [ev("ten")] } }]));
+    fs.writeFileSync(path.join(sb, "authored-2.json"), JSON.stringify([{ i: 1, told: { events: [ev("two")] } }, { i: 2, explainedBy: "x" }]));
+    own = OD.readBook(dir);
+    assert.deepStrictEqual(own.drawings.map((d) => d.key), ["box", "raw:two", "raw:ten"], "the authored files win, in beat order");
+    // a beat written in two files is ONE beat, as merge reads it (the last file wins): no false "drawn differently"
+    fs.writeFileSync(path.join(sb, "authored-3.json"), JSON.stringify([{ i: 1, told: { events: [{ ...ev("two"), item: { ...ev("two").item, paths: other() } }] } }]));
+    own = OD.readBook(dir);
+    const two = own.drawings.find((d) => d.key === "raw:two");
+    assert.ok(two && !two.conflict && two.hash === OD.sha({ viewBox: OD.RULES.box, paths: other() }), JSON.stringify(two && { c: two.conflict }));
+    assert.ok(own.resolved.box.paths && Array.isArray(own.errors));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+t("the author-side examples of reads carry no article (the matcher no longer needs it, the habit should not start)", () => {
+  const src = fs.readFileSync(path.join(__dirname, "lib", "own-drawings.js"), "utf8");
+  assert.ok(!/"man in a cape"|"old man with glasses"/.test(src));
+  const probs = OD.peopleProblems(OD.peopleOf({ a: { label: "A", kind: "person", look: { outfit: "suit" }, reads: [] }, b: { label: "B", kind: "person", look: { outfit: "coat" }, reads: ["man in coat"] } }));
+  const m = probs.find((x) => /no "reads"/.test(x));
+  assert.ok(m && m.includes('("man in cape", "old man, glasses"'), m);
+});
+
 console.log(`\n${n} checks passed`);

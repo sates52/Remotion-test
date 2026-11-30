@@ -24,6 +24,19 @@ const { voxImageCoverage, pipelineHeads, narrationFitsBundle } = require("./lib/
 const readJSON = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
 const engine = fs.existsSync(path.join(BOOK, "config.antidote.json")) ? "antidote" : fs.existsSync(path.join(BOOK, "config.vox.json")) ? "vox" : null;
 
+// narrativeSummary BEGIN (test-preview-state.js evaluates this function on its own)
+/** the narrative lint as one line: local-action droughts counted (with the longest), not listed per scene */
+function narrativeSummary(nr) {
+  const warnings = (nr && nr.warnings) || [];
+  const isDrought = (w) => /local-action drought/.test(String(w));
+  const secs = warnings.filter(isDrought).map((w) => { const m = String(w).match(/\(([\d.]+)s\)/); return m ? Number(m[1]) : 0; });
+  const longest = secs.length ? Math.max(...secs) : 0;
+  const other = warnings.filter((w) => !isDrought(w));
+  return { droughts: { count: secs.length, longestSec: longest }, other,
+    line: `narrativeErrors=${((nr && nr.errors) || []).length}, local-action droughts: ${secs.length} scene(s)${secs.length ? `, longest ${longest.toFixed(1)}s` : ""}${other.length ? `, other warnings ${other.length}` : ""}` };
+}
+// narrativeSummary END
+
 const rows = [];
 let muteSummary = null;
 const check = (name, ok, detail = "") => rows.push({ name, ok, detail });
@@ -64,6 +77,18 @@ if (engine) {
   }
   // technical: the narration must fit a render bundle (GitHub refuses a file over 100 MB) — found now, not at render
   { const nb = narrationFitsBundle({ root: ROOT, slug }); check("narration fits a render bundle (< 100 MB)", nb.ok, nb.detail); }
+  // technical (2026-11-30): every image file the Antidote config references is on disk — one shared list of image
+  // fields (v2-narrative-lint referencedImages = build-10x-prompts' list + bg.image). generate-assets.py can exit 0
+  // with a filtered image missing; the render would show a hole. A missing file is a defect, not a quality bar.
+  if (engine === "antidote") {
+    const cfgA = readJSON(path.join(BOOK, "config.antidote.json"));
+    if (cfgA) {
+      const NL = require("./lib/v2-narrative-lint");
+      const miss = NL.missingImages(cfgA, path.join(ROOT, "public"));
+      const nRef = (cfgA.scenes || []).reduce((n, s) => n + NL.referencedImages(s).length, 0);
+      check("every referenced image exists", miss.length === 0, miss.length ? `${miss.length} missing under public/: ${miss.slice(0, 6).map((m) => `${m.scene} ${m.rel}`).join("; ")}${miss.length > 6 ? " …" : ""} — generate them (antidote-10x-assets / generate-assets.py) or re-author the beat` : `${nRef} image reference(s)`);
+    }
+  }
   const mt = readJSON(path.join(BOOK, "mute-test.json"));
   const allRuns = (mt && mt.runs) || [];
   // only runs that judged THIS film count (2026-10-30, lib/mute-verdict.js): identity (render input / config bytes /
@@ -95,6 +120,14 @@ if (engine) {
       : (verdict && verdict.evidenceInvalid) || (last && last.evidenceInvalid) ? `${(verdict && verdict.evidenceInvalid ? verdict : last).label}: ${EI.STATUS_INVALID} (not PASS, not FAIL) — ${(verdict && verdict.evidenceInvalid ? verdict : last).evidenceInvalid.slice(0, 3).join("; ")} — re-run the describer and the judge with FRESH agents, then tally again`
       : last.pass && (!verdict || !verdict.pass) ? `${tot(last)} is on reused frames; latest fresh run ${verdict ? tot(verdict) + " FAIL" : "none"} — node scripts/mute-test.js prep --slug=${slug} --label=holdout1 (fresh sample)`
       : tot(last));
+  // fix-round budget — ADVISORY (2026-11-30): counted for THIS production (lib/mute-verdict.js fixRoundBudget, since
+  // productionStartAt; a repin does not reset it). preview-state enforces the stop; whether an over-budget PASS may
+  // still be READY is the operator's policy decision, so this row never blocks.
+  try {
+    const fr = require("./lib/mute-verdict").fixRoundBudget(ROOT, slug);
+    if (fr.attempts) rows.push({ name: "fix rounds (advisory; preview-state stops at the budget)", advisory: true, ok: fr.used <= fr.max,
+      detail: `fix rounds used ${fr.used}/${fr.max} since ${fr.from.at ? fr.from.at.slice(0, 16) : "the book's first run"} (${fr.from.source})${fr.approval ? `, operator approval ${fr.approval}` : ""}${fr.used > fr.max ? " — OVER the budget: the operator was not asked for these rounds" : ""}` });
+  } catch (e) { rows.push({ name: "fix rounds (advisory; preview-state stops at the budget)", advisory: true, ok: false, detail: `could not count: ${String(e.message || e).slice(0, 120)}` }); }
   // Machine record (advisory, never a block): which code each step ran on, and whether the report-only
   // instruments ran. production-guard.js writes pipeline-record.json; framecheck.js writes framecheck.json.
   // Scoped to THIS production (runs at/after the production-base.json pin): heads from before the pin are not "MIXED".
@@ -130,7 +163,12 @@ if (engine) {
       try {
         const vs = require("./lib/v2-variety-lint").assertVariety(cfgObj);
         const nr = require("./lib/v2-narrative-lint").analyzeNarrative(cfgObj);
-        rows.push({ name: "10x variety & narrative lint (advisory)", advisory: true, ok: nr.ok, detail: `modes=${Object.keys(vs.counts).length}, narrativeErrors=${nr.errors.length}, warnings=${nr.warnings.length}` });
+        // one summary line (2026-11-30): 61 per-scene drought warnings on american-psycho did not predict dead frames;
+        // the full list is kept in books/<slug>/narrative-lint.json (same computation, not a quality bar)
+        const ns = narrativeSummary(nr);
+        let listed = "";
+        try { fs.writeFileSync(path.join(BOOK, "narrative-lint.json"), JSON.stringify({ at: new Date().toISOString(), ok: nr.ok, errors: nr.errors, warnings: nr.warnings, droughts: ns.droughts, localMotion: nr.localMotion || null }, null, 2) + "\n"); listed = ` — full list: books/${slug}/narrative-lint.json`; } catch {}
+        rows.push({ name: "10x variety & narrative lint (advisory)", advisory: true, ok: nr.ok, detail: `modes=${Object.keys(vs.counts).length}, ${ns.line}${listed}` });
       } catch (e) {
         rows.push({ name: "10x variety & narrative lint (advisory)", advisory: true, ok: false, detail: String(e.message || e).split("\n")[0] });
       }

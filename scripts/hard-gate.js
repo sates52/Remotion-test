@@ -49,6 +49,29 @@ const POLICY = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirn
 const NON_BLOCKING = new Set(Object.keys((POLICY.hardGate && POLICY.hardGate.nonBlocking) || {}).map(String));
 const VIG_NON_BLOCKING = NON_BLOCKING.has("11");
 
+/**
+ * Gate 11 rule 7: how many scenes are low-VIG (score <= 1). In non-blocking mode the per-scene scores are the ones
+ * rules 1-6 used (recomputed from the final scene, data/quality-policy.json: "VIG is recomputed from the final scene,
+ * not read from a stored score"); the blocking path keeps its stored-score reading unchanged.
+ */
+function lowVigCountOf(scenes, usedVig, nonBlocking = VIG_NON_BLOCKING) {
+  if (nonBlocking && Array.isArray(usedVig) && usedVig.length === (scenes || []).length) return usedVig.filter((v) => v <= 1).length;
+  return (scenes || []).filter((s) => (typeof s.vigScore === "number" ? s.vigScore : 1) <= 1).length;
+}
+
+/** One line per violation. A chapter-arc violation ({system:'Chapters', chapterNumber, title, scenesRange, missing})
+ * has no rule / message: it used to print "[Chapters] undefined". */
+function describeViolation(v) {
+  if (!v || typeof v !== "object") return String(v);
+  if (v.rule || v.message) return v.rule || v.message;
+  if (v.system === "Chapters" || v.chapterNumber != null) {
+    const missing = Array.isArray(v.missing) ? v.missing.join(" + ") : String(v.missing || "?");
+    return `chapter ${v.chapterNumber ?? "?"}${v.title ? ` '${v.title}'` : ""}${v.scenesRange ? ` (scenes ${v.scenesRange})` : ""} missing ${missing}`;
+  }
+  const s = JSON.stringify(v);
+  return s.length > 200 ? s.slice(0, 197) + "..." : s;
+}
+
 function evaluateGates(slug, autoFix = false) {
   const p = abs.antidoteConfig(slug);
   if (!fs.existsSync(p)) {
@@ -162,6 +185,7 @@ function evaluateGates(slug, autoFix = false) {
     const scenes = cfg.scenes || [];
     let consecutiveLowVig = 0;
     let totalVigScore = 0;
+    const usedVig = [];
 
     for (let i = 0; i < scenes.length; i++) {
       const sc = scenes[i];
@@ -208,6 +232,7 @@ function evaluateGates(slug, autoFix = false) {
       // Gate 11: Visual Information Gain (VIG 0–5 Cognitive Scale) & Anti-Stagnation Floor
       const vigScore = VIG_NON_BLOCKING && typeof res.vigScore === "number" ? res.vigScore : typeof sc.vigScore === "number" ? sc.vigScore : (res.vigScore ?? (sc.visualInformationGain === "high" ? 4 : sc.visualInformationGain === "medium" ? 2 : 1));
       totalVigScore += vigScore;
+      usedVig.push(vigScore);
 
       // Rule 1: No consecutive low VIG (score <= 1)
       if (vigScore <= 1) {
@@ -301,7 +326,7 @@ function evaluateGates(slug, autoFix = false) {
     }
 
     // Rule 7: Pacing Budget: Low VIG scenes (score <= 1) allowed for dialogue/reaction, but capped at <= 25% of all scenes
-    const lowVigCount = scenes.filter((s) => (typeof s.vigScore === "number" ? s.vigScore : 1) <= 1).length;
+    const lowVigCount = lowVigCountOf(scenes, usedVig);
     const lowVigRatio = scenes.length > 0 ? lowVigCount / scenes.length : 0;
     if (lowVigRatio > 0.25) {
       vigViolations.push({
@@ -457,7 +482,7 @@ function printGateReport(r) {
   if (!r.allPassed) {
     console.log(`\n── Critical Blocking Violations (${r.violations.length}) ──────────────────────`);
     for (const v of r.violations.slice(0, 8)) {
-      console.log(`  ⚠ [${v.system || "Gate"}] ${v.rule || v.message}`);
+      console.log(`  ⚠ [${v.system || "Gate"}] ${describeViolation(v)}`);
     }
     console.log(`\n  Run with '--auto-fix' to let Antidote autonomously repair all deficits.`);
   }
@@ -515,4 +540,5 @@ function main() {
   process.exit(1);
 }
 
-main();
+if (require.main === module) main();
+module.exports = { describeViolation, lowVigCountOf, printGateReport };

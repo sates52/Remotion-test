@@ -12,7 +12,9 @@
  *     -> books/<slug>/storyboard/own-icons.png + own-icons.key.json + OWN-ICONS-PROMPT.md      (motifs.json)
  *     -> books/<slug>/storyboard/own-drawings/NN.png + own-drawings.key.json + OWN-DRAWINGS-PROMPT.md
  *        (told v2, 2026-11-16: every drawing of storyboard/entities.json — each thing, each of its STATES, each place's
- *         BACKDROP — ONE PICTURE PER FILE, because a blind rater names one image at a time)
+ *         BACKDROP — ONE PICTURE PER FILE, because a blind rater names one image at a time; 2026-11-30: and every
+ *         inline `raw` drawing a told beat of storyboard/authored-K.json puts on stage, key "raw:<id>", its "reads"
+ *         written on the raw event)
  * Then a FRESH agent names each numbered picture in 1-3 words (the prompts are written for you).
  *
  *   node scripts/own-icons-sheet.js --slug=<slug> --judge=<answers.json>      { "1": "sailing ship", "2": "typewriter", … }
@@ -140,7 +142,12 @@ Then compare with ${path.join(outDir, "own-icons.key.json")} (intended). Redraw 
 
 // ── entities.json: every drawing a told stage can show, ONE PICTURE PER FILE ────────────────────────────────────────
 if (drawings.length) {
-  const problems = [...own.errors, ...OD.drawingProblems(drawings)];
+  // an inline raw drawing (a told beat's { "do": "raw", "item": { "paths" } }) is named like any other: its "reads" go
+  // on the raw event before the test, and one id is one drawing
+  const rawProblems = drawings.filter((d) => d.raw && (d.conflict || !d.accepted.length)).map((d) => (d.conflict
+    ? `drawing "${d.key}" is drawn differently in ${d.conflict} — one id, one drawing: give the other its own "id"`
+    : `drawing "${d.key}" (an inline raw drawing of beat ${d.beat}) has no "reads" — write them on the raw event ("reads": ["…"]), 1-3 words a stranger may say, BEFORE the blind test`));
+  const problems = [...own.errors, ...OD.drawingProblems(drawings), ...rawProblems];
   if (problems.length) {
     for (const m of problems) console.error(`  ✗ ${m}`);
     console.error(`❌ ${problems.length} problem(s) in the drawings of ${rel(path.join(outDir, "entities.json"))} — fix them first (how to draw one: storyboard/entities.candidates.json "drawing", told.md). Nothing was printed.`);
@@ -175,9 +182,9 @@ Give this to a FRESH agent (model: sonnet) that has seen neither entities.json, 
 You are a blind rater. The folder ${dir} holds ${drawings.length} pictures, 01.png … ${num(drawings.length - 1)}.png, each a flat drawing from an animated explainer. Read them ONE AT A TIME, in order. For each, write in 1-3 words what it shows — the first thing a stranger would say (an object, an animal, a vehicle, a kind of place). Do not guess a story, do not open any other file. Write your answers to ${answers} as JSON: { "1": "<words>", "2": "<words>", … } and reply with the same lines.
 
 Then: node scripts/own-icons-sheet.js --slug=${SLUG} --judge=${answers}
-It compares each name with the readings accepted in entities.json ("reads") and writes own-drawings.verdict.json. Redraw every drawing read as something else and run this sheet again — a told beat that uses it is refused at merge. Never add the misreading to "reads".
+It compares each name with the readings accepted in entities.json ("reads"; an inline raw drawing: the "reads" of its raw event) and writes own-drawings.verdict.json. Redraw every drawing read as something else and run this sheet again — a told beat that uses it is refused at merge. Never add the misreading to "reads".
 `);
-  console.log(`✓ ${rel(dir)}/ — ${drawings.length} drawing(s) of entities.json, one per file (${drawings.filter((d) => d.state).length} state(s), ${drawings.filter((d) => d.backdrop).length} backdrop(s)). Blind-name them: ${rel(path.join(outDir, "OWN-DRAWINGS-PROMPT.md"))}`);
+  console.log(`✓ ${rel(dir)}/ — ${drawings.length} drawing(s) of entities.json and the told beats, one per file (${drawings.filter((d) => d.state).length} state(s), ${drawings.filter((d) => d.backdrop).length} backdrop(s), ${drawings.filter((d) => d.raw).length} inline raw drawing(s)). Blind-name them: ${rel(path.join(outDir, "OWN-DRAWINGS-PROMPT.md"))}`);
 }
 console.log(`  Naming the icons (a fresh blind agent) is a ${require("./lib/next-step").ROUTINE}`);
 process.exit(0);

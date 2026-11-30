@@ -10,13 +10,18 @@
  * (render-decisions.json, render.js --accept-quality-debt / --authorize-render) were never re-asked: they are records.
  *
  * One record = { id, at, words, scope, attempt, limits, used[] }:
- *   words    the operator's verbatim words (>= 6 words) — never a paraphrase, never an agent's own summary
- *   scope    fixRounds   limits {max}                total fix rounds allowed (preview-state uses max(2, max))
+ *   words    the operator's verbatim words (any non-empty text, MIN_WORDS) — never a paraphrase, never an agent's own
+ *            summary (approve warns, never refuses, on third-person wording such as "Operator approved …")
+ *   scope    fixRounds   limits {max}                TOTAL fix rounds of this production (preview-state uses max(2, max));
+ *                                                    usedAtApproval = rounds already used when it was recorded
  *            images      limits {beats[], maxCalls}  Vox: re-generate exactly these beats' images, at most maxCalls calls
  *            engineKeep  limits {conditions}         keep book.json's engine despite the narration check
  *            technicalFix limits {files[] | beats[]} a named technical fix the operator allowed
- *   attempt  {engine, productionBase, audioSha256, vttSha256} — the approval holds only for THIS attempt: a new engine,
- *            a moved pin, a new recording or a new VTT is a new question (status says which field changed)
+ *   attempt  {engine, productionBase, audioSha256, vttSha256, productionStartAt} — the approval holds only for THIS
+ *            attempt: a new engine, a moved pin, a new recording or a new VTT is a new question (status says which
+ *            field changed). Exception (2026-11-30, american-psycho): a fixRounds total is about the PRODUCTION, so an
+ *            operator-approved repin inside the same production (maintenance-upgrade: the old pin is in pinHistory,
+ *            the move approved, the same productionStartAt) keeps it; a book-start restart / adopt makes it stale.
  *   used[]   {at, n, note} appended by `preview-state.js approval-use` (images: n = Flux calls spent)
  * NEVER here: quality debt, the production render, upload, publish, cleanup — each keeps its own explicit record or
  * order (render-decisions.json bound to renderInputHash; the operator's upload / cleanup command). The writer refuses
@@ -50,9 +55,12 @@ function attemptOf(root, slug) {
   if (!(pin && pin.productionBase)) { try { head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch {} }
   let audioRel = null;
   try { audioRel = require("./audio-source").rawAudioFor(root, `audio/${slug}.mastered.m4a`, slug); } catch {}
+  let start = null;
+  try { start = require("./mute-verdict").productionStartOf(root, slug, pin || null).at; } catch {}
   return {
     engine: book.engine || null,
     productionBase: (pin && pin.productionBase) || head || null,
+    productionStartAt: start,
     audioSha256: audioRel ? shaFile(path.join(root, "public", audioRel)) : null,
     vttSha256: shaFile(path.join(root, "public", "captions", `${slug}.vtt`)),
   };
@@ -87,10 +95,25 @@ function record(root, slug, { scope, limits, words, by = process.env.USERNAME ||
   const j = load(root, slug);
   const id = `appr-${j.approvals.length + 1}`;
   const rec = { id, at, by: String(by), book: slug, words: w, scope, attempt: attemptOf(root, slug), limits, used: [] };
+  // a fixRounds max is the production TOTAL: record how many rounds were already used, so a reviewer reads "used 3,
+  // max 3 -> 0 left" instead of guessing whether the operator meant "3 more"
+  if (scope === "fixRounds") { try { rec.usedAtApproval = require("./mute-verdict").fixRoundCount(root, slug).used; } catch {} }
   j.approvals.push(rec);
   j.note = NOTE;
   fs.writeFileSync(fileOf(root, slug), JSON.stringify(j, null, 2) + "\n");
   return rec;
+}
+
+/**
+ * A warning (never a refusal: MIN_WORDS stays 1 — cycle-16 friction audit) when the "words" read like an agent's
+ * summary of the operator instead of the operator's own words (american-psycho appr-1: "Operator approved 3rd targeted
+ * fix round after …"). null = no warning.
+ */
+function wordsWarning(words) {
+  const w = String(words || "").trim();
+  if (/^(the\s+)?operator\b/i.test(w) || /\b(the operator|operator (approved|said|agreed|asked|wants|confirmed|allowed|decided)|(he|she|they) (approved|said|agreed|allowed))\b/i.test(w))
+    return `--words reads like a third-person summary ("${w.slice(0, 60)}") — record the operator's own words, verbatim (recorded anyway)`;
+  return null;
 }
 
 /** append a use (images: n = calls spent) to an existing record — the record itself is never rewritten otherwise */
@@ -118,11 +141,41 @@ function matching(root, slug, scope = null) {
     const was = a.attempt || {};
     // an engine keep is about the engine and the recording, not the code pin: an operator-approved repin keeps it
     const keys = a.scope === "engineKeep" ? Object.keys(FIELDS).filter((k) => k !== "productionBase") : Object.keys(FIELDS);
-    const changed = keys.filter((k) => (was[k] || null) !== (now[k] || null));
-    if (changed.length) out.stale.push({ ...a, why: changed.map((k) => `${FIELDS[k]} changed (${String(was[k] || "-").slice(0, 8)} → ${String(now[k] || "-").slice(0, 8)})`) });
+    let changed = keys.filter((k) => (was[k] || null) !== (now[k] || null));
+    // a fixRounds total is about the PRODUCTION: an operator-approved repin of the same production keeps it,
+    // a new production (book-start restart / adopt: a new productionStartAt) never does
+    if (a.scope === "fixRounds") {
+      if (changed.includes("productionBase") && sameProductionRepin(root, slug, was, a)) changed = changed.filter((k) => k !== "productionBase");
+      const newProd = newProductionSince(root, slug, was, a, now);
+      if (newProd) changed = [...changed, newProd];
+    }
+    if (changed.length) out.stale.push({ ...a, why: changed.map((k) => (FIELDS[k] ? `${FIELDS[k]} changed (${String(was[k] || "-").slice(0, 8)} → ${String(now[k] || "-").slice(0, 8)})` : k)) });
     else out.matches.push(a);
   }
   return out;
+}
+
+/** the approval's pin was left by an operator-approved repin recorded in the CURRENT production-base.json */
+function sameProductionRepin(root, slug, was, a) {
+  const pin = readJSON(path.join(root, "books", slug, "production-base.json"));
+  if (!pin || !was.productionBase || !Array.isArray(pin.pinHistory)) return false;
+  const hist = pin.pinHistory;
+  const i = hist.map((h) => h && h.productionBase).lastIndexOf(was.productionBase);
+  if (i < 0) return false;
+  // every move from that pin up to now was approved by the operator (the repin that left row k is row k+1's / the pin's)
+  for (let k = i + 1; k <= hist.length; k++) { const rp = k < hist.length ? hist[k].repin : pin.repin; if (!rp || rp.approvedByOperator !== true) return false; }
+  // and it is the same production: the recorded start (or, for a record from before the field, the approval itself) is
+  // not before this production's start
+  const startNow = Date.parse(((() => { try { return require("./mute-verdict").productionStartOf(root, slug, pin).at; } catch { return null; } })()) || "") || 0;
+  if (was.productionStartAt) return (Date.parse(was.productionStartAt) || 0) === startNow;
+  return (Date.parse(a.at) || 0) >= startNow;
+}
+/** a reason string when the approval belongs to an earlier production (a restart / adopt since), else null */
+function newProductionSince(root, slug, was, a, now) {
+  if (!now.productionStartAt) return null;
+  const startNow = Date.parse(now.productionStartAt) || 0;
+  if (was.productionStartAt) return (Date.parse(was.productionStartAt) || 0) !== startNow ? `production restarted (${String(was.productionStartAt).slice(0, 16)} → ${String(now.productionStartAt).slice(0, 16)})` : null;
+  return (Date.parse(a.at) || 0) < startNow ? `recorded ${String(a.at).slice(0, 16)}, before this production started ${String(now.productionStartAt).slice(0, 16)}` : null;
 }
 
 const usedCount = (a) => (a.used || []).reduce((s, u) => s + (Number.isInteger(u.n) ? u.n : 0), 0);
@@ -140,4 +193,4 @@ function describe(a, { fixRoundsUsed = null } = {}) {
   return `${a.id} ${a.scope} · ${lim} · "${w}"`;
 }
 
-module.exports = { SCOPES, ALIASES, canonScope, MIN_WORDS, fileOf, attemptOf, load, record, use, matching, latest, usedCount, describe, limitsProblem };
+module.exports = { SCOPES, ALIASES, canonScope, MIN_WORDS, fileOf, attemptOf, load, record, use, matching, latest, usedCount, describe, limitsProblem, wordsWarning };

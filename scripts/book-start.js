@@ -310,6 +310,15 @@ if (!exists(ps)) { err(`ERROR book-start: ${ps} missing in the new worktree`); p
 try {
   execFileSync(process.execPath, [ps, "worktree", `--slug=${SLUG}`], { cwd: WT, stdio: "inherit", env: { ...process.env, ...(fetched ? {} : { PRODUCTION_ALLOW_BEHIND: allowBehind }) } });
 } catch (e) { err(`ERROR book-start: preview-state.js worktree failed (exit ${e.status}) - the worktree ${WT} is left as is (registered, unpinned); rerun book-start to complete it.`); process.exit(1); }
+// a NEW production (new start, --restart, --adopt) starts its fix-round budget here: productionStartAt is the pin's
+// own `at`; maintenance-upgrade never moves it (2026-11-30, american-psycho: every repin reset the round count). A
+// pin written by an older preview-state.js lacks the field - set it, nothing else in the pin changes.
+{
+  const p = readJSON(PIN);
+  if (p && p.productionBase && !p.productionStartAt) {
+    try { fs.writeFileSync(PIN, JSON.stringify({ ...p, productionStartAt: p.at || new Date().toISOString() }, null, 2) + "\n"); } catch (e) { err(`WARN book-start: could not record productionStartAt in ${PIN}: ${e.message}`); }
+  }
+}
 if (adopt) {
   const B = path.join(WT, "books", SLUG);
   // the whole book as its owner left it (storyboard chunks, authored files, own icons ...) plus its inputs, from the

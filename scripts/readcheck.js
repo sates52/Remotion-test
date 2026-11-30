@@ -200,8 +200,11 @@ function describe10xVisible(devKey, spec) {
   return { type: devKey, shown };
 }
 
-function visible(b, bible, own, mech, causal) {
+function visible(b, bible, own, mech, causal, placeOf = null) {
   const v = {};
+  // PLACE CONTINUITY (2026-11-30, lib/place-audit.js): a beat that names no place stands where the film was — the
+  // reader is told that carried place as drawn, so "We are in a nightclub" staged in the bar reads as the bar
+  const carried = placeOf ? placeOf(b.i) : null;
   // FILM FLOW 2 (told beat): the reader is given what the stage shows — the named things on it and what happens to
   // them, in the order of the events — exactly what the author wrote, never the narration
   if (b.told) {
@@ -210,6 +213,7 @@ function visible(b, bible, own, mech, causal) {
     // told v2: what a drawing becomes, what goes from hand to hand, what a person holds — as the author wrote it
     const ev = (b.told.events || []).filter((e) => e && e.do !== "raw").map((e) => [e.do, who(e.who), e.state ? `→ ${e.state}` : "", e.what ? `the ${e.what}` : "", typeof e.holds === "string" ? `holds ${e.holds}` : "", e.text ? `"${e.text}"` : "", e.left ? `"${e.left}" vs "${e.right}"` : ""].filter(Boolean).join(" "));
     if (ev.length) v.happens = ev;
+    if (carried) v.place = carried;
     return v;
   }
   const devKey = active10xDevice(b);
@@ -242,7 +246,8 @@ function visible(b, bible, own, mech, causal) {
   // a lift is the one action that MOVES people: say where they go, as the renderer draws it (liftLayout.ts)
   if (b.action === "lift" && cast.length === 2 && framed) v.motion = "the first person picks the second up, carries them to the icon and sets them down in it; they stay there";
   if (b.concept) v.icon = own[b.concept] ? (own[b.concept].reads || own[b.concept].title || b.concept) : (DRAWN[b.concept] || `an icon of ${b.concept}`);
-  if (b.set) v.place = b.set;
+  if (carried) v.place = carried;
+  else if (b.set) v.place = b.set;
   if (b.callout && b.callout.text) v.words = b.callout.style === "strike" ? `${b.callout.text} (crossed out)` : b.callout.text;
   // only the labels the renderer draws (lib/diagram-capacity.js) — an undrawn label must not help the reader
   if (b.diagram && b.diagram.type === "scorecard" && b.diagram.scorecard) v.diagram = scorecardSeen(b.diagram.scorecard);
@@ -311,6 +316,22 @@ function carriedStates(beats, bible) {
   return out;
 }
 
+// where each beat stands (lib/place-audit.js): from the compiled config when it is newer than art.json and is these
+// beats, else from the authoring (readcheck runs before make-book) — and the place warnings, WARN only
+function placesOf(beats) {
+  const PA = require("./lib/place-audit");
+  const ent = readJSON(path.join(BOOK, "storyboard", "entities.json"), {}) || {};
+  if (!PA.placeIndex(ent).places.length) return { source: null, lineOf: () => null, warnings: [] };
+  let config = null;
+  try {
+    const cf = path.join(BOOK, "config.antidote.json"), af = path.join(BOOK, "art.json");
+    if (fs.existsSync(cf) && fs.statSync(cf).mtimeMs >= fs.statSync(af).mtimeMs) config = readJSON(cf);
+  } catch { config = null; }
+  const r = PA.placeAudit({ beats, entities: ent, config });
+  const byI = new Map(r.rows.map((x) => [x.i, x]));
+  return { source: r.source, warnings: r.warnings, lineOf: (i) => PA.placeLine(byI.get(i), ent) };
+}
+
 function prep() {
   const bible = readJSON(path.join(BOOK, "story-bible.json"), {});
   const ownRaw = readJSON(path.join(BOOK, "motifs.json"), {}) || {};
@@ -319,6 +340,7 @@ function prep() {
   const kept = carriedStates(beats, bible); // over ALL beats, before any --beats filter
   const mech = mechanismReached(beats);
   const causal = causalReached(beats);
+  const places = placesOf(beats); // over ALL beats, before any --beats filter
   const only = args.beats ? new Set(String(args.beats).split(",").map(Number)) : null;
   if (only) beats = beats.filter((b) => only.has(b.i));
   // full run: start clean — the previous run (with its re-checks) is MOVED to readcheck-history/, never deleted (cycle 10)
@@ -336,7 +358,7 @@ function prep() {
   const chunks = [];
   for (let s = 0; s < beats.length; s += size) chunks.push(beats.slice(s, s + size));
   chunks.forEach((c, k) => fs.writeFileSync(path.join(OUT, `visible-${k + 1}.json`),
-    JSON.stringify(c.map((b, n) => ({ id: `b${String(k * size + n + 1).padStart(3, "0")}`, ...visible(b, bible, own, mech, causal), ...(kept[b.i] ? { state: kept[b.i] } : {}) })), null, 1)));
+    JSON.stringify(c.map((b, n) => ({ id: `b${String(k * size + n + 1).padStart(3, "0")}`, ...visible(b, bible, own, mech, causal, places.lineOf), ...(kept[b.i] ? { state: kept[b.i] } : {}) })), null, 1)));
   // the key maps the neutral ids back to beats — blind agents never open it
   const key = {};
   chunks.forEach((c, k) => c.forEach((b, n) => { key[`b${String(k * size + n + 1).padStart(3, "0")}`] = b.i; }));
@@ -348,6 +370,10 @@ For EACH entry write "guess": what is the narrator saying at this moment, one se
 Write ONLY a JSON array [{"id":"b001","guess":"...","misleading":"..."}, ...] to ${path.join(OUT, `guess-${k + 1}.json`)}. Validate it parses and has ${c.length} entries. Reply with one line: "written ${c.length}".`).join("\n\n");
   fs.writeFileSync(path.join(OUT, "PROMPTS.md"), `# Readcheck — ${SLUG} (${beats.length} beats, ${chunks.length} blind readers)\n\nLaunch every blind reader in ONE message (parallel, model: sonnet). Readers must be fresh agents that did not author the storyboard. Then:\n\n    node scripts/readcheck.js judge --slug=${SLUG}\n\n${prompts}\n`);
   const rc = OUT === BASE ? "" : ` (re-check ${path.basename(OUT)}; then: judge --slug=${SLUG} --recheck=${path.basename(OUT).slice(8)})`;
+  if (places.warnings.length) {
+    console.log(`place-audit (${places.warnings.length}, WARN only — never blocks; staged places from the ${places.source}):`);
+    places.warnings.forEach((w) => console.log(`  ⚠ ${w.msg}`));
+  }
   console.log(`✓ ${path.relative(ROOT, OUT)} — ${beats.length} beats, ${chunks.length} blind readers${rc}. Run its PROMPTS.md (sonnet, parallel).`);
   console.log(`  Running the blind readers is a ${require("./lib/next-step").ROUTINE}`);
 }

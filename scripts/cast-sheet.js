@@ -91,8 +91,10 @@ if (typeof args.collect === "string") { if (!readJSON(KEY, null)) { console.erro
 
 // ── the sheet: one told stage per person, alone, as the film draws them — and no name ───────────────────────────────
 const problems = OD.peopleProblems(people, own.entities);
+// said, never refused: a reading that fits two or more people names nobody (lib/own-drawings.js sharedReads)
+for (const w of problems.warnings || []) console.warn(`  ⚠ ${w}`);
 if (problems.length) { for (const m of problems) console.error(`  ✗ ${m}`);
-  { let gone = 0; try { for (const f of fs.readdirSync(DIR)) if (/^d+.png$/.test(f)) { fs.unlinkSync(path.join(DIR, f)); gone++; } } catch { /* no earlier pictures */ } try { fs.unlinkSync(KEY); } catch { /* no key */ } if (gone) console.error(`   ${gone} earlier picture(s) and the key were removed: nothing on disk shows the people as they are now — make the sheet again after the fix, never have old pictures seen.`); } console.error(`❌ ${problems.length} problem(s) with the people of ${rel(path.join(SB, "entities.json"))} — fix them first. Nothing was made.`); process.exit(1); }
+  { let gone = 0; try { for (const f of fs.readdirSync(DIR)) if (/^\d+\.png$/.test(f)) { fs.unlinkSync(path.join(DIR, f)); gone++; } } catch { /* no earlier pictures */ } try { fs.unlinkSync(KEY); } catch { /* no key */ } if (gone) console.error(`   ${gone} earlier picture(s) and the key were removed: nothing on disk shows the people as they are now — make the sheet again after the fix, never have old pictures seen.`); } console.error(`❌ ${problems.length} problem(s) with the people of ${rel(path.join(SB, "entities.json"))} — fix them first. Nothing was made.`); process.exit(1); }
 const beats = people.map((p, n) => ({ id: `cast-${num(n)}`, frames: FRAMES, words: [], told: { stage: { layout: "solo", who: [p.entity] } } }));
 // each person on an empty stage of their own (a carried stage would walk the last one off in the next one's picture)
 const stages = beats.map((b) => compileTold([b], own.entities, { motifs: own.motifs, palette: own.palette }));

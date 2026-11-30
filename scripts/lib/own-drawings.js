@@ -249,6 +249,7 @@ function resolveEntities(entities = {}, { motifs = {}, palette = DEFAULT_PALETTE
 function drawingProblems(drawings) {
   const out = [];
   for (const d of drawings) {
+    if (d.raw) continue; // an inline raw drawing of a told beat is the authors' — the sheet and merge's gate ask for it, not prep
     for (const m of d.lint) out.push(`drawing "${d.key}": ${m}`);
     if (!d.accepted.length) out.push(`drawing "${d.key}": no "reads" — the 1-3 word names a stranger may give it ("ship", "sailing ship"), written BEFORE the blind test`);
   }
@@ -258,9 +259,20 @@ function drawingProblems(drawings) {
 /**
  * Did the blind name say what the drawing is? Every word of an accepted reading is in the answer as a whole word
  * (plural-blind, any order: "sinking sailing ship" is a "sinking ship"; a "shipping label" is not a "ship").
+ * The articles (STOP: a, an, the) are not content on either side (2026-11-30, american-psycho: four drawn heads fell
+ * back because "man in brown trench coat" lacked the "a" of "man in a brown coat") — dropped only while at least one
+ * content word is left, so a reading made of articles never matches everything. Spelling only: no synonyms, no role
+ * nouns, and "of" / "with" / "and" stay words a reading may ask for (the audit's verified fix: articles only). The
+ * stored `accepted` strings stay as written (gate compares them as written).
  */
+const STOP = new Set(["a", "an", "the"]);
+function contentWords(s) {
+  const all = norm(s).split(" ").filter(Boolean).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  const kept = all.filter((w) => !STOP.has(w));
+  return kept.length ? kept : all;
+}
 function readsAs(answer, accepted) {
-  const words = (s) => norm(s).split(" ").filter(Boolean).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  const words = contentWords;
   const a = new Set(words(answer));
   return (accepted || []).some((r) => { const w = words(r); return w.length > 0 && w.every((x) => a.has(x)); });
 }
@@ -304,7 +316,7 @@ function judge(drawings, answers = {}, previous = null) {
 function applyFallbacks(entities = {}, verdict = null) {
   const out = JSON.parse(JSON.stringify(entities || {})), applied = [];
   for (const [key, r] of Object.entries((verdict && verdict.drawings) || {})) {
-    if (!r || !r.fallback || r.ok) continue;
+    if (!r || !r.fallback || r.ok || key.startsWith("raw:")) continue; // an inline raw drawing has no fallback in the data: redraw it or remove the event
     const rec = { at: (verdict && verdict.at) || new Date().toISOString(), read: r.answer, wanted: r.accepted, rounds: r.rounds || FALLBACK_AFTER };
     let entity = key, standsIn = null;
     if (key.startsWith("person:")) {
@@ -388,6 +400,10 @@ function gate(drawings, verdict, used = null) {
   for (const d of drawings) {
     if (used && !used.has(d.entity)) continue;
     const r = rows[d.key];
+    // an inline `raw` drawing of a told beat (rawDrawings): one id, one drawing, and "reads" written on the event
+    if (d.raw && d.conflict) { out.push(`drawing "${d.key}" is drawn differently in two beats (${d.conflict}) — one id, one drawing: give the other its own "id"`); continue; }
+    if (d.raw && !d.accepted.length) { out.push(`drawing "${d.key}" (an inline raw drawing of beat ${d.beat}) has no "reads" — write them on the raw event ("reads": ["…"]) BEFORE the blind test, then node scripts/own-icons-sheet.js --slug=<slug>, a fresh agent names it, then --judge`); continue; }
+    if (d.raw && r && r.answer != null && r.hash === d.hash && JSON.stringify(r.accepted) === JSON.stringify(d.accepted) && !r.ok) { out.push(`drawing "${d.key}" was read as "${r.answer}", not ${d.accepted.map((a) => `"${a}"`).join(" / ")} — redraw it (or remove the raw event: a told thing of entities.json is the other way)`); continue; }
     if (!r || r.answer == null) out.push(`drawing "${d.key}" has not been named blind — node scripts/own-icons-sheet.js --slug=<slug>, a fresh agent names the sheet, then --judge`);
     else if (r.hash !== d.hash || JSON.stringify(r.accepted) !== JSON.stringify(d.accepted)) out.push(`drawing "${d.key}" (or its "reads") changed after it was named blind — run the sheet and the blind naming again`);
     else if (!r.ok) out.push(`drawing "${d.key}" was read as "${r.answer}", not ${d.accepted.map((a) => `"${a}"`).join(" / ")} — redraw it (or remove its paths: the emblem is the fallback)`);
@@ -395,13 +411,51 @@ function gate(drawings, verdict, used = null) {
   return out;
 }
 
-/** every entity id a told beat touches (stage, backdrop, events, what is held or handed over) */
+/**
+ * every entity id a told beat touches (stage, backdrop, events, what is held or handed over) — and every inline
+ * `raw` drawing it puts on stage, as "raw:<id>" (2026-11-30: american-psycho's last fix round drew five raw things
+ * nobody had named blind; raw items without paths are the engine's own kinds and need no blind name)
+ */
 function usedBy(told) {
   const ids = new Set(), add = (v) => list(v).forEach((x) => ids.add(x));
   if (!told || typeof told !== "object") return ids;
   if (told.stage) { add(told.stage.who); add(told.stage.at); }
   for (const ev of Array.isArray(told.events) ? told.events : []) { if (!ev) continue; add(ev.who); add(ev.what); if (typeof ev.holds === "string") add(ev.holds); }
+  for (const x of rawItemsOf(told)) ids.add(x.key);
   return ids;
+}
+
+/** the inline drawings of one told beat: events { do: "raw", item: { paths: [...] } } → [{ key, id, item, reads }] */
+function rawItemsOf(told) {
+  const out = [];
+  if (!told || typeof told !== "object") return out;
+  for (const ev of Array.isArray(told.events) ? told.events : []) {
+    if (!ev || ev.do !== "raw" || !ev.item || typeof ev.item !== "object" || !Array.isArray(ev.item.paths) || !ev.item.paths.length) continue;
+    const viewBox = ev.item.viewBox || RULES.box, h = sha({ viewBox, paths: ev.item.paths });
+    // "reads" live on the EVENT, never on the item: the item is copied into the config as written (told-compile "raw")
+    out.push({ key: `raw:${ev.item.id || h}`, id: ev.item.id || null, item: ev.item, reads: ev.reads, hash: h, viewBox });
+  }
+  return out;
+}
+
+/**
+ * rawDrawings(beats, { palette }) → the inline `raw` drawings of the told beats, as drawings the sheet prints, the
+ * blind rater names and gate() asks for (key "raw:<id>", `raw: true`, hash of { viewBox, paths } as written). The
+ * same id drawn twice the same way is one drawing; drawn differently it is a `conflict` gate() refuses.
+ */
+function rawDrawings(beats = [], { palette = DEFAULT_PALETTE } = {}) {
+  const byKey = new Map();
+  (Array.isArray(beats) ? beats : []).forEach((b, n) => {
+    const where = b && b.i != null ? b.i : b && b.id != null ? b.id : n;
+    for (const x of rawItemsOf(b && b.told)) {
+      const accepted = [...new Set(list(x.reads).map(norm).filter(Boolean))];
+      const had = byKey.get(x.key);
+      if (had) { if (had.hash !== x.hash || JSON.stringify(had.accepted) !== JSON.stringify(accepted)) had.conflict = had.conflict || `beats ${had.beat} and ${where}`; continue; }
+      byKey.set(x.key, { key: x.key, entity: x.key, raw: true, beat: where, intended: `${x.id || x.key} (an inline raw drawing)`, accepted, hash: x.hash,
+        paths: drawPaths(x.item.paths, palette), viewBox: x.viewBox, src: "raw", lint: [] });
+    }
+  });
+  return [...byKey.values()];
 }
 
 /**
@@ -449,7 +503,7 @@ function drawnShare(config) {
 // dracula's eight people were eight figures told apart by a name plate. A person now has a SIGNATURE (the look: a
 // silhouette, a dress; what they always carry: `holds`, a hand prop, or `carries`, one of the book's own drawings) and
 // is SEEN, alone and without a name, by a blind rater who is asked who this is. `reads` are the answers accepted
-// BEFORE the test — what a stranger may call them ("man in a cape", "vampire"), never the name.
+// BEFORE the test — what a stranger may call them ("man in cape", "vampire"), never the name.
 
 // ── A HEAD AND A GARMENT DRAWN FOR THE BOOK (Film Flow 5; schema.ts drawnCast, characters/Everyman.tsx) ──────────────
 // The rig keeps eyes, brows, mouth, neck, arms and legs and draws them where it always does; the book draws the rest.
@@ -543,11 +597,35 @@ function peopleProblems(people, entities = {}) {
   if (!people.some((p) => p.accepted.length)) { for (const p of people) { const e = entities[p.entity] || {}; if (e.look && e.look.drawn) for (const m of lintCast(e.look.drawn, { palette: castPalette(e.look, DEFAULT_PALETTE) })) out.push(`person "${p.entity}": ${m}`); } return out; }
   for (const p of people) {
     if (p.twin) out.push(`person "${p.entity}": drawn exactly like "${p.twin}" — two people must differ at a glance (look: outfit, hair, headwear, beard, glasses, height, colours; or what they carry)`);
-    if (!p.accepted.length) out.push(`person "${p.entity}": no "reads" — what a stranger would call them ("man in a cape", "old man with glasses"), written BEFORE the blind test; never the name`);
+    if (!p.accepted.length) out.push(`person "${p.entity}": no "reads" — what a stranger would call them ("man in cape", "old man, glasses" — no a / an / the), written BEFORE the blind test; never the name`);
     const e = entities[p.entity] || {};
     if (p.accepted.some((r) => norm(e.label).split(" ").filter((w) => w.length > 2).includes(r))) out.push(`person "${p.entity}": "reads" contains the name — a blind rater cannot know it`);
     if (e.look && e.look.drawn) for (const m of lintCast(e.look.drawn, { palette: castPalette(e.look, DEFAULT_PALETTE) })) out.push(`person "${p.entity}": ${m}`);
     if (e.carries != null && !(entities[e.carries] && entities[e.carries].kind !== "person" && (Array.isArray(entities[e.carries].paths) || entities[e.carries].motif))) out.push(`person "${p.entity}": carries "${e.carries}" — a DRAWN thing of entities.json`);
+  }
+  // said, never refused (a non-enumerable list: every caller that iterates the problems is unchanged)
+  Object.defineProperty(out, "warnings", { value: sharedReads(people), enumerable: false });
+  return out;
+}
+
+/**
+ * sharedReads(people) → [warnings] — a reading that FITS two or more people of the cast names nobody (2026-11-30,
+ * american-psycho: "man in a suit", "banker" and "yuppie" were accepted for three suited men, so the test that exists
+ * to tell people apart could pass without telling anyone apart). A reading r of one person fits another when one of
+ * the other's readings says every content word of r (readsAs: "man in navy suit" fits "man in a suit"). A warning,
+ * never an error: the person also needs a reading only they fit.
+ */
+function sharedReads(people = []) {
+  const out = [], seen = new Set();
+  for (const p of people) for (const r of p.accepted || []) {
+    const k = contentWords(r).join(" ");
+    if (!k || seen.has(k)) continue;
+    const fits = people.filter((q) => (q.accepted || []).some((x) => readsAs(x, [r])));
+    if (fits.length < 2) continue;
+    seen.add(k);
+    const own = (q) => (q.accepted || []).filter((x) => people.filter((o) => (o.accepted || []).some((y) => readsAs(y, [x]))).length === 1);
+    const bare = fits.filter((q) => !own(q).length).map((q) => q.entity);
+    out.push(`reads "${r}" fits ${fits.map((q) => q.entity).join(", ")} — it names nobody; give each a reading only they fit ("man in navy suit")${bare.length ? `. No reading of their own: ${bare.join(", ")}` : ""}`);
   }
   return out;
 }
@@ -640,7 +718,17 @@ function readBook(bookDir) {
   const rawMotifs = read(path.join(bookDir, "motifs.json"), {}) || {}, motifs = rawMotifs.motifs || rawMotifs;
   const palette = paletteOf(read(path.join(bookDir, "book.json"), {}) || {}, read(path.join(bookDir, "story-bible.json"), {}) || {});
   const verdictFile = path.join(sb, "own-drawings.verdict.json"), peopleVerdictFile = path.join(sb, "own-people.verdict.json");
-  return { entities, motifs, palette, verdictFile, verdict: read(verdictFile, null), people: peopleOf(entities), peopleVerdictFile, peopleVerdict: read(peopleVerdictFile, null), ...(({ entities: resolved, drawings, errors }) => ({ resolved, drawings, errors }))(resolveEntities(entities, { motifs, palette })) };
+  // the told beats as the authors wrote them (storyboard/authored-K.json, what merge reads; art.json when there are none):
+  // their inline `raw` drawings are drawings a viewer is shown, so they join the list after the entities' (2026-11-30)
+  // — resolved as merge resolves them (storyboard.js merge: the files in readdir order, one beat per "i", the last file
+  // wins), so a beat written in two files is one beat here too, never a false "drawn differently" conflict
+  let files = []; try { files = fs.readdirSync(sb).filter((f) => /^authored-\d+\.json$/.test(f)); } catch { /* no storyboard yet */ }
+  const beatsOf = (j) => (Array.isArray(j) ? j : j && Array.isArray(j.beats) ? j.beats : []);
+  const byI = new Map(); for (const f of files) beatsOf(read(path.join(sb, f), [])).forEach((b, n) => b && byI.set(b.i != null ? b.i : `${f}#${n}`, b));
+  const num = (v) => (typeof v === "number" ? v : Number.POSITIVE_INFINITY);
+  const beats = files.length ? [...byI.values()].sort((x, y) => num(x.i) - num(y.i)) : beatsOf(read(path.join(bookDir, "art.json"), null));
+  const own = resolveEntities(entities, { motifs, palette });
+  return { entities, motifs, palette, verdictFile, verdict: read(verdictFile, null), people: peopleOf(entities), peopleVerdictFile, peopleVerdict: read(peopleVerdictFile, null), resolved: own.entities, drawings: [...own.drawings, ...rawDrawings(beats, { palette })], errors: own.errors };
 }
 
-module.exports = { iconsOfEntities, ownIcons, ownGaps, iconShare, channelStaples, readBook, peopleOf, peopleProblems, gatePeople, signature, CAST, castPalette, lintCast, resolveLook, castGuide, drawnShare, drawingGuide, RULES, DEFAULT_PALETTE, paletteOf, color, luminance, pathBox, lintDrawing, resolveEntities, drawingProblems, readsAs, judge, gate, usedBy, sha, FALLBACK_AFTER, applyFallbacks, fallbacksOf, redrawNote, drawingReadings, REDRAW_HINTS };
+module.exports = { iconsOfEntities, ownIcons, ownGaps, iconShare, channelStaples, readBook, peopleOf, peopleProblems, gatePeople, signature, CAST, castPalette, lintCast, resolveLook, castGuide, drawnShare, drawingGuide, RULES, DEFAULT_PALETTE, paletteOf, color, luminance, pathBox, lintDrawing, resolveEntities, drawingProblems, readsAs, contentWords, STOP, sharedReads, rawItemsOf, rawDrawings, judge, gate, usedBy, sha, FALLBACK_AFTER, applyFallbacks, fallbacksOf, redrawNote, drawingReadings, REDRAW_HINTS };

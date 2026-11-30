@@ -76,6 +76,44 @@ Conventions:
 | five-layer-review (report-only) | `scripts/cause-ledger.js` (`--sweep` only), `scripts/feature-usage.js` (new), `docs/ANTIDOTE-REFERENCE-PLAN-2026-10-17.md` (2026-10-21 section) | _(done)_ 2026-10-21: committed + pushed to god-mode from linked worktree `../wt-five-layer-review` (operator-approved; report-only tools). Next, each a separate approval: classify() customSvg fix, duplicate-cast merge warning, SFX double mount | (4) for `philosophy-for-life-…` owner: scenes 277/281/282 are AUTHORED `cast: ["everyman","everyman"]` (twoShot, identical figures); blind check 2026-10-21 read 277 and 281 WRONG/NONE ("two identical men…"), 282 NEUTRAL/TEXT_ONLY — merge accepts a duplicated cast member; these beats are in the 09:00 production render. Evidence: scratch blind run, not a mute verdict. No gate, threshold, READY or production config change; default cause-ledger output proven identical. **Notes for other rows (evidence, not edits — owners close them):** (1) `the-confidence-gap` PRODUCTION split render dispatched 2026-10-21 08:30 (`.render-github-split.the-confidence-gap.json`, 10 segs, bundle 4582ab0a) — no Active WIP row. (2) `philosophy-for-life-…` PRODUCTION split render dispatched ~09:00 (`.render-github-split.json`, 10 segs, bundle f14ae991) while its row says "preview pipeline" and its latest mute run (final, 10-20) is FAIL; `render-facts.json` has a 05:38Z preflight. (3) render-preflight row says "in progress / do not dispatch a production render until this row is done", yet preflight records exist for confidence-gap (05:09Z, 05:13Z) and philosophy (05:38Z) — row likely stale. |
 | engine/mute-align-compare | `scripts/mute-test.js` (`screenWordsAt` only), `scripts/test-mute-align.js` (new) | _(done)_ 2026-10-22: committed + pushed to god-mode from linked worktree `kind-taussig-45c236` (operator-approved) | role: development · worktree: .claude/worktrees/kind-taussig-45c236 · base: 9f4d31da. For the-crucible for-review (judge refused sealed final, 4/25 Vox compare frames). No threshold / bar change. |
 
+### 🧭 2026-11-30 — Systemic fixes from the `american-psycho` audit (5 mute runs, 29 failing frames: 27 told)
+
+Read-only audit + adversarial verification of the book's friction (operator accepted run5 as quality debt; this is for the
+books that come NEXT). No bar, no mute-test computation, no firewall BLOCK rule, no Gate 11 formula changed. Told v1–v4
+goldens byte-identical (every told-compile change is gated on V5S, as f9d42cfd).
+- **told-compile (V5S):** a `holds` rig prop releases the drawn `carries` thing (Bateman's card stayed in the hand next to
+  a cup / shoe / mirror in 25 scenes; 39/150 blind reads named it); `"stage": {"hands": "empty"}`; a real change of place
+  takes the OLD place's things away (`_place` stamp, `keep: [ids]` on the `at` event / stage) — Dorsia's table stood in
+  the apartment; bare `at` = warning (it changes nothing in a scene book); told label tiles end above 795 on scene stages.
+- **told-rules / merge (warnings):** anchor (title / raw / own drawing) after 60 % of the beat; "interchangeable / identical"
+  narration with people differing in holds / look; a `carries` thing the narration does not name. storyboard.js now passes
+  the narration to `toldWatch` (it did not, so the hints could never fire).
+- **place-audit.js (new, WARN only):** narrated vs staged (carried) place, V5S only; readcheck shows the staged place of
+  a continued beat; merge prints it. On american-psycho run5: 9 warnings incl. 169 and 179.
+- **own-drawings:** `readsAs` drops a/an/the (all 4 dropped heads were the article "a", not "detective" semantics —
+  no synonym table); a reading that fits 2+ people warns (prep + cast-sheet); `raw` drawings with paths need a blind name.
+- **fix rounds:** `production-base.json.productionStartAt` (book-start / pin / worktree write it; maintenance-upgrade keeps
+  it) — every repin had reset the count (american-psycho: run5 was an unapproved 4th round). `lib/mute-verdict.js`
+  `fixRoundCount` / `fixRoundBudget` shared by preview-state, maintenance-upgrade (prints + records
+  `fixRoundsUsedAtUpgrade`), operator-approvals (a fixRounds approval survives an approved repin of the SAME production;
+  `usedAtApproval`; warn on third-person words) and preview-ready (ADVISORY row only — whether an over-budget PASS may be
+  READY is the operator's call).
+- **preview-ready:** technical row "every referenced image exists" (one shared image-field list,
+  `v2-narrative-lint.referencedImages`); the narrative lint is one summary line, full list in `books/<slug>/narrative-lint.json`.
+- **Flux 10x (generate-assets.py):** no-text suffix back for NEW records only (not in the cache key — no cached image
+  regenerates; a suffixed refusal is retried without it, as f1e3b324's false positives warned); CONTENT_FILTERED = no
+  identical resend: suffix dropped → shared Vox `_SOFTEN` table → smaller size; history kept; one write path (cutout
+  included); exit 2 + named missing assets (antidote-10x-assets.js; make-book stops at 1.45, `--allow-missing-images` is the
+  operator's escape). build-10x-prompts: merge warnings for text-prone subjects, Flux triggers, violence beat shown as an
+  empty place with the act named nowhere.
+- **hard-gate:** chapter violations print (no "[Chapters] undefined"); rule 7 uses the recomputed VIG in non-blocking mode.
+- **Skill / data:** told.md + SKILL.md implied-violence kit, sameness beats, establishing places, early anchors;
+  icon-readings rows (empty place for violence; a held card among peers reads as an introduction).
+- **Operator decisions, NOT done:** mute-test sampleFrame for told stages (10 of 27 told failures had the key item enter
+  after the sample); retiring Gate 11 for told books (15/15 noise here); an over-budget PASS blocking READY.
+- **Effect on in-flight books:** a legacy pin that was already moved counts all its runs (or from restarted-from.json), so
+  a book mid-preview may now see FIX_ROUNDS_EXHAUSTED sooner — that is the 2-round rule as written.
+
 ### 🩹 2026-11-30 — Antidote 10x hotfix from the `american-psycho` live Phase-3 test (`82312f0c` run2/run3): device crash, safe zones, told push-in
 - **P0 crash (run2 `scene-88`):** `ComparisonGrid` read `col.bullets.slice` — the schema's `.default([])` is never applied to the raw render JSON, so a column without `bullets` killed the cloud render (merge had accepted it). Guarded with `?? []` (both layouts); same class fixed in `DataMatrix` (`day.blocks`) and `RealAnchorCard` (`annotations`). Every other optional / defaulted device array was already guarded.
 - **P0 safe zones (run3 `scene-187` UpClose, `scene-26` AnnotatedScene, both WRONG):** new shared limits in `layoutGrammar.tsx` (`CINEMA_TOP_BAND` 74, `V1_MUTE_CROP_Y` 820, `SAFE_READ_BOTTOM_Y` 795, `safeReadTop()` = 92 under cinemaWide, `safeCardBottom()` ≥ max(capPad, 236, 270) → card's lower edge ≤ 810). `UpClose`: lens badge top 92 under cinemaWide (was 56, cut by the band); annotation card bottom 270 (was 168/96 → cut by the v1 crop). `AnnotatedScene`: one `spotlightLabelAnchor()` for the leader line AND the chip, clamped to [92 + h/2, 795 − h/2] (was `Math.min(860, …)` on the chip only); stickers clamp to the same zone.

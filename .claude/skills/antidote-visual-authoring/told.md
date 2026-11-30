@@ -258,6 +258,43 @@ What made the approved passages work — follow it:
   with nothing named. Mixed films are normal: a told run, then staged beats, then a told run.
 - `raw` is for one bespoke drawn thing nothing else can show; if you need it often, tell the lead agent what is missing.
 
+### What the american-psycho mute tests taught (2026-11-30)
+
+Measured in five sealed blind runs on a violence-dense book. The bars are unchanged; these are authoring rules.
+The rows are in `data/icon-readings.json` → `staging`, so `rules.md` "How staging reads" carries them.
+
+- **Implied violence: the kit.** A book where the deed is never drawn (never-stage-harm, `minorHarm`, Flux refusals)
+  still has to make a muted viewer see that a killing happened. Use all three of these, never the place alone:
+  1. **The aftermath object, as the book's own drawing at the place.** Draw the object that is left (the dropped mop,
+     the cap on the desk, the spent casing). Make it an `entities.json` thing with `reads` and give it the blind
+     check like every own drawing (`own-icons-sheet.js`). It stands in focus at the place, where the narration puts it.
+  2. **Cut away on the word.** The stage changes (`title`, `focus`, a new `at`) on the verb's word ("shoots", "fires").
+     The cut lands with the act, not a sentence later.
+  3. **A title that names the act**, 2–5 words on the verb's word: "He opens fire", "The janitor is next". A label
+     naming the victim's job ("The watchman's cap") is not enough. The run5 judge read cap + mop labels as "echoes the
+     watchman and janitor, but no shooting shown".
+  **An empty place alone = WRONG.** Run3 scene-184 ("Empty office with scowling man and no weapon or victims; shooting
+  spree not shown") and scene-187 ("Marble lobby with mop does not show body slammed") were both WRONG. Merge now
+  warns about this (`build-10x-prompts.js`: "violence beat N: … empty place and nothing on screen names the act").
+  Whether a titled act may stand on screen in a given book is still the operator's call. A title names the act. It
+  never draws it.
+- **"They are all the same" beats.** When the narration says people are interchangeable, identical or the same, give
+  every figure the SAME look, empty hands (`"hands": "empty"` on the stage, so no signature `carries`) and stand them
+  in a `row`. One of them holding a card among the others read as "an introduction" (run5 scene-92 WRONG: "Startled
+  man amid colleagues reads as introduction"). A held thing makes one person different, which is the opposite of the claim.
+- **Every place the narration ESTABLISHES gets a drawing or a device scene.** When the narration puts the story
+  somewhere ("at the nightclub", "in his apartment", "back at the office"), the beat stands there: a drawn `backdrop`
+  (`at` / `place`) or a 10x device scene of that place. Never a near place: a bar stood in for the club on run5 169
+  and read WRONG. Never the last place carried over: the office stayed on screen through the nightclub, the streets
+  and the deli. If the lead agent has not drawn it, ask for it. Do not borrow one.
+- **Anchors land before 60 % of the beat.** The thing that makes the beat readable (the person, the object, the
+  title naming the claim) is on screen by 60 % of the beat's time. A key item tied to the beat's last words arrives
+  after a muted viewer has already read the frame. Tie it to an earlier word of the same sentence. When the claim
+  only comes at the end, open the next beat with it.
+- **Label a person on the word that introduces them.** A name plate or a label appears on the word where the
+  narration first names or describes that person ("his colleague Paul Owen" → on "Owen"), not on a later word and not
+  on the next beat. Until then the viewer sees a stranger.
+
 ## After merge — check, then the pipeline applies it
 
 - `node scripts/storyboard.js merge --slug=<slug>` checks every told beat against its narration and the entities

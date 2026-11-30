@@ -120,12 +120,92 @@ function beatAllowedForMinorHarmFlux(beat, req) {
   return false;
 }
 
+// ── merge-time asset advisories (2026-11-30, american-psycho audit): WARNINGS ONLY, never a block ─────────────
+// Text-prone subjects: Flux klein-4b draws pseudo-letters on cards / signs / screens (3 business-card regenerations on
+// american-psycho). The engine prints crisp real text: stage the words as an own drawing or a told word over a blank surface.
+const TEXT_PRONE_RE = /\b(business cards?|cards?|signs?|signage|signboards?|newspapers?|headlines?|menus?|labels?|posters?|book covers?|letters?|notes?|screens?)\b/i;
+// a negated "no legible text" inside the subject still names text and primes Flux toward lettering (generate-assets.py
+// adds its own no-text suffix to new records)
+const NEGATED_TEXT_RE = /\bno\s+(legible\s+|readable\s+)?(text|letters|lettering|writing|words|typography)\b/i;
+// what the NARRATION says was done (not the vox-image-recovery TRIGGERS: those were built for Flux refusals)
+const VIOLENT_ACT_RE = /\b(shoots?|shooting|shot|fires|fired|firing|opens fire|kills?|killed|killing|murders?|murdered|murdering|stabs?|stabbed|stabbing|strangles?|strangled|strangling|beats|beating|beaten|bludgeon\w*|slaughter\w*|massacre\w*)\b/i;
+// on-screen words that name the act
+const ACT_NAMED_RE = /\b(shoot\w*|shot|fires?|fired|firing|opens? fire|gun\w*|kill\w*|murder\w*|stab\w*|strangl\w*|beat(s|en|ing)|bludgeon\w*|slaughter\w*|massacre\w*|spree|attack\w*|violen\w*|dead|death|body|bodies|victims?)\b/i;
+// a Flux picture of a place with nobody in it / only what was left behind
+const EMPTY_PLACE_RE = /\b(empty|deserted|abandoned|vacant|unoccupied|uninhabited|no one|nobody|no people|no figures?|unpeopled|left behind|aftermath)\b/i;
+const ON_SCREEN_KEYS = new Set(["text", "label", "title", "caption", "headline", "callout", "banner", "subtitle", "kicker", "tag", "word", "quote", "line"]);
+const OFF_SCREEN_KEYS = new Set(["narration", "storyboard", "assetRequests", "shotIntent", "explainedBy", "noVisual", "concept", "image", "path", "prompt"]);
+
+function textProneWarning(prompt) {
+  const raw = String(prompt || "");
+  const hit = raw.match(TEXT_PRONE_RE);
+  const neg = raw.match(NEGATED_TEXT_RE);
+  if (!hit && !neg) return null;
+  const parts = [];
+  if (hit) parts.push(`text-prone subject "${hit[0]}": Flux draws pseudo-letters on it; keep the Flux surface blank and put the words on screen as an own drawing or a told word / title (the engine renders real text)`);
+  if (neg) parts.push(`strip "${neg[0]}" from the subject: naming text primes Flux toward lettering (the generator adds its own no-text suffix)`);
+  return parts.join("; ");
+}
+
+function fluxTriggerWarning(prompt) {
+  let trig = [];
+  try { trig = require("./vox-image-recovery").triggersIn(prompt); } catch { return null; }
+  if (!trig.length) return null;
+  return `Flux pre-flight: refusal trigger word(s) ${trig.map((t) => `"${t}"`).join(", ")} (vox-image-recovery TRIGGERS, may be a false positive); if refused, show the aftermath, the object or the place instead of the act`;
+}
+
+/** Pre-flight warnings for one prompts.10x.json scene / assetRequest (never blocks). */
+function promptPreflight(req) {
+  const out = [];
+  const t = textProneWarning(req && req.prompt);
+  if (t) out.push(t);
+  const f = fluxTriggerWarning(req && req.prompt);
+  if (f) out.push(f);
+  return out;
+}
+
+/** Every on-screen string an authored beat carries (callout, told titles / words / labels, device labels and banners). */
+function onScreenStrings(beat) {
+  const out = [];
+  const walk = (v, key, depth) => {
+    if (depth > 8 || v == null) return;
+    if (typeof v === "string") { if (ON_SCREEN_KEYS.has(key)) out.push(v); return; }
+    if (Array.isArray(v)) { for (const x of v) walk(x, key, depth + 1); return; }
+    if (typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!OFF_SCREEN_KEYS.has(k) && !k.startsWith("_")) walk(x, k, depth + 1); }
+  };
+  walk(beat, "", 0);
+  return out;
+}
+
+/**
+ * A violence beat that shows an EMPTY PLACE from Flux and names the act nowhere on screen reads as the place only
+ * (american-psycho run3 scene-184 / scene-187 WRONG: "Empty office ... shooting spree not shown"). Warning only.
+ */
+function violenceEmptyPlaceWarning(beat, promptByPath = new Map()) {
+  if (!beat || typeof beat !== "object") return null;
+  const narr = String(beat.narration ?? beat._narration ?? beat.text ?? "");
+  const verb = narr.match(VIOLENT_ACT_RE);
+  if (!verb) return null;
+  const empty = [];
+  for (const p of collectReferencedImages([beat])) {
+    const pr = promptByPath.get(p);
+    if (pr && EMPTY_PLACE_RE.test(pr.prompt) && !empty.includes(pr.id)) empty.push(pr.id);
+  }
+  for (const r of beat.assetRequests || []) {
+    if (r && r.id && r.prompt && EMPTY_PLACE_RE.test(r.prompt) && !empty.includes(String(r.id).trim())) empty.push(String(r.id).trim());
+  }
+  if (!empty.length) return null;
+  if (onScreenStrings(beat).some((t) => ACT_NAMED_RE.test(t))) return null;
+  return `violence beat ${beat.i ?? beat.id ?? "?"}: the narration says "${verb[0]}" but its Flux image ${empty.map((x) => `"${x}"`).join(", ")} is an empty place and nothing on screen names the act; a muted viewer reads only the place (american-psycho run3 184/187 WRONG). Name the act in a told title / word on the verb's word and put the aftermath object in focus (an own drawing, blind-checked); never draw the deed.`;
+}
+
 function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null, durationMin = 40, publicRoot = null } = {}) {
   const isMinorHarm = Boolean(minorHarm || (pack && pack.minorHarmSafe === true));
   const budget = computeFluxBudget({ durationMin, minorHarm: isMinorHarm, maxCalls });
   const byId = new Map();
   const warnings = [];
   const rejected = [];
+  const advisories = [];
 
   for (const b of beats || []) {
     for (const req of b?.assetRequests ?? []) {
@@ -158,7 +238,18 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
         ...(req.grid ? { grid: req.grid } : {}),
         ...(isMinorHarm ? { minorHarmSafe: true } : {}),
       });
+      for (const w of promptPreflight(req)) {
+        const msg = `10x prompt "${id}" (beat ${b.i ?? b.id ?? "?"}): ${w}`;
+        advisories.push({ kind: /^Flux pre-flight/.test(w) ? "flux-trigger" : "text-prone", id, beat: b.i ?? b.id ?? null, message: msg });
+        warnings.push(msg);
+      }
     }
+  }
+  const promptByPath = new Map([...byId.values()].map((x) => [x.path, x]));
+  for (const b of beats || []) {
+    if (!b || typeof b !== "object") continue;
+    const w = violenceEmptyPlaceWarning(b, promptByPath);
+    if (w) { advisories.push({ kind: "violence-empty-place", beat: b.i ?? b.id ?? null, message: w }); warnings.push(w); }
   }
 
   const scenes = [...byId.values()];
@@ -169,6 +260,7 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
       scenes: [],
       warnings: [],
       rejected: [],
+      advisories: [],
       missingRefs: [],
       maxCalls: budget,
     };
@@ -196,6 +288,7 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
     scenes,
     warnings,
     rejected,
+    advisories,
     missingRefs,
   };
 }
@@ -206,6 +299,12 @@ module.exports = {
   validateMinorHarmSafePrompt,
   conciseArtLock,
   collectReferencedImages,
+  promptPreflight,
+  textProneWarning,
+  violenceEmptyPlaceWarning,
+  onScreenStrings,
+  TEXT_PRONE_RE,
+  VIOLENT_ACT_RE,
   DEFAULT_FLUX_BUDGET,
   MAX_FLUX_BUDGET,
   MINOR_HARM_MAX_FLUX,

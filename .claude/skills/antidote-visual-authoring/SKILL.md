@@ -97,6 +97,18 @@ things are listed once in `storyboard/entities.json` by the lead agent before yo
 this book's told vocabulary. Craft guide and the lead agent's procedure:
 `.claude/skills/antidote-visual-authoring/told.md` — read it before your chunk.
 
+Measured on american-psycho (2026-11-30, told.md "What the american-psycho mute tests taught"). These are checks for
+every chunk, told or not:
+- **Implied violence** = the aftermath object as a blind-checked own drawing at the place + a cut on the verb's word + a
+  title naming the act. An empty place (a Flux lobby, office or street) alone read WRONG twice. Never draw the deed.
+- **Sameness beats** ("they are all interchangeable"): the same look on everyone, empty hands, a `row`. A held card
+  made one of them "an introduction".
+- **Every place the narration establishes** gets its own drawing or a device scene. A stand-in place (a bar for the
+  club) or the previous place carried over reads WRONG.
+- **Anchors before 60 % of the beat**, and a person's label on the word that introduces them.
+- **Text on a Flux image**: never ask Flux for a card, sign, screen or headline with words. Keep the surface blank and
+  put the words on screen as an own drawing or a told word. Merge warns about text-prone subjects and refusal triggers.
+
 ## Single-relation contracts (only when the preview agent asks you)
 
 A beat whose narration STATES a cause → effect but whose scene shows only people and words may get a `single-relation/1`

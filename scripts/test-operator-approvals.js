@@ -96,6 +96,10 @@ try {
   s = state(R);
   t("fixRounds max 3 -> CONTINUE (a 3rd fix round), limit 3", r.status === 0 && s.state === "CONTINUE" && s.next.stage === "fixRound" && s.fixRounds.max === 3 && s.fixRounds.approval === "appr-3", JSON.stringify(s.next) + JSON.stringify(s.operator));
   t("status prints 'fix rounds used 2/3 (operator approval appr-3)' and the approval with rounds 2/3", /fix rounds used 2\/3 \(operator approval appr-3\)/.test(human(R)) && /✓ appr-3 fixRounds · rounds 2\/3 · "evet üçüncü/.test(human(R)), human(R));
+  // max is the production TOTAL (american-psycho 2026-11-30: "3rd round" as max 3 acted as 3 MORE after a repin)
+  const rec3 = read(APPR).approvals.find((a) => a.id === "appr-3");
+  t("approve --scope=fixRounds stores usedAtApproval (2) and the production start in the attempt", rec3.usedAtApproval === 2 && rec3.attempt.productionStartAt === read(path.join(B, "production-base.json")).at, JSON.stringify(rec3));
+  t("…and prints used / total / left ('used 2 … total allowed 3 → 1 round(s) left')", /fix rounds: used 2 in this production, total allowed 3 → 1 round\(s\) left/.test(r.stdout), r.stdout);
   label("run4"); rows.push(runRow("run4", 2, 1));
   Wt(path.join(B, "mute-test.json"), { runs: rows });
   s = state(R);
@@ -104,6 +108,26 @@ try {
   Wt(path.join(B, "mute-test.json"), { runs: rows });
   t("back at 2 rounds -> CONTINUE again", state(R).state === "CONTINUE");
   const pin = read(path.join(B, "production-base.json"));
+  // a REAL maintenance-upgrade of the same production: new productionBase + new at + repin approved + pinHistory with
+  // the old pin + productionStartAt kept -> the fixRounds total survives (the count is per production now)
+  const upgradedAt = new Date((clock + 5) * 1000).toISOString();
+  W(path.join(B, "production-base.json"), { ...pin, productionBase: "b".repeat(40), at: upgradedAt, productionStartAt: pin.at, previousProductionBase: "a".repeat(40),
+    repin: { kind: "maintenance", approvedByOperator: true, reason: "preview-ready fix", scope: "technical files only (maintenance-upgrade.js)", files: 1 },
+    pinHistory: [{ productionBase: "a".repeat(40), at: pin.at, until: upgradedAt }] });
+  s = state(R);
+  t("an operator-approved repin of the SAME production keeps appr-3 (limit 3, rounds 2/3 -> CONTINUE)", s.state === "CONTINUE" && s.fixRounds.max === 3 && s.fixRounds.used === 2 && s.approvals.matches.some((a) => a.id === "appr-3"), JSON.stringify({ op: s.operator, fr: s.fixRounds, st: s.approvals.stale.map((a) => a.id + ":" + a.why) }));
+  label("run4"); rows.push(runRow("run4", 2, 1));
+  Wt(path.join(B, "mute-test.json"), { runs: rows });
+  s = state(R);
+  t("…a run after the repin is round 3 of the same production -> EXHAUSTED at the approved total (limit 3)", s.state === "OPERATOR" && s.operator.code === "FIX_ROUNDS_EXHAUSTED" && /limit 3, operator approval appr-3/.test(s.operator.reason), JSON.stringify(s.operator));
+  rows.pop(); fs.rmSync(path.join(MD, "run4"), { recursive: true });
+  Wt(path.join(B, "mute-test.json"), { runs: rows });
+  W(path.join(B, "production-base.json"), { ...pin, productionBase: "b".repeat(40), at: upgradedAt, productionStartAt: pin.at, previousProductionBase: "a".repeat(40),
+    repin: { kind: "maintenance", approvedByOperator: false }, pinHistory: [{ productionBase: "a".repeat(40), until: upgradedAt }] });
+  t("a repin NOT approved by the operator -> appr-3 stale (pin changed)", require("./lib/operator-approvals").matching(R, SLUG).stale.some((a) => a.id === "appr-3" && /pin changed/.test(a.why.join())));
+  W(path.join(B, "production-base.json"), { ...pin, at: upgradedAt, productionStartAt: upgradedAt });
+  t("a RESTART on the same commit (new productionStartAt) -> appr-3 stale: 'production restarted'", require("./lib/operator-approvals").matching(R, SLUG).stale.some((a) => a.id === "appr-3" && /production restarted/.test(a.why.join())), JSON.stringify(require("./lib/operator-approvals").matching(R, SLUG).stale.map((a) => a.why)));
+  W(path.join(B, "production-base.json"), pin);
   W(path.join(B, "production-base.json"), { ...pin, productionBase: "b".repeat(40) });
   s = state(R);
   t("the pin moved -> the fix-round approvals stop matching, the engine keep does not (engine + audio + VTT unchanged): no ENGINE_CONTRADICTION",
@@ -136,6 +160,11 @@ try {
   const O = "zz-other", OB = path.join(R, "books", O);
   W(path.join(OB, "book.json"), { ...book, slug: O }); W(path.join(OB, "operator-approvals.json"), read(APPR));
   t("another book's records (copied file) never match", require("./lib/operator-approvals").matching(R, O).matches.length === 0);
+  // third-person "words" (american-psycho appr-1: "Operator approved 3rd targeted fix round …") warn, never refuse
+  { const WB = "zz-warn"; W(path.join(R, "books", WB, "book.json"), { ...book, slug: WB });
+    const rw = approve(R, WB, "fixRounds", { max: 3 }, "Operator approved 3rd targeted fix round after engine fix");
+    const rv = approve(R, WB, "fixRounds", { max: 3 }, "evet bir tur daha");
+    t("third-person words -> a warning on stderr, still recorded (MIN_WORDS stays 1); verbatim words -> no warning", rw.status === 0 && /third-person summary/.test(rw.stderr) && rv.status === 0 && !/third-person/.test(rv.stderr) && read(path.join(R, "books", WB, "operator-approvals.json")).approvals.length === 2, rw.stderr + rv.stderr); }
   rows.splice(3); fs.rmSync(path.join(MD, "run4"), { recursive: true }); fs.rmSync(path.join(MD, "run5"), { recursive: true });
   Wt(path.join(B, "mute-test.json"), { runs: rows });
 

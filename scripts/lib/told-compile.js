@@ -245,7 +245,7 @@ function compileTold(beats, written = {}, opts = {}) {
         // (which is down with a seated head: labelDy), not carried by proportion from wherever it was a moment ago
         if (b.kind === "crown" && it.kind === "figure" && (it.labelDy != null || recrownAfter.has(ent))) { key(b, { at, dur, ease, x: nx, y: ny - (figH(it) + TAG_H + 46) * ns + (it.labelDy || 0) * ns, s: ns }); continue; }
         // v2: a label that stands UNDER a thing's name plate keeps standing under it when the thing grows or rises
-        if (b._role === "label" && b._below != null && Math.abs(nx - from.x) <= 40) { key(b, { at, dur, ease, y: Math.min(SAFE.bottom - 40, ny + footOff(it) * ns + 56 + b._below) }); continue; }
+        if (b._role === "label" && b._below != null && Math.abs(nx - from.x) <= 40) { key(b, { at, dur, ease, y: Math.min(tileMax(b.size || 32), ny + footOff(it) * ns + 56 + b._below) }); continue; }
         if (b._role === "label") { if (Math.abs(nx - from.x) > 40 || Math.abs(ny - from.y) > 40) leave(b, Math.max(10, at - dur)); continue; }
         // v2: a verdict stamped on a thing (or a bar across it) was made for where it stood, at that size — when the
         // layout sends the thing elsewhere it is gone BEFORE the thing sets off (it was left fading in the old place,
@@ -256,7 +256,9 @@ function compileTold(beats, written = {}, opts = {}) {
       }
     };
     const leave = (it, at, dur = 10) => { it.exit = { at: Math.max(dur, at), dur }; it._gone = true; };
-    const add = (it) => { if (it._born == null) it._born = beatNo; if (it._ttl === undefined && TTL[it._role] != null) it._ttl = TTL[it._role]; items.push(it); return it; };
+    // told v5 (2026-11-30, V5S books only): a thing remembers the place it was put on stage AT, so a change of place can
+    // take the old place's things away (american-psycho scene-46: the dinner table of Dorsia stood on in the apartment)
+    const add = (it) => { if (it._born == null) it._born = beatNo; if (it._ttl === undefined && TTL[it._role] != null) it._ttl = TTL[it._role]; if (V5S && it._place === undefined) it._place = place; items.push(it); return it; };
     // slice 3 — THE CAMERA GOES TO THE EVENT (scene stages only): on a person's verb or a thrown / dropped thing the
     // camera pushes in on the people it happens between, landing with the word; the feet stay above the subtitle
     // band (the `focus` rule). It stays there until the next arrangement, which opens wide again.
@@ -286,7 +288,8 @@ function compileTold(beats, written = {}, opts = {}) {
       if (it) { const st = stateAt(it, at); if (Math.abs(st.x - slot.x) > 1 || Math.abs(st.y - y) > 1 || Math.abs(st.s - slot.s) > 0.01) move(ent, Math.max(at, 20), { x: slot.x, y, s: slot.s }); return it; }
       it = add({ ...entityItem(ent, e, colorOf, stateOf[ent]), x: slot.x, y, s: slot.s });
       // v3 — a person's SIGNATURE: the one drawn thing of the book they are never without comes on stage in their hand
-      if (kind === "figure" && e.carries && drawing(e.carries)) { if (it.action === "idle") it.action = "hold"; const h = add({ ...inHand(e.carries, it, { x: slot.x, y, s: slot.s }) }); if (at > 0 || from) h.enter = { at: Math.max(14, at) + 6, from: "fade", dur: 8 }; }
+      if (kind === "figure" && e.carries && drawing(e.carries) && !handsEmpty) { if (it.action === "idle") it.action = "hold"; const h = add({ ...inHand(e.carries, it, { x: slot.x, y, s: slot.s }) }); if (at > 0 || from) h.enter = { at: Math.max(14, at) + 6, from: "fade", dur: 8 }; }
+      if (kind === "figure" && handsEmpty) delete it.holds; // told v5: "hands": "empty" — nobody brings a hand prop onto this stage
       if (kind === "figure" && slot.x > 960 && it.flip == null) it.flip = true; // faces the middle
       if (at > 0 || from) it.enter = { at: Math.max(14, at), from: from || (slot.x < 900 ? "left" : slot.x > 1020 ? "right" : kind === "figure" ? "bottom" : "pop"), dur: 14 };
       return it;
@@ -365,22 +368,49 @@ function compileTold(beats, written = {}, opts = {}) {
     const backdropOf = (id) => { const e = entities[id]; if (!e || e.kind !== "place") return null; return e.backdrop ? { id, wide: true, paths: e.backdrop.paths, viewBox: e.backdrop.viewBox, ...(e.backdrop.sky ? { sky: e.backdrop.sky, ground: e.backdrop.ground, ...(e.backdrop.spots ? { spots: e.backdrop.spots } : {}) } : {}) } : Array.isArray(e.paths) && e.paths.length ? { id, paths: e.paths, viewBox: e.viewBox } : null; };
     // slice 2: the SCENE the stage is at (a backdrop with a sky), with its standing spots in frame coordinates
     const sceneAt = () => { const b = place ? backdropOf(place) : null; return b && b.sky ? { ...b, spots: T.spotsOf(b) } : null; };
+    // the lowest centre a label TILE may have: on a v5 SCENE stage the whole tile stays above CAM_SAFE_BOTTOM (the v1 mute
+    // crop is 820 px — american-psycho: "STATION TWO" at y 820 was cut in half); older told stages keep 820 for the centre
+    const tileMax = (size) => (sceneAt() ? CAM_SAFE_BOTTOM - (size + 44) / 2 : SAFE.bottom - 40);
     // THE BOOK'S HOME (2026-11-18): the one place marked "home": true is the ground of this book — a stage that names
     // no place stands there, not on blank paper (a book of ideas has no castle; it has the room its ideas live in)
     const HOME = Object.keys(entities).find((id) => entities[id] && entities[id].home === true && backdropOf(id)) || null;
     if (!place && V5S && lastPlace && backdropOf(lastPlace)) place = lastPlace;
     if (!place && HOME) place = HOME;
     if (place && backdropOf(place)) backdrops.push(backdropOf(place));
-    const setPlace = (id0, at) => {
+    const setPlace = (id0, at, keepIds) => {
       // "the plain ground again" is the book's home when it has one — in a V5S book a stage that names no place stays
       // where the film is (continuity); the home only when nothing is set yet
       const id = id0 || (V5S && place ? place : HOME);
       if ((id || null) === place) return;
       if (id) { if (!entities[id]) return err(`at: "${id}" is not in entities.json`); if (!backdropOf(id)) return err(`at: "${id}" is not a place with a drawing (kind "place" + paths, or a "backdrop")`); }
+      if (V5S && place && id) leavePlace(place, id, at, keepIds);
       const cur = backdrops.find((b) => !b.exit); if (cur) cur.exit = { at: Math.max(12, at), dur: 12 };
       // a stage that starts at a place is there from its first frame (as its things are); a change of place fades
       if (id) backdrops.push({ ...backdropOf(id), ...(at > 0 || cur ? { enter: { at: Math.max(12, at), dur: 12 } } : {}) });
       place = id || null;
+    };
+    /**
+     * told v5 (V5S books): THE THINGS OF A PLACE STAY THERE. When the stage really moves to another place, what was put on
+     * stage AT the old place — a thing that is not a person (with its labels), rows, stamps, things lying on the ground,
+     * raw drawings — is gone before the new place fades in (american-psycho: Dorsia's dinner table stood in the apartment,
+     * the restaurant table "in the road"). The people stay, with what they hold and wear. `keep: [ids]` (on the `at`
+     * event, or the stage) keeps a thing; a stage's own `who` is always kept. What stays now belongs to the new place.
+     */
+    const leavePlace = (old, to, at, keepIds) => {
+      const kept = new Set(Array.isArray(keepIds) ? keepIds : keepIds != null ? [keepIds] : []);
+      const keeps = (it) => kept.has(it.id) || kept.has(it._ent) || (it._bind != null && kept.has(it._bind));
+      const when = Math.max(8, Math.max(12, at) - 12), gone = new Set(); // gone (8 frames) as the new place begins to fade in
+      let rows = false;
+      for (const it of items) {
+        if (it._gone || it._place !== old || keeps(it)) continue;
+        if (it._role === "entity") { if (it.kind === "figure") continue; gone.add(it._ent); leave(it, when, 8); continue; }
+        if (it._bind != null) continue; // a person's held thing, crown, desk, label stay with them; a thing's go with it (below)
+        if (["row", "deco", "fx", "flowArrow"].includes(it._role)) { if (it._role === "row") rows = true; leave(it, when, 8); }
+      }
+      for (const ent of gone) for (const b of bound(ent)) leave(b, when, 8);
+      if (gone.size) st8.who = st8.who.filter((w) => !gone.has(w));
+      if (rows) { st8.rows = 0; st8.dates = 0; }
+      for (const it of items) if (!it._gone && it._place === old) it._place = to;
     };
     /** v3: a person leaves their desk — the desk goes, and the thing that stood on it returns to its own place */
     const standUp = (ent, when) => {
@@ -414,6 +444,10 @@ function compileTold(beats, written = {}, opts = {}) {
       return h;
     };
     const st8 = { layout: (carried._layout) || null, who: (carried._who) || [], rows: carried._rows || 0, dates: carried._dates || 0 };
+    // told v5 (V5S books): `"stage": { …, "hands": "empty" }` — nobody on this stage holds anything (no signature
+    // `carries`, no default hand prop) for as long as the stage lasts; a `change` with `holds` still puts something in
+    // a hand on its word (american-psycho scene-92: three "interchangeable" men told apart by a card, a briefcase, a phone)
+    const handsEmpty = V5S && (told.stage ? told.stage.hands === "empty" : !!carried._hands);
 
     // a title the last beat left is cleared early in this one: every beat starts with a clean band
     for (const t of items.filter((x) => x._role === "title")) leave(t, 24);
@@ -438,7 +472,13 @@ function compileTold(beats, written = {}, opts = {}) {
       const wasOn = items.some((x) => x._role === "entity");
       // WHERE it is first (a new stage without `at` is nowhere in particular — the plain ground, or the book's home),
       // then who stands in it: in a scene (slice 2) the arrangement reads the place's standing spots
-      setPlace(told.stage.at || null, wasOn || place ? 14 : 0);
+      setPlace(told.stage.at || null, wasOn || place ? 14 : 0, [...who, ...(Array.isArray(told.stage.keep) ? told.stage.keep : [])]);
+      if (handsEmpty) for (const w of who) {
+        const it = find(w); if (!it || it.kind !== "figure") continue;
+        for (const b of heldOf(w)) leave(b, 8, 6);
+        const clean = (n) => { delete n.holds; if (n.action === "hold") n.action = "idle"; };
+        if (it.holds != null || it.action === "hold") { if (it.enter) clean(it); else swap(w, 8, clean, 3, true); }
+      }
       arrange(told.stage.layout || "row", who, wasOn ? (V2 && leaving.length ? 26 : 14) : 0);
     }
 
@@ -487,13 +527,17 @@ function compileTold(beats, written = {}, opts = {}) {
           // NO ROOM BESIDE (a row of things): the label goes UNDER its thing, one per thing, neighbours on alternate
           // lines. People step up and back first so there is a band under their feet above the subtitles.
           for (const b of live) leave(b, Math.max(10, at - 2));
-          if (fig) for (const g of items.filter((x) => x._role === "entity" && !x._gone && x.kind === "figure")) { const q = stateAt(g, at); if (q.y > UNDER_FEET + 1) move(g._ent, Math.max(16, at - 6), { y: UNDER_FEET, s: q.s * 0.86 }, 16); }
-          let q = fig ? { ...p, y: Math.min(p.y, UNDER_FEET) } : p; const tw2 = tileW(text, 32), par = Math.max(0, st8.who.indexOf(who[0])) % 2;
+          // told v5: on a SCENE stage both lines of labels end above CAM_SAFE_BOTTOM, so the people (and things) step up
+          // further first — a label clamped up onto the line above it, or onto a name plate, would read as one word
+          const onScene = !!sceneAt(), lblMax = tileMax(32), underFeet = onScene ? Math.min(UNDER_FEET, lblMax - 52 - 70) : UNDER_FEET;
+          if (fig) for (const g of items.filter((x) => x._role === "entity" && !x._gone && x.kind === "figure")) { const q = stateAt(g, at); if (q.y > underFeet + 1) move(g._ent, Math.max(16, at - 6), { y: underFeet, s: onScene ? Math.min(q.s * 0.86, fitS(g, underFeet, { top: FIG_TOP_HARD })) : q.s * 0.86 }, 16); }
+          let q = fig ? { ...p, y: Math.min(p.y, underFeet) } : p; const tw2 = tileW(text, 32), par = Math.max(0, st8.who.indexOf(who[0])) % 2;
           // v2 (round 2): a THING too low or too large for a label under its name plate rises first — the label was
           // clamped up ONTO the plate ("CARBON PAPER TRANSFER" across "PORTABLE TYPEWRITER")
-          if (V2 && !fig && q.y + footOff(ent0) * q.s > V2L.foot + 1) { const y = V2L.foot - footOff(ent0) * q.s; move(who[0], Math.max(16, at - 6), { y }, 16); q = { ...q, y }; }
+          const footMax = onScene ? Math.min(V2L.foot, lblMax - 56 - par * 84) : V2L.foot;
+          if (V2 && !fig && q.y + footOff(ent0) * q.s > footMax + 1) { const y = footMax - footOff(ent0) * q.s; move(who[0], Math.max(16, at - 6), { y }, 16); q = { ...q, y }; }
           const base = fig ? q.y + 52 : q.y + (ent0.kind === "emblem" ? 180 : (ent0.w || 312) / 2 + 66) * q.s + 56;
-          add({ id: `${who[0]}.label${++seq}`, kind: "tile", label: text, color: ent0.color || INK, size: 32, x: Math.max(EDGE + tw2 / 2, Math.min(1920 - EDGE - tw2 / 2, q.x)), y: Math.min(SAFE.bottom - 40, base + par * (fig ? 70 : 84)), enter: { at: Math.max(12, at), from: "bottom", dur: 12 }, _bind: who[0], _role: "label", _slot: 0, _under: fig || undefined, ...(V2 && !fig ? { _below: par * 84 } : {}) });
+          add({ id: `${who[0]}.label${++seq}`, kind: "tile", label: text, color: ent0.color || INK, size: 32, x: Math.max(EDGE + tw2 / 2, Math.min(1920 - EDGE - tw2 / 2, q.x)), y: Math.min(lblMax, base + par * (fig ? 70 : 84)), enter: { at: Math.max(12, at), from: "bottom", dur: 12 }, _bind: who[0], _role: "label", _slot: 0, _under: fig || undefined, ...(V2 && !fig ? { _below: par * 84 } : {}) });
         } break;
         case "crown": if (need(1)) {
           const ent0 = find(who[0]), k = ent0.kind; let p = posOf(who[0]);
@@ -590,7 +634,10 @@ function compileTold(beats, written = {}, opts = {}) {
             if (ev.look) n.variant = { ...(n.variant || {}), ...ev.look };
             if (own || empty) { delete n.holds; if (own && !ev.action) n.action = "hold"; } else if (ev.holds) n.holds = ev.holds;
           });
-          if (own || empty) for (const b of heldOf(w0)) leave(b, Math.max(8, at), 6);
+          // told v5 (V5S books): an engine hand prop takes the hand too — what was held (a signature `carries`) goes
+          // (american-psycho: the business card stayed in the hand next to a cup, a shoe, a mirror in 25 scenes)
+          const rig = V5S && typeof ev.holds === "string" && !own && !empty;
+          if (own || empty || rig) for (const b of heldOf(w0)) leave(b, Math.max(8, at), 6);
           if (own) add({ ...inHand(ev.holds, next, posOf(w0)), enter: { at: Math.max(8, at), from: "pop", dur: 8 } });
         } break;
         // HAND TO HAND (told v2): the thing leaves the giver's hand — or the place where it stands — and lands in the
@@ -655,7 +702,10 @@ function compileTold(beats, written = {}, opts = {}) {
           swap(a, when + 12, (n) => { n.action = "idle"; });
           camTo(when - 10, [a, ...(T0 ? [to] : [])]);
         } break;
-        case "at": setPlace(who[0] || null, at); break;
+        case "at":
+          // told v5: in a book whose places are scenes a bare `at` stays where the film is — it changes nothing; say so
+          if (V5S && !who.length) warnings.push({ beat: beat.id, message: `at: no place in "who"${typeof ev.at === "string" ? ` ("at": "${ev.at}" is a frame, not a place — the place goes in "who")` : ""} — in a book whose places are scenes a bare "at" changes nothing: the stage stays at "${place || "nowhere"}". Name the place ({ "do": "at", "who": "<place id>" }), or open a new stage with "at"` });
+          setPlace(who[0] || null, at, ev.keep); break;
         // ── told v3: THE PERSON PLAYS THE VERB ───────────────────────────────────────────────────────────────────────
         case "act": {
           const verb = ev.verb, spec = VERBS[verb], a = who[0], tgt = ev.target;
@@ -829,10 +879,10 @@ function compileTold(beats, written = {}, opts = {}) {
       if (it._lands) { keep.action = "collapsed"; delete keep._lands; }
       carried.push(keep);
     }
-    Object.assign(carried, { _layout: st8.layout, _who: st8.who, _rows: st8.rows, _dates: st8.dates });
+    Object.assign(carried, { _layout: st8.layout, _who: st8.who, _rows: st8.rows, _dates: st8.dates, ...(handsEmpty ? { _hands: true } : {}) });
     cam = { ...curCam };
   }
   return { stages, errors, warnings };
 }
 
-module.exports = { compileTold, validateEntities, CAM_SAFE_BOTTOM, camSafeY, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };
+module.exports = { compileTold, validateEntities, CAM_SAFE_BOTTOM, SAFE, camSafeY, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };

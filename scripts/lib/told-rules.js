@@ -39,6 +39,8 @@ const ACTIVE = new Set(["act", "give", "take", "throw", "drop"]); // events in w
 const drawn = (e) => !!e && e.kind !== "person" && drawnAs(e) === "icon";
 const statesOf = (e) => (drawn(e) ? Object.keys(e.states || {}) : []);
 const isPlaceDrawn = (e) => !!e && e.kind === "place" && (drawn(e) || !!e.backdrop);
+/** told v5: a book that draws at least one place as a SCENE (a backdrop with a sky) — the compiler's V5S */
+const isV5S = (entities) => Object.values(entities || {}).some((e) => e && e.backdrop && e.backdrop.sky != null);
 const { checkString } = require("./screen-text");
 
 const EVENT_HELP = [
@@ -68,7 +70,7 @@ const EVENT_HELP = [
   ["throw", "who, what, to?, state?", "a person throws a drawn thing, in one arc that lands on the word: off the stage (default), \"to\": \"<who or what on stage>\" (they are knocked), or \"to\": \"ground\" - with \"state\" it lies there as what it has become (shattered)"],
   ["drop", "who, what, state?", "a drawn thing falls from the person's hand to the ground at their feet, on the word; with \"state\" it lies there broken"],
   ["act", "who (a person), verb, target?", "the person DOES it on the word — see **Verbs** below. This is how a person shows what the narration says they do"],
-  ["at", "who (a place) | —", "the stage is now AT that place: its drawing fades in behind everything (no `who`: the plain ground again)"],
+  ["at", "who (a place)", "the stage is now AT that place: its drawing fades in behind everything; the people stay. Always name the place in `who` (without it: the plain ground again — and in a book whose places are drawn as scenes it changes nothing)"],
   ["clear", "what? (titles | labels | rows)", "take the extras off the stage (default: all of them)"],
   ["raw", "item", "one bespoke drawn thing nothing else can show — rarely"],
 ];
@@ -83,6 +85,9 @@ function toldSection(entities) {
   }).join("\n");
   const people = ids.filter((id) => entities[id].kind === "person");
   const anyDrawn = ids.some((id) => drawn(entities[id])), anyState = ids.some((id) => statesOf(entities[id]).length), places = ids.filter((id) => isPlaceDrawn(entities[id]));
+  const v5s = isV5S(entities);
+  // told v5 (2026-11-30): in a book whose places are scenes `at` moves the stage and clears the old place's things
+  const help = v5s ? EVENT_HELP.map((r) => (r[0] === "at" ? ["at", "who (a place), keep?", "the stage is now AT that place: its drawing fades in behind everything. The PEOPLE stay (with what they hold); the THINGS put down at the old place leave before it appears (`\"keep\": [ids]` keeps one). ALWAYS name the place: a bare `at` changes nothing in this book (merge warns). To change who is on stage too, open a new `stage` with `at`"] : r)) : EVENT_HELP;
   // told v2 — said only for what THIS book has drawn (a rule about states in a book without one is noise)
   const drawnRules = !anyDrawn && !places.length ? "" : `
 **This book's own drawings — use them; they are why a muted viewer understands the stage**
@@ -104,8 +109,12 @@ function toldSection(entities) {
   still on screen is the commonest reason a stage reads as a label.` : ""}${places.length ? `
 - **Where it happens**: \`"stage": { "layout": …, "who": […], "at": "<place id>" }\` draws that place, pale, behind the
   stage (${places.map((p) => `\`${p}\``).join(", ")}). A new \`stage\` without \`at\` stays where the film is (the last
-  place set — in a book whose places are drawn as scenes; elsewhere it is the book's home); the event \`at\` changes the
-  place while the things stay. Name the place when the narration goes there.
+  place set — in a book whose places are drawn as scenes; elsewhere it is the book's home). ${v5s ? `The event \`at\` + \`who\`
+  (the place) moves the stage there: the people stay with what they hold, the things of the old place LEAVE
+  (\`"keep": [ids]\` on the event or the stage keeps one). A bare \`at\` (no \`who\`) changes NOTHING here — the stage
+  stays where it was; a new stage with \`at\` changes the place and who is on it. A stage may say \`"hands": "empty"\`:
+  nobody on it holds anything (no signature thing, no default hand prop) — use it when the narration says the people
+  are the same / interchangeable, and give them one look.` : "The event `at` changes the place while the things stay."} Name the place when the narration goes there.
 - **The same place behind a beat that is NOT told**: \`"place": "<place id>"\` on the beat (next to \`set\`) draws the
   book's own drawing of that place behind the cast instead of the generic set. Every beat whose narration happens
   somewhere the book drew gets it — a film that stands in "office" and "room" could be any book.
@@ -168,7 +177,7 @@ ${drawnRules}
 **Events**
 | do | fields | what the viewer sees |
 |---|---|---|
-${EVENT_HELP.map(([d, f, m]) => `| \`${d}\` | ${f} | ${m} |`).join("\n")}
+${help.map(([d, f, m]) => `| \`${d}\` | ${f} | ${m} |`).join("\n")}
 
 ${people.length ? `**Verbs** (\`act\`)
 | verb | target | what the viewer sees | read by a muted viewer (measured) |
@@ -201,6 +210,8 @@ function checkToldBeat(told, narration, entities) {
     if (!LAYOUTS.includes(told.stage.layout)) out.push(`told.stage.layout "${told.stage.layout}" — one of ${LAYOUTS.join(", ")}`);
     if (!Array.isArray(told.stage.who) || !told.stage.who.length) out.push("told.stage.who: the ids on stage");
     for (const w of names(told.stage.who)) if (!ids.has(w)) out.push(`told.stage.who "${w}" is not in entities.json`);
+    if (told.stage.hands != null && told.stage.hands !== "empty") out.push(`told.stage.hands "${told.stage.hands}" — only "empty" (nobody on this stage holds anything)`);
+    if (told.stage.keep != null && !(Array.isArray(told.stage.keep) && told.stage.keep.every((k) => typeof k === "string"))) out.push("told.stage.keep: a list of ids kept when the place changes");
     if (told.stage.at != null && !isPlaceDrawn(entities[told.stage.at])) out.push(`told.stage.at "${told.stage.at}" — a place of entities.json that has a drawing (${[...ids].filter((k) => isPlaceDrawn(entities[k])).join(", ") || "this book has none"})`);
   }
   if (told.events != null && !Array.isArray(told.events)) out.push("told.events must be an array");
@@ -245,6 +256,7 @@ function checkToldBeat(told, narration, entities) {
       if (ev.do === "throw" && ev.to != null && ev.to !== "off" && ev.to !== "ground" && !ids.has(ev.to)) out.push(`${tag} (throw): "to" is "off", "ground" or an id of entities.json`);
     }
     if (ev.do === "at" && w0 != null && !isPlaceDrawn(e0)) out.push(`${tag} (at): "${w0}" is not a place with a drawing`);
+    if (ev.do === "at" && ev.keep != null && !(Array.isArray(ev.keep) && ev.keep.every((k) => typeof k === "string"))) out.push(`${tag} (at): "keep" is a list of ids kept when the place changes`);
     // told v3: a person plays a verb — the verb exists, a PERSON does it, and it has the other it needs
     if (ev.do === "act") {
       const spec = VERBS[ev.verb], t = entities[ev.target];
@@ -270,15 +282,49 @@ function checkToldBeat(told, narration, entities) {
  *     the verb is being carried by words — the first told book's people stood through the film;
  *   - `change` + `action` names something the rig cannot do (it would stand still).
  */
+/** told v5 hints — the words that say people cannot be told apart, and how far into a beat a word is said (0 … 1) */
+const SAMENESS = /\b(interchangeabl[ey]|identical(ly)?|indistinguishable|look(s|ed|ing)? (exactly |just |all )?(the same|alike))\b/i;
+const LATE = 0.6;
+/** where in the beat (0 … 1, by words) an event lands: its `on` word, or a fractional "at"; null when unknown */
+function landsAt(ev, words) {
+  if (!words.length) return null;
+  if (ev.on != null) { const hit = wordFrame(words, ev.on, 0); return hit ? hit.index / words.length : null; }
+  return Number.isFinite(ev.at) ? (ev.at <= 1 ? Math.max(0, ev.at) : null) : 0;
+}
+/** the words a narration uses for a drawn thing: its label, its id as words, its readings, the label's last word */
+const namesOf = (id, e) => {
+  const label = String((e && e.label) || "").toLowerCase().trim(), last = label.split(/\s+/).pop();
+  return [label, id.replace(/-/g, " "), ...((e && Array.isArray(e.reads) ? e.reads : []).map((r) => String(r).toLowerCase())), last && last.length >= 4 ? last : ""].filter(Boolean);
+};
+const says = (narration, phrases) => { const n = ` ${String(narration || "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ")} `; return phrases.some((p) => n.includes(` ${p} `) || n.includes(` ${p}s `)); };
+
+/**
+ * told v5 (2026-11-30) — with the beat's narration toldWatch also says (warnings, never a refusal):
+ *   - the beat's title / raw drawing / own drawing lands after 60 % of the beat (by words): the picture is complete
+ *     only for its last third (american-psycho: 10 of 27 failing told frames had their key item enter late);
+ *   - the narration says the people are interchangeable / identical / look the same, and the people on stage differ in
+ *     what they hold or how they look (scene-92: a card, a briefcase and a phone told the "same" men apart);
+ *   - a person brings their signature `carries` onto the stage and the narration does not name it.
+ *   And without it: a bare `at` in a book whose places are scenes changes nothing.
+ */
 function toldWatch(entities) {
   let on = new Set();
   const names = (who) => (Array.isArray(who) ? who : who != null ? [who] : []);
   const isPerson = (id) => !!entities[id] && entities[id].kind === "person";
-  return (told) => {
-    if (!told || typeof told !== "object") { on = new Set(); return []; }
+  const v5s = isV5S(entities);
+  // per person: what is in the hand and how they look, as far as the authoring says (entity defaults, `change`, hands)
+  let hands = {}, looks = {}, empty = false;
+  const inHand = (w) => (w in hands ? hands[w] : v5s && empty ? null : entities[w].holds || entities[w].carries || null);
+  const lookOf = (w) => JSON.stringify(looks[w] || entities[w].look || {});
+  return (told, narration) => {
+    if (!told || typeof told !== "object") { on = new Set(); hands = {}; looks = {}; empty = false; return []; }
     const out = [], events = Array.isArray(told.events) ? told.events.filter(Boolean) : [];
+    const before = new Set(on);
+    if (told.stage) { empty = told.stage.hands === "empty"; if (empty) hands = {}; }
     if (told.stage && Array.isArray(told.stage.who)) on = new Set(told.stage.who);
     for (const ev of events) {
+      if (ev.do === "at" && v5s && !names(ev.who).length) out.push(`told: a bare "at" (no place in "who") changes nothing in this book — the stage stays where it was. Name the place: { "do": "at", "who": "<place id>" }, or open a new stage with "at"`);
+      if (ev.do === "change" && isPerson(names(ev.who)[0])) { const w = names(ev.who)[0]; if (ev.holds !== undefined) hands[w] = ev.holds === "none" || ev.holds === null ? null : ev.holds; if (ev.look) looks[w] = { ...(looks[w] || entities[w].look || {}), ...ev.look }; }
       if (ev.do === "enter" || ev.do === "arrange") { if (ev.do === "arrange") on = new Set(); names(ev.who).forEach((w) => on.add(w)); }
       if (ev.do === "exit") names(ev.who).forEach((w) => on.delete(w));
       if (ev.do === "act" && ev.verb === "come") names(ev.who).forEach((w) => on.add(w));
@@ -288,8 +334,32 @@ function toldWatch(entities) {
     const people = [...on].filter(isPerson);
     const doing = events.some((ev) => ACTIVE.has(ev.do) || (ev.do === "change" && isPerson(names(ev.who)[0]) && (RIG_ACTIONS.includes(ev.action) && !["idle", "talk"].includes(ev.action) || typeof ev.holds === "string")));
     if (people.length && !doing) out.push(`told: ${people.join(", ")} ${people.length > 1 ? "are" : "is"} on stage and nobody DOES anything in this beat — if the narration says what they do, play it: { "do": "act", "who": …, "verb": …, "target": … }`);
+    if (narration != null) {
+      const words = String(narration).split(/\s+/).filter(Boolean).map((w, i) => ({ w, f: i }));
+      // the meaning lands late: the first title, the first raw drawing, the first own drawing that comes on
+      const ownIn = (ev) => [...(["enter", "arrange"].includes(ev.do) ? names(ev.who) : []), ...(["give", "take", "throw", "drop"].includes(ev.do) ? [ev.what] : []), ...(ev.do === "change" && typeof ev.holds === "string" ? [ev.holds] : [])].some((id) => drawn(entities[id]));
+      const stageOwn = told.stage && names(told.stage.who).some((id) => drawn(entities[id]));
+      for (const [kind, pick] of [["title", (ev) => ev.do === "title"], ["raw drawing", (ev) => ev.do === "raw"], ["own drawing", (ev) => !stageOwn && ownIn(ev)]]) {
+        const ev = events.find(pick); if (!ev) continue;
+        const k = landsAt(ev, words);
+        if (k != null && k > LATE) out.push(`told: the beat's ${kind}${ev.text ? ` "${ev.text}"` : ""} lands on "${ev.on}" at ${Math.round(k * 100)} % of the beat — the picture is complete only for its last third. Put the place, the thing and the title on an early word; a late word may only change a state or add emphasis`);
+      }
+      const ppl = [...on].filter(isPerson);
+      const same = ppl.length > 1 && String(narration).match(SAMENESS);
+      if (same) {
+        const h = new Set(ppl.map((w) => String(inHand(w)))), l = new Set(ppl.map(lookOf));
+        const how = [h.size > 1 ? `in what they hold (${ppl.map((w) => `${w}: ${inHand(w) || "nothing"}`).join(", ")})` : "", l.size > 1 ? "in how they look" : ""].filter(Boolean).join(" and ");
+        if (how) out.push(`told: the narration says "${same[0]}" — but ${ppl.join(", ")} differ ${how}. Give them one look and empty hands (${v5s ? '"stage": { …, "hands": "empty" }, or ' : ""}change … "holds": "none")`);
+      }
+      // a signature thing comes on stage in a hand, and the narration does not say it
+      for (const w of ppl) {
+        const c = entities[w].carries;
+        if (!c || before.has(w) || (v5s && empty) || w in hands || !drawn(entities[c])) continue;
+        if (!says(narration, namesOf(c, entities[c]))) out.push(`told: ${w} comes on stage with "${c}" in the hand (carries) and the narration does not name it — a blind viewer reads it as part of this beat${v5s ? '; "hands": "empty" on the stage, or a change with another "holds", takes it away' : ""}`);
+      }
+    }
     return out;
   };
 }
 
-module.exports = { isPlaceDrawn, toldSection, checkToldBeat, toldWatch, EVENT_HELP, VERB_HELP, VERB_MEASURED, GLYPHS };
+module.exports = { isPlaceDrawn, isV5S, toldSection, checkToldBeat, toldWatch, EVENT_HELP, VERB_HELP, VERB_MEASURED, GLYPHS };
