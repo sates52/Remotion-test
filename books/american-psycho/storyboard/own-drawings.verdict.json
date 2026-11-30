@@ -1,0 +1,337 @@
+{
+  "schema": "own-drawings/1",
+  "drawings": {
+    "apartment@backdrop": {
+      "n": 1,
+      "hash": "4576f77ea2f6fd19",
+      "intended": "BATEMAN'S APARTMENT (the place, behind the stage)",
+      "accepted": [
+        "apartment",
+        "living room",
+        "penthouse"
+      ],
+      "answer": "Living room",
+      "ok": true
+    },
+    "pierce-and-pierce@backdrop": {
+      "n": 2,
+      "hash": "0391b5b6f4cd8c2e",
+      "intended": "PIERCE & PIERCE (the place, behind the stage)",
+      "accepted": [
+        "office",
+        "trading floor",
+        "workplace"
+      ],
+      "answer": "Office cubicles",
+      "ok": true
+    },
+    "dorsia@backdrop": {
+      "n": 3,
+      "hash": "565c7b0617d490bf",
+      "intended": "DORSIA (the place, behind the stage)",
+      "accepted": [
+        "restaurant",
+        "dining room",
+        "fine dining"
+      ],
+      "answer": "Restaurant dining room",
+      "ok": true
+    },
+    "harrys-bar@backdrop": {
+      "n": 4,
+      "hash": "28b2d6edf085e63f",
+      "intended": "HARRY'S (the place, behind the stage)",
+      "accepted": [
+        "bar",
+        "pub",
+        "saloon"
+      ],
+      "answer": "Bar counter",
+      "ok": true
+    },
+    "upper-west-side@backdrop": {
+      "n": 5,
+      "hash": "469fcc6e43c7a21a",
+      "intended": "UPPER WEST SIDE (the place, behind the stage)",
+      "accepted": [
+        "street",
+        "brownstones",
+        "city street"
+      ],
+      "answer": "Car on street",
+      "ok": true
+    },
+    "evelyns-brownstone@backdrop": {
+      "n": 6,
+      "hash": "2cc6def3c9890b83",
+      "intended": "EVELYN'S BROWNSTONE (the place, behind the stage)",
+      "accepted": [
+        "kitchen",
+        "home kitchen",
+        "brownstone kitchen"
+      ],
+      "answer": "Kitchen counter",
+      "ok": true
+    },
+    "business-card": {
+      "n": 7,
+      "hash": "c5a4469d2804bbd2",
+      "intended": "BUSINESS CARD",
+      "accepted": [
+        "business card",
+        "card",
+        "name card"
+      ],
+      "answer": "Business card held between fingers",
+      "ok": true
+    },
+    "business-card#clean": {
+      "n": 8,
+      "hash": "c5a4469d2804bbd2",
+      "intended": "BUSINESS CARD (clean)",
+      "accepted": [
+        "business card",
+        "card",
+        "name card"
+      ],
+      "answer": "Business card held by fingers",
+      "ok": true
+    },
+    "business-card#crumpled": {
+      "n": 9,
+      "hash": "b32f331e47d26f99",
+      "intended": "BUSINESS CARD (crumpled)",
+      "accepted": [
+        "crumpled card",
+        "business card",
+        "card"
+      ],
+      "answer": "Torn check",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    },
+    "reservation-book": {
+      "n": 10,
+      "hash": "fef16752998e706a",
+      "intended": "RESERVATION BOOK",
+      "accepted": [
+        "book",
+        "notebook",
+        "ledger"
+      ],
+      "answer": "Open book",
+      "ok": true
+    },
+    "reservation-book#blank": {
+      "n": 11,
+      "hash": "0070c8019e219ccc",
+      "intended": "RESERVATION BOOK (blank)",
+      "accepted": [
+        "blank book",
+        "notebook",
+        "ledger"
+      ],
+      "answer": "Open notebook",
+      "ok": true
+    },
+    "reservation-book#booked": {
+      "n": 12,
+      "hash": "cd1d7236969ab82f",
+      "intended": "RESERVATION BOOK (booked)",
+      "accepted": [
+        "book",
+        "notebook",
+        "ledger"
+      ],
+      "answer": "Open book",
+      "ok": true
+    },
+    "walkman": {
+      "n": 13,
+      "hash": "ad26211c0bfe548d",
+      "intended": "WALKMAN",
+      "accepted": [
+        "walkman",
+        "cassette player",
+        "headphones"
+      ],
+      "answer": "Portable cassette player",
+      "ok": true
+    },
+    "walkman#playing": {
+      "n": 14,
+      "hash": "616fa7f1ec5f1006",
+      "intended": "WALKMAN (playing)",
+      "accepted": [
+        "walkman",
+        "headphones"
+      ],
+      "answer": "Cassette player with headphones",
+      "ok": true
+    },
+    "walkman#stopped": {
+      "n": 15,
+      "hash": "5374563300ab7108",
+      "intended": "WALKMAN (stopped)",
+      "accepted": [
+        "walkman",
+        "cassette player",
+        "headphones"
+      ],
+      "answer": "Portable cassette player with headphones",
+      "ok": true
+    },
+    "video-cassette": {
+      "n": 16,
+      "hash": "543b019e7c6179aa",
+      "intended": "VIDEO TAPE",
+      "accepted": [
+        "videotape",
+        "cassette",
+        "vhs tape"
+      ],
+      "answer": "Cassette tape",
+      "ok": true
+    },
+    "video-cassette#labelled": {
+      "n": 17,
+      "hash": "543b019e7c6179aa",
+      "intended": "VIDEO TAPE (labelled)",
+      "accepted": [
+        "videotape",
+        "cassette",
+        "vhs tape"
+      ],
+      "answer": "cassette tape",
+      "ok": true
+    },
+    "video-cassette#blank": {
+      "n": 18,
+      "hash": "0afbce1994cba966",
+      "intended": "VIDEO TAPE (blank)",
+      "accepted": [
+        "blank tape",
+        "cassette",
+        "vhs tape"
+      ],
+      "answer": "Cassette tape",
+      "ok": true
+    },
+    "sleeping-bag": {
+      "n": 19,
+      "hash": "23c0c798aebd8c1a",
+      "intended": "SLEEPING BAG",
+      "accepted": [
+        "sleeping bag",
+        "bag",
+        "duffel bag"
+      ],
+      "answer": "Sleeping bag",
+      "ok": true
+    },
+    "sleeping-bag#rolled": {
+      "n": 20,
+      "hash": "23c0c798aebd8c1a",
+      "intended": "SLEEPING BAG (rolled)",
+      "accepted": [
+        "sleeping bag",
+        "rolled bag",
+        "duffel bag"
+      ],
+      "answer": "Sleeping bag",
+      "ok": true
+    },
+    "sleeping-bag#open": {
+      "n": 21,
+      "hash": "eacd1b27c233e307",
+      "intended": "SLEEPING BAG (open)",
+      "accepted": [
+        "sleeping bag",
+        "open bag",
+        "bedroll"
+      ],
+      "answer": "Sleeping bag",
+      "ok": true
+    },
+    "station": {
+      "n": 22,
+      "hash": "80c3456079d62f0e",
+      "intended": "STATION",
+      "accepted": [
+        "sign",
+        "signpost",
+        "station sign"
+      ],
+      "answer": "Street sign",
+      "ok": true
+    },
+    "station#passed": {
+      "n": 23,
+      "hash": "7858ca5cc5d4282a",
+      "intended": "STATION (passed)",
+      "accepted": [
+        "sign",
+        "signpost",
+        "station sign"
+      ],
+      "answer": "Road sign",
+      "ok": true
+    },
+    "station#current": {
+      "n": 24,
+      "hash": "1d2fb44d8124642b",
+      "intended": "STATION (current)",
+      "accepted": [
+        "sign",
+        "signpost",
+        "station sign"
+      ],
+      "answer": "Road sign",
+      "ok": true
+    },
+    "restaurant": {
+      "n": 25,
+      "hash": "9b6b9e787dedca07",
+      "intended": "RESTAURANT",
+      "accepted": [
+        "table",
+        "candle",
+        "restaurant table"
+      ],
+      "answer": "Dinner table",
+      "ok": true
+    },
+    "restaurant#booked": {
+      "n": 26,
+      "hash": "934a2ab8f37e337f",
+      "intended": "RESTAURANT (booked)",
+      "accepted": [
+        "reserved table",
+        "candle",
+        "restaurant table"
+      ],
+      "answer": "Dinner table",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    },
+    "restaurant#empty": {
+      "n": 27,
+      "hash": "fb71861442c29b00",
+      "intended": "RESTAURANT (empty)",
+      "accepted": [
+        "empty table",
+        "table",
+        "candle"
+      ],
+      "answer": "Dining table with chairs",
+      "ok": true
+    }
+  },
+  "named": 25,
+  "total": 27,
+  "fallbacks": 2,
+  "slug": "american-psycho",
+  "at": "2026-11-27T17:28:50.402Z"
+}

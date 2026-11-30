@@ -1,0 +1,153 @@
+{
+ "schema": "single-relation-candidates/1",
+ "slug": "american-psycho",
+ "at": "2026-11-28T08:45:25.440Z",
+ "capability": "single-relation/1",
+ "level": "Level 1 — default OFF; candidates are proposals, nothing is applied",
+ "scenes": 211,
+ "causalBeats": 11,
+ "listed": 6,
+ "configHash": "35026074077685e3",
+ "candidates": [
+  {
+   "sceneIndex": 110,
+   "sceneId": "scene-110",
+   "evidence": "Bakeman looks at the food and realizes he killed the wrong type of Asian.",
+   "cause": "Bakeman looks at the food and realizes he",
+   "effect": "the wrong type of Asian.",
+   "cue": "killed",
+   "inputHash": "4eb2e2a6814d03e5",
+   "currentLimitation": "people only (shot silhouette) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "Bakeman looks at the food and realizes he → the wrong type of Asian.",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  },
+  {
+   "sceneIndex": 180,
+   "sceneId": "scene-180",
+   "evidence": "The collapse of boundaries pushes Bateman into a frenzied, surreal chase through the city.",
+   "cause": "The collapse of boundaries",
+   "effect": "Bateman into a frenzied, surreal chase through the city.",
+   "cue": "pushes",
+   "inputHash": "2f073dc6f45f181f",
+   "currentLimitation": "people only (shot split) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "The collapse of boundaries → Bateman into a frenzied, surreal chase through the city.",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  },
+  {
+   "sceneIndex": 95,
+   "sceneId": "scene-95",
+   "evidence": "Bateman wanders the Upper West Side, seeking to force the world to recognize his existence.",
+   "cause": "Bateman wanders the Upper West Side, seeking to",
+   "effect": "the world to recognize his existence.",
+   "cue": "force",
+   "inputHash": "00f2bc1529c79e03",
+   "currentLimitation": "people only (shot wide) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "Bateman wanders the Upper West Side, seeking to → the world to recognize his existence.",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  },
+  {
+   "sceneIndex": 104,
+   "sceneId": "scene-104",
+   "evidence": "He leaps out of the shadows to force the physical world to acknowledge his physical presence.",
+   "cause": "He leaps out of the shadows to",
+   "effect": "the physical world to acknowledge his physical presence.",
+   "cue": "force",
+   "inputHash": "ae7a66c7072bb101",
+   "currentLimitation": "people only (shot twoShot) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "He leaps out of the shadows to → the physical world to acknowledge his physical presence.",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  },
+  {
+   "sceneIndex": 208,
+   "sceneId": "scene-208",
+   "evidence": "The society that created him is the only thing keeping him from vanishing He carries nothing to the next station.",
+   "cause": "The society that",
+   "effect": "him is the only thing keeping him from vanishing He",
+   "cue": "created",
+   "inputHash": "40dad48a8e53fd7e",
+   "currentLimitation": "people only (shot insert) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "The society that → him is the only thing keeping him from vanishing He",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  },
+  {
+   "sceneIndex": 129,
+   "sceneId": "scene-129",
+   "evidence": "He drags it out into the bustling city He makes the choice here to brazenly carry a body past the authorities and his peers.",
+   "cause": "He drags it out into the bustling city He",
+   "effect": "the choice here to brazenly carry a body past the",
+   "cue": "makes",
+   "inputHash": "d9a055f01821f718",
+   "currentLimitation": "people only (shot wide) — no object or diagram shows the effect; a muted viewer gets it from words or a face",
+   "proposedRepresentation": "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",
+   "proposedMechanism": "cause-effect",
+   "expectedUnderstanding": "He drags it out into the bustling city He → the choice here to brazenly carry a body past the",
+   "risk": "the two ends must be drawable as entities named in the narration; if not, or if the author finds the claim not asserted, fall back to the authored scene (or a quote card)"
+  }
+ ],
+ "rejected": [
+  {
+   "sceneIndex": 125,
+   "sceneId": "scene-125",
+   "evidence": "It takes hours of sweating and lifting because erasing Owen doesn't actually fix Bateman's interchangeability.",
+   "cause": "erasing Owen doesn't actually fix Bateman's interchangeability.",
+   "effect": "It takes hours of sweating and lifting",
+   "cue": "because",
+   "inputHash": "864acd2821e0b9ca",
+   "rejectClass": "negation",
+   "reason": "negation cue (\"doesn't\") — not an asserted, drawable relation; stays as authored (or a quote card)"
+  },
+  {
+   "sceneIndex": 150,
+   "sceneId": "scene-150",
+   "evidence": "The investigation is a complete farce because truth in this world relies on distinct identities and firm locations which simply do not exist here.",
+   "cause": "truth in this world relies on distinct identities and firm",
+   "effect": "The investigation is a complete farce",
+   "cue": "because",
+   "inputHash": "9b51bbb5e0c066f6",
+   "rejectClass": "negation",
+   "reason": "negation cue (\"not\") — not an asserted, drawable relation; stays as authored (or a quote card)"
+  },
+  {
+   "sceneIndex": 162,
+   "sceneId": "scene-162",
+   "evidence": "and quietly but firmly warns him not to make any trouble and not to come back.",
+   "cause": "and quietly but firmly warns him not to",
+   "effect": "any trouble and not to come back.",
+   "cue": "make",
+   "inputHash": "d75998db32540e10",
+   "rejectClass": "negation",
+   "reason": "negation cue (\"not\") — not an asserted, drawable relation; stays as authored (or a quote card)"
+  },
+  {
+   "sceneIndex": 173,
+   "sceneId": "scene-173",
+   "evidence": "He shouts over the music, specifically stating, \"I killed Paul Owen, and I liked it.\" KN smiles condescendingly and calls him Wrong name again.",
+   "cause": "He shouts over the music, specifically stating, \"I",
+   "effect": "Paul Owen, and I liked it.\" KN smiles condescendingly and",
+   "cue": "killed",
+   "inputHash": "9d2a2041f23f9c4b",
+   "rejectClass": "quoted speech / opinion",
+   "reason": "quoted speech / opinion cue (\"\"\") — not an asserted, drawable relation; stays as authored (or a quote card)"
+  },
+  {
+   "sceneIndex": 185,
+   "sceneId": "scene-185",
+   "evidence": "All in a desperate, chaotic bid to force the world to finally interact with him.",
+   "cause": "All in a desperate, chaotic bid to",
+   "effect": "the world to finally interact with him.",
+   "cue": "force",
+   "inputHash": "50ed3b2a818dc5e4",
+   "reason": "the scene already shows an object / diagram that can carry the effect — keep the authored storyboard"
+  }
+ ]
+}

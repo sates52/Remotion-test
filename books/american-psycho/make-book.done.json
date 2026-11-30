@@ -1,0 +1,36 @@
+{
+  "status": "done",
+  "startedAt": "2026-11-30T11:39:46.215Z",
+  "at": "2026-11-30T11:41:08.569Z",
+  "config": "config.antidote.json",
+  "configSha256": "c7b994f3e5feb7cd5d9b12a91cd20bd5b2bafb00a85ac7149a4542a0730c3c25",
+  "inputs": {
+    "storyboard": {
+      "path": "books/american-psycho/art.json",
+      "sha256": "2a5e1de6865fef0dcd51dd0d5a5c6d1258a3f62be3e9bc432ba5c4d93b028001"
+    },
+    "storyBible": {
+      "path": "books/american-psycho/story-bible.json",
+      "sha256": "8b0a964fff04858527157b5c83f7e6f9c8720efe2d913f57ccaf45fba057beb3"
+    },
+    "motifs": {
+      "path": "books/american-psycho/motifs.json",
+      "sha256": null
+    },
+    "vtt": {
+      "path": "public/captions/american-psycho.vtt",
+      "sha256": "b0447f2d22ab42aa37d8e96954adcffa171ece3710dc108afb2e7e552ffba1ab"
+    },
+    "audio": {
+      "path": "public/audio/american-psycho.mp3",
+      "sha256": "e045129c9f2855beb4e384b1e061e02f7e54595bcc61fa390e0d6a49ce59c476"
+    },
+    "singleRelation": {
+      "path": "books/american-psycho/single-relation/active.json",
+      "sha256": null
+    }
+  },
+  "head": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+  "previewOnly": true,
+  "skipPack": true
+}

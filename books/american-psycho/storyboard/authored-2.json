@@ -1,0 +1,1552 @@
+[
+  {
+    "i": 37,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "reservation-book",
+          "restaurant"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "wall",
+          "do": "title",
+          "text": "A wall of sound"
+        },
+        {
+          "on": "stadium",
+          "do": "shake",
+          "who": [
+            "restaurant"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Dorsia answers, but the voice is drowned by a dining room roaring like a stadium.",
+    "noVisual": null
+  },
+  {
+    "i": 38,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "reservation-book"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "terrified",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "asks",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "point",
+          "target": "reservation-book"
+        }
+      ]
+    },
+    "explainedBy": "In his apartment a terrified Bateman asks for a place in Dorsia's full reservation book",
+    "noVisual": null
+  },
+  {
+    "i": 39,
+    "cast": [],
+    "concept": null,
+    "comicStrip": {
+      "layout": "triptych",
+      "panels": [
+        {
+          "step": "1",
+          "title": "A table for two",
+          "icon": "restaurant",
+          "cue": "reserve a table"
+        },
+        {
+          "step": "2",
+          "title": "At 8:30 or 9",
+          "icon": "clock",
+          "cue": "or 9"
+        },
+        {
+          "step": "3",
+          "title": "A terrible pause",
+          "icon": "reservation-book",
+          "cue": "terrible pause",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "comic-strip",
+      "subject": "Bateman's request to Dorsia",
+      "action": "the table, the hour, then the silent line, panel by panel on the words",
+      "payoff": "the terrible pause before the refusal"
+    },
+    "explainedBy": "Three panels play the call: the table he asks for, the hour he names, the terrible pause that answers",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He asks for a table for two at 8:30 or 9 and gets a terrible pause.",
+      "concreteVisual": "A three-panel strip: the drawn restaurant table, a clock, then Dorsia's reservation book under 'A terrible pause'.",
+      "onScreenText": "A table for two / At 8:30 or 9 / A terrible pause",
+      "relationToPrevious": "From his fear before the question to the question itself and the silence after it.",
+      "addedInformation": "The panels arrive on the words, so the pause lands as its own beat of the story."
+    }
+  },
+  {
+    "i": 40,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "reservation-book"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "giggling",
+          "do": "shake",
+          "who": [
+            "reservation-book"
+          ]
+        },
+        {
+          "on": "laughter",
+          "do": "title",
+          "text": "Booming laughter"
+        },
+        {
+          "on": "slammed",
+          "do": "cross",
+          "who": [
+            "patrick-bateman",
+            "reservation-book"
+          ]
+        },
+        {
+          "on": "slammed",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "surprised"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Dorsia's book shakes with laughter, then the line is slammed shut between Bateman and the table he wanted",
+    "noVisual": null
+  },
+  {
+    "i": 41,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "humiliation",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "sad"
+          }
+        },
+        {
+          "on": "humiliation",
+          "do": "title",
+          "text": "Utter humiliation"
+        },
+        {
+          "on": "mocking",
+          "do": "shake",
+          "who": [
+            "reservation-book"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Bateman slumps in humiliation while the dial tone keeps mocking him like the laughter",
+    "noVisual": null
+  },
+  {
+    "i": 42,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "at",
+          "who": "apartment"
+        },
+        {
+          "on": "defeated",
+          "do": "title",
+          "text": "Entirely defeated"
+        },
+        {
+          "on": "sitting",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "holds": "phone",
+          "look": {
+            "expression": "sad"
+          }
+        },
+        {
+          "on": "money",
+          "do": "coins",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "nothing",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Defeated, Bateman sits in his apartment clutching the dead phone while his money counts for nothing.",
+    "noVisual": null
+  },
+  {
+    "i": 43,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "restaurant",
+          "patrick-bateman"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "dictates",
+          "do": "crown",
+          "who": "restaurant"
+        },
+        {
+          "on": "exists",
+          "do": "title",
+          "text": "The table decides who exists"
+        }
+      ]
+    },
+    "explainedBy": "The Dorsia table is crowned: it decides who exists, with Bateman outside it",
+    "noVisual": null
+  },
+  {
+    "i": 44,
+    "cast": [],
+    "concept": null,
+    "comparisonGrid": {
+      "layout": "fullBleedSplit",
+      "title": "The arbiter of reality",
+      "columns": [
+        {
+          "heading": "At Dorsia",
+          "icon": "restaurant",
+          "bullets": [
+            "You exist"
+          ],
+          "tone": "positive"
+        },
+        {
+          "heading": "Not there",
+          "icon": "reservation-book",
+          "bullets": [
+            "You're nowhere",
+            "Socially invisible"
+          ],
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the Dorsia table against the missing reservation",
+      "action": "the screen splits into the table and the empty book",
+      "payoff": "without the reservation Bateman is socially invisible"
+    },
+    "explainedBy": "Two halves: at the Dorsia table you exist; without the reservation you are nowhere and invisible",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The restaurant is the arbiter of reality; without the reservation Bateman is socially invisible.",
+      "concreteVisual": "A full-bleed split: the drawn restaurant table on one side, Dorsia's reservation book on the other.",
+      "onScreenText": "The arbiter of reality / At Dorsia: You exist / Not there: You're nowhere, Socially invisible",
+      "relationToPrevious": "The crowned table of the last beat becomes a rule: in or out.",
+      "addedInformation": "The split makes the either-or visible: one table decides existence."
+    }
+  },
+  {
+    "i": 45,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "restaurant",
+          "patrick-bateman"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "denied",
+          "do": "cross",
+          "who": [
+            "patrick-bateman",
+            "restaurant"
+          ]
+        },
+        {
+          "on": "sits",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Bateman is barred from the Dorsia table and sits there stunned",
+    "noVisual": null
+  },
+  {
+    "i": 46,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "empty",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "phone",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "holds": "phone"
+        },
+        {
+          "on": "staring",
+          "do": "at",
+          "who": "apartment"
+        },
+        {
+          "on": "perform",
+          "do": "title",
+          "text": "He must constantly perform"
+        },
+        {
+          "on": "reservation",
+          "do": "enter",
+          "who": "reservation-book"
+        }
+      ]
+    },
+    "explainedBy": "Back in his apartment, emptied, Bateman slumps over the dead phone in his hand; the reservation book comes on as the accessory he must secure to keep performing.",
+    "noVisual": null
+  },
+  {
+    "i": 47,
+    "cast": [],
+    "concept": null,
+    "visualEquation": {
+      "layout": "borderless",
+      "operator": "arrow",
+      "title": "Accessories for a self",
+      "nodes": [
+        {
+          "label": "The right reservation",
+          "icon": "reservation-book"
+        },
+        {
+          "label": "The right fiancée",
+          "icon": "heart"
+        },
+        {
+          "label": "The illusion of a self",
+          "icon": "mask",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "mechanism-flow",
+      "subject": "the accessories Bateman collects",
+      "action": "the reservation and the fiancée add up to a mask",
+      "payoff": "the accessories only maintain the illusion that he has a self"
+    },
+    "explainedBy": "The right reservation plus the right fiancée add up to a mask: the illusion that he has a self",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He must secure accessories like the right reservation or the right fiancée to maintain the illusion of a self.",
+      "concreteVisual": "An equation: Dorsia's reservation book, a heart for the fiancée, arrow to a mask.",
+      "onScreenText": "The right reservation / The right fiancée / The illusion of a self",
+      "relationToPrevious": "The book that entered on the last beat becomes the first term of the equation.",
+      "addedInformation": "The mask shows what the accessories produce: a face, not a self."
+    }
+  },
+  {
+    "i": 48,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "station",
+          "evelyn"
+        ],
+        "at": "evelyns-brownstone"
+      },
+      "events": [
+        {
+          "on": "Station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station three"
+        },
+        {
+          "on": "engagement",
+          "do": "label",
+          "who": "evelyn",
+          "text": "The engagement"
+        }
+      ]
+    },
+    "explainedBy": "Station three: the story moves to Evelyn, his fiancée, in her brownstone kitchen",
+    "noVisual": null
+  },
+  {
+    "i": 49,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "lighting",
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "Evelyn",
+          "do": "focus",
+          "who": "evelyn"
+        },
+        {
+          "on": "blouse",
+          "do": "label",
+          "who": "evelyn",
+          "text": "Cream silk blouse"
+        }
+      ]
+    },
+    "explainedBy": "The camera goes to Evelyn in her kitchen, immaculately dressed",
+    "noVisual": null
+  },
+  {
+    "i": 50,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "obsessively",
+          "do": "title",
+          "text": "Obsessively arranging sushi"
+        },
+        {
+          "on": "arranging",
+          "do": "change",
+          "who": "evelyn",
+          "action": "place"
+        },
+        {
+          "at": 0,
+          "do": "wide"
+        }
+      ]
+    },
+    "explainedBy": "Evelyn sets pieces down one by one, obsessively arranging sushi",
+    "noVisual": "the sushi platter is not one of the book's drawings: her setting-down gesture and the title carry it"
+  },
+  {
+    "i": 51,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "spell",
+          "do": "change",
+          "who": "evelyn",
+          "action": "place"
+        },
+        {
+          "on": "spell",
+          "do": "raw",
+          "item": {
+            "id": "sushi-initials",
+            "kind": "icon",
+            "viewBox": "0 0 520 520",
+            "w": 330,
+            "x": 1480,
+            "y": 700,
+            "s": 1,
+            "paths": [
+              {
+                "d": "M30 330A230 120 0 1 0 490 330A230 120 0 1 0 30 330Z",
+                "fill": "#000000",
+                "opacity": 0.15
+              },
+              {
+                "d": "M20 300A240 140 0 1 0 500 300A240 140 0 1 0 20 300Z",
+                "fill": "#A9B0B8",
+                "stroke": "#1E1E22",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M60 300A200 110 0 1 0 460 300A200 110 0 1 0 60 300Z",
+                "fill": "#D8DDE2"
+              },
+              {
+                "d": "M150 220h34v28h-34ZM150 254h34v28h-34ZM150 288h34v28h-34ZM150 322h34v28h-34ZM150 356h34v28h-34ZM190 220h34v28h-34ZM226 220h34v28h-34ZM246 254h34v28h-34ZM190 288h34v28h-34ZM226 288h34v28h-34ZM290 220h34v28h-34ZM290 254h34v28h-34ZM290 288h34v28h-34ZM290 322h34v28h-34ZM290 356h34v28h-34ZM330 220h34v28h-34ZM366 220h34v28h-34ZM386 254h34v28h-34ZM330 288h34v28h-34ZM366 288h34v28h-34ZM386 322h34v28h-34ZM330 356h34v28h-34Z",
+                "fill": "#F5F1E8",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              },
+              {
+                "d": "M153 215h28v14h-28ZM153 249h28v14h-28ZM153 283h28v14h-28ZM153 317h28v14h-28ZM153 351h28v14h-28ZM193 215h28v14h-28ZM229 215h28v14h-28ZM249 249h28v14h-28ZM193 283h28v14h-28ZM229 283h28v14h-28ZM293 215h28v14h-28ZM293 249h28v14h-28ZM293 283h28v14h-28ZM293 317h28v14h-28ZM293 351h28v14h-28ZM333 215h28v14h-28ZM369 215h28v14h-28ZM389 249h28v14h-28ZM333 283h28v14h-28ZM369 283h28v14h-28ZM389 317h28v14h-28ZM333 351h28v14h-28Z",
+                "fill": "#EE8E5E"
+              },
+              {
+                "d": "M366 356h34v28h-34Z",
+                "stroke": "#C8402F",
+                "strokeWidth": 4,
+                "opacity": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "on": "initials",
+          "do": "title",
+          "text": "Bateman's initials in raw fish"
+        },
+        {
+          "on": "complains",
+          "do": "change",
+          "who": "evelyn",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Evelyn lays raw fish on a steel platter to spell Bateman's initials, P B, and worries over the last missing piece.",
+    "noVisual": null
+  },
+  {
+    "i": 52,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "Bateman",
+          "do": "enter",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "consoling",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "fiance",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Harmless fiancé"
+        }
+      ]
+    },
+    "explainedBy": "Bateman joins Evelyn wearing a forced consoling smile, playing the harmless fiancé",
+    "noVisual": "the smile is a played role; the label names it"
+  },
+  {
+    "i": 53,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "sits",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "mindlessly",
+          "do": "title",
+          "text": "Mindlessly watching MTV"
+        }
+      ]
+    },
+    "explainedBy": "Bateman sits blank-faced, tolerating her friends who watch MTV in the next room",
+    "noVisual": "Stash and Vanden are not drawn people of this book; the title names what they do"
+  },
+  {
+    "i": 54,
+    "cast": [],
+    "concept": null,
+    "comparisonGrid": {
+      "layout": "fullBleedSplit",
+      "title": "He secretly despises them",
+      "columns": [
+        {
+          "heading": "Stash and Vanden",
+          "icon": "book",
+          "bullets": [
+            "Cheap clothes",
+            "Black T-shirts",
+            "A Camden education"
+          ],
+          "tone": "danger"
+        },
+        {
+          "heading": "Bateman",
+          "icon": "business-card",
+          "bullets": [
+            "Secretly despises them"
+          ],
+          "tone": "neutral"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "Bateman against Evelyn's artist friends",
+      "action": "the split sets his cream card against their cheap clothes and Camden education",
+      "payoff": "he despises their cheap clothes and worthless education"
+    },
+    "explainedBy": "Split: the friends' cheap clothes and Camden education against Bateman's card and his secret contempt",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He secretly despises the friends: their cheap clothes, black T-shirts and worthless Camden education.",
+      "concreteVisual": "A full-bleed split: a book (their Camden education) with the friends' list, Bateman's business card with his contempt.",
+      "onScreenText": "He secretly despises them / Cheap clothes, Black T-shirts, A Camden education",
+      "relationToPrevious": "From sitting beside them to what he thinks of them.",
+      "addedInformation": "The card against their schooling and clothes shows the class line he draws."
+    }
+  },
+  {
+    "i": 55,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "evelyn",
+          "patrick-bateman"
+        ],
+        "at": "evelyns-brownstone"
+      },
+      "events": [
+        {
+          "on": "pats",
+          "do": "act",
+          "who": "evelyn",
+          "verb": "come",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "smiles",
+          "do": "change",
+          "who": "evelyn",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "boy",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "The boy next door"
+        }
+      ]
+    },
+    "explainedBy": "Evelyn comes up to Bateman, smiling, and calls him the boy next door",
+    "noVisual": "the pat on the cheek is shown as her stepping close; no verb draws the pat"
+  },
+  {
+    "i": 56,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "hypnotized",
+          "do": "title",
+          "text": "Stash, hypnotized by yellowtail"
+        },
+        {
+          "on": "shouts",
+          "do": "title",
+          "text": "Stash shouts that it moved"
+        },
+        {
+          "on": "Classic",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "smirk"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Stash (named in the titles) shouts that the fish moved; Bateman only smirks at him in contempt.",
+    "noVisual": "Stash is not a drawn person of this book; the titles name him as the one who shouts."
+  },
+  {
+    "i": 57,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "laughs",
+          "do": "change",
+          "who": "evelyn",
+          "action": "talk",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "tells",
+          "do": "act",
+          "who": "evelyn",
+          "verb": "point",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "complete",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Laughing, Evelyn turns to Bateman and tells him what he is; he goes blank",
+    "noVisual": null
+  },
+  {
+    "i": 58,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "fails",
+          "do": "cover",
+          "who": [
+            "evelyn"
+          ]
+        },
+        {
+          "on": "cliche",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "A harmless cliche"
+        }
+      ]
+    },
+    "explainedBy": "Evelyn cannot see who he is: a bar covers her eyes while he is labelled a harmless cliche",
+    "noVisual": null
+  },
+  {
+    "i": 59,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "screaming",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "angry"
+          }
+        },
+        {
+          "on": "smiles",
+          "do": "change",
+          "who": "evelyn",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "brand",
+          "do": "title",
+          "text": "She treats him as a brand"
+        }
+      ]
+    },
+    "explainedBy": "He rages inside while she only smiles: the engagement is just another brand name",
+    "noVisual": null
+  },
+  {
+    "i": 60,
+    "cast": [],
+    "concept": null,
+    "gravityPile": {
+      "title": "An expected accessory",
+      "items": [
+        {
+          "label": "Rolex",
+          "weight": 1.2,
+          "cue": "Rolex"
+        },
+        {
+          "label": "Armani tie",
+          "weight": 1,
+          "cue": "Armani"
+        },
+        {
+          "label": "Fiancée",
+          "weight": 1.4,
+          "tone": "danger",
+          "cue": "His fianceé"
+        }
+      ],
+      "dropZoneLabel": "Accessories",
+      "callout": "Just checking a box",
+      "calloutCue": "checking a box"
+    },
+    "shotIntent": {
+      "job": "framework-map",
+      "subject": "Bateman's engagement",
+      "action": "a Rolex, an Armani tie and the fiancée drop onto one pile",
+      "payoff": "the engagement is an accessory like the watch and the tie"
+    },
+    "explainedBy": "The fiancée drops onto the same pile as the Rolex and the Armani tie: one more accessory",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The engagement is an expected accessory exactly like a Rolex or an Armani tie; his fiancée doesn't know him.",
+      "concreteVisual": "Three items fall into a pile labelled Accessories: Rolex, Armani tie, then Fiancée.",
+      "onScreenText": "An expected accessory / Rolex, Armani tie, Fiancée / Just checking a box",
+      "relationToPrevious": "The 'brand name' of the last beat is shown as a pile of brands.",
+      "addedInformation": "The fiancée lands with the products, so she is one of them."
+    }
+  },
+  {
+    "i": 61,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "evelyn"
+        ],
+        "at": "evelyns-brownstone"
+      },
+      "events": [
+        {
+          "on": "interest",
+          "do": "apart",
+          "who": [
+            "evelyn",
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "interest",
+          "do": "change",
+          "who": "evelyn",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "takes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "drink",
+          "holds": "cup",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "desperate",
+          "do": "title",
+          "text": "Large desperate swallows of scotch"
+        },
+        {
+          "on": "staring",
+          "do": "focus",
+          "who": "patrick-bateman"
+        }
+      ]
+    },
+    "explainedBy": "Nobody wants to know him, so Bateman drifts from an indifferent Evelyn and gulps his scotch, staring down.",
+    "noVisual": null
+  },
+  {
+    "i": 62,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "reflection",
+          "do": "title",
+          "text": "His own reflection"
+        },
+        {
+          "on": "reflection",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "mirror"
+        },
+        {
+          "on": "haircut",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "haircut",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "His haircut"
+        }
+      ]
+    },
+    "explainedBy": "He studies his own reflection, mirror in hand, and smirks, pleased with his haircut.",
+    "noVisual": "The glass table is not drawn; a held mirror stands for the reflection he checks."
+  },
+  {
+    "i": 63,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "leaves",
+          "do": "exit",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "refuse",
+          "do": "cover",
+          "who": [
+            "evelyn"
+          ]
+        },
+        {
+          "on": "flesh",
+          "do": "title",
+          "text": "His own physical flesh"
+        }
+      ]
+    },
+    "explainedBy": "He walks out of the brownstone; Evelyn, who refuses to see him, is left behind, and his flesh is all he can control",
+    "noVisual": null
+  },
+  {
+    "i": 64,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "body",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "The body"
+        },
+        {
+          "on": "Station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station four"
+        },
+        {
+          "on": "morning",
+          "do": "title",
+          "text": "The morning routine"
+        }
+      ]
+    },
+    "explainedBy": "Station four: back home, Bateman turns to the one thing he controls, his body",
+    "noVisual": null
+  },
+  {
+    "i": 65,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "standing",
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "sterile",
+          "do": "title",
+          "text": "A very sterile environment"
+        },
+        {
+          "on": "holding",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "mask",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "In his sterile apartment bathroom Bateman, in boxers, holds the ice-pack face mask he straps on.",
+    "noVisual": "the chrome bathroom is not drawn; the ice pack is the engine's face-mask hand prop"
+  },
+  {
+    "i": 66,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "removes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "mirror"
+        },
+        {
+          "on": "products",
+          "do": "title",
+          "text": "A sequence of high-end products"
+        },
+        {
+          "on": "precision",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "smirk"
+          }
+        }
+      ]
+    },
+    "explainedBy": "He takes off the face mask and works at the mirror in his hand, applying products with clinical precision.",
+    "noVisual": "the individual products are not drawn; the next beat drops them in by name"
+  },
+  {
+    "i": 67,
+    "cast": [],
+    "concept": null,
+    "gravityPile": {
+      "title": "The lineup",
+      "items": [
+        {
+          "label": "Plax anti-plaque",
+          "weight": 1,
+          "cue": "anti-plaque"
+        },
+        {
+          "label": "Rembrandt toothpaste",
+          "weight": 1.2,
+          "cue": "Rembrandt"
+        },
+        {
+          "label": "Faux tortoiseshell toothbrush",
+          "weight": 1,
+          "cue": "toothbrush"
+        }
+      ],
+      "dropZoneLabel": "The bathroom shelf"
+    },
+    "shotIntent": {
+      "job": "framework-map",
+      "subject": "Bateman's grooming products",
+      "action": "each named product drops onto the pile as it is said",
+      "payoff": "the routine is a lineup of brand names"
+    },
+    "explainedBy": "The products drop one by one, on the names, into his lineup",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The lineup: Plax anti-plaque formula, Rembrandt toothpaste on a faux tortoiseshell toothbrush.",
+      "concreteVisual": "Three product names fall and stack: Plax, Rembrandt toothpaste, the faux tortoiseshell toothbrush.",
+      "onScreenText": "The lineup / Plax anti-plaque / Rembrandt toothpaste / Faux tortoiseshell toothbrush",
+      "relationToPrevious": "The 'sequence of high-end products' begins, item by item.",
+      "addedInformation": "The pile grows on each brand, so the routine reads as accumulation."
+    }
+  },
+  {
+    "i": 68,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "mask",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "mask",
+          "action": "hold"
+        },
+        {
+          "on": "machine",
+          "do": "title",
+          "text": "Like a machine"
+        }
+      ]
+    },
+    "explainedBy": "Bateman takes up the facial mask, timed to the minute, like a machine",
+    "noVisual": null
+  },
+  {
+    "i": 69,
+    "cast": [],
+    "concept": null,
+    "statSlam": {
+      "kicker": "Interplak tooth polisher",
+      "value": "4,200 RPM",
+      "label": "Reversing direction 46 times per second",
+      "framing": "blueprint",
+      "tone": "accent"
+    },
+    "shotIntent": {
+      "job": "data-proof",
+      "subject": "the Interplak tooth polisher",
+      "action": "the motor speed slams onto the screen",
+      "payoff": "his grooming runs at machine precision"
+    },
+    "explainedBy": "The polisher's numbers fill the screen: 4,200 RPM, 46 reversals a second",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He uses an Interplak polisher at 4,200 RPM, reversing direction 46 times per second.",
+      "concreteVisual": "A blueprint-style number: 4,200 RPM, with 'reversing direction 46 times per second' under it.",
+      "onScreenText": "Interplak tooth polisher / 4,200 RPM / Reversing direction 46 times per second",
+      "relationToPrevious": "From 'like a machine' to the machine itself.",
+      "addedInformation": "weak: the numbers are the narration's own; the size of them carries the precision."
+    }
+  },
+  {
+    "i": 70,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "construct",
+          "do": "title",
+          "text": "Constructing his physique"
+        },
+        {
+          "on": "pushes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "lying",
+          "look": {
+            "expression": "angry"
+          }
+        }
+      ]
+    },
+    "explainedBy": "To construct his physique Bateman lies down on the floor of his apartment and starts pushing through crunches.",
+    "noVisual": "no rig action draws a crunch; lying down then sitting up (next beat) plays the sit-up"
+  },
+  {
+    "i": 71,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "abdominal",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit"
+        },
+        {
+          "on": "crunches",
+          "do": "title",
+          "text": "Through 2,000 abdominal crunches"
+        },
+        {
+          "on": "gel",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "lying"
+        },
+        {
+          "on": "toners",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Gel cleansers and toners"
+        }
+      ]
+    },
+    "explainedBy": "He sits up and lies back down again, crunch after crunch, 2,000 of them, then the cleansers and toners.",
+    "noVisual": null
+  },
+  {
+    "i": 72,
+    "cast": [],
+    "concept": "shield",
+    "callout": {
+      "text": "A hard impenetrable shield",
+      "style": "reveal"
+    },
+    "place": "apartment",
+    "explainedBy": "His body is built as a shield, armor against the world's judgments",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He builds his body as a hard impenetrable shield, like a knight strapping on armor.",
+      "concreteVisual": "A shield in Bateman's white apartment.",
+      "onScreenText": "A hard impenetrable shield",
+      "relationToPrevious": "The products and crunches of the last beats add up to armor.",
+      "addedInformation": "The shield reads as protection: the routine is defense, not vanity."
+    }
+  },
+  {
+    "i": 73,
+    "cast": [],
+    "concept": null,
+    "explodedView": {
+      "title": "Plates of armor",
+      "layers": [
+        {
+          "label": "Clinique moisturizer",
+          "tone": "neutral"
+        },
+        {
+          "label": "Mousse shaving cream",
+          "tone": "neutral"
+        },
+        {
+          "label": "Badger hairbrush",
+          "tone": "accent"
+        }
+      ],
+      "expandCue": "slathers on",
+      "callout": "Strapped on layer by layer"
+    },
+    "shotIntent": {
+      "job": "framework-map",
+      "subject": "the products as armor plates",
+      "action": "the layers spread apart on 'slathers on'",
+      "payoff": "each product is another plate of his armor"
+    },
+    "explainedBy": "The products separate as layers of one armor, applied plate by plate",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Against judgments about his skin, he slathers on Clinique moisturizer and mousse shaving cream with a badger brush.",
+      "concreteVisual": "An exploded stack of three layers: Clinique moisturizer, mousse shaving cream, badger hairbrush.",
+      "onScreenText": "Plates of armor / Clinique moisturizer / Mousse shaving cream / Badger hairbrush",
+      "relationToPrevious": "The shield of the last beat opens into its layers.",
+      "addedInformation": "The layers show the armor is made of products."
+    }
+  },
+  {
+    "i": 74,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "routine",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "mirror"
+        },
+        {
+          "on": "erasure",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "erasure",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "humanity",
+          "do": "title",
+          "text": "Erasure of his humanity"
+        }
+      ]
+    },
+    "explainedBy": "Mirror in hand for his grooming routine, Bateman goes blank and fades: the routine erases his humanity.",
+    "noVisual": null
+  },
+  {
+    "i": 75,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "catalog",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "A catalog of goods"
+        },
+        {
+          "on": "object",
+          "do": "stamp",
+          "who": "patrick-bateman",
+          "text": "An object"
+        }
+      ]
+    },
+    "explainedBy": "Bateman is labelled a catalog of goods and stamped: an object",
+    "noVisual": null
+  },
+  {
+    "i": 76,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "stares",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "mirror"
+        },
+        {
+          "on": "flawless",
+          "do": "restore",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "flawless",
+          "do": "title",
+          "text": "His surface is flawless"
+        },
+        {
+          "on": "shield",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "He stares into the mirror in his hand and looks flawless, but his face stays blank: the shield hides nothing.",
+    "noVisual": null
+  },
+  {
+    "i": 77,
+    "cast": [],
+    "concept": null,
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "nothing inside",
+      "before": {
+        "label": "The reflection",
+        "headline": "Absolutely flawless",
+        "icon": "mirror",
+        "tone": "neutral"
+      },
+      "after": {
+        "label": "Beneath it",
+        "headline": "I simply am not there",
+        "icon": "mask",
+        "tone": "danger"
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "Bateman's reflection",
+      "action": "the flawless mirror wipes away to an empty mask on 'nothing inside'",
+      "payoff": "there is no soul beneath the shield"
+    },
+    "explainedBy": "The flawless mirror wipes away to an empty mask: beneath the shield he is not there",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "There is no soul beneath the body; he notes, 'I simply am not there.'",
+      "concreteVisual": "A mirror marked 'Absolutely flawless' wipes into a mask marked 'I simply am not there'.",
+      "onScreenText": "The reflection: Absolutely flawless / Beneath it: I simply am not there",
+      "relationToPrevious": "The flawless reflection of the last beat is turned over.",
+      "addedInformation": "The wipe lands on 'nothing inside', showing the surface hides an absence."
+    }
+  },
+  {
+    "i": 78,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "suit",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "80s drape suit"
+        },
+        {
+          "on": "walks",
+          "do": "exit",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "armor",
+          "do": "title",
+          "text": "Polished armor"
+        }
+      ]
+    },
+    "explainedBy": "Suited up, Bateman walks out of his apartment in his polished armor",
+    "noVisual": null
+  },
+  {
+    "i": 79,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "indistinguishable",
+          "do": "title",
+          "text": "The indistinguishable masses"
+        },
+        {
+          "on": "steps",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "walk"
+        },
+        {
+          "on": "Station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station five"
+        }
+      ]
+    },
+    "explainedBy": "Bateman walks into the financial district to blend in; station five begins",
+    "noVisual": null
+  },
+  {
+    "i": 80,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "office",
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "Harry's",
+          "do": "at",
+          "who": "harrys-bar"
+        },
+        {
+          "on": "packed",
+          "do": "title",
+          "text": "Always packed"
+        }
+      ]
+    },
+    "explainedBy": "The stage moves to Harry's, the packed mahogany bar of the financial district",
+    "noVisual": null
+  },
+  {
+    "i": 81,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "holds",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "cup"
+        },
+        {
+          "on": "hunched",
+          "do": "title",
+          "text": "Hunched over the small table"
+        }
+      ]
+    },
+    "explainedBy": "At Harry's, Bateman holds his glass of J&B among colleagues hunched over a small table",
+    "noVisual": "Van Patten and McDermott are not drawn people of this book; the title carries them"
+  }
+]

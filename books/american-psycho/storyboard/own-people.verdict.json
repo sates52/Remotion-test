@@ -1,0 +1,99 @@
+{
+  "schema": "own-drawings/1",
+  "drawings": {
+    "person:patrick-bateman": {
+      "n": 1,
+      "hash": "c67f6abd5001e527",
+      "intended": "PATRICK BATEMAN",
+      "accepted": [
+        "businessman in navy suit",
+        "banker",
+        "yuppie",
+        "man in a suit",
+        "wall street man"
+      ],
+      "answer": "Young man in navy suit, red tie",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    },
+    "person:evelyn": {
+      "n": 2,
+      "hash": "d7bacdccd4f30e5b",
+      "intended": "EVELYN",
+      "accepted": [
+        "blonde woman",
+        "woman with pearls",
+        "rich woman",
+        "socialite",
+        "woman in a dress"
+      ],
+      "answer": "blonde woman, red dress, pearls",
+      "ok": true
+    },
+    "person:paul-owen": {
+      "n": 3,
+      "hash": "f4f0e748dd7e5e93",
+      "intended": "PAUL OWEN",
+      "accepted": [
+        "businessman in grey suit",
+        "banker",
+        "yuppie",
+        "man in a suit"
+      ],
+      "answer": "Man in grey suit holding briefcase",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    },
+    "person:donald-kimball": {
+      "n": 4,
+      "hash": "2504d51045597686",
+      "intended": "DONALD KIMBALL",
+      "accepted": [
+        "detective",
+        "private investigator",
+        "man in a brown coat",
+        "tired middle aged man",
+        "cop"
+      ],
+      "answer": "Man in brown trench coat and fedora",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    },
+    "person:harold-carnes": {
+      "n": 5,
+      "hash": "91ade99b4b2b5b24",
+      "intended": "HAROLD CARNES",
+      "accepted": [
+        "lawyer",
+        "older man with glasses",
+        "grey haired businessman",
+        "man in glasses"
+      ],
+      "answer": "gray-haired man in suit, glasses",
+      "ok": true
+    },
+    "person:marcus-halberstam": {
+      "n": 6,
+      "hash": "49cc7055c224e3ff",
+      "intended": "MARCUS HALBERSTAM",
+      "accepted": [
+        "businessman in maroon suit",
+        "banker",
+        "yuppie",
+        "man in a suit"
+      ],
+      "answer": "Man in maroon suit holding phone",
+      "ok": false,
+      "rounds": 2,
+      "fallback": true
+    }
+  },
+  "named": 2,
+  "total": 6,
+  "fallbacks": 4,
+  "slug": "american-psycho",
+  "at": "2026-11-27T17:28:48.483Z"
+}

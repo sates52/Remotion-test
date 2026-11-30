@@ -1,0 +1,1903 @@
+[
+  {
+    "i": 82,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "restaurant"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "holds": "cup"
+        },
+        {
+          "on": "napkins",
+          "do": "label",
+          "who": "restaurant",
+          "text": "Paper napkins"
+        },
+        {
+          "on": "mailed",
+          "do": "title",
+          "text": "Questions mailed to GQ"
+        }
+      ]
+    },
+    "explainedBy": "At the small table in Harry's bar, Bateman sits with his drink while napkin questions are written to GQ",
+    "noVisual": "Van Patten and McDermott are not drawn people of this book; the table and the napkin label stand for their scribbling"
+  },
+  {
+    "i": 83,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "evidenceBoard": {
+      "caseBadge": "HARRY'S BAR",
+      "subject": "A napkin question for GQ",
+      "icon": "notes",
+      "setup": "They demand to know",
+      "finding": "Tasseled loafers with a business suit?",
+      "findingHighlight": "loafers",
+      "lessonHeadline": "Is it proper?",
+      "revealLessonCue": "proper",
+      "tone": "accent"
+    },
+    "shotIntent": {
+      "job": "document-quote",
+      "subject": "the napkin written for GQ",
+      "action": "the loafer question is pinned up as a case",
+      "payoff": "grown men treat loafers as a grave question"
+    },
+    "explainedBy": "The napkin itself carries the question they demand GQ answer: tasseled loafers with a business suit",
+    "noVisual": "No loafer drawing exists; the napkin note carries the question",
+    "storyboard": {
+      "claim": "They demand to know if tasseled loafers are proper with a business suit.",
+      "concreteVisual": "A pinned napkin note on a case board: 'Tasseled loafers with a business suit?' and the verdict line 'Is it proper?'",
+      "onScreenText": "Tasseled loafers with a business suit? / Is it proper?",
+      "relationToPrevious": "From the table where the napkins are written to what one napkin asks.",
+      "addedInformation": "The exact trivial question, treated as a serious case."
+    }
+  },
+  {
+    "i": 84,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "shoe",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "deadpan",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Deadpan seriousness"
+        },
+        {
+          "on": "loafers",
+          "do": "title",
+          "text": "Black or cordovan loafers"
+        }
+      ]
+    },
+    "explainedBy": "At Harry's, Bateman holds up a loafer and rules, deadpan: black or cordovan loafers are acceptable",
+    "noVisual": "the questioners are not drawn people of this book; the loafer in his hand carries the shoe rule"
+  },
+  {
+    "i": 85,
+    "told": {
+      "events": [
+        {
+          "on": "Brown",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Brown is too sporty"
+        },
+        {
+          "on": "banter",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk"
+        },
+        {
+          "on": "playing",
+          "do": "title",
+          "text": "Just playing along"
+        }
+      ]
+    },
+    "explainedBy": "Still holding the loafer, Bateman keeps up the clothes banter: he is only playing along",
+    "noVisual": null
+  },
+  {
+    "i": 86,
+    "concept": "mask",
+    "diagram": null,
+    "callout": {
+      "text": "Blend perfectly into a world",
+      "style": "reveal"
+    },
+    "cast": [],
+    "place": "harrys-bar",
+    "explainedBy": "He wears a false public face to blend into a world that debates collars with life-or-death seriousness",
+    "noVisual": "Rounded collars and collar pins have no drawing; the mask carries the blending in",
+    "storyboard": {
+      "claim": "He wants to blend perfectly into a world where men debate collars as if life or death.",
+      "concreteVisual": "A mask in front of Harry's bar.",
+      "onScreenText": "Blend perfectly into a world",
+      "relationToPrevious": "From playing along to why: he wants to disappear into the group.",
+      "addedInformation": "The mask shows the banter is a disguise, not a belief."
+    }
+  },
+  {
+    "i": 87,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "visualEquation": {
+      "title": "A man at the bar",
+      "layout": "borderless",
+      "operator": "versus",
+      "nodeShape": "filmStrip",
+      "nodes": [
+        {
+          "label": "Glen plaid suit",
+          "tone": "neutral",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "glen plaid suit jacket",
+            "paths": [
+              {
+                "d": "M190 110 L260 160 L330 110 L420 150 L405 450 L115 450 L100 150 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M260 160 L215 290 L260 450 M260 160 L305 290 L260 450",
+                "stroke": "ink",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M110 220 H410 M108 290 H412 M106 360 H414 M170 130 V450 M350 130 V450",
+                "stroke": "muted",
+                "strokeWidth": 4,
+                "opacity": 0.8
+              },
+              {
+                "d": "M120 245 H405 M118 325 H408 M195 125 V450 M325 125 V450",
+                "stroke": "accent",
+                "strokeWidth": 2,
+                "opacity": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "label": "Checkered shirt",
+          "tone": "accent",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "checkered shirt",
+            "paths": [
+              {
+                "d": "M200 100 L260 145 L320 100 L410 150 L385 215 L350 200 L350 450 L170 450 L170 200 L135 215 L110 150 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M200 100 L230 170 L260 145 L290 170 L320 100",
+                "stroke": "ink",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M170 230 h45 v45 h-45 Z M260 230 h45 v45 h-45 Z M215 275 h45 v45 h-45 Z M305 275 h45 v45 h-45 Z M170 320 h45 v45 h-45 Z M260 320 h45 v45 h-45 Z M215 365 h45 v45 h-45 Z M305 365 h45 v45 h-45 Z",
+                "fill": "accent",
+                "opacity": 0.55
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the stranger's outfit",
+      "action": "a Glen plaid suit and a checkered shirt are drawn side by side",
+      "payoff": "a man is identified only by his clothes"
+    },
+    "explainedBy": "A man appears at the bar, known only by what he wears: a Glen plaid suit and a checkered shirt",
+    "noVisual": "The stranger is not a drawn person of this book; his clothes are drawn instead",
+    "storyboard": {
+      "claim": "Suddenly a man in a Glen plaid suit and a checkered shirt stands at the bar.",
+      "concreteVisual": "Two drawings side by side: a Glen plaid suit jacket and a checkered shirt.",
+      "onScreenText": "A man at the bar / Glen plaid suit / Checkered shirt",
+      "relationToPrevious": "The banter about clothes turns into a man seen only as clothes.",
+      "addedInformation": "In this world a man is his outfit."
+    }
+  },
+  {
+    "i": 88,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "comparisonGrid": {
+      "title": "Is it Paul Owen?",
+      "layout": "fullBleedSplit",
+      "columns": [
+        {
+          "heading": "Glen plaid suit",
+          "tag": "PRICE: PAUL OWEN",
+          "highlight": "Is it? No.",
+          "tone": "danger",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "glen plaid suit jacket",
+            "paths": [
+              {
+                "d": "M190 110 L260 160 L330 110 L420 150 L405 450 L115 450 L100 150 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M260 160 L215 290 L260 450 M260 160 L305 290 L260 450",
+                "stroke": "ink",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M110 220 H410 M108 290 H412 M106 360 H414 M170 130 V450 M350 130 V450",
+                "stroke": "muted",
+                "strokeWidth": 4,
+                "opacity": 0.8
+              }
+            ]
+          },
+          "bullets": [
+            "Price says Paul Owen"
+          ]
+        },
+        {
+          "heading": "Double-breasted wool suit",
+          "tag": "BATEMAN: PAUL OWEN",
+          "tone": "accent",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "double-breasted suit jacket",
+            "paths": [
+              {
+                "d": "M190 110 L260 160 L330 110 L420 150 L405 450 L115 450 L100 150 Z",
+                "fill": "muted",
+                "stroke": "ink",
+                "strokeWidth": 8,
+                "opacity": 0.9
+              },
+              {
+                "d": "M260 160 L200 280 L300 450 M330 110 L300 280",
+                "stroke": "ink",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M219 310 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M299 310 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M219 360 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M299 360 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M219 410 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 M299 410 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0",
+                "fill": "ink"
+              }
+            ]
+          },
+          "bullets": [
+            "Bateman points elsewhere"
+          ]
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "two suits both called Paul Owen",
+      "action": "Price names the plaid suit, Bateman corrects him to the double-breasted one",
+      "payoff": "two different men can both pass for Paul Owen"
+    },
+    "explainedBy": "Two different suits, two different men, and each is confidently named Paul Owen",
+    "noVisual": "The two strangers are not drawn people; their suits carry the confusion",
+    "storyboard": {
+      "claim": "Price says the plaid man is Paul Owen; Bateman corrects him and points to a man in a double-breasted wool suit.",
+      "concreteVisual": "A split screen: the Glen plaid suit tagged 'PRICE: PAUL OWEN' with 'Is it? No.', and a double-breasted wool suit tagged 'BATEMAN: PAUL OWEN'.",
+      "onScreenText": "Is it Paul Owen? / PRICE: PAUL OWEN / BATEMAN: PAUL OWEN",
+      "relationToPrevious": "The man at the bar gets a name, then the name moves to another suit.",
+      "addedInformation": "Identity is guessed from tailoring, and guessed wrong."
+    }
+  },
+  {
+    "i": 89,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "paul-owen",
+          "patrick-bateman"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "on": "approaches",
+          "do": "act",
+          "who": "paul-owen",
+          "verb": "come",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "mess",
+          "do": "title",
+          "text": "A mess of identical guys"
+        },
+        {
+          "on": "smiles",
+          "do": "change",
+          "who": "paul-owen",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "Marcus",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Called Marcus"
+        }
+      ]
+    },
+    "explainedBy": "The real Paul Owen walks up to Bateman, smiles, and calls him Marcus",
+    "noVisual": null
+  },
+  {
+    "i": 90,
+    "told": {
+      "events": [
+        {
+          "on": "Marcus",
+          "do": "act",
+          "who": "paul-owen",
+          "verb": "point",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "Valentino",
+          "do": "enter",
+          "who": "marcus-halberstam"
+        },
+        {
+          "on": "Valentino",
+          "do": "label",
+          "who": "marcus-halberstam",
+          "text": "Valentino suit"
+        },
+        {
+          "on": "barber",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Same barber"
+        }
+      ]
+    },
+    "explainedBy": "Owen points at Bateman as Marcus, and Marcus steps in beside him in the same suit with the same barber",
+    "noVisual": null
+  },
+  {
+    "i": 91,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "mistake",
+      "before": {
+        "icon": "business-card",
+        "label": "PATRICK BATEMAN",
+        "headline": "His specific identity",
+        "tone": "neutral"
+      },
+      "after": {
+        "icon": "business-card",
+        "label": "SOMEONE ELSE",
+        "headline": "Mistaken for someone else",
+        "tone": "danger"
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "Bateman's business card",
+      "action": "the card with his name is wiped into a card for someone else",
+      "payoff": "his identity is erased"
+    },
+    "explainedBy": "His business card, the sign of who he is, is wiped into a card for someone else on 'mistake'",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The result is the complete erasure of his identity; these men constantly mistake each other.",
+      "concreteVisual": "The same cream business card twice: 'PATRICK BATEMAN' wiped over into 'SOMEONE ELSE'.",
+      "onScreenText": "His specific identity / Mistaken for someone else",
+      "relationToPrevious": "From one mistaken name to the rule: everyone is mistaken for everyone.",
+      "addedInformation": "The name on the card stops meaning anything."
+    }
+  },
+  {
+    "i": 92,
+    "told": {
+      "stage": {
+        "layout": "row",
+        "who": [
+          "patrick-bateman",
+          "paul-owen",
+          "marcus-halberstam"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "on": "air",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "interchangeable",
+          "do": "title",
+          "text": "Completely interchangeable"
+        }
+      ]
+    },
+    "explainedBy": "Among two men who look exactly like him, Bateman sags in fear: he is interchangeable",
+    "noVisual": null
+  },
+  {
+    "i": 93,
+    "told": {
+      "events": [
+        {
+          "on": "ghost",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "smiles",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "holds": "cup",
+          "look": {
+            "expression": "happy"
+          }
+        },
+        {
+          "on": "false",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "The false name"
+        }
+      ]
+    },
+    "explainedBy": "Bateman fades like a ghost, then sits, smiles over his raised glass and accepts the false name",
+    "noVisual": null
+  },
+  {
+    "i": 94,
+    "concept": null,
+    "callout": null,
+    "cast": [],
+    "diagram": {
+      "type": "flow",
+      "labels": [
+        "His invisibility",
+        "Psychotic rage",
+        "Extreme action"
+      ]
+    },
+    "explainedBy": "His invisibility feeds a boiling rage, which drives a need for an identity through extreme action",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He leaves with a boiling psychotic rage at his invisibility, needing to carve out an identity through extreme action.",
+      "concreteVisual": "A three-step flow: His invisibility -> Psychotic rage -> Extreme action.",
+      "onScreenText": "His invisibility / Psychotic rage / Extreme action",
+      "relationToPrevious": "The quiet acceptance of the false name turns into its consequence.",
+      "addedInformation": "Names the cause chain from being unseen to violence."
+    }
+  },
+  {
+    "i": 95,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "wanders",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "walk"
+        },
+        {
+          "on": "Station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "Station",
+          "do": "title",
+          "text": "Station six"
+        },
+        {
+          "on": "first",
+          "do": "label",
+          "who": "station",
+          "text": "The first killings"
+        }
+      ]
+    },
+    "explainedBy": "Bateman walks the Upper West Side as the next station sign lights: station six, the first killings",
+    "noVisual": null
+  },
+  {
+    "i": 96,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "gravityPile": {
+      "title": "This section is a wall",
+      "items": [
+        {
+          "label": "Sweater vests",
+          "cue": "sweater",
+          "weight": 1.2
+        },
+        {
+          "label": "Zagat ratings",
+          "cue": "zagat",
+          "weight": 1
+        },
+        {
+          "label": "Water-activated gel cleansers",
+          "cue": "water",
+          "weight": 1.6
+        }
+      ],
+      "dropZoneLabel": "An agonizing amount of time"
+    },
+    "shotIntent": {
+      "job": "data-proof",
+      "subject": "the book's brand lists",
+      "action": "sweater vests, Zagat ratings and gel cleansers pile up into a wall",
+      "payoff": "the reader feels the wall of detail"
+    },
+    "explainedBy": "The details pile up like bricks into a wall: sweater vests, Zagat ratings, gel cleansers",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "As a reader this section is a wall: agonizing detail about sweater vests, Zagat ratings and gel cleansers.",
+      "concreteVisual": "Heavy blocks labelled with the brand details drop and stack into a wall.",
+      "onScreenText": "This section is a wall / Sweater vests / Zagat ratings / Water-activated gel cleansers",
+      "relationToPrevious": "The hosts step out of the story to talk about reading it.",
+      "addedInformation": "Shows the 'wall' as a literal pile of details."
+    }
+  },
+  {
+    "i": 97,
+    "concept": null,
+    "callout": null,
+    "cast": [],
+    "diagram": {
+      "type": "sorter",
+      "labels": [
+        "Brand lists",
+        "Mundane conversations"
+      ]
+    },
+    "explainedBy": "The wall is made of two kinds of filler: relentless brand lists and mundane conversations",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The relentless listing of brands and mundane conversations.",
+      "concreteVisual": "Two buckets: Brand lists and Mundane conversations.",
+      "onScreenText": "Brand lists / Mundane conversations",
+      "relationToPrevious": "Sorts the pile of details into its two parts.",
+      "addedInformation": "weak: names the two parts of the wall."
+    }
+  },
+  {
+    "i": 98,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "crumpleToss": {
+      "myth": {
+        "badge": "THE RISK",
+        "headline": "It ruins the pacing",
+        "bullets": [
+          "Numbing the audience",
+          "Pure exhaustion"
+        ]
+      },
+      "tossCue": "But",
+      "truth": {
+        "badge": "THE POINT",
+        "headline": "The exhaustion is the entire point",
+        "tone": "accent"
+      }
+    },
+    "shotIntent": {
+      "job": "manifesto",
+      "subject": "the complaint about pacing",
+      "action": "the complaint is crumpled and tossed on 'But'",
+      "payoff": "the exhaustion is deliberate"
+    },
+    "explainedBy": "The complaint that the lists ruin the pacing is crumpled and tossed: the exhaustion is the point",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The lists risk numbing the audience and ruining the pacing, but the exhaustion is the entire point.",
+      "concreteVisual": "A card 'It ruins the pacing' is crumpled and tossed away; 'The exhaustion is the entire point' stays.",
+      "onScreenText": "It ruins the pacing / The exhaustion is the entire point",
+      "relationToPrevious": "From the wall of detail to the objection against it, and its reversal.",
+      "addedInformation": "Shows the hosts reject the pacing complaint."
+    }
+  },
+  {
+    "i": 99,
+    "concept": null,
+    "callout": null,
+    "cast": [],
+    "diagram": {
+      "type": "flow",
+      "labels": [
+        "The mundane",
+        "Flatlined soul",
+        "The violence"
+      ]
+    },
+    "explainedBy": "The mundane flatlines Bateman's soul, and only then does the violence happen",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The violence only happens because the mundane has flatlined Bateman's soul.",
+      "concreteVisual": "A flow: The mundane -> Flatlined soul -> The violence.",
+      "onScreenText": "The mundane / Flatlined soul / The violence",
+      "relationToPrevious": "Gives the reason the exhaustion matters.",
+      "addedInformation": "The cause chain behind the coming violence."
+    }
+  },
+  {
+    "i": 100,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "raw",
+          "item": {
+            "id": "dark-doorway",
+            "kind": "icon",
+            "viewBox": "0 0 520 520",
+            "w": 420,
+            "x": 560,
+            "y": 412,
+            "s": 1,
+            "paths": [
+              {
+                "d": "M140 40H380V480H140Z",
+                "fill": "#0E0E14",
+                "opacity": 0.45
+              },
+              {
+                "d": "M90 0H430V40H90ZM90 40H140V480H90ZM380 40H430V480H380Z",
+                "fill": "#3A3542",
+                "stroke": "#1E1E22",
+                "strokeWidth": 4
+              },
+              {
+                "d": "M70 480H450V505H70Z",
+                "fill": "#5A5560",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              }
+            ]
+          }
+        },
+        {
+          "on": "freezing",
+          "do": "title",
+          "text": "A dark, freezing doorway"
+        },
+        {
+          "on": "hiding",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "holds": "none",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "cold",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "On the Upper West Side, Bateman hunches in the shadow of a dark, freezing doorway, waiting.",
+    "noVisual": "The doorway is drawn for this beat only; the restaurant it belonged to is not shown."
+  },
+  {
+    "i": 101,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "raw",
+          "item": {
+            "id": "dark-doorway-2",
+            "kind": "icon",
+            "viewBox": "0 0 520 520",
+            "w": 420,
+            "x": 560,
+            "y": 412,
+            "s": 1,
+            "paths": [
+              {
+                "d": "M140 40H380V480H140Z",
+                "fill": "#0E0E14",
+                "opacity": 0.45
+              },
+              {
+                "d": "M90 0H430V40H90ZM90 40H140V480H90ZM380 40H430V480H380Z",
+                "fill": "#3A3542",
+                "stroke": "#1E1E22",
+                "strokeWidth": 4
+              },
+              {
+                "d": "M70 480H450V505H70Z",
+                "fill": "#5A5560",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              }
+            ],
+            "enter": {
+              "at": 20,
+              "from": "fade",
+              "dur": 10
+            }
+          }
+        },
+        {
+          "on": "biting",
+          "do": "title",
+          "text": "The wind is biting"
+        },
+        {
+          "on": "crouching",
+          "do": "focus",
+          "who": "patrick-bateman"
+        }
+      ]
+    },
+    "explainedBy": "The camera closes on Bateman crouching hidden in the cold shadows of the doorway",
+    "noVisual": "The knife is deliberately not drawn: violence is never staged",
+    "continue": true
+  },
+  {
+    "i": 102,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "explainedBy": "On the cold street Bateman stands and watches a delivery boy ride up with bags of food.",
+    "noVisual": "the bicycle is not an entity; the title names it",
+    "storyboard": {
+      "claim": "He watches a young delivery boy on a Schwinn bicycle approach with bags of food.",
+      "concreteVisual": "A drawn bicycle with an arrow to a plate of food: A Schwinn bicycle -> Bags of food.",
+      "onScreenText": "Through the cold air / A Schwinn bicycle / Bags of food",
+      "relationToPrevious": "What the hidden Bateman sees coming toward the doorway.",
+      "addedInformation": "The delivery is shown by its things, not its person."
+    },
+    "told": {
+      "events": [
+        {
+          "on": "watches",
+          "do": "at",
+          "who": "upper-west-side"
+        },
+        {
+          "on": "watches",
+          "do": "enter",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "watches",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "bicycle",
+          "do": "title",
+          "text": "He watches the delivery boy"
+        }
+      ]
+    },
+    "continue": true
+  },
+  {
+    "i": 103,
+    "concept": null,
+    "callout": null,
+    "cast": [],
+    "place": "upper-west-side",
+    "diagram": {
+      "type": "flow",
+      "labels": [
+        "A brutal act",
+        "Feel something"
+      ]
+    },
+    "explainedBy": "He decides on a brutal act for one reason: to feel something",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He decides to commit a brutal act of violence just to feel something.",
+      "concreteVisual": "A two-step flow on the Upper West Side street: A brutal act -> Feel something.",
+      "onScreenText": "A brutal act / Feel something",
+      "relationToPrevious": "From what he watches to why he will act.",
+      "addedInformation": "States the motive as cause and effect, without staging the act."
+    }
+  },
+  {
+    "i": 104,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "void",
+          "do": "title",
+          "text": "Separate from the void"
+        },
+        {
+          "on": "leaps",
+          "do": "restore",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "leaps",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "run",
+          "look": {
+            "expression": "angry"
+          }
+        }
+      ]
+    },
+    "explainedBy": "On the Upper West Side street Bateman bursts out of the dark doorway's shadow into the light, forcing the world to notice him.",
+    "noVisual": "the doorway is part of the drawn street; the shadow is shown as him dimmed, then lit as he leaps"
+  },
+  {
+    "i": 105,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "knocks",
+          "do": "title",
+          "text": "He knocks the boy over"
+        },
+        {
+          "on": "drags",
+          "do": "exit",
+          "who": "patrick-bateman"
+        }
+      ]
+    },
+    "explainedBy": "A clatter on the street and Bateman is gone off it; the attack itself is not shown.",
+    "noVisual": "The attack, the boy and the bike are deliberately not staged; only the title and his exit are shown"
+  },
+  {
+    "i": 106,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "beforeAfterWipe": {
+      "direction": "diagonal",
+      "wipeCue": "But",
+      "before": {
+        "label": "HE EXPECTS",
+        "headline": "A clean, cinematic moment",
+        "tone": "neutral",
+        "customSvg": {
+          "viewBox": "0 0 520 520",
+          "title": "a film clapperboard",
+          "paths": [
+            {
+              "d": "M90 220 H430 V440 H90 Z",
+              "fill": "surface",
+              "stroke": "ink",
+              "strokeWidth": 9
+            },
+            {
+              "d": "M90 220 L410 120 L430 170 L110 270 Z",
+              "fill": "ink",
+              "stroke": "ink",
+              "strokeWidth": 6
+            },
+            {
+              "d": "M150 202 L190 150 M230 177 L270 125 M310 152 L350 100",
+              "stroke": "surface",
+              "strokeWidth": 12
+            },
+            {
+              "d": "M130 300 H390 M130 360 H330",
+              "stroke": "muted",
+              "strokeWidth": 8
+            }
+          ]
+        }
+      },
+      "after": {
+        "label": "INSTEAD",
+        "headline": "Clumsy and tangled",
+        "tone": "danger",
+        "customSvg": {
+          "viewBox": "0 0 520 520",
+          "title": "a toppled, tangled bicycle",
+          "paths": [
+            {
+              "d": "M60 460 H460",
+              "stroke": "muted",
+              "strokeWidth": 6
+            },
+            {
+              "d": "M100 390 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0",
+              "stroke": "ink",
+              "strokeWidth": 9
+            },
+            {
+              "d": "M300 330 a70 50 30 1 0 140 0 a70 50 30 1 0 -140 0",
+              "stroke": "ink",
+              "strokeWidth": 9
+            },
+            {
+              "d": "M170 390 L250 300 L295 370 L370 330 L285 250 L240 345 L330 400",
+              "stroke": "accent",
+              "strokeWidth": 9
+            }
+          ]
+        }
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "Bateman's movie fantasy versus what happens",
+      "action": "the movie clapperboard is wiped into a tangled bicycle on 'But'",
+      "payoff": "the act is not cinematic, only clumsy"
+    },
+    "explainedBy": "The clean movie moment he expects (a film clapperboard) is wiped on 'But' into a tangled, toppled bicycle",
+    "noVisual": "The act itself is never drawn; the expectation and the wreckage carry the contrast",
+    "storyboard": {
+      "claim": "He expects a clean, cinematic moment, but it is blocked by the tangled bike and clumsy.",
+      "concreteVisual": "Left a film clapperboard 'He expects: a clean, cinematic moment'; a diagonal wipe on 'But' turns it into a tangled, toppled bicycle 'Instead: clumsy and tangled'. No person, no act.",
+      "onScreenText": "A clean, cinematic moment / Clumsy and tangled",
+      "relationToPrevious": "From the attack (not shown) to how it went.",
+      "addedInformation": "Expectation versus reality, without showing violence."
+    }
+  },
+  {
+    "i": 107,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "comicStrip": {
+      "layout": "triptych",
+      "title": "Clumsy, very clumsy",
+      "panels": [
+        {
+          "step": "1",
+          "title": "Blocked by the bike",
+          "tone": "danger",
+          "cue": "tangled",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "a toppled, tangled bicycle on the pavement",
+            "paths": [
+              {
+                "d": "M60 460 H460",
+                "stroke": "muted",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M100 390 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0",
+                "stroke": "ink",
+                "strokeWidth": 9
+              },
+              {
+                "d": "M300 330 a70 50 30 1 0 140 0 a70 50 30 1 0 -140 0",
+                "stroke": "ink",
+                "strokeWidth": 9
+              },
+              {
+                "d": "M170 390 L250 300 L295 370 L370 330 L285 250 L240 345 L330 400",
+                "stroke": "accent",
+                "strokeWidth": 9
+              }
+            ]
+          }
+        },
+        {
+          "step": "2",
+          "title": "White cartons opened",
+          "tone": "neutral",
+          "cue": "opens",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "two open white takeout cartons",
+            "paths": [
+              {
+                "d": "M110 220 L230 220 L210 420 L130 420 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M110 220 L80 150 M230 220 L260 150",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M290 220 L410 220 L390 420 L310 420 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M290 220 L260 150 M410 220 L440 150",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M140 200 q30 -40 60 0 M320 200 q30 -40 60 0",
+                "stroke": "accent",
+                "strokeWidth": 7
+              }
+            ]
+          }
+        },
+        {
+          "step": "3",
+          "title": "Dumped over him",
+          "tone": "danger",
+          "cue": "dumps",
+          "customSvg": {
+            "viewBox": "0 0 520 520",
+            "title": "tipped takeout cartons spilling food across the pavement",
+            "paths": [
+              {
+                "d": "M40 460 H480",
+                "stroke": "muted",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M70 380 L170 330 L210 420 L110 450 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M330 300 L430 340 L400 430 L300 400 Z",
+                "fill": "surface",
+                "stroke": "ink",
+                "strokeWidth": 8
+              },
+              {
+                "d": "M200 410 q40 -30 70 0 q30 30 60 -10 M180 440 q50 20 110 0 M240 380 q20 -25 45 0",
+                "stroke": "accent",
+                "strokeWidth": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "place": "upper-west-side",
+    "shotIntent": {
+      "job": "comic-strip",
+      "subject": "the botched street scene, told by what is left",
+      "action": "panels land on 'tangled', 'opens' and 'dumps': the bike, the opened cartons, the food spilled on the pavement",
+      "payoff": "the act is clumsy and the aftermath is a mess, never a cinematic moment"
+    },
+    "explainedBy": "What is left on the pavement: a tangled bike, the opened white cartons and the food dumped out, all of it clumsy",
+    "noVisual": "The boy and the violence are never drawn; the bike and the dumped cartons are the honest aftermath",
+    "storyboard": {
+      "claim": "It is clumsy: the kicking is blocked by the tangled bike, then Bateman opens the white cartons and dumps the food out.",
+      "concreteVisual": "Three panels: a toppled tangled bicycle, two opened white takeout cartons, the cartons tipped with food spilled across the pavement.",
+      "onScreenText": "Clumsy, very clumsy / Blocked by the bike / White cartons opened / Dumped over him",
+      "relationToPrevious": "From the clean movie moment he expected to the mess that is left.",
+      "addedInformation": "The order of the mess (bike, cartons, spill) shows how clumsy it is without showing the victim."
+    }
+  },
+  {
+    "i": 108,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "comparisonGrid": {
+      "title": "Cheap takeout, not sushi",
+      "layout": "borderless",
+      "columns": [
+        {
+          "heading": "He expects",
+          "icon": "food",
+          "bullets": [
+            "Sushi",
+            "Elegant teriyaki"
+          ],
+          "tone": "neutral"
+        },
+        {
+          "heading": "Instead",
+          "icon": "food",
+          "bullets": [
+            "Chicken with cashew nuts",
+            "Beef chow mein",
+            "Mu shu pork"
+          ],
+          "highlight": "Cheap",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the food he expected versus the food he finds",
+      "action": "sushi and teriyaki on one side, cheap takeout on the other",
+      "payoff": "even his violence is a disappointing purchase"
+    },
+    "explainedBy": "He expected sushi and teriyaki; the cartons hold cheap chicken, chow mein and mu shu pork",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He expects sushi and elegant teriyaki, but finds cheap chicken with cashews, beef chow mein and mu shu pork.",
+      "concreteVisual": "Two plates side by side: 'He expects: Sushi, Elegant teriyaki' and 'Instead: Chicken with cashew nuts, Beef chow mein, Mu shu pork'.",
+      "onScreenText": "He expects / Instead / Cheap",
+      "relationToPrevious": "Opens the cartons from the previous beat.",
+      "addedInformation": "The consumer's disappointment in the menu, not the victim."
+    }
+  },
+  {
+    "i": 109,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "fails",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "holds": "none",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "fails",
+          "do": "title",
+          "text": "The attempt fails entirely"
+        },
+        {
+          "on": "messy",
+          "do": "raw",
+          "item": {
+            "id": "spilled-takeout",
+            "kind": "icon",
+            "viewBox": "0 0 520 520",
+            "w": 260,
+            "x": 760,
+            "y": 570,
+            "s": 1,
+            "paths": [
+              {
+                "d": "M110 445A190 24 0 1 0 490 445A190 24 0 1 0 110 445Z",
+                "fill": "#000000",
+                "opacity": 0.15
+              },
+              {
+                "d": "M330 390Q400 360 470 392Q505 420 455 442Q390 458 330 436Q300 410 330 390Z",
+                "fill": "#8A5A2B"
+              },
+              {
+                "d": "M150 300L330 250L370 370L190 420Z",
+                "fill": "#F3EFE6",
+                "stroke": "#1E1E22",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M330 250L380 212L422 330L370 370Z",
+                "fill": "#E2DCD0",
+                "stroke": "#1E1E22",
+                "strokeWidth": 6
+              },
+              {
+                "d": "M222 330L282 314L294 352L234 368Z",
+                "fill": "#C8402F"
+              },
+              {
+                "d": "M196 296Q236 214 300 258",
+                "stroke": "#6B6B6B",
+                "strokeWidth": 5
+              },
+              {
+                "d": "M345 398Q372 380 398 400T450 404M338 418Q366 402 392 422T446 428M360 436Q390 424 420 440",
+                "stroke": "#E9C46A",
+                "strokeWidth": 9
+              },
+              {
+                "d": "M405 412m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0M440 396m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M372 430m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0",
+                "fill": "#5C3A1E"
+              },
+              {
+                "d": "M425 432m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M390 392m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0",
+                "fill": "#5E8C3A"
+              }
+            ]
+          }
+        },
+        {
+          "on": "humiliating",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "humiliating",
+          "do": "title",
+          "text": "Messy and humiliating"
+        }
+      ]
+    },
+    "explainedBy": "The attempt to feel significant fails: cheap takeout lies spilled on the street and Bateman stands rattled and bowed.",
+    "noVisual": "The victim is never drawn; the spilled food carries the messy aftermath."
+  },
+  {
+    "i": 110,
+    "told": {
+      "events": [
+        {
+          "on": "realizes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "surprised"
+          }
+        },
+        {
+          "on": "absurd",
+          "do": "title",
+          "text": "He finds it pathetic and absurd"
+        }
+      ]
+    },
+    "explainedBy": "Bateman stops short as he realizes his mistake; the whole act is pathetic and absurd",
+    "noVisual": null
+  },
+  {
+    "i": 111,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "comparisonGrid": {
+      "title": "The same detached tone",
+      "layout": "fullBleedSplit",
+      "columns": [
+        {
+          "heading": "His stereo review",
+          "icon": "walkman",
+          "tag": "CONSUMER'S TONE",
+          "tone": "neutral"
+        },
+        {
+          "heading": "Hollow, botched consumption",
+          "icon": "food",
+          "tag": "CONSUMER'S TONE",
+          "highlight": "No difference",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the stereo review and the street scene",
+      "action": "both are tagged with the same consumer's tone",
+      "payoff": "the violence is just another purchase"
+    },
+    "explainedBy": "His stereo review and the botched street scene carry the same consumer's tone: no difference",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The violence is told in the same detached consumer's tone as his stereo review; it is just hollow consumption.",
+      "concreteVisual": "Split screen: a Walkman 'His stereo review' and the dumped food 'Hollow, botched consumption', both tagged CONSUMER'S TONE, 'No difference'.",
+      "onScreenText": "The same detached tone / No difference",
+      "relationToPrevious": "From the scene to how the book describes it.",
+      "addedInformation": "Puts the violence and the shopping on the same footing."
+    }
+  },
+  {
+    "i": 112,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "Mont",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "pen"
+        },
+        {
+          "on": "write",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "write"
+        },
+        {
+          "on": "childish",
+          "do": "title",
+          "text": "A childish threat"
+        }
+      ]
+    },
+    "explainedBy": "With his expensive Mont Blanc pen Bateman writes a childish threat on the delivery order",
+    "noVisual": null
+  },
+  {
+    "i": 113,
+    "told": {
+      "events": [
+        {
+          "on": "sorry",
+          "do": "title",
+          "text": "He mumbles sorry and walks off"
+        },
+        {
+          "on": "walks",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "leave"
+        }
+      ]
+    },
+    "explainedBy": "Bateman mumbles 'Uh, sorry' and walks away: random violence is not enough",
+    "noVisual": null,
+    "continue": true
+  },
+  {
+    "i": 114,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "target",
+      "before": {
+        "image": "scenes/american-psycho/ap-clones-booth.png",
+        "label": "Before",
+        "headline": "Random strangers",
+        "tone": "neutral"
+      },
+      "after": {
+        "icon": "business-card",
+        "label": "Station seven",
+        "headline": "Paul Owen",
+        "tone": "danger"
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "the shift from random strangers to one rival",
+      "action": "random strangers wipe to Paul Owen on target",
+      "payoff": "Paul Owen becomes the target"
+    },
+    "explainedBy": "His target shifts from random strangers to one rival: Paul Owen, station seven.",
+    "noVisual": "Paul Owen is shown by name and the business-card drawing that stands for the rivalry",
+    "storyboard": {
+      "claim": "Bateman shifts his target from random strangers to the man who embodies his insecurities, Paul Owen.",
+      "concreteVisual": "Split wipe: four identical young men in identical suits under Random strangers wipe on target to the business card under Paul Owen, station seven.",
+      "onScreenText": "Random strangers / Paul Owen",
+      "relationToPrevious": "After the random act fails him, he picks one specific rival.",
+      "addedInformation": "The business card ties Owen to the card rivalry from station one."
+    }
+  },
+  {
+    "i": 115,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "blinds",
+          "do": "title",
+          "text": "Blinds shut, every light on"
+        },
+        {
+          "on": "glaringly",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Inside his apartment, blinds shut and every light glaring, Bateman stands still and blank",
+    "noVisual": "the shut blinds and the glaring lights are carried by the title over his apartment"
+  },
+  {
+    "i": 116,
+    "told": {
+      "events": [
+        {
+          "on": "Newspapers",
+          "do": "title",
+          "text": "Newspapers cover the floor"
+        },
+        {
+          "on": "floor",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "transparent",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "look": {
+            "suit": "#b9d3de"
+          }
+        },
+        {
+          "on": "transparent",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Transparent raincoat"
+        }
+      ]
+    },
+    "explainedBy": "In his apartment, newspapers cover the floor; blank-faced, Bateman's suit turns pale under a transparent raincoat",
+    "noVisual": "the newspapers have no drawing: the title carries them",
+    "continue": true
+  },
+  {
+    "i": 117,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "evidenceBoard": {
+      "caseBadge": "BROOKS BROTHERS",
+      "subject": "A cheap plastic raincoat",
+      "customSvg": {
+        "viewBox": "0 0 520 520",
+        "title": "a transparent raincoat",
+        "paths": [
+          {
+            "d": "M200 90 L260 130 L320 90 L400 130 L430 470 L90 470 L120 130 Z",
+            "fill": "accent",
+            "opacity": 0.22
+          },
+          {
+            "d": "M200 90 L260 130 L320 90 L400 130 L430 470 L90 470 L120 130 Z",
+            "stroke": "ink",
+            "strokeWidth": 7
+          },
+          {
+            "d": "M260 130 L240 470 M200 90 L225 200 L260 130 L295 200 L320 90",
+            "stroke": "ink",
+            "strokeWidth": 5
+          },
+          {
+            "d": "M253 220 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M249 300 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M245 380 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0",
+            "fill": "ink"
+          }
+        ]
+      },
+      "setup": "Cheap and transparent",
+      "finding": "Worn over his suit",
+      "lessonHeadline": "He's got a weapon",
+      "revealLessonCue": "weapon",
+      "tone": "danger"
+    },
+    "shotIntent": {
+      "job": "document-quote",
+      "subject": "the raincoat over the suit",
+      "action": "the raincoat is pinned up as evidence of preparation",
+      "payoff": "the scene is planned, not sudden"
+    },
+    "explainedBy": "The cheap raincoat pulled over his suit is the evidence that he came prepared",
+    "noVisual": "The weapon is deliberately not drawn: violence is never staged",
+    "storyboard": {
+      "claim": "He wears a cheap Brooks Brothers raincoat over his suit, and he has a weapon.",
+      "concreteVisual": "A drawn transparent raincoat pinned to a case board: 'Cheap and transparent', 'Worn over his suit', then 'He's got a weapon'.",
+      "onScreenText": "A cheap plastic raincoat / Worn over his suit / He's got a weapon",
+      "relationToPrevious": "Close-up on the raincoat named in the previous beat.",
+      "addedInformation": "Shows the preparation without drawing the weapon."
+    }
+  },
+  {
+    "i": 118,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "paul-owen",
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "suit": "#b9d3de",
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "intoxicated",
+          "do": "label",
+          "who": "paul-owen",
+          "text": "Heavily intoxicated"
+        },
+        {
+          "on": "bending",
+          "do": "change",
+          "who": "paul-owen",
+          "action": "slump"
+        },
+        {
+          "on": "oblivious",
+          "do": "change",
+          "who": "paul-owen",
+          "look": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Paul Owen, drunk and bent over the CDs, smiles obliviously while Bateman stands behind him in the raincoat",
+    "noVisual": "The stereo and CD collection have no drawing"
+  },
+  {
+    "i": 119,
+    "told": {
+      "events": [
+        {
+          "on": "holding",
+          "do": "change",
+          "who": "paul-owen",
+          "holds": "cup"
+        },
+        {
+          "on": "preparing",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "angry"
+          }
+        },
+        {
+          "on": "Fisher",
+          "do": "label",
+          "who": "paul-owen",
+          "text": "The Fisher account"
+        }
+      ]
+    },
+    "explainedBy": "Owen holds his glass of wine, the man with the Fisher account, as Bateman's face hardens into a threat",
+    "noVisual": null
+  },
+  {
+    "i": 120,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "comparisonGrid": {
+      "title": "Mistaken for Halberstam",
+      "layout": "borderless",
+      "columns": [
+        {
+          "heading": "Patrick Bateman",
+          "icon": "business-card",
+          "tone": "neutral"
+        },
+        {
+          "heading": "Marcus Halberstam",
+          "icon": "business-card",
+          "highlight": "Constantly mistaken",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "two identical business cards",
+      "action": "Bateman's card and Halberstam's card stand side by side, the same",
+      "payoff": "why Owen keeps mixing them up"
+    },
+    "explainedBy": "Two identical business cards, Bateman's and Halberstam's: the reason Owen constantly mistakes one for the other",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Owen is the man who constantly mistakes Bateman for Halberstam.",
+      "concreteVisual": "Two identical cream business cards side by side: 'Patrick Bateman' and 'Marcus Halberstam', 'Constantly mistaken'.",
+      "onScreenText": "Mistaken for Halberstam / Constantly mistaken",
+      "relationToPrevious": "Recalls the bar scene: why this man is the target.",
+      "addedInformation": "The identical cards show the interchangeability Owen keeps confirming."
+    }
+  },
+  {
+    "i": 121,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "paul-owen",
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "suit": "#b9d3de"
+          }
+        },
+        {
+          "on": "wants",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "reach"
+        },
+        {
+          "on": "status",
+          "do": "label",
+          "who": "paul-owen",
+          "text": "Distinct status"
+        }
+      ]
+    },
+    "explainedBy": "Owen carries the label of distinct status, and Bateman reaches toward what he wants and lacks",
+    "noVisual": null
+  },
+  {
+    "i": 122,
+    "told": {
+      "events": [
+        {
+          "on": "moves",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "paul-owen"
+        },
+        {
+          "on": "silently",
+          "do": "title",
+          "text": "Calmly buttoning the raincoat"
+        },
+        {
+          "on": "calmly",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "strikes",
+          "do": "focus",
+          "who": "patrick-bateman"
+        }
+      ]
+    },
+    "explainedBy": "Bateman walks silently up to Owen, calm and blank; on the strike the camera stays on his face",
+    "noVisual": "The axe and the blow are deliberately not drawn: violence is never staged"
+  },
+  {
+    "i": 123,
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "cast": [],
+    "gravityPile": {
+      "title": "Four towels from Conran's",
+      "items": [
+        {
+          "label": "Towel one",
+          "cue": "four",
+          "weight": 1
+        },
+        {
+          "label": "Towel two",
+          "cue": "cheap",
+          "weight": 1
+        },
+        {
+          "label": "Towel three",
+          "cue": "pristine",
+          "weight": 1
+        },
+        {
+          "label": "Towel four",
+          "cue": "terry",
+          "weight": 1
+        }
+      ],
+      "dropZoneLabel": "Cheap, pristine terry cloth"
+    },
+    "shotIntent": {
+      "job": "data-proof",
+      "subject": "the four towels",
+      "action": "four towels drop one by one onto a pile",
+      "payoff": "the cleanup is as itemized as a shopping list"
+    },
+    "explainedBy": "Later, the cleanup is itemized like a purchase: four cheap pristine towels from Conran's",
+    "noVisual": "The body is deliberately not drawn; only the towels are shown",
+    "storyboard": {
+      "claim": "Later he wraps what is left in four cheap pristine terry cloth towels from Conran's.",
+      "concreteVisual": "Four folded towels drop one after another onto a pile: 'Four towels from Conran's'.",
+      "onScreenText": "Four towels from Conran's / Cheap, pristine terry cloth",
+      "relationToPrevious": "Jumps from the moment to the aftermath.",
+      "addedInformation": "Aftermath told through the brand detail, not the body."
+    }
+  },
+  {
+    "i": 124,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "suit": "#b9d3de"
+          }
+        },
+        {
+          "on": "grueling",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "hard",
+          "do": "title",
+          "text": "It's hard work"
+        }
+      ]
+    },
+    "explainedBy": "Alone in the apartment, Bateman sags under the grueling burden of the cleanup",
+    "noVisual": "The body and the cleaning are deliberately not drawn"
+  },
+  {
+    "i": 125,
+    "told": {
+      "events": [
+        {
+          "on": "interchangeability",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "fix",
+          "do": "title",
+          "text": "Nothing really changes for him"
+        }
+      ]
+    },
+    "explainedBy": "Killing Owen does not fix Bateman's sameness: he is just as blank in his apartment.",
+    "noVisual": "the mirror is a metaphor and is not drawn",
+    "continue": true
+  }
+]

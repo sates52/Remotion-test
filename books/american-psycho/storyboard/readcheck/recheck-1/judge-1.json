@@ -1,0 +1,27 @@
+[
+ {
+  "id": "b001",
+  "narration": "Just focusing strictly on the psychology of the immediate present. Okay. So, station one, Pierce & Pierce, the business card scene, setting the stage, right? We are at the restaurant Pastels.",
+  "onScreen": {
+   "happens": [
+    "label station \"Station one\"",
+    "title \"The business card scene\"",
+    "enter restaurant",
+    "act patrick-bateman",
+    "title \"At Pastels restaurant\""
+   ]
+  },
+  "viewerGuess": "The narrator introduces the first stop, a scene at a restaurant called Pastels where a man named Patrick Bateman takes part in a business card moment."
+ },
+ {
+  "id": "b002",
+  "narration": "He knocks the boy off the bicycle. The bike clatters loudly against the pavement. He drags the kid into the and it's not smooth. Not at all.",
+  "onScreen": {
+   "happens": [
+    "title \"He knocks the boy over\"",
+    "exit patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The narrator says the man shoves a boy to the ground and then leaves the scene."
+ }
+]

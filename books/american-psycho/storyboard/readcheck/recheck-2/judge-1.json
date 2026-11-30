@@ -1,0 +1,223 @@
+[
+ {
+  "id": "b001",
+  "narration": "Desperate to assert his status after a failed date, Bateman retreats to his which brings us to the next moment, station two, the reservation.",
+  "onScreen": {
+   "happens": [
+    "enter reservation-book",
+    "change patrick-bateman",
+    "cross reservation-book",
+    "at apartment",
+    "title \"Station two, the reservation\""
+   ]
+  },
+  "viewerGuess": "The narrator introduces the next stage of the story: a man in his apartment trying to get a restaurant reservation."
+ },
+ {
+  "id": "b002",
+  "narration": "It's actually sore from clenching the plastic receiver so because he's frantic. Yeah, he hits the redial button frantically over and over, just listening to a faithful and ominous busy signal repeat itself across the line.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman holds phone",
+    "change patrick-bateman",
+    "shake patrick-bateman",
+    "change reservation-book → blank",
+    "title \"An ominous busy signal\""
+   ]
+  },
+  "viewerGuess": "The man calls to book a table but only gets a busy signal, and the reservation slot stays empty."
+ },
+ {
+  "id": "b003",
+  "narration": "He is entirely defeated. Imagine sitting in that pristine, expensive apartment, clutching a dead phone, realizing all your money means absolutely nothing. It's brutal.",
+  "onScreen": {
+   "happens": [
+    "at apartment",
+    "title \"Entirely defeated\"",
+    "change patrick-bateman holds phone",
+    "coins patrick-bateman",
+    "dim patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The man, phone in hand and money on his mind, is completely defeated after failing to get the table."
+ },
+ {
+  "id": "b004",
+  "narration": "feeling completely empty, staring at the dead phone in his hand. He takes from this encounter a creeping dread that he must constantly perform, He has to secure accessories like the right restaurant reservation or the",
+  "onScreen": {
+   "happens": [
+    "dim patrick-bateman",
+    "change patrick-bateman holds phone",
+    "at apartment",
+    "title \"He must constantly perform\"",
+    "enter reservation-book"
+   ]
+  },
+  "viewerGuess": "The narrator explains that he has to constantly put on a performance to keep up appearances, even over something like a reservation."
+ },
+ {
+  "id": "b005",
+  "narration": "Exactly. She is actually trying to spell out Bateman's initials with the raw fish, but she complains she doesn't have enough yellowtail to finish the letter That's uh quite the detail, right?",
+  "onScreen": {
+   "happens": [
+    "change evelyn",
+    "title \"Bateman's initials in raw fish\"",
+    "change evelyn"
+   ]
+  },
+  "viewerGuess": "His girlfriend is at a fancy dinner where his initials are spelled out in raw fish on the plate."
+ },
+ {
+  "id": "b006",
+  "narration": "His friends don't know him. and they have no interest in discovering who he actually is beneath the Creia blouses and the sushi platters. So Bateman just takes large desperate swallows of Jane Bcotch. He's staring at the glass table",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, evelyn — at evelyns-brownstone (drawn behind them)",
+   "happens": [
+    "apart evelyn and patrick-bateman",
+    "change evelyn",
+    "change patrick-bateman holds cup",
+    "title \"Large desperate swallows of scotch\"",
+    "focus patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The two argue at her home while he gulps down large, desperate swallows of scotch."
+ },
+ {
+  "id": "b007",
+  "narration": "from Zona, noticing his own reflection in the surface, probably checking his hair, literally mentally noting how good his haircut looks in the candle light.",
+  "onScreen": {
+   "happens": [
+    "title \"His own reflection\"",
+    "change patrick-bateman holds mirror",
+    "change patrick-bateman",
+    "label patrick-bateman \"His haircut\""
+   ]
+  },
+  "viewerGuess": "He studies his own reflection in a mirror, obsessing over his haircut."
+ },
+ {
+  "id": "b008",
+  "narration": "the routine with a scalp programming lotion and gel aon. The immediate toll this takes is the total erasure of his internal humanity.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+   "happens": [
+    "change patrick-bateman holds mirror",
+    "change patrick-bateman",
+    "dim patrick-bateman",
+    "title \"Erasure of his humanity\""
+   ]
+  },
+  "viewerGuess": "Looking in the mirror, he sees that his humanity has been erased, leaving only an empty surface."
+ },
+ {
+  "id": "b009",
+  "narration": "Okay. So, we are in a dark, freezing doorway on the Upper West Side, hiding in the recessed entrance of what used to be Carly Simon's restaurant. It's cold out.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+   "happens": [
+    "title \"A dark, freezing doorway\"",
+    "change patrick-bateman holds none",
+    "shake patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He stands shivering in a dark, freezing doorway on the city street at night."
+ },
+ {
+  "id": "b010",
+  "narration": "The wind is biting. Bateman is crouching in the shadows. He is holding a knife.",
+  "onScreen": {
+   "happens": [
+    "title \"The wind is biting\"",
+    "focus patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The narrator describes the biting wind as the man stands out in the cold, focused on his task."
+ },
+ {
+  "id": "b011",
+  "narration": "The attempt to feel significant fails entirely. The murder is messy, humiliating, and completely accidental in its aesthetics.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+   "happens": [
+    "change patrick-bateman holds none",
+    "title \"The attempt fails entirely\"",
+    "shake patrick-bateman",
+    "title \"Messy and humiliating\""
+   ]
+  },
+  "viewerGuess": "His attempt fails completely and ends up messy and humiliating."
+ },
+ {
+  "id": "b012",
+  "narration": "He is wearing a white surgical mask tucked discreetly into his pocket, ready to pull it over his face to block the expected overwhelming stench of rotting bodies he knows he left inside.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman holds mask",
+    "title \"A white surgical mask\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He puts on a white surgical mask, preparing for something grim."
+ },
+ {
+  "id": "b013",
+  "narration": "He shouts over the music, specifically stating, \"I killed Paul Owen, and I liked it.\" KN smiles condescendingly and calls him Wrong name again.",
+  "onScreen": {
+   "happens": [
+    "title \"I killed Paul Owen\"",
+    "change patrick-bateman",
+    "change harold-carnes",
+    "title \"Carnes gets his name wrong\""
+   ]
+  },
+  "viewerGuess": "He confesses on the phone that he killed a man, but the person on the other end gets his name wrong."
+ },
+ {
+  "id": "b014",
+  "narration": "in an empty void. Let's cut to the aftermath. In this second scene, Bateman is hiding in his new dark office at Pierce & Pierce.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "change patrick-bateman holds none",
+    "title \"Hiding in his dark office\""
+   ]
+  },
+  "viewerGuess": "He hides in his dark office, shut away from everyone."
+ },
+ {
+  "id": "b015",
+  "narration": "why, he answers with a rambling, incoherent summary of his life, stating blankly that this is what being Patrick means to him.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "label patrick-bateman \"A rambling summary\"",
+    "title \"What being Patrick means\""
+   ]
+  },
+  "viewerGuess": "The narrator gives a rambling summary of what being Patrick actually means."
+ },
+ {
+  "id": "b016",
+  "narration": "At the end of the he realizes that his confession meant absolutely nothing.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"His confession meant nothing\"",
+    "cross patrick-bateman and marcus-halberstam"
+   ]
+  },
+  "viewerGuess": "His confession meant nothing, as the other man brushes past and dismisses it."
+ },
+ {
+  "id": "b017",
+  "narration": "wooden door covered by red velvet drapes and Harry's bar. His eyes tracing the glowing letters of a sign that says in a font perfectly matching the drapes, \"This is not an exit.\" Bateman is finally",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at harrys-bar (drawn behind them)",
+   "happens": [
+    "change patrick-bateman",
+    "title \"THIS IS NOT AN EXIT\""
+   ]
+  },
+  "viewerGuess": "The narrator ends on the idea that there is no way out for him, summed up by the sign THIS IS NOT AN EXIT."
+ }
+]

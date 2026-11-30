@@ -1,0 +1,63 @@
+{
+  "note": "Operator render decisions. Written only by render.js --accept-quality-debt. Each binds to one config hash; BLOCK findings are never accepted.",
+  "decisions": [
+    {
+      "kind": "quality-debt",
+      "at": "2026-11-30T12:37:54.627Z",
+      "commit": "f9d42cfd",
+      "tools": "f9d42cfd",
+      "pin": "f9d42cfd453e",
+      "configHash": "c7b994f3e5feb7cd",
+      "renderInputHash": "80cccdda2e141c6e",
+      "reason": "Operator: Accept quality debt (run5 mute FAIL WRONG 2/30 on scenes 92/169; 1 REVIEW finding)",
+      "keys": [
+        {
+          "key": "a7ffb0413ddadc6c",
+          "reasonCode": "VISUAL_NOT_GROUNDED_IN_SEGMENT",
+          "message": "visual subject 'mask' is not grounded in this segment's narration"
+        }
+      ],
+      "preview": {
+        "state": "NOT_READY",
+        "mute": {
+          "label": "run5",
+          "sample": "fresh",
+          "n": 30,
+          "wrong": 2,
+          "dead": 2,
+          "adds": 26,
+          "pass": false
+        },
+        "at": "2026-11-30T11:53:54.684Z"
+      }
+    },
+    {
+      "kind": "render-authorization",
+      "at": "2026-11-30T12:37:54.915Z",
+      "commit": "f9d42cfd",
+      "tools": "f9d42cfd",
+      "pin": "f9d42cfd453e",
+      "configHash": "c7b994f3e5feb7cd",
+      "renderInputHash": "80cccdda2e141c6e",
+      "reason": "Operator: bütün github hesaplarında render başlat ve youtube hazırla",
+      "keys": [],
+      "preview": {
+        "state": "NOT_READY",
+        "at": "2026-11-30T11:53:54.684Z",
+        "mute": {
+          "label": "run5",
+          "sample": "fresh",
+          "n": 30,
+          "wrong": 2,
+          "dead": 2,
+          "adds": 26,
+          "pass": false
+        }
+      },
+      "quality": {
+        "status": "ACCEPTED_DEBT",
+        "reviews": 1
+      }
+    }
+  ]
+}

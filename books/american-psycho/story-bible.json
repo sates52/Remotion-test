@@ -1,0 +1,265 @@
+{
+  "slug": "american-psycho",
+  "world": {
+    "era": "1980s",
+    "eraEvidence": "the narration: 1980s Wall Street, Manhattan; Pierce & Pierce; Dorsia; Huey Lewis plate; 1980s consumer details",
+    "worldId": "manhattan-1980s",
+    "approxYear": 1987,
+    "setting": "1980s Manhattan: Wall Street offices, Upper West Side streets, restaurants and clubs, a brownstone kitchen, a bachelor apartment",
+    "register": "cool, glossy, deadpan satire; surfaces over interiority",
+    "forbid": [
+      "smartphone",
+      "laptop",
+      "modern app interface",
+      "futuristic tech",
+      "internet-era icons"
+    ]
+  },
+  "visualProvenance": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "allowedMotifs": [
+      "mask",
+      "mirror",
+      "notes",
+      "phone",
+      "work",
+      "home",
+      "food",
+      "shield",
+      "gift",
+      "inheritance"
+    ],
+    "forbiddenMotifs": [
+      "rocketLaunch",
+      "codeWindow",
+      "laptopMockup",
+      "startupGarage",
+      "serverRoom"
+    ],
+    "allowedCharacters": [
+      "patrick-bateman",
+      "evelyn",
+      "paul-owen",
+      "donald-kimball",
+      "harold-carnes",
+      "marcus-halberstam"
+    ],
+    "allowedLocations": [
+      "office",
+      "cafe",
+      "kitchen",
+      "street",
+      "room"
+    ],
+    "allowedProps": [
+      "business card",
+      "suit",
+      "tie",
+      "reservation",
+      "phone",
+      "mirror"
+    ]
+  },
+  "cast": {
+    "patrick-bateman": {
+      "name": "Patrick Bateman",
+      "role": "protagonist; investment banker at Pierce & Pierce; the narrator",
+      "look": "late-20s man, slim, slicked-back hair, navy or grey tailored three-piece suit with a silk tie, 1980s Wall Street",
+      "variant": {
+        "outfit": "suit",
+        "hairStyle": "short",
+        "accessory": "tie",
+        "build": "slight",
+        "height": 1.05,
+        "hair": "#1a1a1a",
+        "suit": "#1f2a44",
+        "shirt": "#f2f2f2",
+        "gender": "m",
+        "age": "young"
+      }
+    },
+    "evelyn": {
+      "name": "Evelyn",
+      "role": "Bateman's fiancée; lives in a brownstone",
+      "look": "late-20s woman, blonde hair, tailored 1980s dress, pearls",
+      "variant": {
+        "outfit": "dress",
+        "hairStyle": "long",
+        "accessory": "necklace",
+        "build": "average",
+        "height": 0.98,
+        "hair": "#e8d28a",
+        "suit": "#8a1c2b",
+        "shirt": "#f5efe6",
+        "gender": "f",
+        "age": "young"
+      }
+    },
+    "paul-owen": {
+      "name": "Paul Owen",
+      "role": "Pierce & Pierce colleague; the card scene; one of Bateman's victims",
+      "look": "late-20s man, dark hair, expensive grey suit, the same look as Bateman",
+      "variant": {
+        "outfit": "suit",
+        "hairStyle": "short",
+        "accessory": "tie",
+        "build": "average",
+        "height": 1.02,
+        "hair": "#2b2118",
+        "suit": "#4a4a52",
+        "shirt": "#e6e6e6",
+        "gender": "m",
+        "age": "young"
+      }
+    },
+    "donald-kimball": {
+      "name": "Donald Kimball",
+      "role": "detective investigating the disappearance of Paul Owen",
+      "look": "middle-aged man, rumpled brown sport coat, receding hair, tired face",
+      "variant": {
+        "outfit": "coat",
+        "hairStyle": "receding",
+        "accessory": "none",
+        "build": "heavy",
+        "height": 1,
+        "hair": "#8a8075",
+        "suit": "#6b5a44",
+        "shirt": "#d9d4c7",
+        "gender": "m",
+        "age": "old"
+      }
+    },
+    "harold-carnes": {
+      "name": "Harold Carnes",
+      "role": "lawyer; Bateman's confession is brushed off as a joke",
+      "look": "middle-aged lawyer, grey suit, neat greying hair, unbothered expression",
+      "variant": {
+        "outfit": "suit",
+        "hairStyle": "short",
+        "accessory": "none",
+        "build": "average",
+        "height": 1,
+        "hair": "#9a9a9a",
+        "suit": "#3a3f4a",
+        "shirt": "#f0f0f0",
+        "gender": "m",
+        "age": "old"
+      }
+    },
+    "marcus-halberstam": {
+      "name": "Marcus Halberstam",
+      "role": "colleague; a man Bateman is mistaken for, and mistaken with",
+      "look": "late-20s man, dark hair parted, Valentino-style suit, the same look as Bateman",
+      "variant": {
+        "outfit": "suit",
+        "hairStyle": "short",
+        "accessory": "tie",
+        "build": "slight",
+        "height": 1.04,
+        "hair": "#6b4a2b",
+        "suit": "#5b2a2a",
+        "shirt": "#f2f2f2",
+        "gender": "m",
+        "age": "young"
+      }
+    }
+  },
+  "places": {
+    "office": {
+      "set": "office",
+      "look": "1980s Wall Street office: wood panelling, glass, phones on desks, a view of the harbour",
+      "mentions": 2
+    },
+    "cafe": {
+      "set": "cafe",
+      "look": "dark wood restaurant, linen tables, candles, a crowded 1980s Manhattan dining room; Dorsia is the table people want",
+      "mentions": 10
+    },
+    "kitchen": {
+      "set": "kitchen",
+      "look": "brownstone kitchen: marble counter, copper pots, morning light",
+      "mentions": 3
+    },
+    "street": {
+      "set": "street",
+      "look": "Upper West Side street at night: brownstones, sodium lamps, a doorway in the cold",
+      "mentions": 2
+    },
+    "room": {
+      "set": "room",
+      "look": "bachelor apartment: sleek steel and glass, high-end stereo, mirror in the bathroom",
+      "mentions": 3
+    }
+  },
+  "objects": [
+    {
+      "concept": "mask",
+      "mentions": 4,
+      "why": "the book's grooming routines: face masks and skin care as a way of presenting a surface"
+    },
+    {
+      "concept": "mirror",
+      "mentions": 3,
+      "why": "the daily mirror routine and the question of who looks back"
+    },
+    {
+      "concept": "phone",
+      "mentions": 21,
+      "why": "business and social phone calls; the answering machine and the calls nobody returns"
+    },
+    {
+      "concept": "notes",
+      "mentions": 3,
+      "why": "Bateman's business card, and the calling cards that look identical"
+    },
+    {
+      "concept": "gift",
+      "mentions": 3,
+      "why": "the gifts and the favours the circle exchanges"
+    },
+    {
+      "concept": "food",
+      "mentions": 6,
+      "why": "the restaurant scenes: Dorsia, reservations, the table that decides who is seen"
+    },
+    {
+      "concept": "work",
+      "mentions": 5,
+      "why": "Pierce & Pierce: the suits, the deals, the talk about money"
+    },
+    {
+      "concept": "home",
+      "mentions": 13,
+      "why": "Bateman's apartment as a showroom of surfaces"
+    }
+  ],
+  "spine": [
+    {
+      "act": "setup",
+      "fromFrame": 2,
+      "claim": "Bateman is a man whose identity is his card, his reservation and his skin routine, and he is the same as the men around him"
+    },
+    {
+      "act": "development",
+      "fromFrame": 11136,
+      "claim": "the circle of identical suits cannot tell men apart, so no one notices the disappearances"
+    },
+    {
+      "act": "turn",
+      "fromFrame": 23424,
+      "claim": "the mistaken identities and the case of Paul Owen expose how little anyone sees"
+    },
+    {
+      "act": "consequence",
+      "fromFrame": 34274,
+      "claim": "the detective and the lawyer fail to see what is in front of them, and the confession is taken as a joke"
+    },
+    {
+      "act": "close",
+      "fromFrame": 45410,
+      "claim": "Bateman is trapped in the indistinguishable mass he has made of himself; the book refuses a clean answer"
+    }
+  ],
+  "authored": true
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "b001",
+  "narration": "The wind is biting. Bateman is crouching in the shadows. He is holding a knife.",
+  "onScreen": {
+   "happens": [
+    "title \"The wind is biting\"",
+    "focus patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The narrator describes a bitterly cold, windy day while focusing on the main character, Patrick Bateman."
+ },
+ {
+  "id": "b002",
+  "narration": "He watches a young Japanese delivery boy on a Schwin bicycle approach through the cold air carrying bags of food.",
+  "onScreen": {
+   "happens": [
+    "at upper-west-side",
+    "enter patrick-bateman",
+    "change patrick-bateman",
+    "title \"He watches the delivery boy\""
+   ]
+  },
+  "viewerGuess": "The narrator says Patrick Bateman arrives on the Upper West Side, changes his look, and watches a delivery boy."
+ }
+]

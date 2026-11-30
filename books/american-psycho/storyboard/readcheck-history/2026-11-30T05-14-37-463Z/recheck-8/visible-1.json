@@ -1,0 +1,13 @@
+[
+ {
+  "id": "b001",
+  "stage": "row: patrick-bateman, paul-owen, station",
+  "happens": [
+   "act patrick-bateman",
+   "title \"He shifts his target\"",
+   "change station → current",
+   "label station \"Station seven\"",
+   "change patrick-bateman"
+  ]
+ }
+]

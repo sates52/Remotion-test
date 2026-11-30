@@ -1,0 +1,28 @@
+{
+  "version": "P2.0",
+  "slug": "american-psycho",
+  "status": "PASS",
+  "counts": {
+    "scenes": 211,
+    "violations": 0,
+    "diagnostics": 1,
+    "blocks": 0,
+    "reviews": 1
+  },
+  "violations": [
+    {
+      "reasonCode": "VISUAL_NOT_GROUNDED_IN_SEGMENT",
+      "message": "visual subject 'mask' is not grounded in this segment's narration",
+      "sceneId": "scene-86",
+      "index": 86,
+      "concept": "mask",
+      "severity": "diagnostic",
+      "segment": "He wants to blend perfectly into a world where men debate the merits of rounded collars and collar pins with absolute life or death seriousness.\nHe wants to ble",
+      "outcome": "REVIEW"
+    }
+  ],
+  "mode": "PRODUCTION",
+  "productionStatus": "PASS",
+  "configHash": "c7b994f3e5feb7cd",
+  "renderInputHash": "80cccdda2e141c6e"
+}

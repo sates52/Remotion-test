@@ -1,0 +1,37 @@
+[
+ {
+  "id": "b001",
+  "narration": "Oh, completely. Four women sit at the table opposite them, wearing shmese dresses by Calvin Klein and like embroidered velvet booier. But Bayman isn't even looking at them.",
+  "onScreen": {
+   "happens": [
+    "title \"He doesn't even look\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The narrator says a man named Patrick Bateman is so indifferent that he doesn't even look at what is happening around him, as his demeanor shifts."
+ },
+ {
+  "id": "b002",
+  "narration": "A voice answers. Dorsia. But it's barely audible over this wall of sound noise in the It sounds like a packed football stadium in there. It really does.",
+  "onScreen": {
+   "stage": "versus: reservation-book, restaurant — at dorsia (drawn behind them)",
+   "happens": [
+    "title \"A wall of sound\"",
+    "shake restaurant"
+   ]
+  },
+  "viewerGuess": "The narrator describes the overwhelming, deafening noise of a crowded restaurant like Dorsia, where getting a table in the reservation book is the real struggle."
+ },
+ {
+  "id": "b003",
+  "narration": "It takes hours of sweating and lifting because erasing Owen doesn't actually fix Bateman's interchangeability. It just violently removes one mirror reflecting his emptiness back at him.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+   "happens": [
+    "change patrick-bateman",
+    "title \"Nothing really changes for him\""
+   ]
+  },
+  "viewerGuess": "The narrator says that after the events, Patrick is back alone in his apartment and nothing about his life or himself really changes."
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "b001",
+  "narration": "Oh, completely. Four women sit at the table opposite them, wearing shmese dresses by Calvin Klein and like embroidered velvet booier. But Bayman isn't even looking at them.",
+  "onScreen": {
+   "happens": [
+    "title \"Four women opposite them\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The narrator describes a man seated at a table facing four women across from him, and something about him shifts."
+ },
+ {
+  "id": "b002",
+  "narration": "A voice answers. Dorsia. But it's barely audible over this wall of sound noise in the It sounds like a packed football stadium in there. It really does.",
+  "onScreen": {
+   "stage": "versus: reservation-book, restaurant — at dorsia (drawn behind them)",
+   "happens": [
+    "change reservation-book → booked",
+    "title \"A wall of sound\"",
+    "shake restaurant"
+   ]
+  },
+  "viewerGuess": "The narrator says a hard-to-get restaurant reservation finally came through, and the place is loud and overwhelming with noise."
+ },
+ {
+  "id": "b003",
+  "narration": "It takes hours of sweating and lifting because erasing Owen doesn't actually fix Bateman's interchangeability. It just violently removes one mirror reflecting his emptiness back at him.",
+  "onScreen": {
+   "icon": "a mirror with a reflection",
+   "words": "Removes one mirror"
+  },
+  "viewerGuess": "The narrator says someone takes away or gets rid of one mirror, a small change to how he sees himself."
+ }
+]

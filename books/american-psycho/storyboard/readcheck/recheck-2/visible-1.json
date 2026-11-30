@@ -1,0 +1,155 @@
+[
+ {
+  "id": "b001",
+  "happens": [
+   "enter reservation-book",
+   "change patrick-bateman",
+   "cross reservation-book",
+   "at apartment",
+   "title \"Station two, the reservation\""
+  ]
+ },
+ {
+  "id": "b002",
+  "happens": [
+   "change patrick-bateman holds phone",
+   "change patrick-bateman",
+   "shake patrick-bateman",
+   "change reservation-book → blank",
+   "title \"An ominous busy signal\""
+  ]
+ },
+ {
+  "id": "b003",
+  "happens": [
+   "at apartment",
+   "title \"Entirely defeated\"",
+   "change patrick-bateman holds phone",
+   "coins patrick-bateman",
+   "dim patrick-bateman"
+  ]
+ },
+ {
+  "id": "b004",
+  "happens": [
+   "dim patrick-bateman",
+   "change patrick-bateman holds phone",
+   "at apartment",
+   "title \"He must constantly perform\"",
+   "enter reservation-book"
+  ]
+ },
+ {
+  "id": "b005",
+  "happens": [
+   "change evelyn",
+   "title \"Bateman's initials in raw fish\"",
+   "change evelyn"
+  ]
+ },
+ {
+  "id": "b006",
+  "stage": "versus: patrick-bateman, evelyn — at evelyns-brownstone (drawn behind them)",
+  "happens": [
+   "apart evelyn and patrick-bateman",
+   "change evelyn",
+   "change patrick-bateman holds cup",
+   "title \"Large desperate swallows of scotch\"",
+   "focus patrick-bateman"
+  ]
+ },
+ {
+  "id": "b007",
+  "happens": [
+   "title \"His own reflection\"",
+   "change patrick-bateman holds mirror",
+   "change patrick-bateman",
+   "label patrick-bateman \"His haircut\""
+  ]
+ },
+ {
+  "id": "b008",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds mirror",
+   "change patrick-bateman",
+   "dim patrick-bateman",
+   "title \"Erasure of his humanity\""
+  ]
+ },
+ {
+  "id": "b009",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "title \"A dark, freezing doorway\"",
+   "change patrick-bateman holds none",
+   "shake patrick-bateman"
+  ]
+ },
+ {
+  "id": "b010",
+  "happens": [
+   "title \"The wind is biting\"",
+   "focus patrick-bateman"
+  ]
+ },
+ {
+  "id": "b011",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds none",
+   "title \"The attempt fails entirely\"",
+   "shake patrick-bateman",
+   "title \"Messy and humiliating\""
+  ]
+ },
+ {
+  "id": "b012",
+  "happens": [
+   "change patrick-bateman holds mask",
+   "title \"A white surgical mask\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b013",
+  "happens": [
+   "title \"I killed Paul Owen\"",
+   "change patrick-bateman",
+   "change harold-carnes",
+   "title \"Carnes gets his name wrong\""
+  ]
+ },
+ {
+  "id": "b014",
+  "stage": "solo: patrick-bateman — at pierce-and-pierce (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds none",
+   "title \"Hiding in his dark office\""
+  ]
+ },
+ {
+  "id": "b015",
+  "happens": [
+   "change patrick-bateman",
+   "label patrick-bateman \"A rambling summary\"",
+   "title \"What being Patrick means\""
+  ]
+ },
+ {
+  "id": "b016",
+  "happens": [
+   "change patrick-bateman",
+   "title \"His confession meant nothing\"",
+   "cross patrick-bateman and marcus-halberstam"
+  ]
+ },
+ {
+  "id": "b017",
+  "stage": "solo: patrick-bateman — at harrys-bar (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"THIS IS NOT AN EXIT\""
+  ]
+ }
+]

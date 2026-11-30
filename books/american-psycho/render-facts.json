@@ -1,0 +1,56 @@
+{
+  "note": "Three facts per run: technical (output file), quality (firewall PASS/FAIL), decision (operator). Append-only; FAIL records are never removed.",
+  "runs": [
+    {
+      "at": "2026-11-30T12:37:57.905Z",
+      "kind": "preflight",
+      "mode": "production",
+      "commit": "f9d42cfd",
+      "tools": "f9d42cfd",
+      "pin": "f9d42cfd453e",
+      "configHash": "c7b994f3e5feb7cd",
+      "renderInputHash": "80cccdda2e141c6e",
+      "quality": {
+        "status": "FAIL",
+        "blocks": 0,
+        "reviews": 1
+      },
+      "preview": {
+        "state": "NOT_READY",
+        "covered": true,
+        "mute": {
+          "label": "run5",
+          "sample": "fresh",
+          "n": 30,
+          "wrong": 2,
+          "dead": 2,
+          "adds": 26,
+          "pass": false
+        }
+      },
+      "decision": {
+        "kind": "ACCEPTED_DEBT (recorded now)",
+        "ok": true,
+        "accepted": true,
+        "reason": "Operator: Accept quality debt (run5 mute FAIL WRONG 2/30 on scenes 92/169; 1 REVIEW finding)",
+        "covered": 1,
+        "newFindings": 0,
+        "goneFindings": 0
+      },
+      "authorization": {
+        "at": "2026-11-30T12:37:54.915Z",
+        "recordedNow": true,
+        "kind": "render-authorization"
+      },
+      "technical": "NOT_RUN",
+      "credentials": {
+        "ok": true,
+        "source": "main checkout (read in place, not copied)",
+        "active": 10,
+        "usable": 10,
+        "verified": 10,
+        "refused": 0
+      }
+    }
+  ]
+}

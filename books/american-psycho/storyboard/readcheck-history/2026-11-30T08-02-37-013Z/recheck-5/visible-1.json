@@ -1,0 +1,136 @@
+[
+ {
+  "id": "b001",
+  "stage": "row: patrick-bateman, business-card, restaurant — at dorsia (drawn behind them)",
+  "happens": [
+   "uncrown business-card",
+   "title \"A distant, meaningless hum\"",
+   "dim restaurant",
+   "grow business-card"
+  ]
+ },
+ {
+  "id": "b002",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "He secretly despises them",
+    "Stash and Vanden",
+    "Cheap clothes",
+    "Black T-shirts",
+    "A Camden education",
+    "Bateman",
+    "Secretly despises them"
+   ]
+  }
+ },
+ {
+  "id": "b003",
+  "device": {
+   "type": "comicStrip",
+   "shown": [
+    "Clumsy, very clumsy",
+    "1",
+    "Blocked by the bike",
+    "2",
+    "White cartons opened",
+    "3",
+    "Dumped over him"
+   ]
+  }
+ },
+ {
+  "id": "b004",
+  "stage": "solo: patrick-bateman",
+  "happens": [
+   "at",
+   "title \"Blinds shut, every light on\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b005",
+  "stage": "versus: paul-owen, patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "change patrick-bateman",
+   "label paul-owen \"Distinct status\""
+  ]
+ },
+ {
+  "id": "b006",
+  "happens": [
+   "act patrick-bateman",
+   "title \"Calmly buttoning the raincoat\"",
+   "change patrick-bateman",
+   "focus patrick-bateman"
+  ]
+ },
+ {
+  "id": "b007",
+  "happens": [
+   "title \"Crystal stops\"",
+   "focus patrick-bateman",
+   "change patrick-bateman holds sleeping-bag"
+  ]
+ },
+ {
+  "id": "b008",
+  "happens": [
+   "title \"He needs the physical proof\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b009",
+  "stage": "solo: patrick-bateman",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Mrs Wolf spots him\"",
+   "title \"She suggests he go\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b010",
+  "happens": [
+   "title \"Warned not to come back\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"Profound denial\"",
+   "shake patrick-bateman"
+  ]
+ },
+ {
+  "id": "b011",
+  "stage": "solo: patrick-bateman",
+  "happens": [
+   "title \"He leaves no mark\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b012",
+  "happens": [
+   "title \"Backing slowly away\"",
+   "change patrick-bateman",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b013",
+  "stage": "solo: patrick-bateman",
+  "happens": [
+   "change patrick-bateman",
+   "title \"He needs someone to know\"",
+   "label patrick-bateman \"Recognized as a monster\""
+  ]
+ },
+ {
+  "id": "b014",
+  "happens": [
+   "change patrick-bateman",
+   "title \"His confession meant nothing\"",
+   "cross patrick-bateman and marcus-halberstam"
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "ready": false,
+  "at": "2026-11-30T11:53:54.684Z",
+  "head": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+  "configSha256": "c7b994f3e5feb7cd5d9b12a91cd20bd5b2bafb00a85ac7149a4542a0730c3c25",
+  "renderInputHash": "80cccdda2e141c6e",
+  "mute": {
+    "label": "run5",
+    "sample": "fresh",
+    "n": 30,
+    "wrong": 2,
+    "dead": 2,
+    "adds": 26,
+    "pass": false
+  },
+  "failed": [
+    "blind mute test (fresh holdout sample)"
+  ]
+}

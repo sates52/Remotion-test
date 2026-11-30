@@ -1,0 +1,1365 @@
+[
+  {
+    "i": 0,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "hookPoster": {
+      "kicker": "AMERICAN PSYCHO",
+      "setup": "What most people believe about this book",
+      "payoff": "Just simply true?",
+      "payoffCue": "simply",
+      "changeCue": "true",
+      "beforeImage": "scenes/american-psycho/ap-hook-one-card.png",
+      "afterImage": "scenes/american-psycho/ap-hook-two-cards.png",
+      "icon": "business-card",
+      "beforeLabel": "BONE",
+      "afterLabel": "EGGSHELL",
+      "anomalyBadge": "Practically identical",
+      "revealMode": "wipe",
+      "tone": "accent"
+    },
+    "assetRequests": [
+      {
+        "id": "ap-hook-one-card",
+        "prompt": "A single blank cream business card with subtle embossed lines and no legible text, lying alone on dark polished marble, warm tungsten light, 1980s Wall Street cold luxury, no people",
+        "mode": "scene"
+      },
+      {
+        "id": "ap-hook-two-cards",
+        "prompt": "Two near-identical blank cream business cards side by side on dark polished marble, one bone white and one eggshell, subtle embossed lines and no legible text, warm tungsten light, 1980s Wall Street cold luxury, no people",
+        "mode": "scene"
+      }
+    ],
+    "thumbnailHero": true,
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "two near-identical business cards",
+      "action": "one card becomes two near-identical cards side by side on the narrator's 'true'",
+      "payoff": "the book everyone 'knows' is really about tiny differences between identical men"
+    },
+    "explainedBy": "What people believe about the book is set against the picture the book is really made of: two near-identical business cards side by side.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Most people hold a belief about this book as if it were simply true.",
+      "concreteVisual": "A single cream card on dark marble wipes to two near-identical cards side by side (bone vs eggshell), the hook line settling over them.",
+      "onScreenText": "AMERICAN PSYCHO / What most people believe about this book / Just simply true? / Practically identical",
+      "relationToPrevious": "Film opening: the cold-open hook.",
+      "addedInformation": "The anomaly the whole film turns on: two cards nobody could tell apart."
+    }
+  },
+  {
+    "i": 1,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "crumpleToss": {
+      "myth": {
+        "badge": "YOU PROBABLY THINK",
+        "headline": "Entirely about a serial killer"
+      },
+      "tossCue": "right",
+      "truth": {
+        "badge": "ON ITS PAGES",
+        "headline": "Business cards and reservations",
+        "detail": "What the narrator obsesses over",
+        "tone": "accent"
+      }
+    },
+    "place": "dorsia",
+    "shotIntent": {
+      "job": "manifesto",
+      "subject": "the belief that the book is about a serial killer",
+      "action": "the belief card is crumpled and tossed on 'right?'",
+      "payoff": "what is really on its pages: business cards and restaurant reservations"
+    },
+    "explainedBy": "The belief card 'entirely about a serial killer' is crumpled and tossed on 'right?', and what the book is really full of, business cards and reservations, takes its place.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Most people think the book is entirely about a serial killer and his gore.",
+      "concreteVisual": "A paper card reading 'You probably think: entirely about a serial killer' crumples and flies off on 'right?'; 'Business cards and reservations' settles in its place. No person, no gore.",
+      "onScreenText": "You probably think / Entirely about a serial killer -> Business cards and reservations",
+      "relationToPrevious": "Beat 0 set up the belief; this beat names it and throws it away.",
+      "addedInformation": "The common reading is named as a belief and rejected, and the real subject is shown."
+    }
+  },
+  {
+    "i": 2,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "reservation-book"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "least",
+          "do": "title",
+          "text": "The murders are the least"
+        },
+        {
+          "on": "obsessing",
+          "do": "take",
+          "who": "patrick-bateman",
+          "what": "reservation-book"
+        },
+        {
+          "on": "obsessing",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "reservations",
+          "do": "title",
+          "text": "Restaurant reservations"
+        }
+      ]
+    },
+    "explainedBy": "At Dorsia, Bateman grabs the reservation book and frets over it: the murders are the least of the book, reservations are what he obsesses over.",
+    "noVisual": null
+  },
+  {
+    "i": 3,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "business-card"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "business",
+          "do": "take",
+          "who": "patrick-bateman",
+          "what": "business-card"
+        },
+        {
+          "on": "grooming",
+          "do": "title",
+          "text": "These daily grooming routines"
+        },
+        {
+          "on": "American",
+          "do": "title",
+          "text": "American Psycho"
+        }
+      ]
+    },
+    "explainedBy": "Bateman picks up his business card on 'business cards' as the book is named: American Psycho is about these small obsessions.",
+    "noVisual": "Grooming routines have no drawing in this book (no mirror/bathroom entity) — carried by the title only."
+  },
+  {
+    "i": 4,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "timelineScrub": {
+      "title": "A chronological journey",
+      "icon": "station",
+      "events": [
+        {
+          "time": "1",
+          "title": "Pierce & Pierce",
+          "icon": "station"
+        },
+        {
+          "time": "2",
+          "title": "The reservation",
+          "icon": "station"
+        },
+        {
+          "time": "3",
+          "title": "Evelyn",
+          "icon": "station"
+        },
+        {
+          "time": "7",
+          "title": "Paul Owen",
+          "icon": "station"
+        },
+        {
+          "time": "8",
+          "title": "Detective Kimball",
+          "icon": "station"
+        },
+        {
+          "time": "12",
+          "title": "The ending",
+          "icon": "station"
+        }
+      ],
+      "callout": "12 specific stations",
+      "calloutCue": "stations"
+    },
+    "shotIntent": {
+      "job": "framework-map",
+      "subject": "the 12 stations of the journey",
+      "action": "station signs draw in along a rail in order",
+      "payoff": "the viewer sees the route the film will travel"
+    },
+    "explainedBy": "The journey is a rail of station signs in chronological order, 12 of them.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The film is a chronological journey through 12 stations of the text.",
+      "concreteVisual": "A rail of the book's station signs, numbered 1 to 12, each with its place name.",
+      "onScreenText": "A chronological journey / 12 specific stations / station names",
+      "relationToPrevious": "The book is named; now the route through it is shown.",
+      "addedInformation": "The structure: twelve ordered stations."
+    }
+  },
+  {
+    "i": 5,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "station",
+          "patrick-bateman"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "Following",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "station"
+        },
+        {
+          "on": "Following",
+          "do": "label",
+          "who": "station",
+          "text": "Events as they happen"
+        },
+        {
+          "on": "never jump",
+          "do": "title",
+          "text": "Never jump ahead"
+        }
+      ]
+    },
+    "explainedBy": "We follow Bateman as he walks up to the first station sign — never ahead of what he knows.",
+    "noVisual": null
+  },
+  {
+    "i": 6,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "walk",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "point",
+          "target": "station"
+        },
+        {
+          "on": "present",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "present",
+          "do": "title",
+          "text": "The present tense"
+        }
+      ]
+    },
+    "explainedBy": "Bateman points at the station sign, which lights up as the current one: events told in the present tense.",
+    "noVisual": null
+  },
+  {
+    "i": 7,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "question",
+          "do": "focus",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "lost",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "lost",
+          "do": "title",
+          "text": "What he had already lost"
+        }
+      ]
+    },
+    "explainedBy": "The camera closes in on Bateman's blank face: the film questions what he knew, wanted and had already lost.",
+    "noVisual": "Knowing / wanting / losing are abstract; carried by the close-up and the title."
+  },
+  {
+    "i": 8,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "station one",
+          "do": "label",
+          "who": "station",
+          "text": "Station one"
+        },
+        {
+          "on": "business",
+          "do": "title",
+          "text": "The business card scene"
+        },
+        {
+          "on": "restaurant",
+          "do": "enter",
+          "who": "restaurant"
+        },
+        {
+          "on": "Pastels",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "restaurant"
+        },
+        {
+          "on": "Pastels",
+          "do": "title",
+          "text": "At Pastels restaurant"
+        }
+      ]
+    },
+    "explainedBy": "Station one: the Pierce & Pierce office gives way to a restaurant, and Bateman walks up to the table.",
+    "noVisual": "Pastels has no own drawing; the book's restaurant drawing (dorsia backdrop, unlabelled) stands for it."
+  },
+  {
+    "i": 9,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "bellinis",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "drink",
+          "holds": "cup"
+        },
+        {
+          "on": "bellinis",
+          "do": "title",
+          "text": "Four complimentary bellinis"
+        }
+      ]
+    },
+    "explainedBy": "At the restaurant table Bateman drinks one of the complimentary bellinis.",
+    "noVisual": null
+  },
+  {
+    "i": 10,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "sitting",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "holds": "none"
+        },
+        {
+          "on": "looks the part",
+          "do": "title",
+          "text": "Everyone looks the part"
+        }
+      ]
+    },
+    "explainedBy": "Bateman sits down at the table with his colleagues; everyone looks the part.",
+    "noVisual": "McDermott, Van Patten and Price are not in entities.json — they cannot be drawn on the stage."
+  },
+  {
+    "i": 11,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "looking",
+          "do": "title",
+          "text": "He doesn't even look"
+        },
+        {
+          "on": "isn't",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Four women sit opposite, but Bateman's face stays blank — he is not looking at them.",
+    "noVisual": "The four women are not entities and cannot be drawn; there is no verb for not-looking."
+  },
+  {
+    "i": 12,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "attention",
+          "do": "enter",
+          "who": "business-card"
+        },
+        {
+          "on": "holding",
+          "do": "take",
+          "who": "patrick-bateman",
+          "what": "business-card"
+        },
+        {
+          "on": "brand",
+          "do": "title",
+          "text": "His brand new business card"
+        },
+        {
+          "on": "brand",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "smirk"
+          }
+        }
+      ]
+    },
+    "explainedBy": "His attention is on the card: Bateman picks up his brand new business card and smiles at it.",
+    "noVisual": null
+  },
+  {
+    "i": 13,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "bone",
+          "do": "title",
+          "text": "The bone color, Silian Rail"
+        },
+        {
+          "on": "places",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "offer"
+        }
+      ]
+    },
+    "explainedBy": "Bateman holds his bone-coloured Silian Rail card out for everyone to see.",
+    "noVisual": "Paper colour and font are too fine for the drawing; named by the title."
+  },
+  {
+    "i": 14,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "superior",
+          "do": "title",
+          "text": "His superior taste"
+        },
+        {
+          "on": "distinct",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "smirk"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Presenting the card is a deliberate move to prove his superior taste and a distinct identity.",
+    "noVisual": null
+  },
+  {
+    "i": 15,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "highest",
+          "do": "crown",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "aesthetic",
+          "do": "title",
+          "text": "The highest aesthetic standard"
+        }
+      ]
+    },
+    "explainedBy": "Bateman wants to be crowned as the man with the highest aesthetic standard — the card means everything.",
+    "noVisual": null
+  },
+  {
+    "i": 16,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "comparisonGrid": {
+      "title": "Van Patten's own card",
+      "layout": "fullBleedSplit",
+      "columns": [
+        {
+          "heading": "Bateman",
+          "tag": "Bone",
+          "icon": "business-card",
+          "bullets": [
+            "Silian Rail"
+          ]
+        },
+        {
+          "heading": "Van Patten",
+          "tag": "Eggshell",
+          "icon": "business-card",
+          "bullets": [
+            "Slapped right next to it"
+          ],
+          "highlight": "Eggshell",
+          "tone": "accent"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "Bateman's card vs Van Patten's card",
+      "action": "a second near-identical card lands beside the first",
+      "payoff": "the rival card is eggshell"
+    },
+    "explainedBy": "Van Patten slaps his own card next to Bateman's: two near-identical cards side by side, bone vs eggshell.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Van Patten answers by slapping his own eggshell card next to Bateman's.",
+      "concreteVisual": "Split frame: two drawn business cards, left 'Bateman — Bone, Silian Rail', right 'Van Patten — Eggshell', highlighted.",
+      "onScreenText": "Van Patten's own card / Bateman: Bone / Van Patten: Eggshell",
+      "relationToPrevious": "Bateman presented his card; now a rival card lands beside it.",
+      "addedInformation": "The first rival and how little the cards differ."
+    }
+  },
+  {
+    "i": 17,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "business-card"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "romalian",
+          "do": "label",
+          "who": "business-card",
+          "text": "Romalian type"
+        },
+        {
+          "on": "spasm",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "spasm",
+          "do": "title",
+          "text": "A spasm of jealousy"
+        },
+        {
+          "on": "jealousy",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "angry"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Facing Van Patten's Romalian-type card, Bateman is shaken by a spasm of jealousy.",
+    "noVisual": null
+  },
+  {
+    "i": 18,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "restaurant",
+          "do": "at",
+          "who": "dorsia"
+        },
+        {
+          "at": 0,
+          "do": "clear",
+          "what": "labels"
+        },
+        {
+          "on": "Price",
+          "do": "title",
+          "text": "Price pulls his card"
+        },
+        {
+          "on": "dramatically",
+          "do": "grow",
+          "who": [
+            "business-card"
+          ]
+        },
+        {
+          "on": "dramatically",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "surprised"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Price produces his card and turns it over dramatically: the card looms larger in front of a startled Bateman.",
+    "noVisual": "Price is not in entities.json; his card stands in for him."
+  },
+  {
+    "i": 19,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "comparisonGrid": {
+      "title": "Three near-identical cards",
+      "layout": "borderless",
+      "columns": [
+        {
+          "heading": "Bateman",
+          "tag": "Bone",
+          "icon": "business-card",
+          "bullets": [
+            "Silian Rail"
+          ]
+        },
+        {
+          "heading": "Van Patten",
+          "tag": "Eggshell",
+          "icon": "business-card",
+          "bullets": [
+            "Romalian type"
+          ]
+        },
+        {
+          "heading": "Price",
+          "tag": "Pale Nimbus White",
+          "icon": "business-card",
+          "bullets": [
+            "Raised lettering"
+          ],
+          "highlight": "Pale Nimbus White",
+          "tone": "accent"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the three cards",
+      "action": "Price's card joins as the highlighted third",
+      "payoff": "pale nimbus white with raised lettering"
+    },
+    "explainedBy": "Price's card joins the row: three near-identical cards, his highlighted — raised lettering, pale nimbus white.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Price's card has raised lettering in a shade called pale nimbus white.",
+      "concreteVisual": "Three drawn business cards in a row labelled Bateman/Bone, Van Patten/Eggshell, Price/Pale Nimbus White, Price's highlighted.",
+      "onScreenText": "Three near-identical cards / Bone / Eggshell / Pale Nimbus White / Raised lettering",
+      "relationToPrevious": "Price turned his card over; now it is shown beside the other two.",
+      "addedInformation": "The third card and its tiny upgrade."
+    }
+  },
+  {
+    "i": 20,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "business-card"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "believe",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "surprised"
+          }
+        },
+        {
+          "on": "likes",
+          "do": "title",
+          "text": "Price likes Van Patten's better"
+        },
+        {
+          "on": "better",
+          "do": "crown",
+          "who": "business-card"
+        }
+      ]
+    },
+    "explainedBy": "Bateman cannot believe it: the rival card is crowned — Price likes Van Patten's better.",
+    "noVisual": null
+  },
+  {
+    "i": 21,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "immediate",
+          "do": "title",
+          "text": "The immediate toll"
+        },
+        {
+          "on": "toll",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "sad"
+          }
+        },
+        {
+          "on": "crushing",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "The toll: Bateman slumps, crushed and shaking, beside the crowned rival card.",
+    "noVisual": null
+  },
+  {
+    "i": 22,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "uncrown",
+          "who": "business-card"
+        },
+        {
+          "on": "distant",
+          "do": "title",
+          "text": "A distant, meaningless hum"
+        },
+        {
+          "on": "meaningless",
+          "do": "dim",
+          "who": [
+            "restaurant"
+          ]
+        },
+        {
+          "on": "pale",
+          "do": "grow",
+          "who": [
+            "business-card"
+          ]
+        }
+      ],
+      "stage": {
+        "layout": "row",
+        "who": [
+          "patrick-bateman",
+          "business-card",
+          "restaurant"
+        ],
+        "at": "dorsia"
+      }
+    },
+    "explainedBy": "The restaurant table fades into a meaningless hum while the pale card grows to fill his attention.",
+    "noVisual": "The sound itself cannot be drawn; the restaurant fading beside the growing card carries it."
+  },
+  {
+    "i": 23,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "Yet",
+      "before": {
+        "icon": "business-card",
+        "label": "What is there",
+        "headline": "Practically identical"
+      },
+      "after": {
+        "icon": "business-card",
+        "label": "What he sees",
+        "headline": "Vastly superior",
+        "tone": "danger"
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "the same card seen two ways",
+      "action": "the wipe on 'Yet' turns 'practically identical' into 'vastly superior'",
+      "payoff": "the difference exists only in his perception"
+    },
+    "explainedBy": "The same card twice: practically identical to his own, yet — on the wipe — perceived as vastly superior.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The cards look practically identical to his, yet he perceives them as vastly superior, and it shatters him.",
+      "concreteVisual": "One drawn business card on each side of a wipe: left 'Practically identical', right 'Vastly superior' in red.",
+      "onScreenText": "What is there: Practically identical / What he sees: Vastly superior",
+      "relationToPrevious": "The rival card grew in his eyes; now the gap between fact and perception is shown.",
+      "addedInformation": "The difference is in his head, not on the paper."
+    }
+  },
+  {
+    "i": 24,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "business-card"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "uncrown",
+          "who": "business-card"
+        },
+        {
+          "on": "arms",
+          "do": "title",
+          "text": "An arms race"
+        },
+        {
+          "on": "microscopic",
+          "do": "title",
+          "text": "Microscopic variations in typography"
+        },
+        {
+          "on": "magnifying",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "magnifier"
+        },
+        {
+          "on": "magnifying",
+          "do": "focus",
+          "who": "business-card"
+        }
+      ]
+    },
+    "explainedBy": "An arms race fought with typography: Bateman needs a magnifying glass to see the difference on the card.",
+    "noVisual": null
+  },
+  {
+    "i": 25,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "wide"
+        },
+        {
+          "on": "paper stock",
+          "do": "label",
+          "who": "business-card",
+          "text": "Paper stock"
+        },
+        {
+          "on": "distinguish",
+          "do": "title",
+          "text": "Only ways to distinguish themselves"
+        },
+        {
+          "on": "no actual",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          },
+          "holds": "none"
+        }
+      ]
+    },
+    "explainedBy": "Paper stock and type are the only things that tell these men apart; Bateman's blank face shows there is nothing else.",
+    "noVisual": null
+  },
+  {
+    "i": 26,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap-clones-booth.png",
+      "kenBurns": "pushIn",
+      "framing": "fullBleed",
+      "markerStyle": "pin",
+      "banner": {
+        "text": "They are clones"
+      },
+      "spotlights": [
+        {
+          "cx": 520,
+          "cy": 640,
+          "rx": 150,
+          "label": "Same Valentino suits",
+          "labelPos": "bottom"
+        },
+        {
+          "cx": 1060,
+          "cy": 330,
+          "rx": 130,
+          "label": "Same parted hair",
+          "labelPos": "top"
+        },
+        {
+          "cx": 1480,
+          "cy": 480,
+          "rx": 140,
+          "label": "Same cadence",
+          "labelPos": "right"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap-clones-booth",
+        "prompt": "Four near-identical young men in the same charcoal double-breasted suits, the same slicked-back parted hair and the same silk ties, seated in a row in a dark wood restaurant booth with linen and candles, empty champagne glasses, 1980s Manhattan, high-contrast graphic novel noir ink illustration",
+        "mode": "scene"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "four identical men in a booth",
+      "action": "pins mark the same suit, the same hair, the same cadence",
+      "payoff": "banner: they are clones"
+    },
+    "explainedBy": "Four men in the same suits with the same hair sit in a row — pinned point by point, they are clones.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "They wear the same suits, part their hair the same way, speak with the same cadence: they are clones.",
+      "concreteVisual": "Illustration of four identical suited men in a restaurant booth; pins on suit, hair, mouth.",
+      "onScreenText": "They are clones / Same Valentino suits / Same parted hair / Same cadence",
+      "relationToPrevious": "The cards were the only difference; now the men themselves are shown identical.",
+      "addedInformation": "Why the cards matter: the men are otherwise interchangeable."
+    }
+  },
+  {
+    "i": 27,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "restaurant"
+        ],
+        "at": "dorsia"
+      },
+      "events": [
+        {
+          "on": "clutching",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "reach",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "steady",
+          "do": "title",
+          "text": "Trying to steady himself"
+        }
+      ]
+    },
+    "explainedBy": "Bateman, worried, reaches out and grips the edge of the restaurant table to steady himself.",
+    "noVisual": null
+  },
+  {
+    "i": 28,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "McDermott",
+          "do": "title",
+          "text": "McDermott orders the snapper"
+        },
+        {
+          "on": "whines",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "restaurant",
+          "do": "at",
+          "who": "dorsia"
+        },
+        {
+          "on": "leaves",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "leave"
+        }
+      ]
+    },
+    "explainedBy": "While McDermott (named in the title) whines about the red snapper, Bateman, panicked, walks out of Dorsia.",
+    "noVisual": "McDermott is not a drawn person; the title names him as the one ordering, Bateman only panics and leaves."
+  },
+  {
+    "i": 29,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "hollow",
+          "do": "title",
+          "text": "A hollow, vibrating panic"
+        },
+        {
+          "on": "vibrating",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "panic",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "indistinguishable",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Entirely indistinguishable"
+        }
+      ]
+    },
+    "explainedBy": "Out on the night street Bateman shakes with panic: his exterior is indistinguishable from the men beside him.",
+    "noVisual": null
+  },
+  {
+    "i": 30,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "Desperate",
+          "do": "enter",
+          "who": "reservation-book"
+        },
+        {
+          "on": "assert",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "reach",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "failed",
+          "do": "cross",
+          "who": "reservation-book"
+        },
+        {
+          "on": "retreats",
+          "do": "at",
+          "who": "apartment"
+        },
+        {
+          "on": "reservation",
+          "do": "title",
+          "text": "Station two, the reservation"
+        }
+      ]
+    },
+    "explainedBy": "Desperate after a failed date, Bateman reaches for the crossed-out reservation book as the film retreats to his apartment: station two, the reservation.",
+    "noVisual": "The date with Patricia is not drawn; the crossed reservation book carries the failure."
+  },
+  {
+    "i": 31,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap-white-apartment.png",
+      "kenBurns": "panRight",
+      "framing": "fullBleed",
+      "markerStyle": "pin",
+      "banner": {
+        "text": "The best of the best"
+      },
+      "spotlights": [
+        {
+          "cx": 620,
+          "cy": 480,
+          "rx": 170,
+          "label": "30-inch digital TV",
+          "labelPos": "bottom"
+        },
+        {
+          "cx": 1420,
+          "cy": 470,
+          "rx": 150,
+          "label": "Wurlitzer jukebox",
+          "labelPos": "bottom"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap-white-apartment",
+        "prompt": "Sterile white 1980s Manhattan penthouse living room, empty of people, a large 1980s television set on a low glass stand at left, a glowing vintage jukebox at right, white leather sofa, glass coffee table, cordless phone on the table, rainy night skyline through the window, cold luxury, graphic novel noir ink illustration",
+        "mode": "scene"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "Bateman's high-end living room",
+      "action": "pins land on the TV and the jukebox",
+      "payoff": "he is surrounded by the best of the best"
+    },
+    "explainedBy": "Bateman's living room is pinned item by item: a 30-inch TV and a Wurlitzer jukebox — the best of the best around him.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Bateman is in his living room, surrounded by high-end things: a 30-inch Toshiba TV and a Wurlitzer jukebox.",
+      "concreteVisual": "Illustration of a sterile white apartment; pins on the big television and the jukebox.",
+      "onScreenText": "The best of the best / 30-inch digital TV / Wurlitzer jukebox",
+      "relationToPrevious": "Station two opens in his apartment.",
+      "addedInformation": "The possessions he surrounds himself with."
+    },
+    "place": "apartment"
+  },
+  {
+    "i": 32,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "reservation-book"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "holding",
+          "do": "title",
+          "text": "His palm is visibly sweaty"
+        },
+        {
+          "on": "sweaty",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "reach",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "In his apartment Bateman, sweating and worried, reaches toward the reservation he wants.",
+    "noVisual": "The cordless phone is not drawn: the engine's phone reads as a modern smartphone (forbidden in this 1980s world)."
+  },
+  {
+    "i": 33,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "clenching",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "phone"
+        },
+        {
+          "on": "frantic",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "over and over",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "busy signal",
+          "do": "change",
+          "who": "reservation-book",
+          "state": "blank"
+        },
+        {
+          "on": "busy signal",
+          "do": "title",
+          "text": "An ominous busy signal"
+        }
+      ]
+    },
+    "explainedBy": "Clenching the cordless phone, Bateman redials frantically while the reservation stays blank behind a busy signal.",
+    "noVisual": "Redialing a phone has no drawing; the blank book shows the result."
+  },
+  {
+    "i": 34,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "reservation",
+          "do": "label",
+          "who": "reservation-book",
+          "text": "8:30 for two"
+        },
+        {
+          "on": "impossible",
+          "do": "cross",
+          "who": "reservation-book"
+        },
+        {
+          "on": "Dorsia",
+          "do": "at",
+          "who": "dorsia"
+        },
+        {
+          "on": "exclusive",
+          "do": "title",
+          "text": "The most exclusive restaurant"
+        }
+      ]
+    },
+    "explainedBy": "The 8:30 table for two at Dorsia is crossed out as impossible — the most exclusive restaurant in the city.",
+    "noVisual": null
+  },
+  {
+    "i": 35,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "social",
+          "do": "title",
+          "text": "Real social capital"
+        },
+        {
+          "on": "Because",
+          "do": "at",
+          "who": "apartment"
+        },
+        {
+          "on": "slight",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "angry"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Back in his apartment, Bateman bristles at a perceived slight: he needs the table to prove his social capital.",
+    "noVisual": "Patricia is not in entities.json and cannot be drawn."
+  },
+  {
+    "i": 36,
+    "concept": null,
+    "cast": [],
+    "callout": null,
+    "diagram": null,
+    "visualEquation": {
+      "title": "Where mere mortals cannot get a table",
+      "layout": "borderless",
+      "operator": "arrow",
+      "nodes": [
+        {
+          "label": "A perceived slight",
+          "sublabel": "From his date"
+        },
+        {
+          "label": "Punish her",
+          "icon": "reservation-book",
+          "sublabel": "Take her to Dorsia"
+        },
+        {
+          "label": "Supreme status",
+          "icon": "restaurant",
+          "tone": "accent"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "mechanism-flow",
+      "subject": "slight -> punishment -> status",
+      "action": "the three steps draw in with arrows",
+      "payoff": "the reservation is a weapon for status"
+    },
+    "explainedBy": "His instinct as a chain: a perceived slight -> punish her with a Dorsia booking -> supreme status.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "His instinct is to punish her by taking her to a place that guarantees his supreme status.",
+      "concreteVisual": "Three nodes joined by arrows: 'A perceived slight' -> reservation book 'Punish her' -> restaurant table 'Supreme status'.",
+      "onScreenText": "Where mere mortals cannot get a table / A perceived slight / Punish her / Supreme status",
+      "relationToPrevious": "The slight was named; now the logic of the booking is laid out.",
+      "addedInformation": "Why the reservation matters: punishment and status."
+    }
+  }
+]

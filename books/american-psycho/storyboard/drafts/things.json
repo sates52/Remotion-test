@@ -1,0 +1,1175 @@
+{
+  "business-card": {
+    "label": "BUSINESS CARD",
+    "kind": "object",
+    "reads": [
+      "business card",
+      "card",
+      "name card"
+    ],
+    "paths": [
+      {
+        "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M78 168 H428 V368 H78 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M68 156 H418 V356 H68 Z",
+        "fill": "#EFE6D2",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M84 172 H402 V340 H84 Z",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 2
+      },
+      {
+        "d": "M112 218 H322 V240 H112 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M112 268 H282 V275 H112 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M112 292 H252 V299 H112 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+        "fill": "#C9B8A6",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+        "fill": "#EFE6D2",
+        "stroke": "ink",
+        "strokeWidth": 2
+      },
+      {
+        "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+        "fill": "#C9B8A6",
+        "stroke": "ink",
+        "strokeWidth": 3
+      }
+    ],
+    "states": {
+      "clean": {
+        "reads": [
+          "business card",
+          "card",
+          "name card"
+        ],
+        "paths": [
+          {
+            "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M78 168 H428 V368 H78 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M68 156 H418 V356 H68 Z",
+            "fill": "#EFE6D2",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M84 172 H402 V340 H84 Z",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 2
+          },
+          {
+            "d": "M112 218 H322 V240 H112 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M112 268 H282 V275 H112 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M112 292 H252 V299 H112 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+            "fill": "#EFE6D2",
+            "stroke": "ink",
+            "strokeWidth": 2
+          },
+          {
+            "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 3
+          }
+        ]
+      },
+      "crumpled": {
+        "reads": [
+          "crumpled card",
+          "business card",
+          "card"
+        ],
+        "paths": [
+          {
+            "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M80 176 L200 162 L262 178 L432 166 L424 268 L438 372 L300 362 L230 378 L86 366 L96 270 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M70 164 L196 150 L258 168 L420 154 L412 258 L426 360 L296 350 L226 366 L74 354 L86 260 Z",
+            "fill": "#EFE6D2",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M196 150 L208 252 L226 366 M86 260 L208 252 L412 258 M258 168 L300 252 M208 252 L120 340",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M114 212 L196 204 L200 226 L116 234 Z M214 204 L310 206 L310 228 L216 226 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M116 280 L196 276 L196 283 L116 287 Z M222 278 L280 280 L280 287 L222 285 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M118 306 L190 302 L190 309 L118 313 Z",
+            "fill": "ink"
+          }
+        ]
+      }
+    }
+  },
+  "reservation-book": {
+    "label": "RESERVATION BOOK",
+    "kind": "object",
+    "reads": [
+      "book",
+      "notebook",
+      "ledger"
+    ],
+    "paths": [
+      {
+        "d": "M24 120 H496 V420 H24 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M40 110 Q150 96 258 118 V404 Q150 384 40 396 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M262 118 Q370 96 480 110 V396 Q370 384 262 404 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M62 170 H240 M62 198 H240 M62 226 H240 M62 254 H240 M62 282 H240 M62 310 H240 M62 338 H240 M62 366 H240",
+        "fill": "none",
+        "stroke": "#8A7F76",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M280 170 H458 M280 198 H458 M280 226 H458 M280 254 H458 M280 282 H458 M280 310 H458 M280 338 H458 M280 366 H458",
+        "fill": "none",
+        "stroke": "#8A7F76",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M92 140 V390 M310 140 V390",
+        "fill": "none",
+        "stroke": "accent",
+        "strokeWidth": 2
+      },
+      {
+        "d": "M260 116 V406",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M330 104 H352 V470 L341 456 L330 470 Z",
+        "fill": "accent"
+      },
+      {
+        "d": "M100 164 q10 -10 20 0 t20 0 t20 0 M100 192 q10 -10 20 0 t20 0 t20 0 t20 0",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 3
+      }
+    ],
+    "states": {
+      "blank": {
+        "reads": [
+          "blank book",
+          "notebook",
+          "ledger"
+        ],
+        "paths": [
+          {
+            "d": "M24 120 H496 V420 H24 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M40 110 Q150 96 258 118 V404 Q150 384 40 396 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M262 118 Q370 96 480 110 V396 Q370 384 262 404 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M62 170 H240 M62 198 H240 M62 226 H240 M62 254 H240 M62 282 H240 M62 310 H240 M62 338 H240 M62 366 H240",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M280 170 H458 M280 198 H458 M280 226 H458 M280 254 H458 M280 282 H458 M280 310 H458 M280 338 H458 M280 366 H458",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M92 140 V390 M310 140 V390",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 2
+          },
+          {
+            "d": "M260 116 V406",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M330 104 H352 V470 L341 456 L330 470 Z",
+            "fill": "accent"
+          }
+        ]
+      },
+      "booked": {
+        "reads": [
+          "book",
+          "notebook",
+          "ledger"
+        ],
+        "paths": [
+          {
+            "d": "M24 120 H496 V420 H24 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M40 110 Q150 96 258 118 V404 Q150 384 40 396 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M262 118 Q370 96 480 110 V396 Q370 384 262 404 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M62 170 H240 M62 198 H240 M62 226 H240 M62 254 H240 M62 282 H240 M62 310 H240 M62 338 H240 M62 366 H240",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M280 170 H458 M280 198 H458 M280 226 H458 M280 254 H458 M280 282 H458 M280 310 H458 M280 338 H458 M280 366 H458",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M92 140 V390 M310 140 V390",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 2
+          },
+          {
+            "d": "M260 116 V406",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M330 104 H352 V470 L341 456 L330 470 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M100 164 q10 -10 20 0 t20 0 t20 0 t20 0 M100 192 q10 -10 20 0 t20 0 t20 0 M100 220 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 M100 248 q10 -10 20 0 t20 0 t20 0 M100 276 q10 -10 20 0 t20 0 t20 0 t20 0",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M366 164 q10 -10 20 0 t20 0 t20 0 M366 192 q10 -10 20 0 t20 0 t20 0 t20 0 M366 220 q10 -10 20 0 t20 0 M366 248 q10 -10 20 0 t20 0 t20 0 t20 0",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M66 160 l8 8 l14 -16 M66 188 l8 8 l14 -16 M66 216 l8 8 l14 -16 M66 244 l8 8 l14 -16 M66 272 l8 8 l14 -16",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 3
+          }
+        ]
+      }
+    }
+  },
+  "walkman": {
+    "label": "WALKMAN",
+    "kind": "object",
+    "reads": [
+      "walkman",
+      "cassette player",
+      "headphones"
+    ],
+    "paths": [
+      {
+        "d": "M106 200 Q106 30 260 30 Q414 30 414 200",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 16
+      },
+      {
+        "d": "M96 150 H116 Q138 150 138 172 V228 Q138 250 116 250 H96 Q74 250 74 228 V172 Q74 150 96 150 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M404 150 H424 Q446 150 446 172 V228 Q446 250 424 250 H404 Q382 250 382 228 V172 Q382 150 404 150 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M98 166 H114 Q128 166 128 180 V220 Q128 234 114 234 H98 Q84 234 84 220 V180 Q84 166 98 166 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M406 166 H422 Q436 166 436 180 V220 Q436 234 422 234 H406 Q392 234 392 220 V180 Q392 166 406 166 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M414 250 Q430 300 370 290 Q330 284 330 262",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 5
+      },
+      {
+        "d": "M168 262 H362 Q380 262 380 280 V482 Q380 500 362 500 H168 Q150 500 150 482 V280 Q150 262 168 262 Z",
+        "fill": "#8A7F76",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M186 300 H344 Q354 300 354 310 V410 Q354 420 344 420 H186 Q176 420 176 410 V310 Q176 300 186 300 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M196 318 H334 V402 H196 Z",
+        "fill": "#EFE6D2"
+      },
+      {
+        "d": "M212 360 A20 20 0 1 0 252 360 A20 20 0 1 0 212 360 Z M278 360 A20 20 0 1 0 318 360 A20 20 0 1 0 278 360 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M225 360 A7 7 0 1 0 239 360 A7 7 0 1 0 225 360 Z M291 360 A7 7 0 1 0 305 360 A7 7 0 1 0 291 360 Z",
+        "fill": "#EFE6D2"
+      },
+      {
+        "d": "M178 446 H230 V476 H178 Z M240 446 H292 V476 H240 Z M302 446 H354 V476 H302 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M316 248 H342 V264 H316 Z",
+        "fill": "ink"
+      }
+    ],
+    "states": {
+      "playing": {
+        "reads": [
+          "walkman",
+          "music",
+          "headphones"
+        ],
+        "paths": [
+          {
+            "d": "M106 200 Q106 30 260 30 Q414 30 414 200",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 16
+          },
+          {
+            "d": "M96 150 H116 Q138 150 138 172 V228 Q138 250 116 250 H96 Q74 250 74 228 V172 Q74 150 96 150 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M404 150 H424 Q446 150 446 172 V228 Q446 250 424 250 H404 Q382 250 382 228 V172 Q382 150 404 150 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M98 166 H114 Q128 166 128 180 V220 Q128 234 114 234 H98 Q84 234 84 220 V180 Q84 166 98 166 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M406 166 H422 Q436 166 436 180 V220 Q436 234 422 234 H406 Q392 234 392 220 V180 Q392 166 406 166 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M414 250 Q430 300 370 290 Q330 284 330 262",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 5
+          },
+          {
+            "d": "M168 262 H362 Q380 262 380 280 V482 Q380 500 362 500 H168 Q150 500 150 482 V280 Q150 262 168 262 Z",
+            "fill": "#8A7F76",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M186 300 H344 Q354 300 354 310 V410 Q354 420 344 420 H186 Q176 420 176 410 V310 Q176 300 186 300 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M196 318 H334 V402 H196 Z",
+            "fill": "#EFE6D2"
+          },
+          {
+            "d": "M212 360 A20 20 0 1 0 252 360 A20 20 0 1 0 212 360 Z M278 360 A20 20 0 1 0 318 360 A20 20 0 1 0 278 360 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M225 360 A7 7 0 1 0 239 360 A7 7 0 1 0 225 360 Z M291 360 A7 7 0 1 0 305 360 A7 7 0 1 0 291 360 Z",
+            "fill": "#EFE6D2"
+          },
+          {
+            "d": "M178 446 H230 V476 H178 Z M240 446 H292 V476 H240 Z M302 446 H354 V476 H302 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M316 248 H342 V264 H316 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M30 110 V60 H54 V70 H38 V110 Q38 124 24 124 Q12 124 14 112 Q16 102 30 110 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M474 96 V48 H498 V58 H482 V96 Q482 110 468 110 Q456 110 458 98 Q460 88 474 96 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M248 450 L274 461 L248 472 Z",
+            "fill": "accent"
+          }
+        ]
+      },
+      "stopped": {
+        "reads": [
+          "walkman",
+          "cassette player",
+          "headphones"
+        ],
+        "paths": [
+          {
+            "d": "M106 200 Q106 30 260 30 Q414 30 414 200",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 16
+          },
+          {
+            "d": "M96 150 H116 Q138 150 138 172 V228 Q138 250 116 250 H96 Q74 250 74 228 V172 Q74 150 96 150 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M404 150 H424 Q446 150 446 172 V228 Q446 250 424 250 H404 Q382 250 382 228 V172 Q382 150 404 150 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M98 166 H114 Q128 166 128 180 V220 Q128 234 114 234 H98 Q84 234 84 220 V180 Q84 166 98 166 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M406 166 H422 Q436 166 436 180 V220 Q436 234 422 234 H406 Q392 234 392 220 V180 Q392 166 406 166 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M414 250 Q430 300 370 290 Q330 284 330 262",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 5
+          },
+          {
+            "d": "M168 262 H362 Q380 262 380 280 V482 Q380 500 362 500 H168 Q150 500 150 482 V280 Q150 262 168 262 Z",
+            "fill": "#8A7F76",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M186 300 H344 Q354 300 354 310 V410 Q354 420 344 420 H186 Q176 420 176 410 V310 Q176 300 186 300 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M196 318 H334 V402 H196 Z",
+            "fill": "#EFE6D2"
+          },
+          {
+            "d": "M212 360 A20 20 0 1 0 252 360 A20 20 0 1 0 212 360 Z M278 360 A20 20 0 1 0 318 360 A20 20 0 1 0 278 360 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M225 360 A7 7 0 1 0 239 360 A7 7 0 1 0 225 360 Z M291 360 A7 7 0 1 0 305 360 A7 7 0 1 0 291 360 Z",
+            "fill": "#EFE6D2"
+          },
+          {
+            "d": "M178 446 H230 V476 H178 Z M240 446 H292 V476 H240 Z M302 446 H354 V476 H302 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M316 248 H342 V264 H316 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M319 452 H337 V470 H319 Z",
+            "fill": "accent"
+          }
+        ]
+      }
+    }
+  },
+  "video-cassette": {
+    "label": "VIDEO TAPE",
+    "kind": "object",
+    "reads": [
+      "videotape",
+      "cassette",
+      "VHS tape"
+    ],
+    "paths": [
+      {
+        "d": "M42 140 H478 Q490 140 490 152 V388 Q490 400 478 400 H42 Q30 400 30 388 V152 Q30 140 42 140 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M48 158 H472 V166 H48 Z M48 374 H472 V382 H48 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M170 270 H350 V350 H170 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M182 310 A30 30 0 1 0 242 310 A30 30 0 1 0 182 310 Z M286 310 A22 22 0 1 0 330 310 A22 22 0 1 0 286 310 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M202 310 A10 10 0 1 0 222 310 A10 10 0 1 0 202 310 Z M298 310 A10 10 0 1 0 318 310 A10 10 0 1 0 298 310 Z",
+        "fill": "paper"
+      },
+      {
+        "d": "M54 186 A6 6 0 1 0 66 186 A6 6 0 1 0 54 186 Z M454 186 A6 6 0 1 0 466 186 A6 6 0 1 0 454 186 Z M54 354 A6 6 0 1 0 66 354 A6 6 0 1 0 54 354 Z M454 354 A6 6 0 1 0 466 354 A6 6 0 1 0 454 354 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M80 180 H440 V254 H80 Z",
+        "fill": "paper",
+        "stroke": "#8A7F76",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M104 214 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0",
+        "fill": "none",
+        "stroke": "accent",
+        "strokeWidth": 5
+      },
+      {
+        "d": "M104 236 H300",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 3
+      }
+    ],
+    "states": {
+      "labelled": {
+        "reads": [
+          "videotape",
+          "cassette",
+          "VHS tape"
+        ],
+        "paths": [
+          {
+            "d": "M42 140 H478 Q490 140 490 152 V388 Q490 400 478 400 H42 Q30 400 30 388 V152 Q30 140 42 140 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M48 158 H472 V166 H48 Z M48 374 H472 V382 H48 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M170 270 H350 V350 H170 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M182 310 A30 30 0 1 0 242 310 A30 30 0 1 0 182 310 Z M286 310 A22 22 0 1 0 330 310 A22 22 0 1 0 286 310 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M202 310 A10 10 0 1 0 222 310 A10 10 0 1 0 202 310 Z M298 310 A10 10 0 1 0 318 310 A10 10 0 1 0 298 310 Z",
+            "fill": "paper"
+          },
+          {
+            "d": "M54 186 A6 6 0 1 0 66 186 A6 6 0 1 0 54 186 Z M454 186 A6 6 0 1 0 466 186 A6 6 0 1 0 454 186 Z M54 354 A6 6 0 1 0 66 354 A6 6 0 1 0 54 354 Z M454 354 A6 6 0 1 0 466 354 A6 6 0 1 0 454 354 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M80 180 H440 V254 H80 Z",
+            "fill": "paper",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M104 214 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 5
+          },
+          {
+            "d": "M104 236 H300",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 3
+          }
+        ]
+      },
+      "blank": {
+        "reads": [
+          "blank tape",
+          "cassette",
+          "VHS tape"
+        ],
+        "paths": [
+          {
+            "d": "M42 140 H478 Q490 140 490 152 V388 Q490 400 478 400 H42 Q30 400 30 388 V152 Q30 140 42 140 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M48 158 H472 V166 H48 Z M48 374 H472 V382 H48 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M170 270 H350 V350 H170 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M182 310 A30 30 0 1 0 242 310 A30 30 0 1 0 182 310 Z M286 310 A22 22 0 1 0 330 310 A22 22 0 1 0 286 310 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M202 310 A10 10 0 1 0 222 310 A10 10 0 1 0 202 310 Z M298 310 A10 10 0 1 0 318 310 A10 10 0 1 0 298 310 Z",
+            "fill": "paper"
+          },
+          {
+            "d": "M54 186 A6 6 0 1 0 66 186 A6 6 0 1 0 54 186 Z M454 186 A6 6 0 1 0 466 186 A6 6 0 1 0 454 186 Z M54 354 A6 6 0 1 0 66 354 A6 6 0 1 0 54 354 Z M454 354 A6 6 0 1 0 466 354 A6 6 0 1 0 454 354 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M80 180 H440 V254 H80 Z",
+            "fill": "paper",
+            "stroke": "#8A7F76",
+            "strokeWidth": 3
+          }
+        ]
+      }
+    }
+  },
+  "sleeping-bag": {
+    "label": "SLEEPING BAG",
+    "kind": "object",
+    "reads": [
+      "sleeping bag",
+      "bag",
+      "duffel bag"
+    ],
+    "paths": [
+      {
+        "d": "M90 150 Q130 132 170 150 Q210 132 250 150 Q290 132 330 150 Q370 132 420 150 Q480 160 480 260 Q480 360 420 370 Q370 388 330 370 Q290 388 250 370 Q210 388 170 370 Q130 388 90 370 Z",
+        "fill": "#8A7F76",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M170 152 Q160 260 170 368 M250 152 Q240 260 250 368 M330 152 Q320 260 330 368",
+        "fill": "none",
+        "stroke": "#5A4E46",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M90 150 Q30 150 30 260 Q30 370 90 370 Q150 370 150 260 Q150 150 90 150 Z",
+        "fill": "#C9B8A6",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M90 260 Q104 246 112 262 Q116 290 88 292 Q58 290 58 258 Q60 218 96 216 Q136 220 138 262",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M196 136 H226 V384 H196 Z M376 136 H406 V384 H376 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M190 244 H232 V274 H190 Z M370 244 H412 V274 H370 Z",
+        "fill": "accent"
+      },
+      {
+        "d": "M200 252 H222 V266 H200 Z M380 252 H402 V266 H380 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M406 380 Q430 420 400 450",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 6
+      }
+    ],
+    "states": {
+      "rolled": {
+        "reads": [
+          "sleeping bag",
+          "rolled bag",
+          "duffel bag"
+        ],
+        "paths": [
+          {
+            "d": "M90 150 Q130 132 170 150 Q210 132 250 150 Q290 132 330 150 Q370 132 420 150 Q480 160 480 260 Q480 360 420 370 Q370 388 330 370 Q290 388 250 370 Q210 388 170 370 Q130 388 90 370 Z",
+            "fill": "#8A7F76",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M170 152 Q160 260 170 368 M250 152 Q240 260 250 368 M330 152 Q320 260 330 368",
+            "fill": "none",
+            "stroke": "#5A4E46",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M90 150 Q30 150 30 260 Q30 370 90 370 Q150 370 150 260 Q150 150 90 150 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M90 260 Q104 246 112 262 Q116 290 88 292 Q58 290 58 258 Q60 218 96 216 Q136 220 138 262",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M196 136 H226 V384 H196 Z M376 136 H406 V384 H376 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M190 244 H232 V274 H190 Z M370 244 H412 V274 H370 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M200 252 H222 V266 H200 Z M380 252 H402 V266 H380 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M406 380 Q430 420 400 450",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 6
+          }
+        ]
+      },
+      "open": {
+        "reads": [
+          "sleeping bag",
+          "open bag",
+          "bedroll"
+        ],
+        "paths": [
+          {
+            "d": "M70 120 Q260 70 450 120 V440 Q260 470 70 440 Z",
+            "fill": "#8A7F76",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M100 130 Q260 96 420 130 Q420 190 260 200 Q100 190 100 130 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M90 240 Q260 226 430 240 M90 300 Q260 286 430 300 M90 360 Q260 346 430 360",
+            "fill": "none",
+            "stroke": "#5A4E46",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M330 440 L450 300 V440 Q400 450 330 440 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M450 130 V436",
+            "fill": "none",
+            "stroke": "accent",
+            "strokeWidth": 5
+          },
+          {
+            "d": "M440 220 H460 V246 H440 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M30 470 H230 V484 H30 Z M260 470 H490 V484 H260 Z",
+            "fill": "ink"
+          }
+        ]
+      }
+    }
+  },
+  "station": {
+    "label": "STATION",
+    "kind": "idea",
+    "reads": [
+      "sign",
+      "signpost",
+      "station sign"
+    ],
+    "paths": [
+      {
+        "d": "M244 220 H276 V490 H244 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M196 490 H324 L310 470 H210 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M214 210 H306 V224 H214 Z",
+        "fill": "#5A4E46"
+      },
+      {
+        "d": "M54 80 H466 Q480 80 480 94 V216 Q480 230 466 230 H54 Q40 230 40 216 V94 Q40 80 54 80 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 6
+      },
+      {
+        "d": "M66 98 H454 Q462 98 462 106 V204 Q462 212 454 212 H66 Q58 212 58 204 V106 Q58 98 66 98 Z",
+        "fill": "none",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M130 138 H390 V172 H130 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M56 152 A6 6 0 1 0 68 152 A6 6 0 1 0 56 152 Z M452 152 A6 6 0 1 0 464 152 A6 6 0 1 0 452 152 Z",
+        "fill": "ink"
+      }
+    ],
+    "states": {
+      "passed": {
+        "reads": [
+          "sign",
+          "signpost",
+          "station sign"
+        ],
+        "paths": [
+          {
+            "d": "M244 220 H276 V490 H244 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M196 490 H324 L310 470 H210 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M214 210 H306 V224 H214 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M54 80 H466 Q480 80 480 94 V216 Q480 230 466 230 H54 Q40 230 40 216 V94 Q40 80 54 80 Z",
+            "fill": "#C9B8A6",
+            "stroke": "ink",
+            "strokeWidth": 6
+          },
+          {
+            "d": "M66 98 H454 Q462 98 462 106 V204 Q462 212 454 212 H66 Q58 212 58 204 V106 Q58 98 66 98 Z",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M130 138 H390 V172 H130 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M56 152 A6 6 0 1 0 68 152 A6 6 0 1 0 56 152 Z M452 152 A6 6 0 1 0 464 152 A6 6 0 1 0 452 152 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M120 260 L60 292 L120 324 V306 H200 V278 H120 Z",
+            "fill": "#8A7F76"
+          }
+        ]
+      },
+      "current": {
+        "reads": [
+          "sign",
+          "signpost",
+          "station sign"
+        ],
+        "paths": [
+          {
+            "d": "M244 220 H276 V490 H244 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M196 490 H324 L310 470 H210 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M214 210 H306 V224 H214 Z",
+            "fill": "#5A4E46"
+          },
+          {
+            "d": "M54 80 H466 Q480 80 480 94 V216 Q480 230 466 230 H54 Q40 230 40 216 V94 Q40 80 54 80 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 6
+          },
+          {
+            "d": "M66 98 H454 Q462 98 462 106 V204 Q462 212 454 212 H66 Q58 212 58 204 V106 Q58 98 66 98 Z",
+            "fill": "none",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M130 138 H390 V172 H130 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M56 152 A6 6 0 1 0 68 152 A6 6 0 1 0 56 152 Z M452 152 A6 6 0 1 0 464 152 A6 6 0 1 0 452 152 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M234 40 A26 26 0 1 0 286 40 A26 26 0 1 0 234 40 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M330 250 Q370 250 370 290 Q370 320 330 360 Q290 320 290 290 Q290 250 330 250 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M318 290 A12 12 0 1 0 342 290 A12 12 0 1 0 318 290 Z",
+            "fill": "paper"
+          }
+        ]
+      }
+    }
+  },
+  "restaurant": {
+    "label": "RESTAURANT",
+    "kind": "idea",
+    "reads": [
+      "table",
+      "candle",
+      "restaurant table"
+    ],
+    "paths": [
+      {
+        "d": "M30 300 Q260 260 490 300 V470 Q260 500 30 470 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 4
+      },
+      {
+        "d": "M110 300 V478 M200 290 V488 M320 290 V488 M410 300 V478",
+        "fill": "none",
+        "stroke": "#C9B8A6",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M30 300 Q260 260 490 300 Q260 336 30 300 Z",
+        "fill": "#EFE6D2",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M80 300 Q130 286 180 300 Q130 314 80 300 Z M340 300 Q390 286 440 300 Q390 314 340 300 Z",
+        "fill": "#8A7F76"
+      },
+      {
+        "d": "M222 296 H262 L256 284 H228 Z",
+        "fill": "ink"
+      },
+      {
+        "d": "M232 150 H252 V284 H232 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M242 72 Q262 104 254 126 Q248 142 242 142 Q232 142 230 126 Q224 104 242 72 Z",
+        "fill": "accent"
+      },
+      {
+        "d": "M300 296 L332 210 H410 L440 296 Z",
+        "fill": "paper",
+        "stroke": "ink",
+        "strokeWidth": 3
+      },
+      {
+        "d": "M342 238 H412 V250 H342 Z M352 262 H402 V268 H352 Z",
+        "fill": "ink"
+      }
+    ],
+    "states": {
+      "booked": {
+        "reads": [
+          "reserved table",
+          "candle",
+          "restaurant table"
+        ],
+        "paths": [
+          {
+            "d": "M30 300 Q260 260 490 300 V470 Q260 500 30 470 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M110 300 V478 M200 290 V488 M320 290 V488 M410 300 V478",
+            "fill": "none",
+            "stroke": "#C9B8A6",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M30 300 Q260 260 490 300 Q260 336 30 300 Z",
+            "fill": "#EFE6D2",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M80 300 Q130 286 180 300 Q130 314 80 300 Z M340 300 Q390 286 440 300 Q390 314 340 300 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M222 296 H262 L256 284 H228 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M232 150 H252 V284 H232 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M242 72 Q262 104 254 126 Q248 142 242 142 Q232 142 230 126 Q224 104 242 72 Z",
+            "fill": "accent"
+          },
+          {
+            "d": "M300 296 L332 210 H410 L440 296 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M342 238 H412 V250 H342 Z M352 262 H402 V268 H352 Z",
+            "fill": "ink"
+          }
+        ]
+      },
+      "empty": {
+        "reads": [
+          "empty table",
+          "table",
+          "candle"
+        ],
+        "paths": [
+          {
+            "d": "M30 300 Q260 260 490 300 V470 Q260 500 30 470 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 4
+          },
+          {
+            "d": "M110 300 V478 M200 290 V488 M320 290 V488 M410 300 V478",
+            "fill": "none",
+            "stroke": "#C9B8A6",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M30 300 Q260 260 490 300 Q260 336 30 300 Z",
+            "fill": "#EFE6D2",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M80 300 Q130 286 180 300 Q130 314 80 300 Z M340 300 Q390 286 440 300 Q390 314 340 300 Z",
+            "fill": "#8A7F76"
+          },
+          {
+            "d": "M222 296 H262 L256 284 H228 Z",
+            "fill": "ink"
+          },
+          {
+            "d": "M232 150 H252 V284 H232 Z",
+            "fill": "paper",
+            "stroke": "ink",
+            "strokeWidth": 3
+          },
+          {
+            "d": "M242 146 Q228 120 244 100 Q258 80 242 56",
+            "fill": "none",
+            "stroke": "#8A7F76",
+            "strokeWidth": 4
+          }
+        ]
+      }
+    }
+  }
+}

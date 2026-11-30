@@ -1,0 +1,184 @@
+[
+ {
+  "id": "b001",
+  "device": {
+   "type": "crumpleToss",
+   "shown": [
+    "YOU PROBABLY THINK",
+    "Entirely about a serial killer",
+    "ON ITS PAGES",
+    "Business cards and reservations",
+    "What the narrator obsesses over"
+   ]
+  }
+ },
+ {
+  "id": "b002",
+  "stage": "versus: patrick-bateman, reservation-book — at dorsia (drawn behind them)",
+  "happens": [
+   "title \"The murders are the least\"",
+   "take patrick-bateman the reservation-book",
+   "change patrick-bateman",
+   "label reservation-book \"Restaurant reservations\""
+  ]
+ },
+ {
+  "id": "b003",
+  "happens": [
+   "title \"McDermott orders the snapper\"",
+   "change patrick-bateman",
+   "at dorsia",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b004",
+  "happens": [
+   "title \"Stash, hypnotized by yellowtail\"",
+   "title \"Stash shouts that it moved\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b005",
+  "happens": [
+   "exit station",
+   "title \"A very sterile environment\"",
+   "change patrick-bateman holds mask"
+  ]
+ },
+ {
+  "id": "b006",
+  "happens": [
+   "change patrick-bateman holds mirror",
+   "title \"A sequence of high-end products\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b007",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "title \"Constructing his physique\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b008",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Through 2,000 abdominal crunches\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"Gel cleansers and toners\""
+  ]
+ },
+ {
+  "id": "b009",
+  "happens": [
+   "change patrick-bateman holds mirror",
+   "restore patrick-bateman",
+   "title \"His surface is flawless\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b010",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "dim patrick-bateman",
+   "title \"Separate from the void\"",
+   "restore patrick-bateman",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b011",
+  "happens": [
+   "title \"The bike clatters loudly\"",
+   "exit patrick-bateman"
+  ]
+ },
+ {
+  "id": "b012",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "HE EXPECTS",
+    "A clean, cinematic moment",
+    "INSTEAD",
+    "Clumsy and tangled"
+   ]
+  }
+ },
+ {
+  "id": "b013",
+  "stage": "row: patrick-bateman, paul-owen, station",
+  "happens": [
+   "act patrick-bateman",
+   "title \"He shifts his target\"",
+   "change station → current",
+   "label station \"Station seven\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b014",
+  "stage": "versus: patrick-bateman, sleeping-bag — at upper-west-side (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Crystal asks about dinner jackets\"",
+   "title \"Society's self-absorption\""
+  ]
+ },
+ {
+  "id": "b015",
+  "happens": [
+   "act harold-carnes",
+   "stamp patrick-bateman \"A JOKE\"",
+   "change patrick-bateman",
+   "change harold-carnes"
+  ]
+ },
+ {
+  "id": "b016",
+  "happens": [
+   "restore patrick-bateman",
+   "change patrick-bateman",
+   "act harold-carnes",
+   "title \"Told he isn't cool enough\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b017",
+  "happens": [
+   "change patrick-bateman",
+   "title \"A voicemail for Harold Carnes\"",
+   "label patrick-bateman \"Pathetic and broken\""
+  ]
+ },
+ {
+  "id": "b018",
+  "happens": [
+   "stamp video-cassette \"MEANINGLESS\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b019",
+  "happens": [
+   "exit video-cassette",
+   "restore patrick-bateman",
+   "change patrick-bateman holds none",
+   "enter marcus-halberstam",
+   "title \"Back to his social circle\""
+  ]
+ },
+ {
+  "id": "b020",
+  "happens": [
+   "act patrick-bateman",
+   "title \"Back to square one\""
+  ]
+ }
+]

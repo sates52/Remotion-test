@@ -1,0 +1,9 @@
+{
+ "schema": "single-relation-decision/1",
+ "decision": "none",
+ "reason": "6 candidates, A/B not run for this copy; operator chose none (same decision as earlier)",
+ "candidates": 6,
+ "decided": 6,
+ "policy": "c17-operator-selective-rollout",
+ "at": "2026-11-28T08:45:57.627Z"
+}

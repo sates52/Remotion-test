@@ -1,0 +1,170 @@
+{
+  "runs": [
+    {
+      "label": "final",
+      "date": "2026-11-28T14:29:48.475Z",
+      "n": 30,
+      "totals": {
+        "WRONG": 5,
+        "TEXT_ONLY": 3,
+        "CORRECT": 15,
+        "ADDS": 24,
+        "NEUTRAL": 10,
+        "NONE": 3,
+        "EXPLAINS": 2
+      },
+      "bars": {
+        "wrongPer30": 1,
+        "deadPer30": 5,
+        "addsTarget": 0.6
+      },
+      "pass": false,
+      "sample": "fresh",
+      "sealed": true,
+      "sealSha256": "c36b6d37b4c4852d67bf4bee7f1d402653c7b48c670f9d8473440d0ed369ee32",
+      "verdict": false,
+      "dead": 3,
+      "addsTargetMet": true,
+      "evidenceSha256": "282080c1db17a8c8104ec68de2c83092dea2d31eb032972bfc8e88277350b7b7",
+      "binding": "BOUND",
+      "imageBeats": 0,
+      "imageAdds": 0,
+      "addsAll": 80,
+      "configSha256": "9e45ba17417ac01be46814805f4d96ad284efbf91973aeec77a4371eb5d7a625",
+      "renderInputHash": "a1d37659e9d00a40",
+      "codeHead": "82312f0c9fd63c94939c734adb2c5382d90c4475",
+      "framesConfigSha": "9e45ba17417ac01b"
+    },
+    {
+      "label": "run2",
+      "date": "2026-11-30T05:49:00.185Z",
+      "n": 30,
+      "totals": {
+        "CORRECT": 17,
+        "ADDS": 27,
+        "NEUTRAL": 9,
+        "EXPLAINS": 6,
+        "WRONG": 4,
+        "NONE": 3
+      },
+      "bars": {
+        "wrongPer30": 1,
+        "deadPer30": 5,
+        "addsTarget": 0.6
+      },
+      "pass": false,
+      "sample": "fresh",
+      "verdict": false,
+      "dead": 3,
+      "addsTargetMet": true,
+      "evidenceSha256": "b998b0b063d671b0064fc91527273cf9c5d03df39f4b817c2f8db2b14cd339c1",
+      "binding": "BOUND",
+      "imageBeats": 0,
+      "imageAdds": 0,
+      "addsAll": 90,
+      "configSha256": "85f30b2fdad8d48b19b7ed000d4f91c7edba96d00cccfe5f4ed9ab8fd912f73c",
+      "renderInputHash": "f1340bfd3c2b8a55",
+      "codeHead": "82312f0c9fd63c94939c734adb2c5382d90c4475",
+      "framesConfigSha": "85f30b2fdad8d48b"
+    },
+    {
+      "label": "run3",
+      "date": "2026-11-30T06:15:05.120Z",
+      "n": 30,
+      "totals": {
+        "NEUTRAL": 10,
+        "ADDS": 24,
+        "CORRECT": 16,
+        "EXPLAINS": 1,
+        "TEXT_ONLY": 3,
+        "WRONG": 4,
+        "NONE": 3
+      },
+      "bars": {
+        "wrongPer30": 1,
+        "deadPer30": 5,
+        "addsTarget": 0.6
+      },
+      "pass": false,
+      "sample": "fresh",
+      "verdict": false,
+      "dead": 3,
+      "addsTargetMet": true,
+      "evidenceSha256": "34e78e09982d976170de3a3a912c30fecded781f05010c4af44c47a931d93399",
+      "binding": "BOUND",
+      "imageBeats": 0,
+      "imageAdds": 0,
+      "addsAll": 80,
+      "configSha256": "521a3f50816b9d604ff09890941969c07d532a3fca7646a8a348020fadb7f249",
+      "renderInputHash": "4b320f2da27fa034",
+      "codeHead": "82312f0c9fd63c94939c734adb2c5382d90c4475",
+      "framesConfigSha": "521a3f50816b9d60"
+    },
+    {
+      "label": "run4",
+      "date": "2026-11-30T11:24:53.008Z",
+      "n": 30,
+      "totals": {
+        "CORRECT": 22,
+        "ADDS": 21,
+        "NEUTRAL": 7,
+        "NONE": 6,
+        "TEXT_ONLY": 3,
+        "EXPLAINS": 3,
+        "WRONG": 1
+      },
+      "bars": {
+        "wrongPer30": 1,
+        "deadPer30": 5,
+        "addsTarget": 0.6
+      },
+      "pass": false,
+      "sample": "fresh",
+      "verdict": false,
+      "dead": 6,
+      "addsTargetMet": true,
+      "evidenceSha256": "88ca433c475cae1880e478f256efb50a840993370195b3accd8446cd098b55cc",
+      "binding": "BOUND",
+      "imageBeats": 0,
+      "imageAdds": 0,
+      "addsAll": 70,
+      "configSha256": "0f8ea61f90fa8aac9ecf3a97820b67d53b50121cec0a4e8d695b44fe7c695425",
+      "renderInputHash": "f515ef240ac22f4f",
+      "codeHead": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+      "framesConfigSha": "0f8ea61f90fa8aac"
+    },
+    {
+      "label": "run5",
+      "date": "2026-11-30T11:50:05.732Z",
+      "n": 30,
+      "totals": {
+        "NEUTRAL": 10,
+        "TEXT_ONLY": 2,
+        "NONE": 2,
+        "CORRECT": 18,
+        "ADDS": 26,
+        "EXPLAINS": 6,
+        "WRONG": 2
+      },
+      "bars": {
+        "wrongPer30": 1,
+        "deadPer30": 5,
+        "addsTarget": 0.6
+      },
+      "pass": false,
+      "sample": "fresh",
+      "verdict": false,
+      "dead": 2,
+      "addsTargetMet": true,
+      "evidenceSha256": "6b94929aee447874dbb8d111c19eaf0db2f4081b2e4aa79c7ae4bfb216f1d52c",
+      "binding": "BOUND",
+      "imageBeats": 0,
+      "imageAdds": 0,
+      "addsAll": 87,
+      "configSha256": "c7b994f3e5feb7cd5d9b12a91cd20bd5b2bafb00a85ac7149a4542a0730c3c25",
+      "renderInputHash": "80cccdda2e141c6e",
+      "codeHead": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+      "framesConfigSha": "c7b994f3e5feb7cd"
+    }
+  ]
+}

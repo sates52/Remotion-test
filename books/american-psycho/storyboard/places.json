@@ -1,0 +1,95 @@
+{
+  "note": "Where each beat stands after merge (an unset beat stays where the film was). setPlace: beats whose narration names a place they do not stand in. empty: beats with nobody and nothing of the book. partOpens: where each part of the form opens. Reports only (storyboard.js merge, 2026-11-23).",
+  "at": "2026-11-30T11:38:35.450Z",
+  "beats": 211,
+  "byPlace": {
+    "apartment": 62,
+    "pierce-and-pierce": 41,
+    "upper-west-side": 36,
+    "harrys-bar": 36,
+    "dorsia": 20,
+    "evelyns-brownstone": 16
+  },
+  "setPlace": {
+    "pierce-and-pierce": [
+      8
+    ],
+    "dorsia": [
+      18,
+      28,
+      34,
+      44,
+      46,
+      144
+    ],
+    "apartment": [
+      42,
+      53,
+      155,
+      159,
+      164
+    ],
+    "harrys-bar": [
+      80
+    ],
+    "evelyns-brownstone": [
+      136
+    ]
+  },
+  "empty": [],
+  "partOpens": [
+    {
+      "n": 1,
+      "beat": 8,
+      "place": "pierce-and-pierce"
+    },
+    {
+      "n": 2,
+      "beat": 30,
+      "place": "upper-west-side"
+    },
+    {
+      "n": 3,
+      "beat": 48,
+      "place": "evelyns-brownstone"
+    },
+    {
+      "n": 4,
+      "beat": 64,
+      "place": "apartment"
+    },
+    {
+      "n": 5,
+      "beat": 79,
+      "place": "pierce-and-pierce"
+    },
+    {
+      "n": 6,
+      "beat": 95,
+      "place": "upper-west-side"
+    },
+    {
+      "n": 7,
+      "beat": 114,
+      "place": "upper-west-side"
+    },
+    {
+      "n": 8,
+      "beat": 137,
+      "place": "pierce-and-pierce"
+    },
+    {
+      "n": 9,
+      "beat": 154,
+      "place": "apartment"
+    },
+    {
+      "n": 10,
+      "beat": 168,
+      "place": "harrys-bar"
+    }
+  ],
+  "partRepeats": [
+    7
+  ]
+}

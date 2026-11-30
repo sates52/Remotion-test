@@ -1,0 +1,1553 @@
+[
+  {
+    "i": 168,
+    "told": {
+      "stage": {
+        "layout": "row",
+        "who": [
+          "station",
+          "patrick-bateman",
+          "harold-carnes"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "on": "lawyer",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "harold-carnes"
+        },
+        {
+          "on": "Station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station 10"
+        },
+        {
+          "on": "confession",
+          "do": "title",
+          "text": "The confession nobody hears"
+        }
+      ]
+    },
+    "explainedBy": "Station 10: stripped of his evidence, Bateman walks up to his lawyer Harold Carnes to be recognized",
+    "noVisual": null
+  },
+  {
+    "i": 169,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "arrange",
+          "layout": "versus",
+          "who": [
+            "patrick-bateman",
+            "harold-carnes"
+          ]
+        },
+        {
+          "on": "deafeningly",
+          "do": "title",
+          "text": "A deafeningly noisy nightclub"
+        },
+        {
+          "on": "thumping",
+          "do": "shake",
+          "who": [
+            "patrick-bateman",
+            "harold-carnes"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Bateman and Carnes face each other in a loud nightclub; the bass shakes them both",
+    "noVisual": "the nightclub has no drawing of its own: the bar drawing stands for it, with the title naming the place"
+  },
+  {
+    "i": 170,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "face",
+          "do": "together",
+          "who": [
+            "patrick-bateman",
+            "harold-carnes"
+          ]
+        },
+        {
+          "on": "lawyer",
+          "do": "label",
+          "who": "harold-carnes",
+          "text": "His lawyer"
+        },
+        {
+          "on": "gripping",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "grabbing"
+        }
+      ]
+    },
+    "explainedBy": "Bateman closes in face to face and grips his lawyer Carnes by the lapels",
+    "noVisual": null
+  },
+  {
+    "i": 171,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "bloodshot",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "champagne",
+          "do": "change",
+          "who": "harold-carnes",
+          "holds": "cup"
+        },
+        {
+          "on": "sighing",
+          "do": "change",
+          "who": "harold-carnes",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Wide-eyed, wired Bateman against Carnes, who holds his champagne glass and sighs, bored",
+    "noVisual": null
+  },
+  {
+    "i": 172,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "confess",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk"
+        },
+        {
+          "on": "legal",
+          "do": "label",
+          "who": "harold-carnes",
+          "text": "The legal system"
+        },
+        {
+          "on": "validate",
+          "do": "title",
+          "text": "Validate his crimes"
+        }
+      ]
+    },
+    "explainedBy": "Bateman confesses to Carnes, who stands for the legal system he wants to arrest him",
+    "noVisual": null
+  },
+  {
+    "i": 173,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "shouts",
+          "do": "title",
+          "text": "I killed Paul Owen"
+        },
+        {
+          "on": "shouts",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "angry"
+          }
+        },
+        {
+          "on": "smiles",
+          "do": "change",
+          "who": "harold-carnes",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "Wrong",
+          "do": "title",
+          "text": "Carnes gets his name wrong"
+        }
+      ]
+    },
+    "explainedBy": "Bateman shouts his confession; Carnes smirks and calls Bateman by the wrong name.",
+    "noVisual": null
+  },
+  {
+    "i": 174,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "laughs",
+          "do": "act",
+          "who": "harold-carnes",
+          "verb": "point",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "joke",
+          "do": "stamp",
+          "who": "patrick-bateman",
+          "text": "A JOKE"
+        },
+        {
+          "on": "insisting",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "dismisses",
+          "do": "change",
+          "who": "harold-carnes",
+          "look": {
+            "expression": "smirk"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Carnes laughs in Bateman's face and points at him, takes the confession for a joke; Bateman insists, afraid, and is dismissed.",
+    "noVisual": "Evelyn is only mentioned in Carnes's joke, so she is not brought on stage"
+  },
+  {
+    "i": 175,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "arrange",
+          "layout": "versus",
+          "who": [
+            "patrick-bateman",
+            "harold-carnes"
+          ]
+        },
+        {
+          "on": "waves",
+          "do": "change",
+          "who": "harold-carnes",
+          "action": "stop"
+        },
+        {
+          "on": "lightweight",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Such a lightweight"
+        },
+        {
+          "on": "invalidation",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Carnes waves him off as a lightweight and Bateman fades: supreme invalidation",
+    "noVisual": null
+  },
+  {
+    "i": 176,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "darkest",
+          "do": "restore",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "screaming",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "told",
+          "do": "act",
+          "who": "harold-carnes",
+          "verb": "point",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "cool",
+          "do": "title",
+          "text": "Told he isn't cool enough"
+        },
+        {
+          "on": "cool",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Bateman screams his secret, and smirking Carnes points and laughs at him: Bateman, slumped and worried, is told he isn't cool enough.",
+    "noVisual": null
+  },
+  {
+    "i": 177,
+    "cast": [],
+    "concept": null,
+    "evidenceBoard": {
+      "title": "A recognized identity",
+      "caseBadge": "STATION 10",
+      "icon": "business-card",
+      "subject": "Bateman's confession",
+      "setup": "Bateman or Davis or whoever they think he is",
+      "finding": "A harmless, interchangeable yuppie",
+      "findingHighlight": "interchangeable",
+      "lessonHeadline": "Confessions require a recognized identity",
+      "lessonDetail": "Without one, his words carry no weight",
+      "revealLessonCue": "interchangeable",
+      "tone": "danger"
+    },
+    "shotIntent": {
+      "job": "data-proof",
+      "subject": "Bateman's confession and his interchangeable identity",
+      "action": "the case board shows the identical business card, then the finding 'interchangeable yuppie' and the lesson lands",
+      "payoff": "a confession needs a recognized identity to carry weight"
+    },
+    "explainedBy": "A confession needs a recognized identity; Bateman is an interchangeable yuppie, like his identical business card",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Confessions require a recognized identity; society sees Bateman as a harmless, interchangeable yuppie.",
+      "concreteVisual": "An evidence board: the book's cream business card pinned as the exhibit, 'Bateman or Davis or whoever', the finding 'interchangeable' highlighted, then the lesson headline.",
+      "onScreenText": "A harmless, interchangeable yuppie / Confessions require a recognized identity",
+      "relationToPrevious": "From the lawyer's laugh to the reason it happens: who he is counts for nothing.",
+      "addedInformation": "The identical card shows why his words have no weight: he could be anyone."
+    }
+  },
+  {
+    "i": 178,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "harold-carnes"
+        ]
+      },
+      "events": [
+        {
+          "on": "zero",
+          "do": "title",
+          "text": "Zero power to alter reality"
+        },
+        {
+          "on": "message",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "The message was true"
+        },
+        {
+          "on": "choke",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "excuses",
+          "do": "exit",
+          "who": "harold-carnes"
+        }
+      ]
+    },
+    "explainedBy": "Bateman insists his answering-machine message was true and chokes, while Carnes walks away to someone more important",
+    "noVisual": null
+  },
+  {
+    "i": 179,
+    "concept": null,
+    "diagram": {
+      "type": "flow",
+      "labels": [
+        "Actions erased",
+        "Truths ignored",
+        "Reality collapses"
+      ]
+    },
+    "callout": null,
+    "cast": [],
+    "explainedBy": "Cause and effect: his deeds erased by the real estate agents and his truth ignored by his lawyer, so the line between reality and hallucination collapses",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "If his actions are erased and his truths ignored, the boundary between reality and hallucination collapses.",
+      "concreteVisual": "A flow diagram: ACTIONS ERASED -> TRUTHS IGNORED -> REALITY COLLAPSES.",
+      "onScreenText": "Actions erased / Truths ignored / Reality collapses",
+      "relationToPrevious": "After Carnes leaves him standing alone, the two dismissals add up to a break.",
+      "addedInformation": "The mechanism of his psychotic break: two denials lead to collapse."
+    }
+  },
+  {
+    "i": 180,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "chase",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "run",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "rails",
+          "do": "title",
+          "text": "Completely off the rails"
+        }
+      ]
+    },
+    "explainedBy": "The collapse sends Bateman running in a frenzied chase through the city streets",
+    "noVisual": null
+  },
+  {
+    "i": 181,
+    "cast": [],
+    "concept": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap5-tribeca-rain-fog.png",
+      "kenBurns": "pushIn",
+      "dim": 0.25,
+      "framing": "fullBleed",
+      "markerStyle": "spotlightMask",
+      "banner": {
+        "text": "The second confession"
+      },
+      "spotlights": [
+        {
+          "cx": 960,
+          "cy": 760,
+          "rx": 320,
+          "ry": 160,
+          "label": "Dark winding streets",
+          "labelPos": "bottom",
+          "tone": "accent",
+          "cue": "streets"
+        },
+        {
+          "cx": 1320,
+          "cy": 260,
+          "rx": 260,
+          "ry": 160,
+          "label": "Rain from an ice-cold sky",
+          "labelPos": "left",
+          "tone": "neutral",
+          "cue": "rain"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap5-tribeca-rain-fog",
+        "mode": "scene",
+        "prompt": "Dark winding Tribeca street at night in 1980s Manhattan, ice-cold rain falling, wet cobblestones reflecting sodium streetlamps, thick cinematic fog drifting between glass skyscrapers, deserted, looks like a film set, noir"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the Tribeca streets at night",
+      "action": "spotlights find the winding streets and the falling rain",
+      "payoff": "the second confession begins in a cold, rainy Tribeca night"
+    },
+    "explainedBy": "The second confession is set on the dark winding streets of Tribeca at night in cold rain",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Second confession: the dark winding streets of Tribeca at night, rain falling from an ice-cold sky.",
+      "concreteVisual": "A rainy Tribeca street at night, wet cobblestones and streetlamps; spotlights on the winding street and the rain.",
+      "onScreenText": "The second confession / Dark winding streets / Rain from an ice-cold sky",
+      "relationToPrevious": "From the running man to the place he runs through.",
+      "addedInformation": "Where the second confession happens and what the night looks like."
+    }
+  },
+  {
+    "i": 182,
+    "cast": [],
+    "concept": null,
+    "upClose": {
+      "image": "scenes/american-psycho/ap5-tribeca-rain-fog.png",
+      "zoomTarget": {
+        "x": 0.5,
+        "y": 0.4,
+        "scale": 1.8
+      },
+      "zoomCue": "fog",
+      "lensLabel": "Fog between the skyscrapers",
+      "annotation": {
+        "headline": "It feels like a movie set",
+        "detail": "The fog drifts unnaturally",
+        "side": "right"
+      }
+    },
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the fog between the Tribeca skyscrapers",
+      "action": "the lens zooms into the drifting fog",
+      "payoff": "the street looks staged, like a movie set"
+    },
+    "explainedBy": "The lens closes in on the unnatural fog: the city now looks like a movie set",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Thick cinematic fog drifts unnaturally between the skyscrapers; it feels like a movie set.",
+      "concreteVisual": "The same Tribeca street; a lens zooms into the fog between the skyscrapers.",
+      "onScreenText": "It feels like a movie set",
+      "relationToPrevious": "The same street, now closer: the fog that makes it unreal.",
+      "addedInformation": "The scene is starting to look staged, not real."
+    }
+  },
+  {
+    "i": 183,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "running",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "run"
+        },
+        {
+          "on": "Helter",
+          "do": "title",
+          "text": "Running helter-skelter"
+        },
+        {
+          "on": "lungs",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "afraid"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Bateman runs helter-skelter through the streets, lungs burning, after fleeing a crashed taxi",
+    "noVisual": "the weapon, the blood and the crashed taxi are deliberately not drawn: violence is never staged, only the frantic run"
+  },
+  {
+    "i": 184,
+    "cast": [],
+    "concept": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap5-empty-street-void.png",
+      "kenBurns": "pushIn",
+      "dim": 0.3,
+      "framing": "fullBleed",
+      "markerStyle": "spotlightMask",
+      "banner": {
+        "text": "He turns on the city"
+      },
+      "spotlights": [
+        {
+          "cx": 960,
+          "cy": 640,
+          "rx": 300,
+          "ry": 170,
+          "label": "Anyone he sees",
+          "labelPos": "top",
+          "tone": "danger",
+          "cue": "anyone"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the deserted night street",
+      "action": "the banner names his decision, the spotlight finds the empty street where anyone could be",
+      "payoff": "he turns on the whole city"
+    },
+    "explainedBy": "He turns on the city: the empty night street, where anyone he sees becomes a target",
+    "noVisual": "the shooting is never staged: no weapon, no victim; the deserted street carries the threat",
+    "storyboard": {
+      "claim": "He decides to shoot his way through the city, firing at anyone he sees.",
+      "concreteVisual": "A deserted rain-soaked night street fading into fog; banner 'He turns on the city', a spotlight on the empty sidewalk labelled 'Anyone he sees'.",
+      "onScreenText": "He turns on the city / Anyone he sees",
+      "relationToPrevious": "From the frantic run to the decision he makes on the streets.",
+      "addedInformation": "The run becomes a rampage against the whole city, shown without the violence."
+    }
+  },
+  {
+    "i": 185,
+    "concept": null,
+    "diagram": {
+      "type": "flow",
+      "labels": [
+        "Chaotic bid",
+        "The sirens",
+        "The police close in"
+      ]
+    },
+    "callout": null,
+    "cast": [],
+    "explainedBy": "His chaos is a bid to force a reaction: chaos -> sirens and SWAT -> undeniable physical consequence",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The rampage is a desperate bid to force the world to react: he wants the sirens, the SWAT teams, consequence.",
+      "concreteVisual": "A flow: CHAOTIC BID -> THE SIRENS -> CONSEQUENCE.",
+      "onScreenText": "Chaotic bid / The sirens / Consequence",
+      "relationToPrevious": "From what he does to why he does it.",
+      "addedInformation": "The purpose of the spree: to force the world to interact with him."
+    }
+  },
+  {
+    "i": 186,
+    "cast": [],
+    "concept": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap5-marble-lobby.png",
+      "kenBurns": "pullOut",
+      "dim": 0.3,
+      "framing": "fullBleed",
+      "markerStyle": "spotlightMask",
+      "banner": {
+        "text": "The watchman, then the janitor"
+      },
+      "spotlights": [
+        {
+          "cx": 1380,
+          "cy": 520,
+          "rx": 200,
+          "ry": 140,
+          "label": "The watchman's cap",
+          "labelPos": "left",
+          "tone": "neutral",
+          "cue": "watchmen"
+        },
+        {
+          "cx": 620,
+          "cy": 720,
+          "rx": 220,
+          "ry": 180,
+          "label": "The janitor's mop",
+          "labelPos": "right",
+          "tone": "danger",
+          "cue": "janitor"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap5-marble-lobby",
+        "mode": "scene",
+        "prompt": "Empty marble office lobby at night in 1980s Manhattan, a mop and bucket abandoned on the polished floor beside a cold marble wall, a night watchman's cap left on the front desk, harsh fluorescent light, deserted, noir"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the empty marble lobby after the spree",
+      "action": "spotlights find the watchman's cap, then the janitor's dropped mop",
+      "payoff": "the watchman and the janitor are gone; only their things remain"
+    },
+    "explainedBy": "Aftermath, not violence: the watchman's cap and the janitor's dropped mop in an empty marble lobby",
+    "noVisual": "the shootings are never staged; the aftermath carries the event",
+    "storyboard": {
+      "claim": "He shoots the watchman, then the janitor, slamming him against a marble wall.",
+      "concreteVisual": "An empty marble lobby at night: a watchman's cap left on the desk, a mop and bucket abandoned by the marble wall.",
+      "onScreenText": "The watchman, then the janitor",
+      "relationToPrevious": "From the goal of the spree to what it leaves behind.",
+      "addedInformation": "Who he turned on, shown through what they left behind."
+    }
+  },
+  {
+    "i": 187,
+    "cast": [],
+    "concept": null,
+    "upClose": {
+      "image": "scenes/american-psycho/ap5-helicopter-river.png",
+      "zoomTarget": {
+        "x": 0.45,
+        "y": 0.3,
+        "scale": 1.6
+      },
+      "zoomCue": "impossibly",
+      "lensLabel": "A black helicopter",
+      "annotation": {
+        "headline": "Then, a black helicopter",
+        "detail": "The sequence turns impossible",
+        "side": "right"
+      }
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the black helicopter over the river",
+      "action": "the lens closes on the helicopter as the scene tips into the impossible",
+      "payoff": "the sequence stops being believable"
+    },
+    "explainedBy": "The violence stays off-screen; the lens finds the black helicopter as the sequence turns impossible",
+    "noVisual": "the shooting and the body are never staged",
+    "storyboard": {
+      "claim": "The janitor is slammed against a marble wall; then the sequence becomes incredibly, impossibly surreal.",
+      "concreteVisual": "A black helicopter low over a dark river at night; the lens zooms in on it.",
+      "onScreenText": "Then, a black helicopter / The sequence turns impossible",
+      "relationToPrevious": "From the empty lobby to the impossible spectacle that comes next.",
+      "addedInformation": "Marks the point where the story stops being realistic."
+    }
+  },
+  {
+    "i": 188,
+    "cast": [],
+    "concept": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap5-helicopter-river.png",
+      "kenBurns": "pushIn",
+      "dim": 0.2,
+      "framing": "fullBleed",
+      "markerStyle": "spotlightMask",
+      "banner": {
+        "text": "Impossibly low over the river"
+      },
+      "spotlights": [
+        {
+          "cx": 900,
+          "cy": 360,
+          "rx": 240,
+          "ry": 150,
+          "label": "A blinding search light",
+          "labelPos": "bottom",
+          "tone": "accent",
+          "cue": "search"
+        },
+        {
+          "cx": 1500,
+          "cy": 180,
+          "rx": 220,
+          "ry": 140,
+          "label": "Lightning in a purple sky",
+          "labelPos": "left",
+          "tone": "danger",
+          "cue": "Lightning"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap5-helicopter-river",
+        "mode": "scene",
+        "prompt": "A black helicopter with a blinding searchlight flying impossibly low over a dark river at night, glowing rain-wet Manhattan skyscrapers along the bank, lightning cracking a purple sky behind it, 1980s, cinematic noir"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the black helicopter over the river",
+      "action": "spotlights find the search light and the lightning behind it",
+      "payoff": "the scene has become a movie-perfect, impossible spectacle"
+    },
+    "explainedBy": "A black helicopter with a blinding searchlight flies impossibly low over the river under a lightning-cracked purple sky",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "A black helicopter with a blinding search light flies impossibly low over the river, lightning behind it in a perfect frame.",
+      "concreteVisual": "A black helicopter low over a dark river, searchlight blazing, wet skyscrapers, lightning in a purple sky.",
+      "onScreenText": "Impossibly low over the river / A blinding search light",
+      "relationToPrevious": "From the lobby to the surreal spectacle that follows.",
+      "addedInformation": "The images are too perfect to be real: a movie frame."
+    }
+  },
+  {
+    "i": 189,
+    "cast": [],
+    "concept": null,
+    "upClose": {
+      "image": "scenes/american-psycho/ap5-helicopter-river.png",
+      "zoomTarget": {
+        "x": 0.7,
+        "y": 0.45,
+        "scale": 1.7
+      },
+      "zoomCue": "ropes",
+      "lensLabel": "Ropes onto the skyscrapers",
+      "annotation": {
+        "headline": "A total loss of narrative reliability",
+        "detail": "The physics have stopped making sense",
+        "side": "left"
+      }
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the skyscraper roofs under the helicopter",
+      "action": "the lens zooms onto the glowing wet rooftops as the reliability verdict lands",
+      "payoff": "the reader can no longer trust what happens"
+    },
+    "explainedBy": "Zooming onto the glowing rooftops, the verdict: the story has lost its reliability and its physics",
+    "noVisual": "the armed team on ropes is not drawn (no people or weapons in the image); the rooftops they drop onto carry the beat",
+    "storyboard": {
+      "claim": "A SWAT team drops on ropes onto glowing skyscrapers; the toll is a total loss of narrative reliability.",
+      "concreteVisual": "The same helicopter image, the lens zooming onto the glowing wet skyscraper rooftops beneath it.",
+      "onScreenText": "A total loss of narrative reliability",
+      "relationToPrevious": "The same spectacle, closer: from the image to what it costs the story.",
+      "addedInformation": "Names the consequence: the reader cannot trust the world any more."
+    }
+  },
+  {
+    "i": 190,
+    "cast": [],
+    "concept": null,
+    "beforeAfterWipe": {
+      "direction": "diagonal",
+      "wipeCue": "imagined",
+      "endSplit": 0.15,
+      "before": {
+        "image": "scenes/american-psycho/ap5-helicopter-river.png",
+        "label": "WHAT WE SEE",
+        "headline": "A physical reality",
+        "tone": "neutral"
+      },
+      "after": {
+        "image": "scenes/american-psycho/ap5-empty-street-void.png",
+        "label": "WHAT IT IS",
+        "headline": "An imagined plea for consequence",
+        "tone": "danger"
+      }
+    },
+    "assetRequests": [
+      {
+        "id": "ap5-empty-street-void",
+        "mode": "scene",
+        "prompt": "Deserted rain-soaked Manhattan street at night dissolving into black fog, one lone streetlamp, empty sidewalk, no traffic, silent, 1980s noir, vast dark emptiness"
+      }
+    ],
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "the spectacle and the empty street behind it",
+      "action": "on 'imagined' the helicopter spectacle wipes away to an empty dark street",
+      "payoff": "the violence was an imagined plea, not a physical reality"
+    },
+    "explainedBy": "The spectacle wipes away to an empty street: the spree is an imagined plea for consequence, not physical reality",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Neither Bateman nor the reader is sure it happened; the violence is no longer physical reality but an imagined plea for consequence.",
+      "concreteVisual": "The helicopter-over-the-river image wipes diagonally into a deserted dark street dissolving in fog.",
+      "onScreenText": "A physical reality -> An imagined plea for consequence",
+      "relationToPrevious": "The spectacle of the last beats is revealed as empty.",
+      "addedInformation": "What the surreal sequence means: it may never have happened."
+    }
+  },
+  {
+    "i": 191,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "aftermath",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "holds": "none",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "hiding",
+          "do": "raw",
+          "item": {
+            "id": "office-desk",
+            "kind": "icon",
+            "viewBox": "0 0 520 520",
+            "w": 560,
+            "x": 330,
+            "y": 538,
+            "s": 1,
+            "paths": [
+              {
+                "d": "M20 500H500V514H20Z",
+                "fill": "#000000",
+                "opacity": 0.2
+              },
+              {
+                "d": "M30 175H490V500H30Z",
+                "fill": "#8A6E58",
+                "stroke": "#1E1E22",
+                "strokeWidth": 5
+              },
+              {
+                "d": "M300 200H470V300H300ZM300 320H470V420H300Z",
+                "fill": "#7A604C",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              },
+              {
+                "d": "M10 140H510V175H10Z",
+                "fill": "#6B5444",
+                "stroke": "#1E1E22",
+                "strokeWidth": 5
+              },
+              {
+                "d": "M70 110H170V140H70Z",
+                "fill": "#D9CBA8",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              },
+              {
+                "d": "M60 98Q120 72 180 98V110H60Z",
+                "fill": "#D9CBA8",
+                "stroke": "#1E1E22",
+                "strokeWidth": 3
+              }
+            ]
+          }
+        },
+        {
+          "on": "office",
+          "do": "title",
+          "text": "Hiding in his dark office"
+        }
+      ]
+    },
+    "explainedBy": "The aftermath: Bateman, afraid, hides low behind the desk in his dark office at Pierce & Pierce, only his head showing.",
+    "noVisual": "The desk is drawn for this beat only."
+  },
+  {
+    "i": 192,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "phone",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "phone"
+        },
+        {
+          "on": "sobbing",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "sad"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Crouched in the office, Bateman holds a cordless phone and sobs",
+    "noVisual": "there is no drawing of a desk to crouch under; he is bowed down instead"
+  },
+  {
+    "i": 193,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "voicemail",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk"
+        },
+        {
+          "on": "Harold",
+          "do": "title",
+          "text": "A voicemail for Harold Carnes"
+        },
+        {
+          "on": "broken",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Pathetic and broken"
+        }
+      ]
+    },
+    "explainedBy": "Crouched with the phone, Bateman talks a long broken voicemail onto Harold Carnes's machine; Carnes is not there.",
+    "noVisual": "the answering machine is not drawn; Carnes is absent, so he is named in the title instead of standing on stage"
+  },
+  {
+    "i": 194,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "detailing",
+          "do": "title",
+          "text": "Detailing dozens of murders"
+        },
+        {
+          "on": "tape",
+          "do": "enter",
+          "who": "video-cassette"
+        },
+        {
+          "on": "tether",
+          "do": "label",
+          "who": "video-cassette",
+          "text": "A final tether"
+        }
+      ]
+    },
+    "explainedBy": "He lists his crimes onto the tape, a final tether to reality",
+    "noVisual": "the parking-lot body and Dunkin' Donuts are not drawn; the tape that records the confession is"
+  },
+  {
+    "i": 195,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "permanent",
+          "do": "label",
+          "who": "video-cassette",
+          "text": "A permanent record"
+        },
+        {
+          "on": "vulnerable",
+          "do": "focus",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "trembling",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "The tape is a permanent record; the camera finds Bateman trembling, the most vulnerable we see him",
+    "noVisual": null
+  },
+  {
+    "i": 196,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "wide"
+        },
+        {
+          "on": "dignity",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "crying",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "sad"
+          }
+        },
+        {
+          "on": "void",
+          "do": "title",
+          "text": "Crying into a void"
+        }
+      ]
+    },
+    "explainedBy": "Stripped of dignity, Bateman fades and slumps, crying into a void",
+    "noVisual": null
+  },
+  {
+    "i": 197,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "meaningless",
+          "do": "stamp",
+          "who": "video-cassette",
+          "text": "MEANINGLESS"
+        },
+        {
+          "on": "exhausted",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "The recorded confession is stamped meaningless; Bateman signs off, exhausted",
+    "noVisual": null
+  },
+  {
+    "i": 198,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "exit",
+          "who": "video-cassette"
+        },
+        {
+          "on": "climbs",
+          "do": "restore",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "climbs",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "idle",
+          "holds": "none",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "return",
+          "do": "enter",
+          "who": "marcus-halberstam"
+        },
+        {
+          "on": "social",
+          "do": "title",
+          "text": "Back to his social circle"
+        }
+      ]
+    },
+    "explainedBy": "At Pierce & Pierce he climbs out from under the desk, stands up blank, and a look-alike colleague walks in: back to the sterile social circle.",
+    "noVisual": "the desk is not drawn; standing up from the crouch carries the climb"
+  },
+  {
+    "i": 199,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "returns",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "marcus-halberstam"
+        },
+        {
+          "on": "square",
+          "do": "title",
+          "text": "Back to square one"
+        }
+      ]
+    },
+    "explainedBy": "Exhausted and out of options, Bateman walks back over to his look-alike colleague: the only world that will have him.",
+    "noVisual": null
+  },
+  {
+    "i": 200,
+    "told": {
+      "stage": {
+        "layout": "row",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "on": "station",
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "station",
+          "do": "label",
+          "who": "station",
+          "text": "Station 12"
+        },
+        {
+          "on": "Harry's",
+          "do": "title",
+          "text": "Back at Harry's bar"
+        }
+      ]
+    },
+    "explainedBy": "Station 12, the ending: Bateman is back at Harry's bar, where he has been so many times",
+    "noVisual": null
+  },
+  {
+    "i": 201,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "loop",
+          "do": "title",
+          "text": "The loop closes"
+        },
+        {
+          "on": "loop",
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "suits",
+          "do": "enter",
+          "who": "marcus-halberstam"
+        },
+        {
+          "on": "sitting",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit"
+        }
+      ]
+    },
+    "explainedBy": "The loop closes at Harry's: the same suits arrive and Bateman sits down in a booth",
+    "noVisual": null
+  },
+  {
+    "i": 202,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "staring",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "Marcus",
+          "do": "focus",
+          "who": "marcus-halberstam"
+        },
+        {
+          "on": "pay",
+          "do": "coins",
+          "who": "marcus-halberstam"
+        }
+      ]
+    },
+    "explainedBy": "Bateman stares blankly at a man who looks exactly like Marcus Halberstam paying a check",
+    "noVisual": null
+  },
+  {
+    "i": 203,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "wide"
+        },
+        {
+          "on": "engage",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk"
+        },
+        {
+          "on": "banter",
+          "do": "title",
+          "text": "The same meaningless banter"
+        }
+      ]
+    },
+    "explainedBy": "Resigned, Bateman joins the same meaningless banter about the Shepherd account",
+    "noVisual": null
+  },
+  {
+    "i": 204,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "arguments",
+          "do": "change",
+          "who": "marcus-halberstam",
+          "action": "talk"
+        },
+        {
+          "on": "ties",
+          "do": "title",
+          "text": "Arguments about ties and water"
+        }
+      ]
+    },
+    "explainedBy": "The same men argue again about ties and water",
+    "noVisual": null
+  },
+  {
+    "i": 205,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "answers",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "rambling",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "A rambling summary"
+        },
+        {
+          "on": "Patrick",
+          "do": "title",
+          "text": "What being Patrick means"
+        }
+      ]
+    },
+    "explainedBy": "Asked why, Bateman answers blankly with a rambling summary of what being Patrick means.",
+    "noVisual": null
+  },
+  {
+    "i": 206,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "realizes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "confession",
+          "do": "title",
+          "text": "His confession meant nothing"
+        },
+        {
+          "on": "nothing",
+          "do": "cross",
+          "who": [
+            "patrick-bateman",
+            "marcus-halberstam"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "At Harry's, Bateman goes blank: no path runs from him to the men around him, his confession meant nothing",
+    "noVisual": null
+  },
+  {
+    "i": 207,
+    "cast": [],
+    "concept": null,
+    "balanceScale": {
+      "title": "No catharsis",
+      "leftLabel": "HIS PAIN",
+      "rightLabel": "RELEASE",
+      "leftWeights": [
+        {
+          "label": "Constant and sharp",
+          "sublabel": "The pain inside him",
+          "weight": 3,
+          "tone": "danger",
+          "cue": "constant"
+        }
+      ],
+      "rightWeights": [
+        {
+          "label": "No catharsis",
+          "weight": 0.4,
+          "tone": "neutral",
+          "cue": "catharsis"
+        },
+        {
+          "label": "No punishment",
+          "weight": 0.3,
+          "tone": "neutral",
+          "cue": "punishment"
+        },
+        {
+          "label": "No release",
+          "weight": 0.3,
+          "tone": "neutral",
+          "cue": "release"
+        }
+      ],
+      "verdict": "Nothing weighs against the pain"
+    },
+    "shotIntent": {
+      "job": "tradeoff-scale",
+      "subject": "his pain against any release",
+      "action": "the scale sinks under the pain while catharsis, punishment and release weigh nothing",
+      "payoff": "there is no relief to balance his pain"
+    },
+    "explainedBy": "His constant pain outweighs everything on the other side, which is empty: no catharsis, no punishment, no release",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The pain inside him remains constant and sharp; there is no catharsis, no punishment, no release.",
+      "concreteVisual": "A balance scale: HIS PAIN 'constant and sharp' sinks heavily; on RELEASE, 'no catharsis', 'no punishment', 'no release' drop in weightless.",
+      "onScreenText": "Constant and sharp / No catharsis / No punishment / No release",
+      "relationToPrevious": "From the meaningless confession to what it leaves him with.",
+      "addedInformation": "Nothing on the other side of the scale: the story denies him any release."
+    }
+  },
+  {
+    "i": 208,
+    "cast": [],
+    "concept": null,
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "vanishing",
+      "endSplit": 0.5,
+      "before": {
+        "image": "scenes/american-psycho/ap5-cards-on-marble.png",
+        "label": "THE SURFACE",
+        "headline": "The society that created him",
+        "tone": "accent"
+      },
+      "after": {
+        "image": "scenes/american-psycho/ap5-empty-mirror.png",
+        "label": "WITHOUT IT",
+        "headline": "He would vanish",
+        "tone": "danger"
+      }
+    },
+    "assetRequests": [
+      {
+        "id": "ap5-cards-on-marble",
+        "mode": "scene",
+        "prompt": "Identical blank cream business cards with no legible text fanned out on a polished marble bar beside empty champagne glasses, warm low tungsten light of an upscale 1980s Manhattan bar, no people"
+      },
+      {
+        "id": "ap5-empty-mirror",
+        "mode": "scene",
+        "prompt": "A large mirror in a sterile white 1980s Manhattan apartment bathroom reflecting only an empty white room, cold light, minimal chrome fixtures, nobody there, vacant"
+      }
+    ],
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "the society of cards and champagne, and the emptiness behind it",
+      "action": "on 'vanishing' the polished surface of cards and glasses wipes to an empty mirror",
+      "payoff": "only the society that made him keeps him from disappearing"
+    },
+    "explainedBy": "Surface vs emptiness: the society of identical cards keeps him in place; wipe it away and the mirror is empty",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "He is trapped in a purgatorial loop; the society that created him is the only thing keeping him from vanishing.",
+      "concreteVisual": "Half the frame: identical business cards and empty champagne glasses on marble at the bar; it wipes to a mirror reflecting an empty white room.",
+      "onScreenText": "The society that created him / He would vanish",
+      "relationToPrevious": "From his pain to what holds him in place.",
+      "addedInformation": "The surface is all there is: without it nobody would be in the mirror."
+    }
+  },
+  {
+    "i": 209,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "harrys-bar"
+      },
+      "events": [
+        {
+          "on": "drapes",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "sign",
+          "do": "title",
+          "text": "THIS IS NOT AN EXIT"
+        }
+      ]
+    },
+    "explainedBy": "At Harry's, Bateman stares blankly at a glowing sign that reads THIS IS NOT AN EXIT.",
+    "noVisual": "the velvet-draped door and the sign have no drawing; the title carries the sign's words"
+  },
+  {
+    "i": 210,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "arrange",
+          "layout": "row",
+          "who": [
+            "patrick-bateman",
+            "paul-owen",
+            "marcus-halberstam"
+          ]
+        },
+        {
+          "on": "trapped",
+          "do": "title",
+          "text": "Permanently, inescapably trapped"
+        },
+        {
+          "on": "indistinguishable",
+          "do": "dim",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Bateman stands among identical men and fades into them: trapped in the indistinguishable mass",
+    "noVisual": null
+  }
+]

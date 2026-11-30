@@ -1,0 +1,551 @@
+{
+  "slug": "american-psycho",
+  "instructions": [
+    "Rewrite `bible` against `evidence`. The counts are a starting point, not the answer.",
+    "ENGLISH ONLY (US market invariant).",
+    "cast: keep only real characters, key them by a lowercase slug, and give every one a `look`:",
+    "  ONE Flux-ready sentence naming age, build, hair, clothing and period.",
+    "  This is the field that makes a character the same person in beat 12 and beat 204.",
+    "  `variant` carries Antidote costume hints (garment, headwear, hair, height, build, headScale).",
+    "places: `set` MUST be one of horizon office street room stage sky abstract kitchen bedroom classroom library cafe hospital court forest shore highway workstation startupGarage serverRoom pitchStage.",
+    "objects: the book's OWN recurring subjects. `concept` may name an icon we do not have yet;",
+    "  say so in `why` and Phase 4 will draw it.",
+    "world.forbid: icons this period cannot contain. An anachronism is the loudest mistake we can make.",
+    "spine: one entry per act; `claim` is the argument that act makes, in one sentence.",
+    "The draft's era, cast keys, ages and places are a HEURISTIC and are often wrong (Trust Fall: one metaphor gave a",
+    "  sci-fi era; The Art of Strategy: 'lean', 'fred', 'end' as characters). Correcting them from the narration is",
+    "  routine authoring — never a question for the operator. Ages, roles and relations come from what the narration says.",
+    "Then: node scripts/plan-bible.js --slug=american-psycho --bible=<this file>"
+  ],
+  "validSets": [
+    "horizon",
+    "office",
+    "street",
+    "room",
+    "stage",
+    "sky",
+    "abstract",
+    "kitchen",
+    "bedroom",
+    "classroom",
+    "library",
+    "cafe",
+    "hospital",
+    "court",
+    "forest",
+    "shore",
+    "highway",
+    "workstation",
+    "startupGarage",
+    "serverRoom",
+    "pitchStage"
+  ],
+  "knownConcepts": [
+    "alarmClock",
+    "butterfly",
+    "subway",
+    "car",
+    "coffee",
+    "codeWindow",
+    "rocketLaunch",
+    "funnelMetrics",
+    "dollarExchange",
+    "laptopMockup",
+    "crash",
+    "ledge",
+    "water",
+    "grave",
+    "medical",
+    "notes",
+    "phone",
+    "school",
+    "home",
+    "family",
+    "road",
+    "storm",
+    "star",
+    "heart",
+    "fire",
+    "tree",
+    "mask",
+    "mirror",
+    "key",
+    "law",
+    "photo",
+    "war",
+    "game",
+    "work",
+    "city",
+    "food",
+    "coin",
+    "door",
+    "lightbulb",
+    "shadowSelf",
+    "puppeteer",
+    "chains",
+    "compass",
+    "dominoCascade",
+    "icebergDepth",
+    "funnelTrap",
+    "thirtyTyrants",
+    "ringOfGyges",
+    "caveAllegory",
+    "shipOfState",
+    "tripartiteSoul",
+    "kallipolis",
+    "fiveRegimes",
+    "mythOfEr",
+    "boulder",
+    "summit",
+    "ladder",
+    "crack",
+    "clock",
+    "balance",
+    "book",
+    "shield",
+    "trophy",
+    "hourglass",
+    "sword",
+    "target",
+    "magnifier",
+    "wallet",
+    "gift",
+    "inheritance",
+    "zap"
+  ],
+  "bible": {
+    "slug": "american-psycho",
+    "world": {
+      "era": "1980s",
+      "eraEvidence": "the narration: 1980s Wall Street, Manhattan; Pierce & Pierce; Dorsia; Huey Lewis plate; 1980s consumer details",
+      "worldId": "manhattan-1980s",
+      "approxYear": 1987,
+      "setting": "1980s Manhattan: Wall Street offices, Upper West Side streets, restaurants and clubs, a brownstone kitchen, a bachelor apartment",
+      "register": "cool, glossy, deadpan satire; surfaces over interiority",
+      "forbid": [
+        "smartphone",
+        "laptop",
+        "modern app interface",
+        "futuristic tech",
+        "internet-era icons"
+      ]
+    },
+    "visualProvenance": {
+      "bookId": "american-psycho",
+      "worldId": "manhattan-1980s",
+      "allowedMotifs": [
+        "mask",
+        "mirror",
+        "notes",
+        "phone",
+        "work",
+        "home",
+        "food",
+        "shield",
+        "gift",
+        "inheritance"
+      ],
+      "forbiddenMotifs": [
+        "rocketLaunch",
+        "codeWindow",
+        "laptopMockup",
+        "startupGarage",
+        "serverRoom"
+      ],
+      "allowedCharacters": [
+        "patrick-bateman",
+        "evelyn",
+        "paul-owen",
+        "donald-kimball",
+        "harold-carnes",
+        "marcus-halberstam"
+      ],
+      "allowedLocations": [
+        "office",
+        "cafe",
+        "kitchen",
+        "street",
+        "room"
+      ],
+      "allowedProps": [
+        "business card",
+        "suit",
+        "tie",
+        "reservation",
+        "phone",
+        "mirror"
+      ]
+    },
+    "cast": {
+      "patrick-bateman": {
+        "name": "Patrick Bateman",
+        "role": "protagonist; investment banker at Pierce & Pierce; the narrator",
+        "look": "late-20s man, slim, slicked-back hair, navy or grey tailored three-piece suit with a silk tie, 1980s Wall Street",
+        "variant": {
+          "outfit": "suit",
+          "hairStyle": "short",
+          "accessory": "tie",
+          "build": "slight",
+          "height": 1.05,
+          "hair": "#1a1a1a",
+          "suit": "#1f2a44",
+          "shirt": "#f2f2f2",
+          "gender": "m",
+          "age": "young"
+        }
+      },
+      "evelyn": {
+        "name": "Evelyn",
+        "role": "Bateman's fiancée; lives in a brownstone",
+        "look": "late-20s woman, blonde hair, tailored 1980s dress, pearls",
+        "variant": {
+          "outfit": "dress",
+          "hairStyle": "long",
+          "accessory": "necklace",
+          "build": "average",
+          "height": 0.98,
+          "hair": "#e8d28a",
+          "suit": "#8a1c2b",
+          "shirt": "#f5efe6",
+          "gender": "f",
+          "age": "young"
+        }
+      },
+      "paul-owen": {
+        "name": "Paul Owen",
+        "role": "Pierce & Pierce colleague; the card scene; one of Bateman's victims",
+        "look": "late-20s man, dark hair, expensive grey suit, the same look as Bateman",
+        "variant": {
+          "outfit": "suit",
+          "hairStyle": "short",
+          "accessory": "tie",
+          "build": "average",
+          "height": 1.02,
+          "hair": "#2b2118",
+          "suit": "#4a4a52",
+          "shirt": "#e6e6e6",
+          "gender": "m",
+          "age": "young"
+        }
+      },
+      "donald-kimball": {
+        "name": "Donald Kimball",
+        "role": "detective investigating the disappearance of Paul Owen",
+        "look": "middle-aged man, rumpled brown sport coat, receding hair, tired face",
+        "variant": {
+          "outfit": "coat",
+          "hairStyle": "receding",
+          "accessory": "none",
+          "build": "heavy",
+          "height": 1,
+          "hair": "#8a8075",
+          "suit": "#6b5a44",
+          "shirt": "#d9d4c7",
+          "gender": "m",
+          "age": "old"
+        }
+      },
+      "harold-carnes": {
+        "name": "Harold Carnes",
+        "role": "lawyer; Bateman's confession is brushed off as a joke",
+        "look": "middle-aged lawyer, grey suit, neat greying hair, unbothered expression",
+        "variant": {
+          "outfit": "suit",
+          "hairStyle": "short",
+          "accessory": "none",
+          "build": "average",
+          "height": 1,
+          "hair": "#9a9a9a",
+          "suit": "#3a3f4a",
+          "shirt": "#f0f0f0",
+          "gender": "m",
+          "age": "old"
+        }
+      },
+      "marcus-halberstam": {
+        "name": "Marcus Halberstam",
+        "role": "colleague; a man Bateman is mistaken for, and mistaken with",
+        "look": "late-20s man, dark hair parted, Valentino-style suit, the same look as Bateman",
+        "variant": {
+          "outfit": "suit",
+          "hairStyle": "short",
+          "accessory": "tie",
+          "build": "slight",
+          "height": 1.04,
+          "hair": "#6b4a2b",
+          "suit": "#5b2a2a",
+          "shirt": "#f2f2f2",
+          "gender": "m",
+          "age": "young"
+        }
+      }
+    },
+    "places": {
+      "office": {
+        "set": "office",
+        "look": "1980s Wall Street office: wood panelling, glass, phones on desks, a view of the harbour",
+        "mentions": 2
+      },
+      "cafe": {
+        "set": "cafe",
+        "look": "dark wood restaurant, linen tables, candles, a crowded 1980s Manhattan dining room; Dorsia is the table people want",
+        "mentions": 10
+      },
+      "kitchen": {
+        "set": "kitchen",
+        "look": "brownstone kitchen: marble counter, copper pots, morning light",
+        "mentions": 3
+      },
+      "street": {
+        "set": "street",
+        "look": "Upper West Side street at night: brownstones, sodium lamps, a doorway in the cold",
+        "mentions": 2
+      },
+      "room": {
+        "set": "room",
+        "look": "bachelor apartment: sleek steel and glass, high-end stereo, mirror in the bathroom",
+        "mentions": 3
+      }
+    },
+    "objects": [
+      {
+        "concept": "mask",
+        "mentions": 4,
+        "why": "the book's grooming routines: face masks and skin care as a way of presenting a surface"
+      },
+      {
+        "concept": "mirror",
+        "mentions": 3,
+        "why": "the daily mirror routine and the question of who looks back"
+      },
+      {
+        "concept": "phone",
+        "mentions": 21,
+        "why": "business and social phone calls; the answering machine and the calls nobody returns"
+      },
+      {
+        "concept": "notes",
+        "mentions": 3,
+        "why": "Bateman's business card, and the calling cards that look identical"
+      },
+      {
+        "concept": "gift",
+        "mentions": 3,
+        "why": "the gifts and the favours the circle exchanges"
+      },
+      {
+        "concept": "food",
+        "mentions": 6,
+        "why": "the restaurant scenes: Dorsia, reservations, the table that decides who is seen"
+      },
+      {
+        "concept": "work",
+        "mentions": 5,
+        "why": "Pierce & Pierce: the suits, the deals, the talk about money"
+      },
+      {
+        "concept": "home",
+        "mentions": 13,
+        "why": "Bateman's apartment as a showroom of surfaces"
+      }
+    ],
+    "spine": [
+      {
+        "act": "setup",
+        "fromFrame": 2,
+        "claim": "Bateman is a man whose identity is his card, his reservation and his skin routine, and he is the same as the men around him"
+      },
+      {
+        "act": "development",
+        "fromFrame": 11136,
+        "claim": "the circle of identical suits cannot tell men apart, so no one notices the disappearances"
+      },
+      {
+        "act": "turn",
+        "fromFrame": 23424,
+        "claim": "the mistaken identities and the case of Paul Owen expose how little anyone sees"
+      },
+      {
+        "act": "consequence",
+        "fromFrame": 34274,
+        "claim": "the detective and the lawyer fail to see what is in front of them, and the confession is taken as a joke"
+      },
+      {
+        "act": "close",
+        "fromFrame": 45410,
+        "claim": "Bateman is trapped in the indistinguishable mass he has made of himself; the book refuses a clean answer"
+      }
+    ]
+  },
+  "evidence": {
+    "sentences": 382,
+    "cast": [
+      {
+        "name": "Bateman",
+        "asSubject": 22,
+        "total": 64,
+        "samples": [
+          "And we will never jump ahead of what the protagonist Patrick Bateman knows at any given moment.",
+          "And my role is to relentlessly question what Bateman knew, what he wanted, and uh what he had already lost at that precise moment.",
+          "Bateman is sitting there with his colleagues."
+        ]
+      },
+      {
+        "name": "Owen",
+        "asSubject": 3,
+        "total": 13,
+        "samples": [
+          "Owen looks directly at Bateman, smiles, and calls him Marcus Owen mistakes Bateman for Marcus because they wear the same Valentino suits, they part their hair t",
+          "Paul Owen is heavily intoxicated, bending over near the stereo system, looking through the CD collection, completely oblivious, holding a glass of acacia wine.",
+          "Kimball reveals that Marcus Halberstam, the man Bateman was pretending to be when he interacted with Owen, has a solid, verified alibi for the night of the Halb"
+        ]
+      }
+    ],
+    "places": [
+      {
+        "set": "cafe",
+        "mentions": 10,
+        "samples": [
+          "Yeah. The book's own narrator spends most of his time obsessing over um restaurant reservations or the exact nuances of business cards and just these ",
+          "We are at the restaurant Pastels."
+        ]
+      },
+      {
+        "set": "kitchen",
+        "mentions": 3,
+        "samples": [
+          "We are in Evelyn's brownstone kitchen.",
+          "So Bateman answers him curtly, hails a taxi, effortlessly swings the sleeping bag into the back seat as if it were golf clubs, and gives the driver an"
+        ]
+      },
+      {
+        "set": "office",
+        "mentions": 2,
+        "samples": [
+          "Station five, lunch and the office.",
+          "He leaves his office suffering a total unraveling of his grasp on reality and the escalation of his frantic, erratic Seeking confirmation of his own r"
+        ]
+      },
+      {
+        "set": "street",
+        "mentions": 2,
+        "samples": [
+          "On the street, Arthur, Crystal, and Kitty Martin are walking toward him.",
+          "Not even when he is dragging a corpse down the sidewalk."
+        ]
+      },
+      {
+        "set": "shipDeck",
+        "mentions": 2,
+        "samples": [
+          "Kimble is just as lost in the sea of identical suits and swapped names as Bateman is.",
+          "KS waves his hand and says the idea is ridiculous because Bateman is such a lightweight who could barely pick up an escort girl, let alone commit murd"
+        ]
+      },
+      {
+        "set": "manuscript",
+        "mentions": 1,
+        "samples": [
+          "And you're going on a chronological journey with us through 12 specific stations in this text."
+        ]
+      },
+      {
+        "set": "cave",
+        "mentions": 1,
+        "samples": [
+          "We are back at Harry's bar, which is this loud mahogany panled cavern in the financial district."
+        ]
+      },
+      {
+        "set": "shore",
+        "mentions": 1,
+        "samples": [
+          "A black helicopter with a blinding search light flies impossibly low over the river."
+        ]
+      },
+      {
+        "set": "agora",
+        "mentions": 1,
+        "samples": [
+          "Exhausted and out of options, Bateman returns to the only world that will have Back to square one, station 12."
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "concept": "phone",
+        "mentions": 21,
+        "sample": "And you're going on a chronological journey with us through 12 specific stations in this text."
+      },
+      {
+        "concept": "home",
+        "mentions": 13,
+        "sample": "So, Bateman is in his living room, completely surrounded by his high-end the best of the best, of course, right?"
+      },
+      {
+        "concept": "storm",
+        "mentions": 7,
+        "sample": "Wow. Okay. So, we are in a dark, freezing doorway on the Upper West Side, hiding in the recessed entrance of what used to be Carly Simon's r"
+      },
+      {
+        "concept": "food",
+        "mentions": 6,
+        "sample": "Seeking refuge in expected social norms, Bateman attends a dinner party hosted by his which is always a comfortable spot, You'd think."
+      },
+      {
+        "concept": "work",
+        "mentions": 5,
+        "sample": "He wants to establish a distinct identity among them because you know in a world where everyone has a high paying job and a designer suit, h"
+      },
+      {
+        "concept": "city",
+        "mentions": 5,
+        "sample": "Dorsia is the most exclusive restaurant in the city."
+      },
+      {
+        "concept": "alarmClock",
+        "mentions": 5,
+        "sample": "Bateman packs Owen's stiffening body headirst into a canolino goose down sleeping bag."
+      },
+      {
+        "concept": "mask",
+        "mentions": 4,
+        "sample": "Pla, anti-plaque formula, Rembrandt toothpaste on a faux tortoisell toothbrush, a deep pore cleanser lotion, an herb mint facial mask left o"
+      },
+      {
+        "concept": "ledge",
+        "mentions": 3,
+        "sample": "And we will never jump ahead of what the protagonist Patrick Bateman knows at any given moment."
+      },
+      {
+        "concept": "gift",
+        "mentions": 3,
+        "sample": "Exactly. I am going to walk you through the events in the present tense."
+      },
+      {
+        "concept": "ringOfGyges",
+        "mentions": 3,
+        "sample": "Without that reservation, Bateman is socially invisible."
+      },
+      {
+        "concept": "notes",
+        "mentions": 3,
+        "sample": "Exactly. She is actually trying to spell out Bateman's initials with the raw fish, but she complains she doesn't have enough yellowtail to f"
+      }
+    ],
+    "openingLines": [
+      "You know what most people believe about this book, right?",
+      "Like as if it were just simply true.",
+      "Oh, yeah. You probably think it is a book entirely about a serial killer and, you know, his gore, right?",
+      "But the thing is, the murders are actually the least of what happens on its pages.",
+      "Yeah. The book's own narrator spends most of his time obsessing over um restaurant reservations or the exact nuances of business cards and just these relentless daily grooming routines.",
+      "It's wild. Yeah."
+    ],
+    "closingLines": [
+      "The society that created him is the only thing keeping him from vanishing He carries nothing to the next station.",
+      "Bateman looks up above a heavy wooden door covered by red velvet drapes and Harry's bar.",
+      "His eyes tracing the glowing letters of a sign that says in a font perfectly matching the drapes, \"This is not an exit.\" Bateman is finally certain of the one thing he can never change.",
+      "He is permanently, inescapably trapped in the indistinguishable mass of his own"
+    ]
+  }
+}

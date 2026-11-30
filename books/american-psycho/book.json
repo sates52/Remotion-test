@@ -1,0 +1,106 @@
+{
+  "slug": "american-psycho",
+  "title": "American Psycho",
+  "author": "Bret Easton Ellis",
+  "genre": "fiction",
+  "engine": "antidote",
+  "engineRationale": "Book profile (moderate): the past world must be seen (backdrop) → period realism favours Vox RISK: violence/death is central to the key scenes → Flux refuses many of those images (CONTENT_FILTERED); Antidote draws them symbolically",
+  "engineDecidedBy": "book-profile",
+  "engineProfile": {
+    "kind": "fiction",
+    "world": "period",
+    "era": "1980s",
+    "periodLook": "backdrop",
+    "ideaDensity": "balanced",
+    "realPeople": false,
+    "format": "story",
+    "violence": "central",
+    "mustSee": [
+      "the business card scene: identical cards side by side on a table",
+      "two identical men mistaking each other in a restaurant"
+    ],
+    "minorHarm": false
+  },
+  "engineRubric": {
+    "pick": "antidote",
+    "confidence": "moderate",
+    "voxScore": 10,
+    "antidoteScore": 20,
+    "reasons": [
+      "the past world must be seen (backdrop) → period realism favours Vox"
+    ],
+    "risks": [
+      "violence/death is central to the key scenes → Flux refuses many of those images (CONTENT_FILTERED); Antidote draws them symbolically"
+    ]
+  },
+  "bgTint": true,
+  "engineCheck": {
+    "at": "2026-11-30",
+    "fit": "antidote",
+    "confidence": "weak",
+    "voxScore": 3,
+    "antidoteScore": 4.2,
+    "signals": {
+      "year": 0,
+      "history": 0,
+      "second": 4.7,
+      "abstract": 2.2,
+      "sensitive": 6.5,
+      "era": 1987,
+      "words": 5351
+    },
+    "reasons": [
+      "set around 1987 → period realism favours Vox"
+    ],
+    "risks": [
+      "violence/death 6.5/1k (> 6) → Flux will refuse many Vox images of the key scenes (CONTENT_FILTERED); Antidote draws them symbolically"
+    ],
+    "confirmed": false
+  },
+  "audioSource": "public/audio/american-psycho.mp3",
+  "pages": 400,
+  "opening": {
+    "hook": "belief",
+    "naming": "early",
+    "promise": "three",
+    "at": "2026-11-23T09:46:13.169Z",
+    "by": "opening-grammar"
+  },
+  "form": {
+    "key": "journey",
+    "part": "STATION",
+    "at": "2026-11-23T09:46:28.710Z",
+    "by": "narrative-form",
+    "parts": [
+      "Pierce & Pierce",
+      "The reservation",
+      "Evelyn and the engagement",
+      "The morning routine",
+      "Lunch and the office",
+      "The first killings, told at the distance the",
+      "Paul Owen",
+      "Detective Donald Kimball",
+      "The apartment after the killings",
+      "The confession nobody hears",
+      "The second confession",
+      "The ending"
+    ]
+  },
+  "skin": {
+    "caption": "paper",
+    "plate": "paper",
+    "font": "poppins",
+    "at": "2026-11-23T09:46:49.839Z",
+    "by": "book-skin"
+  },
+  "take": {
+    "note": "Carnes waves off Bateman's confession as a joke and lets him walk free at no cost; the satire may intend it.",
+    "tr": "Bence romanın en zayıf ve birini fazla kolay kurtardığı an, New Club bölümünde avukat Harold Carnes'ın, Patrick Bateman'ın Paul Owen'ı baltayla öldürdüğüne dair açık itirafını bir şaka sayarak Bateman'ı hiçbir hukuki ya da vicdani bedel ödetmeden serbest bırakmasıdır.",
+    "by": "operator",
+    "at": "2026-11-23T13:07:01.083Z"
+  },
+  "stylePack": "editorialNoir",
+  "stylePackAt": "2026-11-27T17:07:25.906Z",
+  "thumbnailHeroFlux": true,
+  "stylePackWhy": "operator-named for 1980s Wall Street noir satire; rotation had no recent packs on disk (pickStylePack fell back to genre: velvetSalon)"
+}

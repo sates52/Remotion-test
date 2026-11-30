@@ -1,0 +1,1319 @@
+[
+ {
+  "id": "b001",
+  "device": {
+   "type": "hookPoster",
+   "shown": [
+    "AMERICAN PSYCHO",
+    "What most people believe about this book",
+    "Just simply true?",
+    "BONE",
+    "EGGSHELL",
+    "Practically identical"
+   ]
+  }
+ },
+ {
+  "id": "b002",
+  "device": {
+   "type": "crumpleToss",
+   "shown": [
+    "YOU PROBABLY THINK",
+    "Entirely about a serial killer",
+    "ON ITS PAGES",
+    "Business cards and reservations",
+    "What the narrator obsesses over"
+   ]
+  }
+ },
+ {
+  "id": "b003",
+  "stage": "versus: patrick-bateman, reservation-book — at dorsia (drawn behind them)",
+  "happens": [
+   "title \"The murders are the least\"",
+   "take patrick-bateman the reservation-book",
+   "change patrick-bateman",
+   "title \"Restaurant reservations\""
+  ]
+ },
+ {
+  "id": "b004",
+  "stage": "versus: patrick-bateman, business-card — at apartment (drawn behind them)",
+  "happens": [
+   "take patrick-bateman the business-card",
+   "title \"These daily grooming routines\"",
+   "title \"American Psycho\""
+  ]
+ },
+ {
+  "id": "b005",
+  "device": {
+   "type": "timelineScrub",
+   "shown": [
+    "A chronological journey",
+    "1",
+    "Pierce & Pierce",
+    "2",
+    "The reservation",
+    "3",
+    "Evelyn",
+    "7",
+    "Paul Owen",
+    "8",
+    "Detective Kimball",
+    "12",
+    "The ending",
+    "12 specific stations"
+   ]
+  }
+ },
+ {
+  "id": "b006",
+  "stage": "versus: station, patrick-bateman — at pierce-and-pierce (drawn behind them)",
+  "happens": [
+   "act patrick-bateman",
+   "title \"Never jump ahead\""
+  ]
+ },
+ {
+  "id": "b007",
+  "happens": [
+   "act patrick-bateman",
+   "change station → current",
+   "title \"The present tense\""
+  ]
+ },
+ {
+  "id": "b008",
+  "happens": [
+   "focus patrick-bateman",
+   "change patrick-bateman",
+   "title \"What he had already lost\""
+  ]
+ },
+ {
+  "id": "b009",
+  "happens": [
+   "label station \"Station one\"",
+   "title \"The business card scene\"",
+   "at dorsia",
+   "enter restaurant",
+   "act patrick-bateman"
+  ]
+ },
+ {
+  "id": "b010",
+  "happens": [
+   "exit station",
+   "change patrick-bateman holds cup",
+   "title \"Four complimentary bellinis\""
+  ]
+ },
+ {
+  "id": "b011",
+  "happens": [
+   "change patrick-bateman holds none",
+   "title \"Everyone looks the part\""
+  ]
+ },
+ {
+  "id": "b012",
+  "happens": [
+   "title \"Four women opposite them\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b013",
+  "happens": [
+   "enter business-card",
+   "take patrick-bateman the business-card",
+   "title \"His brand new business card\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b014",
+  "happens": [
+   "title \"The bone color, Silian Rail\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b015",
+  "happens": [
+   "title \"His superior taste\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b016",
+  "happens": [
+   "crown patrick-bateman",
+   "title \"The highest aesthetic standard\""
+  ]
+ },
+ {
+  "id": "b017",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "Van Patten's own card",
+    "Bateman",
+    "Bone",
+    "Silian Rail",
+    "Van Patten",
+    "Eggshell",
+    "Slapped right next to it"
+   ]
+  }
+ },
+ {
+  "id": "b018",
+  "stage": "versus: patrick-bateman, business-card — at dorsia (drawn behind them)",
+  "happens": [
+   "label business-card \"Romalian type\"",
+   "shake patrick-bateman",
+   "title \"A spasm of jealousy\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b019",
+  "happens": [
+   "at dorsia",
+   "clear the labels",
+   "title \"Price pulls his card\"",
+   "grow business-card",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b020",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "Three near-identical cards",
+    "Bateman",
+    "Bone",
+    "Silian Rail",
+    "Van Patten",
+    "Eggshell",
+    "Romalian type",
+    "Price",
+    "Pale Nimbus White",
+    "Raised lettering"
+   ]
+  }
+ },
+ {
+  "id": "b021",
+  "stage": "versus: patrick-bateman, business-card — at dorsia (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Price likes Van Patten's better\"",
+   "crown business-card"
+  ]
+ },
+ {
+  "id": "b022",
+  "happens": [
+   "title \"The immediate toll\"",
+   "change patrick-bateman",
+   "shake patrick-bateman"
+  ]
+ },
+ {
+  "id": "b023",
+  "happens": [
+   "at dorsia",
+   "title \"A distant, meaningless hum\"",
+   "grow business-card"
+  ]
+ },
+ {
+  "id": "b024",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "What is there",
+    "Practically identical",
+    "What he sees",
+    "Vastly superior"
+   ]
+  }
+ },
+ {
+  "id": "b025",
+  "stage": "versus: patrick-bateman, business-card — at dorsia (drawn behind them)",
+  "happens": [
+   "uncrown business-card",
+   "title \"An arms race\"",
+   "title \"Microscopic variations in typography\"",
+   "change patrick-bateman holds magnifier",
+   "focus business-card"
+  ]
+ },
+ {
+  "id": "b026",
+  "happens": [
+   "wide",
+   "label business-card \"Paper stock\"",
+   "title \"Only ways to distinguish themselves\"",
+   "change patrick-bateman holds none"
+  ]
+ },
+ {
+  "id": "b027",
+  "device": {
+   "type": "annotatedScene",
+   "shown": [
+    "They are clones",
+    "Same Valentino suits",
+    "Same parted hair",
+    "Same cadence"
+   ]
+  }
+ },
+ {
+  "id": "b028",
+  "stage": "versus: patrick-bateman, restaurant — at dorsia (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Trying to steady himself\""
+  ]
+ },
+ {
+  "id": "b029",
+  "happens": [
+   "title \"McDermott orders the snapper\"",
+   "change patrick-bateman",
+   "at dorsia",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b030",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "title \"A hollow, vibrating panic\"",
+   "shake patrick-bateman",
+   "change patrick-bateman",
+   "label patrick-bateman \"Entirely indistinguishable\""
+  ]
+ },
+ {
+  "id": "b031",
+  "happens": [
+   "at apartment",
+   "enter station",
+   "change station → current",
+   "label station \"Station two\"",
+   "title \"The reservation\""
+  ]
+ },
+ {
+  "id": "b032",
+  "device": {
+   "type": "annotatedScene",
+   "shown": [
+    "The best of the best",
+    "30-inch digital TV",
+    "Wurlitzer jukebox"
+   ]
+  }
+ },
+ {
+  "id": "b033",
+  "stage": "versus: patrick-bateman, reservation-book — at apartment (drawn behind them)",
+  "happens": [
+   "title \"His palm is visibly sweaty\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b034",
+  "happens": [
+   "change patrick-bateman",
+   "shake patrick-bateman",
+   "change reservation-book → blank",
+   "title \"An ominous busy signal\""
+  ]
+ },
+ {
+  "id": "b035",
+  "happens": [
+   "label reservation-book \"8:30 for two\"",
+   "cross reservation-book",
+   "at dorsia",
+   "title \"The most exclusive restaurant\""
+  ]
+ },
+ {
+  "id": "b036",
+  "happens": [
+   "title \"Real social capital\"",
+   "at apartment",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b037",
+  "device": {
+   "type": "visualEquation",
+   "shown": [
+    "Where mere mortals cannot get a table",
+    "A perceived slight",
+    "From his date",
+    "Punish her",
+    "Take her to Dorsia",
+    "Supreme status"
+   ]
+  }
+ },
+ {
+  "id": "b038",
+  "stage": "versus: reservation-book, restaurant — at dorsia (drawn behind them)",
+  "happens": [
+   "change reservation-book → booked",
+   "title \"A wall of sound\"",
+   "shake restaurant"
+  ]
+ },
+ {
+  "id": "b039",
+  "stage": "versus: patrick-bateman, reservation-book — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "act patrick-bateman"
+  ]
+ },
+ {
+  "id": "b040",
+  "device": {
+   "type": "comicStrip",
+   "shown": [
+    "1",
+    "A table for two",
+    "2",
+    "At 8:30 or 9",
+    "3",
+    "A terrible pause"
+   ]
+  }
+ },
+ {
+  "id": "b041",
+  "stage": "versus: patrick-bateman, reservation-book — at apartment (drawn behind them)",
+  "happens": [
+   "shake reservation-book",
+   "title \"Booming laughter\"",
+   "cross patrick-bateman and reservation-book",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b042",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Utter humiliation\"",
+   "shake reservation-book"
+  ]
+ },
+ {
+  "id": "b043",
+  "happens": [
+   "title \"Entirely defeated\"",
+   "coins patrick-bateman",
+   "dim patrick-bateman"
+  ]
+ },
+ {
+  "id": "b044",
+  "stage": "versus: restaurant, patrick-bateman — at dorsia (drawn behind them)",
+  "happens": [
+   "crown restaurant",
+   "title \"The table decides who exists\""
+  ]
+ },
+ {
+  "id": "b045",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "The arbiter of reality",
+    "At Dorsia",
+    "You exist",
+    "Not there",
+    "You're nowhere",
+    "Socially invisible"
+   ]
+  }
+ },
+ {
+  "id": "b046",
+  "stage": "versus: restaurant, patrick-bateman — at dorsia (drawn behind them)",
+  "happens": [
+   "cross patrick-bateman and restaurant",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b047",
+  "happens": [
+   "dim patrick-bateman",
+   "title \"He must constantly perform\"",
+   "enter reservation-book"
+  ]
+ },
+ {
+  "id": "b048",
+  "device": {
+   "type": "visualEquation",
+   "shown": [
+    "Accessories for a self",
+    "The right reservation",
+    "The right fiancée",
+    "The illusion of a self"
+   ]
+  }
+ },
+ {
+  "id": "b049",
+  "stage": "versus: station, evelyn — at evelyns-brownstone (drawn behind them)",
+  "happens": [
+   "change station → current",
+   "label station \"Station three\"",
+   "label evelyn \"The engagement\""
+  ]
+ },
+ {
+  "id": "b050",
+  "happens": [
+   "exit station",
+   "focus evelyn",
+   "label evelyn \"Cream silk blouse\""
+  ]
+ },
+ {
+  "id": "b051",
+  "happens": [
+   "title \"Obsessively arranging sushi\"",
+   "change evelyn",
+   "wide"
+  ]
+ },
+ {
+  "id": "b052",
+  "happens": [
+   "title \"Spell out Bateman's initials\"",
+   "change evelyn"
+  ]
+ },
+ {
+  "id": "b053",
+  "happens": [
+   "enter patrick-bateman",
+   "change patrick-bateman",
+   "label patrick-bateman \"Harmless fiancé\""
+  ]
+ },
+ {
+  "id": "b054",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Mindlessly watching MTV\""
+  ]
+ },
+ {
+  "id": "b055",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "He secretly despises them",
+    "Stash and Vanden",
+    "Cheap clothes",
+    "Black T-shirts",
+    "A Camden education",
+    "Bateman",
+    "Secretly despises them"
+   ]
+  }
+ },
+ {
+  "id": "b056",
+  "stage": "versus: evelyn, patrick-bateman — at evelyns-brownstone (drawn behind them)",
+  "happens": [
+   "act evelyn",
+   "change evelyn",
+   "label patrick-bateman \"The boy next door\""
+  ]
+ },
+ {
+  "id": "b057",
+  "happens": [
+   "title \"Stash, hypnotized by yellowtail\"",
+   "title \"Stash shouts that it moved\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b058",
+  "happens": [
+   "change evelyn",
+   "act evelyn",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b059",
+  "happens": [
+   "cover evelyn",
+   "label patrick-bateman \"A harmless cliche\""
+  ]
+ },
+ {
+  "id": "b060",
+  "happens": [
+   "change patrick-bateman",
+   "change evelyn",
+   "title \"She treats him as a brand\""
+  ]
+ },
+ {
+  "id": "b061",
+  "device": {
+   "type": "gravityPile",
+   "shown": [
+    "An expected accessory",
+    "Rolex",
+    "Armani tie",
+    "Fiancée",
+    "Accessories",
+    "Just checking a box"
+   ]
+  }
+ },
+ {
+  "id": "b062",
+  "stage": "versus: patrick-bateman, evelyn — at evelyns-brownstone (drawn behind them)",
+  "happens": [
+   "apart evelyn and patrick-bateman",
+   "title \"Large desperate swallows\"",
+   "change patrick-bateman holds cup"
+  ]
+ },
+ {
+  "id": "b063",
+  "happens": [
+   "title \"His own reflection\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"His haircut\""
+  ]
+ },
+ {
+  "id": "b064",
+  "happens": [
+   "exit patrick-bateman",
+   "cover evelyn",
+   "title \"His own physical flesh\""
+  ]
+ },
+ {
+  "id": "b065",
+  "stage": "versus: patrick-bateman, station — at apartment (drawn behind them)",
+  "happens": [
+   "label patrick-bateman \"The body\"",
+   "change station → current",
+   "label station \"Station four\"",
+   "title \"The morning routine\""
+  ]
+ },
+ {
+  "id": "b066",
+  "happens": [
+   "exit station",
+   "title \"A very sterile environment\"",
+   "change patrick-bateman holds mask"
+  ]
+ },
+ {
+  "id": "b067",
+  "happens": [
+   "change patrick-bateman holds mirror",
+   "title \"A sequence of high-end products\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b068",
+  "device": {
+   "type": "gravityPile",
+   "shown": [
+    "The lineup",
+    "Plax anti-plaque",
+    "Rembrandt toothpaste",
+    "Faux tortoiseshell toothbrush",
+    "The bathroom shelf"
+   ]
+  }
+ },
+ {
+  "id": "b069",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds mask",
+   "title \"Like a machine\""
+  ]
+ },
+ {
+  "id": "b070",
+  "device": {
+   "type": "statSlam",
+   "shown": [
+    "Interplak tooth polisher",
+    "4,200 RPM",
+    "Reversing direction 46 times per second"
+   ]
+  }
+ },
+ {
+  "id": "b071",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "title \"Constructing his physique\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b072",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Through 2,000 abdominal crunches\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"Gel cleansers and toners\""
+  ]
+ },
+ {
+  "id": "b073",
+  "icon": "a shield",
+  "words": "A hard impenetrable shield"
+ },
+ {
+  "id": "b074",
+  "device": {
+   "type": "explodedView",
+   "shown": [
+    "Plates of armor",
+    "Clinique moisturizer",
+    "Mousse shaving cream",
+    "Badger hairbrush",
+    "Strapped on layer by layer"
+   ]
+  }
+ },
+ {
+  "id": "b075",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "dim patrick-bateman",
+   "title \"Erasure of his humanity\""
+  ]
+ },
+ {
+  "id": "b076",
+  "happens": [
+   "label patrick-bateman \"A catalog of goods\"",
+   "stamp patrick-bateman \"An object\""
+  ]
+ },
+ {
+  "id": "b077",
+  "happens": [
+   "change patrick-bateman holds mirror",
+   "restore patrick-bateman",
+   "title \"His surface is flawless\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b078",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "The reflection",
+    "Absolutely flawless",
+    "Beneath it",
+    "I simply am not there"
+   ]
+  }
+ },
+ {
+  "id": "b079",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "label patrick-bateman \"80s drape suit\"",
+   "exit patrick-bateman",
+   "title \"Polished armor\""
+  ]
+ },
+ {
+  "id": "b080",
+  "stage": "versus: patrick-bateman, station — at pierce-and-pierce (drawn behind them)",
+  "happens": [
+   "title \"The indistinguishable masses\"",
+   "change patrick-bateman",
+   "change station → current",
+   "label station \"Station five\""
+  ]
+ },
+ {
+  "id": "b081",
+  "happens": [
+   "exit station",
+   "at harrys-bar",
+   "title \"Always packed\""
+  ]
+ },
+ {
+  "id": "b082",
+  "happens": [
+   "change patrick-bateman holds cup",
+   "title \"Hunched over the small table\""
+  ]
+ },
+ {
+  "id": "b083",
+  "stage": "versus: patrick-bateman, restaurant — at harrys-bar (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds cup",
+   "label restaurant \"Paper napkins\"",
+   "title \"Questions mailed to GQ\""
+  ]
+ },
+ {
+  "id": "b084",
+  "device": {
+   "type": "evidenceBoard",
+   "shown": [
+    "HARRY'S BAR",
+    "A napkin question for GQ",
+    "They demand to know",
+    "Tasseled loafers with a business suit?",
+    "loafers",
+    "Is it proper?"
+   ]
+  }
+ },
+ {
+  "id": "b085",
+  "stage": "versus: patrick-bateman, restaurant — at harrys-bar (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds cup",
+   "change patrick-bateman",
+   "label patrick-bateman \"Black or cordovan\""
+  ]
+ },
+ {
+  "id": "b086",
+  "happens": [
+   "label patrick-bateman \"Brown is too sporty\"",
+   "change patrick-bateman holds cup",
+   "title \"Just playing along\""
+  ]
+ },
+ {
+  "id": "b087",
+  "icon": "a theatre mask",
+  "words": "Blend perfectly into a world"
+ },
+ {
+  "id": "b088",
+  "device": {
+   "type": "visualEquation",
+   "shown": [
+    "A man at the bar",
+    "Glen plaid suit",
+    "Checkered shirt"
+   ]
+  }
+ },
+ {
+  "id": "b089",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "Is it Paul Owen?",
+    "Glen plaid suit",
+    "PRICE: PAUL OWEN",
+    "Is it? No.",
+    "Double-breasted wool suit",
+    "BATEMAN: PAUL OWEN"
+   ]
+  }
+ },
+ {
+  "id": "b090",
+  "stage": "versus: paul-owen, patrick-bateman — at harrys-bar (drawn behind them)",
+  "happens": [
+   "act paul-owen",
+   "title \"A mess of identical guys\"",
+   "change paul-owen",
+   "label patrick-bateman \"Called Marcus\""
+  ]
+ },
+ {
+  "id": "b091",
+  "happens": [
+   "act paul-owen",
+   "enter marcus-halberstam",
+   "label marcus-halberstam \"Valentino suit\"",
+   "label patrick-bateman \"Same barber\""
+  ]
+ },
+ {
+  "id": "b092",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "PATRICK BATEMAN",
+    "His specific identity",
+    "SOMEONE ELSE",
+    "Mistaken for someone else"
+   ]
+  }
+ },
+ {
+  "id": "b093",
+  "stage": "row: patrick-bateman, paul-owen, marcus-halberstam — at harrys-bar (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Completely interchangeable\""
+  ]
+ },
+ {
+  "id": "b094",
+  "happens": [
+   "dim patrick-bateman",
+   "change patrick-bateman holds cup",
+   "label patrick-bateman \"The false name\""
+  ]
+ },
+ {
+  "id": "b095",
+  "diagram": "arrows linking labels in a chain: His invisibility / Psychotic rage / Extreme action"
+ },
+ {
+  "id": "b096",
+  "stage": "versus: patrick-bateman, station — at upper-west-side (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "change station → current",
+   "title \"Station six\"",
+   "label station \"The first killings\""
+  ]
+ },
+ {
+  "id": "b097",
+  "device": {
+   "type": "gravityPile",
+   "shown": [
+    "This section is a wall",
+    "Sweater vests",
+    "Zagat ratings",
+    "Water-activated gel cleansers",
+    "An agonizing amount of time"
+   ]
+  }
+ },
+ {
+  "id": "b098",
+  "diagram": "labelled buckets: Brand lists / Mundane conversations"
+ },
+ {
+  "id": "b099",
+  "device": {
+   "type": "crumpleToss",
+   "shown": [
+    "THE RISK",
+    "It ruins the pacing",
+    "Numbing the audience",
+    "Pure exhaustion",
+    "THE POINT",
+    "The exhaustion is the entire point"
+   ]
+  }
+ },
+ {
+  "id": "b100",
+  "diagram": "arrows linking labels in a chain: The mundane / Flatlined soul / The violence"
+ },
+ {
+  "id": "b101",
+  "stage": "versus: patrick-bateman, restaurant — at upper-west-side (drawn behind them)",
+  "happens": [
+   "title \"A dark, freezing doorway\"",
+   "act patrick-bateman",
+   "change restaurant → empty",
+   "label restaurant \"Carly Simon's restaurant\""
+  ]
+ },
+ {
+  "id": "b102",
+  "happens": [
+   "title \"The wind is biting\"",
+   "focus patrick-bateman"
+  ]
+ },
+ {
+  "id": "b103",
+  "happens": [
+   "at upper-west-side",
+   "enter patrick-bateman",
+   "change patrick-bateman",
+   "title \"He watches the delivery boy\""
+  ]
+ },
+ {
+  "id": "b104",
+  "diagram": "arrows linking labels in a chain: A brutal act / Feel something"
+ },
+ {
+  "id": "b105",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "dim patrick-bateman",
+   "title \"Separate from the void\"",
+   "restore patrick-bateman",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b106",
+  "happens": [
+   "title \"The bike clatters loudly\"",
+   "exit patrick-bateman"
+  ]
+ },
+ {
+  "id": "b107",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "HE EXPECTS",
+    "A clean, cinematic moment",
+    "INSTEAD",
+    "Clumsy and tangled"
+   ]
+  }
+ },
+ {
+  "id": "b108",
+  "icon": "a dinner plate with fork and knife",
+  "words": "White cartons of Japanese food"
+ },
+ {
+  "id": "b109",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "Cheap takeout, not sushi",
+    "He expects",
+    "Sushi",
+    "Elegant teriyaki",
+    "Instead",
+    "Chicken with cashew nuts",
+    "Beef chow mein",
+    "Mu shu pork",
+    "Cheap"
+   ]
+  }
+ },
+ {
+  "id": "b110",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "title \"The attempt fails entirely\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b111",
+  "happens": [
+   "change patrick-bateman",
+   "title \"He finds it pathetic and absurd\""
+  ]
+ },
+ {
+  "id": "b112",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "The same detached tone",
+    "His stereo review",
+    "CONSUMER'S TONE",
+    "Hollow, botched consumption",
+    "No difference"
+   ]
+  }
+ },
+ {
+  "id": "b113",
+  "stage": "solo: patrick-bateman — at upper-west-side (drawn behind them)",
+  "happens": [
+   "change patrick-bateman holds pen",
+   "act patrick-bateman",
+   "title \"A childish threat\""
+  ]
+ },
+ {
+  "id": "b114",
+  "happens": [
+   "title \"He mumbles sorry and walks off\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b115",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "Before",
+    "Random strangers",
+    "Station seven",
+    "Paul Owen"
+   ]
+  }
+ },
+ {
+  "id": "b116",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "title \"The blinds are pulled shut\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b117",
+  "happens": [
+   "title \"Newspapers cover the floor\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"Transparent raincoat\""
+  ]
+ },
+ {
+  "id": "b118",
+  "device": {
+   "type": "evidenceBoard",
+   "shown": [
+    "BROOKS BROTHERS",
+    "A cheap plastic raincoat",
+    "Cheap and transparent",
+    "Worn over his suit",
+    "He's got a weapon"
+   ]
+  }
+ },
+ {
+  "id": "b119",
+  "stage": "versus: paul-owen, patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "label paul-owen \"Heavily intoxicated\"",
+   "change paul-owen",
+   "change paul-owen"
+  ]
+ },
+ {
+  "id": "b120",
+  "happens": [
+   "change paul-owen holds cup",
+   "change patrick-bateman",
+   "label paul-owen \"The Fisher account\""
+  ]
+ },
+ {
+  "id": "b121",
+  "device": {
+   "type": "comparisonGrid",
+   "shown": [
+    "Mistaken for Halberstam",
+    "Patrick Bateman",
+    "Marcus Halberstam",
+    "Constantly mistaken"
+   ]
+  }
+ },
+ {
+  "id": "b122",
+  "stage": "versus: paul-owen, patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "crown paul-owen",
+   "change patrick-bateman",
+   "label paul-owen \"Distinct status\""
+  ]
+ },
+ {
+  "id": "b123",
+  "happens": [
+   "act patrick-bateman",
+   "dim paul-owen",
+   "uncrown paul-owen"
+  ]
+ },
+ {
+  "id": "b124",
+  "device": {
+   "type": "gravityPile",
+   "shown": [
+    "Four towels from Conran's",
+    "Towel one",
+    "Towel two",
+    "Towel three",
+    "Towel four",
+    "Cheap, pristine terry cloth"
+   ]
+  }
+ },
+ {
+  "id": "b125",
+  "stage": "solo: patrick-bateman — at apartment (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "change patrick-bateman",
+   "title \"It's hard work\""
+  ]
+ },
+ {
+  "id": "b126",
+  "icon": "a mirror with a reflection",
+  "words": "Removes one mirror"
+ },
+ {
+  "id": "b127",
+  "stage": "versus: patrick-bateman, sleeping-bag — at apartment (drawn behind them)",
+  "happens": [
+   "change sleeping-bag → open",
+   "change patrick-bateman",
+   "title \"The second scene\"",
+   "act patrick-bateman"
+  ]
+ },
+ {
+  "id": "b128",
+  "happens": [
+   "change sleeping-bag → rolled",
+   "take patrick-bateman the sleeping-bag",
+   "title \"He drags it to the elevator\""
+  ]
+ },
+ {
+  "id": "b129",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Through the gleaming lobby\"",
+   "label patrick-bateman \"Not a single word\""
+  ]
+ },
+ {
+  "id": "b130",
+  "happens": [
+   "at upper-west-side",
+   "change patrick-bateman",
+   "title \"Past the authorities\""
+  ]
+ },
+ {
+  "id": "b131",
+  "happens": [
+   "title \"Daring the world to see\"",
+   "label patrick-bateman \"His own invisibility\"",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b132",
+  "happens": [
+   "title \"Crystal stops\"",
+   "focus patrick-bateman",
+   "change patrick-bateman"
+  ]
+ },
+ {
+  "id": "b133",
+  "happens": [
+   "wide",
+   "change patrick-bateman",
+   "title \"Sheer freezing panic\""
+  ]
+ },
+ {
+  "id": "b134",
+  "device": {
+   "type": "beforeAfterWipe",
+   "shown": [
+    "You expect",
+    "A scream, a call",
+    "Crystal",
+    "Ignores the sleeping bag"
+   ]
+  }
+ },
+ {
+  "id": "b135",
+  "stage": "versus: patrick-bateman, sleeping-bag — at upper-west-side (drawn behind them)",
+  "happens": [
+   "change patrick-bateman",
+   "title \"Crystal asks about dinner jackets\"",
+   "title \"Society's self-absorption\""
+  ]
+ },
+ {
+  "id": "b136",
+  "happens": [
+   "title \"No one is looking\"",
+   "change patrick-bateman",
+   "throw patrick-bateman the sleeping-bag"
+  ]
+ },
+ {
+  "id": "b137",
+  "happens": [
+   "title \"An address in Hell's Kitchen\"",
+   "change patrick-bateman",
+   "label patrick-bateman \"False superiority\""
+  ]
+ },
+ {
+  "id": "b138",
+  "stage": "versus: patrick-bateman, station — at pierce-and-pierce (drawn behind them)",
+  "happens": [
+   "change station → current",
+   "title \"Here come the police\"",
+   "label station \"Station 8\"",
+   "act donald-kimball",
+   "label donald-kimball \"Detective Donald Kimball\""
+  ]
+ },
+ {
+  "id": "b139",
+  "happens": [
+   "exit station",
+   "change patrick-bateman",
+   "title \"Sitting rigidly in his domain\""
+  ]
+ },
+ {
+  "id": "b140",
+  "device": {
+   "type": "annotatedScene",
+   "shown": [
+    "Fake and freezing",
+    "Air on full blast",
+    "Recycled air",
+    "fake and freezing"
+   ]
+  }
+ }
+]

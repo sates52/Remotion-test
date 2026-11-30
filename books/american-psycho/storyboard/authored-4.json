@@ -1,0 +1,1558 @@
+[
+  {
+    "i": 126,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "sleeping-bag"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "sleeping-bag",
+          "state": "open"
+        },
+        {
+          "at": 0,
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "second",
+          "do": "title",
+          "text": "The second scene"
+        },
+        {
+          "on": "packs",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "sleeping-bag"
+        }
+      ]
+    },
+    "explainedBy": "In his apartment Bateman goes to an open sleeping bag to pack Owen into it",
+    "noVisual": "Owen's body is never drawn (violence is not staged); the open sleeping bag carries it"
+  },
+  {
+    "i": 127,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "zipper",
+          "do": "change",
+          "who": "sleeping-bag",
+          "state": "rolled"
+        },
+        {
+          "on": "drags",
+          "do": "take",
+          "who": "patrick-bateman",
+          "what": "sleeping-bag"
+        },
+        {
+          "on": "elevator",
+          "do": "title",
+          "text": "He drags it to the elevator"
+        }
+      ]
+    },
+    "explainedBy": "The sleeping bag is zipped shut and Bateman drags it away toward the elevator",
+    "noVisual": "the elevator is not a drawn place; the title names it"
+  },
+  {
+    "i": 128,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "pulls",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "walk"
+        },
+        {
+          "on": "lobby",
+          "do": "title",
+          "text": "Through the gleaming lobby"
+        },
+        {
+          "on": "word",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Not a single word"
+        }
+      ]
+    },
+    "explainedBy": "Bateman walks the bag through the lobby, past the doorman, without a word",
+    "noVisual": "the night doorman is not a drawn person"
+  },
+  {
+    "i": 129,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "city",
+          "do": "at",
+          "who": "upper-west-side"
+        },
+        {
+          "on": "brazenly",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "walk",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "authorities",
+          "do": "title",
+          "text": "Past the authorities"
+        }
+      ]
+    },
+    "explainedBy": "Bateman carries the bag out onto the city street in plain view, smirking",
+    "noVisual": null
+  },
+  {
+    "i": 130,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "daring",
+          "do": "title",
+          "text": "Daring the world to see"
+        },
+        {
+          "on": "invisibility",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "His own invisibility"
+        },
+        {
+          "on": "street",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop"
+        }
+      ]
+    },
+    "explainedBy": "Bateman stops on the street with the bag, testing whether anyone will see",
+    "noVisual": "Arthur, Crystal and Kitty Martin are not drawn people"
+  },
+  {
+    "i": 131,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "stops",
+          "do": "title",
+          "text": "Crystal stops"
+        },
+        {
+          "on": "looks",
+          "do": "focus",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "Bateman",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "hold",
+          "holds": "sleeping-bag",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "A friend stops and looks straight at Bateman, who stands holding the sleeping bag",
+    "noVisual": "Crystal is not a drawn person; the title names him"
+  },
+  {
+    "i": 132,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "down",
+          "do": "wide"
+        },
+        {
+          "on": "panic",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "panic",
+          "do": "title",
+          "text": "Sheer freezing panic"
+        }
+      ]
+    },
+    "explainedBy": "Seen with the lumpy bag, Bateman freezes in panic",
+    "noVisual": null
+  },
+  {
+    "i": 133,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "beforeAfterWipe": {
+      "direction": "horizontal",
+      "wipeCue": "ignores",
+      "before": {
+        "icon": "sleeping-bag",
+        "label": "You expect",
+        "headline": "A scream, a call",
+        "tone": "danger"
+      },
+      "after": {
+        "icon": "sleeping-bag",
+        "label": "Crystal",
+        "headline": "Ignores the sleeping bag",
+        "tone": "neutral"
+      }
+    },
+    "shotIntent": {
+      "job": "before-after-wipe",
+      "subject": "the sleeping bag on the sidewalk",
+      "action": "the expected alarm wipes away on 'ignores'",
+      "payoff": "nobody even registers the bag"
+    },
+    "explainedBy": "Expectation versus reality: you expect a scream, but Crystal ignores the sleeping bag",
+    "noVisual": "Crystal is not a drawn person; the bag drawing carries both halves",
+    "storyboard": {
+      "claim": "You expect Crystal to scream or call the police, but he ignores the sleeping bag.",
+      "concreteVisual": "Split wipe: the sleeping bag under 'A scream, a call', wiped on 'ignores' to the same bag under 'Ignores the sleeping bag'.",
+      "onScreenText": "You expect / A scream, a call / Crystal / Ignores the sleeping bag",
+      "relationToPrevious": "The panic of the last beat meets the anticlimax.",
+      "addedInformation": "The same bag on both sides shows nothing changed: the alarm never comes."
+    }
+  },
+  {
+    "i": 134,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "sleeping-bag"
+        ],
+        "at": "upper-west-side"
+      },
+      "events": [
+        {
+          "on": "asks",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "idle",
+          "look": {
+            "expression": "surprised"
+          }
+        },
+        {
+          "on": "asks",
+          "do": "title",
+          "text": "Crystal asks about dinner jackets"
+        },
+        {
+          "on": "self-absorption",
+          "do": "title",
+          "text": "Society's self-absorption"
+        }
+      ]
+    },
+    "explainedBy": "Bateman stands stunned beside the bag while Crystal (named in the title) asks him only about a white dinner jacket",
+    "noVisual": "Crystal is not a drawn person; the title names him as the one asking"
+  },
+  {
+    "i": 135,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "looking",
+          "do": "title",
+          "text": "No one is looking"
+        },
+        {
+          "on": "answers",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "swings",
+          "do": "throw",
+          "who": "patrick-bateman",
+          "what": "sleeping-bag"
+        }
+      ]
+    },
+    "explainedBy": "Nobody looks; Bateman answers curtly and swings the bag away into the taxi",
+    "noVisual": "the taxi is not drawn; the bag is swung off the stage into it"
+  },
+  {
+    "i": 136,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "Hell's",
+          "do": "title",
+          "text": "An address in Hell's Kitchen"
+        },
+        {
+          "on": "rides",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "superiority",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "False superiority"
+        }
+      ]
+    },
+    "explainedBy": "Bateman sits back in the taxi, smug in a false sense of superiority",
+    "noVisual": "the taxi and Hell's Kitchen are not drawn"
+  },
+  {
+    "i": 137,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "station",
+          "state": "current"
+        },
+        {
+          "on": "police",
+          "do": "title",
+          "text": "Here come the police"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station 8"
+        },
+        {
+          "on": "Detective",
+          "do": "act",
+          "who": "donald-kimball",
+          "verb": "come",
+          "target": "patrick-bateman"
+        },
+        {
+          "on": "Kimble",
+          "do": "label",
+          "who": "donald-kimball",
+          "text": "Detective Donald Kimball"
+        }
+      ]
+    },
+    "explainedBy": "Station 8: Detective Kimball walks up to Bateman at Pierce & Pierce",
+    "noVisual": null
+  },
+  {
+    "i": 138,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "at": 0,
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "sitting",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "sit",
+          "look": {
+            "expression": "blank"
+          }
+        },
+        {
+          "on": "rigidly",
+          "do": "title",
+          "text": "Sitting rigidly in his domain"
+        }
+      ]
+    },
+    "explainedBy": "Bateman sits rigidly at his desk in his own office while Kimball stands by",
+    "noVisual": null
+  },
+  {
+    "i": 139,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "place": "pierce-and-pierce",
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap-office-glass-desk.png",
+      "kenBurns": "pushIn",
+      "dim": 0.3,
+      "banner": {
+        "text": "Fake and freezing"
+      },
+      "stickers": [
+        {
+          "title": "Air on full blast",
+          "icon": "spark",
+          "x": 1360,
+          "y": 260,
+          "cue": "blast"
+        },
+        {
+          "title": "Recycled air",
+          "subtitle": "fake and freezing",
+          "icon": "eye",
+          "x": 520,
+          "y": 640,
+          "cue": "freezing"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap-office-glass-desk",
+        "mode": "scene",
+        "prompt": "Empty 1980s Wall Street executive office interior, sleek glass-top desk with a beige telephone and a leather chair, floor-to-ceiling windows over the Manhattan skyline at dusk, polished floor, sterile cold luxury, no people"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "Bateman's glass office at Pierce & Pierce",
+      "action": "notes land on the air vents on 'blast' and 'freezing'",
+      "payoff": "the office itself feels fake and cold"
+    },
+    "explainedBy": "Bateman's glass office is chilled to a fake, freezing cold",
+    "noVisual": "a feeling of cold on the skin; the place and the air vents carry it",
+    "storyboard": {
+      "claim": "The air conditioning is on full blast; the recycled air feels fake and freezing.",
+      "concreteVisual": "Noir illustration of the empty glass office with a cold haze from the vents; two notes pop in on 'blast' and 'freezing'.",
+      "onScreenText": "Fake and freezing / Air on full blast / Recycled air",
+      "relationToPrevious": "From Bateman sitting at the desk to the room around him.",
+      "addedInformation": "Shows the sterile glass office and its cold air, not just a word."
+    }
+  },
+  {
+    "i": 140,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "donald-kimball"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "clutching",
+          "do": "title",
+          "text": "Pretending to discuss business"
+        },
+        {
+          "on": "pretending",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "Acres",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "A show for Kimball"
+        }
+      ]
+    },
+    "explainedBy": "Bateman talks importantly on the phone, putting on a show in front of Kimball",
+    "noVisual": "the cordless phone is left out: the engine's phone reads as a modern smartphone"
+  },
+  {
+    "i": 141,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "show",
+          "do": "title",
+          "text": "A show of immense importance"
+        },
+        {
+          "on": "sits",
+          "do": "change",
+          "who": "donald-kimball",
+          "action": "sit"
+        },
+        {
+          "on": "notebook",
+          "do": "change",
+          "who": "donald-kimball",
+          "holds": "notes"
+        }
+      ]
+    },
+    "explainedBy": "Kimball sits down across from Bateman and patiently holds his notebook",
+    "noVisual": null
+  },
+  {
+    "i": 142,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "comparisonGrid": {
+      "layout": "fullBleedSplit",
+      "title": "Specific questions, generic platitudes",
+      "columns": [
+        {
+          "heading": "Kimball's questions",
+          "tag": "Specific",
+          "icon": "notes",
+          "bullets": [],
+          "tone": "neutral"
+        },
+        {
+          "heading": "Bateman's answers",
+          "tag": "Generic platitudes",
+          "icon": "mask",
+          "bullets": [
+            "Owen led an orderly life"
+          ],
+          "highlight": "orderly life",
+          "tone": "danger"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "contrast",
+      "subject": "the detective's notebook against Bateman's false face",
+      "action": "the two sides of the interview split the frame",
+      "payoff": "precise questions meet empty answers"
+    },
+    "explainedBy": "Kimball's specific questions against Bateman's generic, innocent-sounding platitudes",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Bateman plays the bored innocent, answering Kimball's specific questions with generic platitudes like 'Owen led an orderly life'.",
+      "concreteVisual": "Full-bleed split: a notebook under 'Kimball's questions' beside a mask under 'Bateman's answers', with 'Owen led an orderly life'.",
+      "onScreenText": "Specific questions, generic platitudes / Kimball's questions / Bateman's answers / Owen led an orderly life",
+      "relationToPrevious": "The interview begins: the two sides of it.",
+      "addedInformation": "The mask shows his answers are a performance; the notebook is the detective's side."
+    }
+  },
+  {
+    "i": 143,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "donald-kimball",
+          "patrick-bateman"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "donald-kimball",
+          "holds": "notes"
+        },
+        {
+          "on": "balanced",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "A balanced diet"
+        },
+        {
+          "on": "asks",
+          "do": "change",
+          "who": "donald-kimball",
+          "action": "talk"
+        },
+        {
+          "on": "weekends",
+          "do": "title",
+          "text": "Where Paul hung out"
+        }
+      ]
+    },
+    "explainedBy": "After Bateman's 'balanced diet', Kimball, notebook in hand, asks where Owen spent weekends",
+    "noVisual": null
+  },
+  {
+    "i": 144,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "swallows",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "drink",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "suggests",
+          "do": "enter",
+          "who": "restaurant"
+        },
+        {
+          "on": "Africa",
+          "do": "title",
+          "text": "A musical or a restaurant"
+        },
+        {
+          "on": "trendy",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "point",
+          "target": "restaurant"
+        },
+        {
+          "on": "Pedaluma",
+          "do": "label",
+          "who": "restaurant",
+          "text": "Petaluma"
+        }
+      ]
+    },
+    "explainedBy": "Bateman swallows pills dry, then points to a musical and a trendy restaurant as Owen's haunts",
+    "noVisual": "the pills and the musical are not drawn; the restaurant drawing stands for the spots he names"
+  },
+  {
+    "i": 145,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "shotIntent": {
+      "job": "mechanism-flow",
+      "subject": "the detective's pad of dates, alibis and places",
+      "action": "each entry lands on its word, then the rail loops back scrambled",
+      "payoff": "the case record turns into a tangle"
+    },
+    "explainedBy": "Kimball flips through his pad and scrambles dates, alibis and locations.",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Kimball flips through his pad and begins to scramble dates, alibis and locations.",
+      "concreteVisual": "A timeline rail under a notebook: a clock 'Dates', a business card 'Alibis', a restaurant table 'Locations', each on its word, then a loop marked 'Scrambled'.",
+      "onScreenText": "Kimball flips through his pad / Dates / Alibis / Locations / Scrambled",
+      "relationToPrevious": "From Bateman's vague answers to Kimball checking them.",
+      "addedInformation": "The book's own card and restaurant drawings tie the alibis and places to the story."
+    },
+    "timelineScrub": {
+      "title": "Kimball flips through his pad",
+      "icon": "notes",
+      "events": [
+        {
+          "time": "When",
+          "title": "Dates",
+          "icon": "clock",
+          "tone": "neutral",
+          "cue": "dates"
+        },
+        {
+          "time": "Who with",
+          "title": "Alibis",
+          "icon": "business-card",
+          "tone": "accent",
+          "cue": "alibis"
+        },
+        {
+          "time": "Where",
+          "title": "Locations",
+          "icon": "restaurant",
+          "tone": "danger",
+          "cue": "locations"
+        }
+      ],
+      "loopLabel": "Scrambled",
+      "loopCue": "locations"
+    }
+  },
+  {
+    "i": 146,
+    "told": {
+      "stage": {
+        "layout": "row",
+        "who": [
+          "donald-kimball",
+          "marcus-halberstam",
+          "patrick-bateman"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "reveals",
+          "do": "act",
+          "who": "donald-kimball",
+          "verb": "point",
+          "target": "marcus-halberstam"
+        },
+        {
+          "on": "pretending",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Pretending to be Marcus"
+        },
+        {
+          "on": "verified",
+          "do": "stamp",
+          "who": "marcus-halberstam",
+          "text": "Alibi"
+        },
+        {
+          "on": "alibi",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "idle",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Kimball points to Marcus Halberstam, the man Bateman posed as, and his alibi is stamped verified",
+    "noVisual": null
+  },
+  {
+    "i": 147,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "evidenceBoard": {
+      "title": "Kimball's case",
+      "caseBadge": "Paul Owen",
+      "icon": "business-card",
+      "subject": "Marcus Halberstam",
+      "setup": "Bateman posed as Marcus with Owen",
+      "finding": "That night Marcus was at Atlantis",
+      "findingHighlight": "Atlantis",
+      "lessonHeadline": "With Bateman himself",
+      "lessonDetail": "A group of men that included Bateman",
+      "revealLessonCue": "Bateman himself",
+      "tone": "danger"
+    },
+    "shotIntent": {
+      "job": "data-proof",
+      "subject": "the detective's evidence board on Marcus Halberstam",
+      "action": "the alibi pins up, then 'With Bateman himself' is revealed on the word",
+      "payoff": "the alibi places Bateman somewhere he cannot have been"
+    },
+    "explainedBy": "The alibi evidence: Marcus was at Atlantis that night with a group that included Bateman",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "Halberstam was at a club called Atlantis that night, with a group of men that included Bateman himself.",
+      "concreteVisual": "Evidence board with a business card: subject Marcus Halberstam, setup, finding 'at Atlantis', and on 'Bateman himself' the lesson 'With Bateman himself'.",
+      "onScreenText": "Kimball's case / Marcus Halberstam / That night Marcus was at Atlantis / With Bateman himself",
+      "relationToPrevious": "The alibi stamped in the last beat is opened up.",
+      "addedInformation": "The card shows the swapped identity; the reveal lands on the contradiction."
+    }
+  },
+  {
+    "i": 148,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "donald-kimball"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "at": 0,
+          "do": "change",
+          "who": "donald-kimball",
+          "holds": "notes"
+        },
+        {
+          "on": "torture",
+          "do": "title",
+          "text": "Unbearable psychological torture"
+        },
+        {
+          "on": "spine",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "sweat",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Damp with cold sweat"
+        }
+      ]
+    },
+    "explainedBy": "Facing Kimball, Bateman sinks in fear, damp with cold sweat",
+    "noVisual": null
+  },
+  {
+    "i": 149,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "straight",
+          "do": "title",
+          "text": "He can't keep it straight"
+        },
+        {
+          "on": "dizzy",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        },
+        {
+          "on": "walls",
+          "do": "focus",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "reality",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Unsure of his own reality"
+        },
+        {
+          "on": "betraying",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Dizzy, the camera closing in on him, Bateman no longer knows where he was",
+    "noVisual": null
+  },
+  {
+    "i": 150,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "visualEquation": {
+      "title": "A complete farce",
+      "layout": "borderless",
+      "operator": "arrow",
+      "nodes": [
+        {
+          "label": "Distinct identities",
+          "sublabel": "do not exist here",
+          "icon": "business-card",
+          "tone": "danger"
+        },
+        {
+          "label": "Firm locations",
+          "sublabel": "do not exist here",
+          "icon": "restaurant",
+          "tone": "danger"
+        },
+        {
+          "label": "The truth",
+          "icon": "balance",
+          "tone": "neutral"
+        }
+      ],
+      "footnote": "Truth relies on what this world lacks"
+    },
+    "shotIntent": {
+      "job": "framework-map",
+      "subject": "what an investigation needs: names and places",
+      "action": "identities and locations feed the truth, each marked as missing",
+      "payoff": "without them the investigation is a farce"
+    },
+    "explainedBy": "Truth needs distinct identities and firm locations, and neither exists in this world",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The investigation is a farce because truth relies on distinct identities and firm locations, which do not exist here.",
+      "concreteVisual": "A business card 'Distinct identities' and a restaurant table 'Firm locations', each 'do not exist here', arrowing into a scale 'The truth'.",
+      "onScreenText": "A complete farce / Distinct identities / Firm locations / do not exist here / The truth",
+      "relationToPrevious": "From Bateman's confusion to why the case cannot work.",
+      "addedInformation": "The book's own card and table stand for the swapped names and the vague places."
+    }
+  },
+  {
+    "i": 151,
+    "told": {
+      "stage": {
+        "layout": "court",
+        "who": [
+          "donald-kimball",
+          "patrick-bateman",
+          "marcus-halberstam"
+        ],
+        "at": "pierce-and-pierce"
+      },
+      "events": [
+        {
+          "on": "interchangeable",
+          "do": "title",
+          "text": "They're all interchangeable"
+        },
+        {
+          "on": "lost",
+          "do": "change",
+          "who": "donald-kimball",
+          "action": "idle",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "swapped",
+          "do": "label",
+          "who": "marcus-halberstam",
+          "text": "Swapped names"
+        },
+        {
+          "on": "laughs",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "happy"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Kimball stands lost among look-alike men in suits while Bateman laughs out loud",
+    "noVisual": null
+  },
+  {
+    "i": 152,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "giggle",
+          "do": "title",
+          "text": "A nervous high-pitched giggle"
+        },
+        {
+          "on": "detective",
+          "do": "exit",
+          "who": "marcus-halberstam"
+        },
+        {
+          "on": "scare",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "idle",
+          "look": {
+            "expression": "smirk"
+          }
+        },
+        {
+          "on": "Armani",
+          "do": "label",
+          "who": "donald-kimball",
+          "text": "The same Armani suit"
+        }
+      ]
+    },
+    "explainedBy": "Bateman eyes the detective with a predator's smirk, thinking how easy it would be to scare him",
+    "noVisual": "Kimball is drawn in his own coat; the label carries the narration's 'same suit'"
+  },
+  {
+    "i": 153,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "leaves",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "leave",
+          "look": {
+            "expression": "afraid"
+          }
+        },
+        {
+          "on": "unraveling",
+          "do": "title",
+          "text": "A total unraveling"
+        },
+        {
+          "on": "Seeking",
+          "do": "exit",
+          "who": "patrick-bateman"
+        }
+      ]
+    },
+    "explainedBy": "Bateman walks out of his office, his grip on reality coming apart",
+    "noVisual": null
+  },
+  {
+    "i": 154,
+    "told": {
+      "stage": {
+        "layout": "versus",
+        "who": [
+          "patrick-bateman",
+          "station"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "see",
+          "do": "title",
+          "text": "He has to see it"
+        },
+        {
+          "on": "believe",
+          "do": "act",
+          "who": "patrick-bateman",
+          "verb": "come",
+          "target": "station"
+        },
+        {
+          "on": "Station",
+          "do": "label",
+          "who": "station",
+          "text": "Station 9"
+        }
+      ]
+    },
+    "explainedBy": "Station 9: Bateman goes back to the scene because he has to see it to believe it",
+    "noVisual": "Paul Owen's apartment has no drawing of its own: the book's apartment drawing stands for it"
+  },
+  {
+    "i": 155,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "threshold",
+          "do": "title",
+          "text": "Paul Owen's apartment"
+        },
+        {
+          "on": "Back",
+          "do": "exit",
+          "who": "station"
+        },
+        {
+          "on": "stands",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "blank"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Bateman stops at the threshold of Paul Owen's apartment",
+    "noVisual": "Owen's apartment and its doorway are not drawn; the door icon reads as a book"
+  },
+  {
+    "i": 156,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "surgical",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "mask"
+        },
+        {
+          "on": "surgical",
+          "do": "title",
+          "text": "A white surgical mask"
+        },
+        {
+          "on": "block",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "At the threshold Bateman holds the surgical mask ready to block the stench he expects.",
+    "noVisual": "no surgical mask is drawn (the engine's mask is a theatre mask); the title names it"
+  },
+  {
+    "i": 157,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "worst",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Prepared for the worst"
+        },
+        {
+          "on": "Walkman",
+          "do": "change",
+          "who": "patrick-bateman",
+          "holds": "walkman"
+        },
+        {
+          "on": "monument",
+          "do": "title",
+          "text": "A monument to his evil"
+        }
+      ]
+    },
+    "explainedBy": "Bateman holds his Walkman, come to find a monument to what he did",
+    "noVisual": null
+  },
+  {
+    "i": 158,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "proof",
+          "do": "title",
+          "text": "He needs the physical proof"
+        },
+        {
+          "on": "altered",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "reach",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Bateman reaches out, desperate for proof his acts changed the world",
+    "noVisual": null
+  },
+  {
+    "i": 159,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap-owen-apartment-white.png",
+      "kenBurns": "pushIn",
+      "dim": 0.2,
+      "banner": {
+        "text": "The apartment is spotless"
+      },
+      "stickers": [
+        {
+          "title": "Spotless",
+          "icon": "check",
+          "x": 420,
+          "y": 300,
+          "cue": "spotless"
+        },
+        {
+          "title": "Floral room spray",
+          "icon": "spark",
+          "x": 1420,
+          "y": 320,
+          "cue": "floral"
+        },
+        {
+          "title": "New Venetian blinds",
+          "icon": "eye",
+          "x": 1380,
+          "y": 640,
+          "cue": "Venetian"
+        }
+      ]
+    },
+    "assetRequests": [
+      {
+        "id": "ap-owen-apartment-white",
+        "mode": "scene",
+        "prompt": "1980s Manhattan luxury apartment interior, spotless freshly painted bright white walls, new bright Venetian blinds on tall windows, large 1980s television set showing a cheerful commercial, polished clean floor, a vase of decorative roses, empty sterile room, no one present, cold luxury, high-contrast graphic novel noir ink illustration, deep charcoal shadows, selective warm tungsten key light"
+      }
+    ],
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "Paul Owen's apartment, scrubbed clean",
+      "action": "notes land on 'spotless', 'floral' and 'Venetian'",
+      "payoff": "every trace is gone"
+    },
+    "explainedBy": "Bateman opens the door and the apartment is spotless, perfumed and refitted",
+    "noVisual": "the door being pushed open is not drawn; the clean room is the reveal",
+    "storyboard": {
+      "claim": "He pushes the door open: the apartment is spotless, smells of floral spray, and has new Venetian blinds.",
+      "concreteVisual": "Noir illustration of an empty white apartment with new blinds, a TV and roses; notes 'Spotless', 'Floral room spray', 'New Venetian blinds' on their words.",
+      "onScreenText": "The apartment is spotless / Spotless / Floral room spray / New Venetian blinds",
+      "relationToPrevious": "From Bateman bracing at the door to what he finds.",
+      "addedInformation": "Shows the clean, refitted room he did not expect."
+    }
+  },
+  {
+    "i": 160,
+    "continue": true,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "annotatedScene": {
+      "image": "scenes/american-psycho/ap-owen-apartment-white.png",
+      "kenBurns": "panRight",
+      "dim": 0.2,
+      "banner": {
+        "text": "Replaced by fresh white paint"
+      },
+      "stickers": [
+        {
+          "title": "Fresh white paint",
+          "icon": "check",
+          "x": 480,
+          "y": 340,
+          "cue": "fresh"
+        },
+        {
+          "title": "A cheerful commercial",
+          "icon": "spark",
+          "x": 1400,
+          "y": 560,
+          "cue": "cheerful"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "annotate-place",
+      "subject": "the repainted wall and the TV in Owen's apartment",
+      "action": "notes land on 'fresh' and 'cheerful'",
+      "payoff": "what he wrote is painted over; life goes on"
+    },
+    "explainedBy": "The words he wrote on the wall are gone under fresh white paint, a cheerful TV ad playing",
+    "noVisual": "the real estate agent is not a drawn person",
+    "storyboard": {
+      "claim": "What he scrawled on the paneling is gone, replaced by fresh white paint; the TV plays a cheerful commercial.",
+      "concreteVisual": "The same white apartment, panning to the wall and the TV; notes 'Fresh white paint' and 'A cheerful commercial'.",
+      "onScreenText": "Replaced by fresh white paint / Fresh white paint / A cheerful commercial",
+      "relationToPrevious": "The same room; the camera moves to the wall and the television.",
+      "addedInformation": "The blank wall and the cheerful TV show the erasure is complete."
+    }
+  },
+  {
+    "i": 161,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ],
+        "at": "apartment"
+      },
+      "events": [
+        {
+          "on": "spots",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "surprised"
+          }
+        },
+        {
+          "on": "spots",
+          "do": "title",
+          "text": "Mrs Wolf spots him"
+        },
+        {
+          "on": "suggests",
+          "do": "title",
+          "text": "She suggests he go"
+        },
+        {
+          "on": "suggests",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Caught in the clean apartment, Bateman raises his hands as the agent spots him and tells him to go",
+    "noVisual": "Mrs. Wolf is not a drawn person; the titles name her and her warning in the clean apartment"
+  },
+  {
+    "i": 162,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "warns",
+          "do": "title",
+          "text": "Warned not to come back"
+        },
+        {
+          "on": "denial",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "slump",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "denial",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Profound denial"
+        },
+        {
+          "on": "gaslighting",
+          "do": "shake",
+          "who": [
+            "patrick-bateman"
+          ]
+        }
+      ]
+    },
+    "explainedBy": "Warned not to come back, Bateman sags in disorientation and denial, as if the world gaslights him",
+    "noVisual": "Mrs. Wolf is not drawn; her warning is the title"
+  },
+  {
+    "i": 163,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "visualEquation": {
+      "title": "Profit over everything",
+      "layout": "borderless",
+      "operator": "arrow",
+      "nodes": [
+        {
+          "label": "Property values",
+          "icon": "coin",
+          "tone": "accent"
+        },
+        {
+          "label": "His atrocities, erased",
+          "image": "scenes/american-psycho/ap-owen-apartment-white.png",
+          "imageFit": "cover",
+          "tone": "danger"
+        }
+      ],
+      "footnote": "The city's elite protect property values"
+    },
+    "shotIntent": {
+      "job": "mechanism-flow",
+      "subject": "money and the scrubbed apartment",
+      "action": "property values arrow into the erased room",
+      "payoff": "profit is why the traces vanish"
+    },
+    "explainedBy": "Property values drive the elite to erase what he did: profit over everything",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "The city's elite actively erase his atrocities to protect property values. Profit over everything.",
+      "concreteVisual": "Coins 'Property values' with an arrow into the picture of the spotless white apartment 'His atrocities, erased'.",
+      "onScreenText": "Profit over everything / Property values / His atrocities, erased",
+      "relationToPrevious": "From what he found to why it was found that way.",
+      "addedInformation": "The arrow makes money the cause of the clean room."
+    }
+  },
+  {
+    "i": 164,
+    "cast": [],
+    "concept": null,
+    "diagram": null,
+    "callout": null,
+    "comicStrip": {
+      "layout": "triptych",
+      "title": "Painted over and ignored",
+      "panels": [
+        {
+          "step": "1",
+          "title": "Cannot be sold",
+          "icon": "home",
+          "tone": "danger",
+          "cue": "sold"
+        },
+        {
+          "step": "2",
+          "title": "Scrubbed away",
+          "icon": "water",
+          "tone": "neutral",
+          "cue": "scrubbed"
+        },
+        {
+          "step": "3",
+          "title": "Painted over",
+          "image": "scenes/american-psycho/ap-owen-apartment-white.png",
+          "tone": "accent",
+          "cue": "painted"
+        }
+      ]
+    },
+    "shotIntent": {
+      "job": "comic-strip",
+      "subject": "the apartment's sale, the cleaning, the white wall",
+      "action": "three panels land on 'sold', 'scrubbed' and 'painted'",
+      "payoff": "his rebellion is simply painted over"
+    },
+    "explainedBy": "An unsellable apartment is scrubbed and painted, so his rebellion is erased and ignored",
+    "noVisual": null,
+    "storyboard": {
+      "claim": "An apartment like that cannot be sold, so it is scrubbed away; his rebellion against conformity is painted over and ignored.",
+      "concreteVisual": "Three panels: a house 'Cannot be sold', water 'Scrubbed away', the white apartment 'Painted over'.",
+      "onScreenText": "Painted over and ignored / Cannot be sold / Scrubbed away / Painted over",
+      "relationToPrevious": "The cause from the last beat, played out step by step.",
+      "addedInformation": "The steps show how the erasure happens, ending on the real room."
+    }
+  },
+  {
+    "i": 165,
+    "told": {
+      "stage": {
+        "layout": "solo",
+        "who": [
+          "patrick-bateman"
+        ]
+      },
+      "events": [
+        {
+          "on": "mark",
+          "do": "title",
+          "text": "He leaves no mark"
+        },
+        {
+          "on": "holding",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "stop",
+          "look": {
+            "expression": "worried"
+          }
+        }
+      ]
+    },
+    "explainedBy": "Having left no mark, Bateman holds up weak hands, worried",
+    "noVisual": null
+  },
+  {
+    "i": 166,
+    "continue": true,
+    "told": {
+      "events": [
+        {
+          "on": "backing",
+          "do": "title",
+          "text": "Backing slowly away"
+        },
+        {
+          "on": "backing",
+          "do": "change",
+          "who": "patrick-bateman",
+          "look": {
+            "expression": "worried"
+          }
+        },
+        {
+          "on": "elevator",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "leave"
+        }
+      ]
+    },
+    "explainedBy": "Bateman backs slowly away and walks out toward the elevator",
+    "noVisual": "the hallway and elevator are not drawn; he walks off the stage"
+  },
+  {
+    "i": 167,
+    "told": {
+      "events": [
+        {
+          "on": "consumed",
+          "do": "enter",
+          "who": "patrick-bateman"
+        },
+        {
+          "on": "confess",
+          "do": "change",
+          "who": "patrick-bateman",
+          "action": "talk",
+          "look": {
+            "expression": "angry"
+          }
+        },
+        {
+          "on": "someone",
+          "do": "title",
+          "text": "He needs someone to know"
+        },
+        {
+          "on": "monster",
+          "do": "label",
+          "who": "patrick-bateman",
+          "text": "Recognized as a monster"
+        }
+      ]
+    },
+    "explainedBy": "Riding down, Bateman is driven by a desperate need to confess and be seen as a monster",
+    "noVisual": null,
+    "continue": true
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "reason": "Operator approved fresh Antidote 10x Phase 3 (15390fb2) benchmark on existing 29.7MB audio/VTT",
+  "at": "2026-11-27T17:06:05.535Z",
+  "retired": [
+    "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho-old-ccdf69dd",
+    "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho-old-e2b86052"
+  ],
+  "started": [
+    {
+      "checkout": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho-old-ccdf69dd",
+      "evidence": [
+        "24 pipeline step(s), last \"mute-test prep final\" at ccdf69dd 2026-11-23T17:55",
+        "5 authored storyboard chunk(s)",
+        "config.antidote.json",
+        "art.json"
+      ]
+    },
+    {
+      "checkout": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho-old-e2b86052",
+      "evidence": [
+        "23 pipeline step(s), last \"mute-test prep final\" at e2b86052 2026-11-14T10:06",
+        "5 authored storyboard chunk(s)",
+        "config.antidote.json",
+        "art.json"
+      ]
+    }
+  ],
+  "copied": [
+    "books/american-psycho/book.json",
+    "books/american-psycho/prompt.notebooklm.md",
+    "public/audio/american-psycho.mp3",
+    "public/captions/american-psycho.vtt"
+  ]
+}

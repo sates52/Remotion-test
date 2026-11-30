@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-30T11:39:43.701Z",
+  "n": 211,
+  "total": 211,
+  "sources": [
+    "readcheck",
+    "recheck-1",
+    "recheck-2"
+  ],
+  "evidence": {
+    "status": "OK",
+    "signals": [
+      "full run: readers 1: 140 items written 79 s after the input (a fresh reader needs >= 105 s)",
+      "full run: judges 1: 140 items written 98 s after the input (a fresh reader needs >= 105 s)"
+    ]
+  },
+  "binding": "BOUND",
+  "tallied": {
+    "baseRun": "american-psycho-prep-cbd3e51feaf7",
+    "folders": {
+      "readcheck": {
+        "run": "american-psycho-prep-cbd3e51feaf7",
+        "evidenceSha256": "0a1440f1bf8e017d2d556f4aac2b477add36d34c8b14e168bd19329908d8e1b4"
+      },
+      "recheck-1": {
+        "run": "american-psycho-prep-a29614f88259",
+        "evidenceSha256": "14a5d6ab8e3e6f10fe198018a62b8d34efa2cd6074e77f5e1ddf3f9831d1a372"
+      },
+      "recheck-2": {
+        "run": "american-psycho-prep-c0c6f0220734",
+        "evidenceSha256": "b59c7dab28d7d06ce01a46d1e7ebf4db4258faf3a013f10505424781a54b4db4"
+      }
+    }
+  },
+  "totals": {
+    "CORRECT": 190,
+    "NEUTRAL": 21,
+    "WRONG": 0
+  },
+  "wrongRate": 0,
+  "blame": {
+    "words": 9,
+    "face": 2,
+    "body": 3,
+    "people": 2,
+    "icon": 3,
+    "diagram": 1,
+    "place": 1
+  },
+  "iconBlame": {},
+  "beats": [
+    {
+      "i": 7,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess only picks up 'what he had lost' and misses the questioning role of the narrator.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 35,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess is vague and misses the slight from his date Patricia that motivates him.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 38,
+      "verdict": "NEUTRAL",
+      "blame": "face",
+      "why": "Guess is generic about dialing and misses his terror and the shut eyes.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 55,
+      "verdict": "NEUTRAL",
+      "blame": "body",
+      "why": "Guess skips the cheek pat and Stash being high; only vaguely matches the boy next door.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 57,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess is generic about reactions and misses what Evelyn says to him.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 61,
+      "verdict": "NEUTRAL",
+      "blame": "people",
+      "why": "Scotch gulping is right, but the apart staging made it read as a quarrel instead of friends not knowing him.",
+      "from": "recheck-2",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 66,
+      "verdict": "NEUTRAL",
+      "blame": "icon",
+      "why": "Mirror and products suggest grooming but the puffiness and ice pack removal are lost.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 90,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess names Marcus entering but misses that Owen mistakes Bateman for him because they look alike.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 97,
+      "verdict": "NEUTRAL",
+      "blame": "diagram",
+      "why": "Two buckets suggest a split, while the narration is about relentless listing numbing the reader.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 101,
+      "verdict": "NEUTRAL",
+      "blame": "icon",
+      "why": "Wind and cold are read but the knife, the key menace, is missing from the guess.",
+      "from": "recheck-2",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 118,
+      "verdict": "NEUTRAL",
+      "blame": "body",
+      "why": "Guess says Owen arrives and Bateman reacts, missing his drunken oblivion at the stereo.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 119,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess implies friendly talk, not that Bateman prepares to butcher Owen; only the Fisher account matches.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 125,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Nothing changing hints at the point but loses the mirror of emptiness being removed.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 131,
+      "verdict": "NEUTRAL",
+      "blame": "people",
+      "why": "Crystal stopping him is roughly right but the looking and the sleeping bag tension is lost.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 136,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Guess has the address and false superiority but misses the dependence on staying undetected.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 141,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "It gets the notebook-holding detective but pins the show of importance on the conversation rather than on Bateman's act.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 156,
+      "verdict": "NEUTRAL",
+      "blame": "icon",
+      "why": "Mask is recognised but the viewer thinks he wears it, not that it is tucked in his pocket for later.",
+      "from": "recheck-2",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 170,
+      "verdict": "NEUTRAL",
+      "blame": "body",
+      "why": "It identifies the lawyer but softens the lapel-gripping confrontation into merely standing close.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 173,
+      "verdict": "NEUTRAL",
+      "blame": "place",
+      "why": "The confession and wrong name land, but the phone setting differs from shouting over music.",
+      "from": "recheck-2",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 192,
+      "verdict": "NEUTRAL",
+      "blame": "face",
+      "why": "Picking up a phone is right but the sobbing and crouching distress is missing, so the tone is vague.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    },
+    {
+      "i": 199,
+      "verdict": "NEUTRAL",
+      "blame": "words",
+      "why": "Back to square one is correct but the guess is vague about returning to the only world that will have him.",
+      "from": "readcheck",
+      "concept": null,
+      "callout": null
+    }
+  ]
+}

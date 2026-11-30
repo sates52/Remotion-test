@@ -1,0 +1,23 @@
+{
+  "policy": "baseline",
+  "promptSha256": "9aa38ee7d8fbd92c265cb63109ebc33e1aa60ffc5a50843a26751cb645550018",
+  "codeSha": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+  "code": {
+    "head": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+    "dirty": 2,
+    "treeSha256": "8e6ac35451948ac85c19a7346bdc8192901dc904919651b7f5f73f2bb7b95e95",
+    "changed": [
+      "data/engine-outcomes.json",
+      "src/books.generated.ts"
+    ],
+    "untracked": []
+  },
+  "engine": "antidote",
+  "beatSource": "plan-antidote (VTT)",
+  "model": "unrecorded",
+  "generation": {
+    "chunk": 40,
+    "mode": "claude-authored"
+  },
+  "recordedAt": "2026-11-30T11:25:20.341Z"
+}

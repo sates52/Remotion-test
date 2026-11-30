@@ -1,0 +1,962 @@
+[
+ {
+  "id": "b141",
+  "narration": "He is clutching a cordless phone, pretending to discuss complex highle business problems with John Acres.",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, donald-kimball — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "title \"Pretending to discuss business\"",
+    "change patrick-bateman",
+    "label patrick-bateman \"A show for Kimball\""
+   ]
+  },
+  "viewerGuess": "A man in a suit sits with a visiting detective and fakes a business conversation, putting on a performance just for him."
+ },
+ {
+  "id": "b142",
+  "narration": "just putting on a show of immense importance. Exactly. Private investigator Donald Kimball sits across from him, patiently holding a notebook.",
+  "onScreen": {
+   "happens": [
+    "title \"A show of immense importance\"",
+    "change donald-kimball",
+    "change donald-kimball holds notes"
+   ]
+  },
+  "viewerGuess": "The visitor with a notepad is treated as if his visit were enormously important, and the host plays up that importance."
+ },
+ {
+  "id": "b143",
+  "narration": "He aims to play the cooperative, innocent, slightly bored collie. He offers absurdly generic platitudes to Kimball's specific questions, claiming Owen led an orderly life and confidently stating",
+  "onScreen": {
+   "device": {
+    "type": "comparisonGrid",
+    "shown": [
+     "Specific questions, generic platitudes",
+     "Kimball's questions",
+     "Specific",
+     "Bateman's answers",
+     "Generic platitudes",
+     "Owen led an orderly life",
+     "orderly life"
+    ]
+   }
+  },
+  "viewerGuess": "The investigator asks pointed questions but the suit-wearing man answers only with vague, empty phrases, like calling someone's life orderly."
+ },
+ {
+  "id": "b144",
+  "narration": "that Owen ate a balanced diet. Kimball asks where Paul hung out on weekends.",
+  "onScreen": {
+   "stage": "versus: donald-kimball, patrick-bateman — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "change donald-kimball holds notes",
+    "label patrick-bateman \"A balanced diet\"",
+    "change donald-kimball",
+    "title \"Where Paul hung out\""
+   ]
+  },
+  "viewerGuess": "Asked about a friend's habits, the man offers a trivial answer like a balanced diet, and the question turns to where the missing friend used to go."
+ },
+ {
+  "id": "b145",
+  "narration": "Bateman casually swallows two new dry, masking his shaking hands, and suggests they were at a musical called Oh, Africa, Brave Africa, or maybe at a trendy restaurant like Pedaluma or Just",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "enter restaurant",
+    "title \"A musical or a restaurant\"",
+    "act patrick-bateman",
+    "label restaurant \"Petaluma\""
+   ]
+  },
+  "viewerGuess": "He guesses the missing man was off to see a musical or eat at a restaurant, naming a specific eatery."
+ },
+ {
+  "id": "b146",
+  "narration": "throwing out standard yepy spots. Yeah, but Kimball flips slowly through his pad and begins to scramble dates, alibis, and locations.",
+  "onScreen": {
+   "device": {
+    "type": "timelineScrub",
+    "shown": [
+     "Kimball flips through his pad",
+     "When",
+     "Dates",
+     "Who with",
+     "Alibis",
+     "Where",
+     "Locations",
+     "Scrambled"
+    ]
+   }
+  },
+  "viewerGuess": "The detective flips through his pad of dates, companions and places, and the details he has are all scrambled."
+ },
+ {
+  "id": "b147",
+  "narration": "This is where it gets messy. Kimball reveals that Marcus Halberstam, the man Bateman was pretending to be when he interacted with Owen, has a solid, verified alibi",
+  "onScreen": {
+   "stage": "row: donald-kimball, marcus-halberstam, patrick-bateman — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "act donald-kimball",
+    "label patrick-bateman \"Pretending to be Marcus\"",
+    "stamp marcus-halberstam \"Alibi\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The suspect claims to have posed as a colleague, and that colleague is stamped as his alibi."
+ },
+ {
+  "id": "b148",
+  "narration": "for the night of the Halberste was at a club called Atlantis with a group of men, a group that included Bateman himself.",
+  "onScreen": {
+   "device": {
+    "type": "evidenceBoard",
+    "shown": [
+     "Kimball's case",
+     "Paul Owen",
+     "Marcus Halberstam",
+     "Bateman posed as Marcus with Owen",
+     "That night Marcus was at Atlantis",
+     "Atlantis",
+     "With Bateman himself",
+     "A group of men that included Bateman"
+    ]
+   }
+  },
+  "viewerGuess": "The detective's case board shows the story contradicting itself: the colleague was supposedly elsewhere that night, perhaps with the suspect himself."
+ },
+ {
+  "id": "b149",
+  "narration": "The physical reaction is unbearable psychological torture. Bateman's spine feels instantly damp with cold sweat.",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, donald-kimball — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "change donald-kimball holds notes",
+    "title \"Unbearable psychological torture\"",
+    "change patrick-bateman",
+    "label patrick-bateman \"Damp with cold sweat\""
+   ]
+  },
+  "viewerGuess": "Under the questioning the suspect feels unbearable psychological pressure and breaks into a cold sweat."
+ },
+ {
+  "id": "b150",
+  "narration": "He can't keep it straight. He is left dizzy, the walls closing in, entirely unsure of his own reality or where he was that night. It is a terrifying moment where you realize his own mind is betraying him.",
+  "onScreen": {
+   "happens": [
+    "title \"He can't keep it straight\"",
+    "shake patrick-bateman",
+    "focus patrick-bateman",
+    "label patrick-bateman \"Unsure of his own reality\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He shakes, cannot keep his stories straight and is unsure what is real."
+ },
+ {
+  "id": "b151",
+  "narration": "The investigation is a complete farce because truth in this world relies on distinct identities and firm locations which simply do not exist here.",
+  "onScreen": {
+   "device": {
+    "type": "visualEquation",
+    "shown": [
+     "A complete farce",
+     "Distinct identities",
+     "do not exist here",
+     "Firm locations",
+     "The truth",
+     "Truth relies on what this world lacks"
+    ]
+   }
+  },
+  "viewerGuess": "The whole thing is a farce because in this world people lack distinct identities and fixed locations, so truth cannot hold."
+ },
+ {
+  "id": "b152",
+  "narration": "They're all interchangeable. Kimble is just as lost in the sea of identical suits and swapped names as Bateman is. Bateman just laughs out loud.",
+  "onScreen": {
+   "stage": "court: donald-kimball, patrick-bateman, marcus-halberstam — at pierce-and-pierce (drawn behind them)",
+   "happens": [
+    "title \"They're all interchangeable\"",
+    "change donald-kimball",
+    "label marcus-halberstam \"Swapped names\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "In a courtroom-like setting everyone is interchangeable and names get swapped between the men."
+ },
+ {
+  "id": "b153",
+  "narration": "This nervous high-pitched giggle escaping his throat. He's looking at the detective and wondering how easy it would be to scare the living wits out of this man who is wearing the exact same Armani linen suit as him.",
+  "onScreen": {
+   "happens": [
+    "title \"A nervous high-pitched giggle\"",
+    "exit marcus-halberstam",
+    "change patrick-bateman",
+    "label donald-kimball \"The same Armani suit\""
+   ]
+  },
+  "viewerGuess": "One man gives a nervous giggle and another is said to wear the same suit, as a figure walks out."
+ },
+ {
+  "id": "b154",
+  "narration": "He leaves his office suffering a total unraveling of his grasp on reality and the escalation of his frantic, erratic Seeking confirmation of his own reality, Bateman returns to the site",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"A total unraveling\"",
+    "exit patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The man's composure fully unravels and he leaves the scene."
+ },
+ {
+  "id": "b155",
+  "narration": "of his most gruesome acts. He has to see it to believe it. Station 9, the apartment after the killings.",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, station",
+   "happens": [
+    "at",
+    "title \"He has to see it\"",
+    "act patrick-bateman",
+    "label station \"Station 9\""
+   ]
+  },
+  "viewerGuess": "He feels he must see the proof for himself, so he heads to a numbered station on his journey."
+ },
+ {
+  "id": "b156",
+  "narration": "We are standing at the threshold of Paul Owen's apartment on the Upper East Side. Back to the scene of the crime. Bateman stands in the doorway.",
+  "onScreen": {
+   "happens": [
+    "title \"Paul Owen's apartment\"",
+    "exit station",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He goes to the dead man's apartment, leaving the station behind."
+ },
+ {
+  "id": "b157",
+  "narration": "He is wearing a white surgical mask tucked discreetly into his pocket, ready to pull it over his face to block the expected overwhelming stench of rotting bodies he knows he left inside.",
+  "onScreen": {
+   "happens": [
+    "title \"A white surgical mask\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He puts on a white surgical mask."
+ },
+ {
+  "id": "b158",
+  "narration": "He's prepared for the worst. He is holding a Walkman, the headphones around his neck. He is revisiting the scene to find a monument to his specific distinct evil.",
+  "onScreen": {
+   "happens": [
+    "label patrick-bateman \"Prepared for the worst\"",
+    "change patrick-bateman holds walkman",
+    "title \"A monument to his evil\""
+   ]
+  },
+  "viewerGuess": "He comes prepared for the worst, carrying a personal music player, expecting to find a monument to his own evil."
+ },
+ {
+  "id": "b159",
+  "narration": "Right. He desperately needs to see the physical proof, the decay in the blood to assure himself that his actions have actually altered the physical world.",
+  "onScreen": {
+   "happens": [
+    "title \"He needs the physical proof\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He is desperate for physical proof of what he did."
+ },
+ {
+  "id": "b160",
+  "narration": "He pushes the door open. The apartment is spotless. Wait, what? The air smells heavily of floral room spray. There are new bright Venetian blinds in the windows and the faux cowhide paneling where",
+  "onScreen": {
+   "device": {
+    "type": "annotatedScene",
+    "shown": [
+     "The apartment is spotless",
+     "Spotless",
+     "Floral room spray",
+     "New Venetian blinds"
+    ]
+   }
+  },
+  "viewerGuess": "The apartment turns out to be spotless, smelling of floral spray and fitted with new blinds."
+ },
+ {
+  "id": "b161",
+  "narration": "he explicitly scrolled horrifying words in human blood is completely gone. replaced by fresh white paint. The large screen television is playing a cheerful commercial. A real estate agent, Mrs.",
+  "onScreen": {
+   "device": {
+    "type": "annotatedScene",
+    "shown": [
+     "Replaced by fresh white paint",
+     "Fresh white paint",
+     "A cheerful commercial"
+    ]
+   }
+  },
+  "viewerGuess": "Everything incriminating has been covered with fresh white paint, while a cheerful commercial plays."
+ },
+ {
+  "id": "b162",
+  "narration": "Wolf, spots him from the kitchen. Oh, this is surreal. She walks down the hall, her heels clicking on the clean floor, tells him she suggests he go",
+  "onScreen": {
+   "stage": "solo: patrick-bateman",
+   "happens": [
+    "change patrick-bateman",
+    "title \"Mrs Wolf spots him\"",
+    "label patrick-bateman \"This is surreal\""
+   ]
+  },
+  "viewerGuess": "A neighbour spots him and he feels the whole moment is surreal."
+ },
+ {
+  "id": "b163",
+  "narration": "and quietly but firmly warns him not to make any trouble and not to come back. The cause of this encounter is extreme disorientation and profound denial. His mind cannot process the clean walls. It is as if the universe is gaslighting",
+  "onScreen": {
+   "happens": [
+    "title \"Not to come back\"",
+    "change patrick-bateman",
+    "label patrick-bateman \"Profound denial\"",
+    "shake patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He is told not to come back and he slides into profound denial, trembling."
+ },
+ {
+  "id": "b164",
+  "narration": "him. The terrifying reality is that the city's elite actively erase his atrocities to protect property values. Profit over everything.",
+  "onScreen": {
+   "device": {
+    "type": "visualEquation",
+    "shown": [
+     "Profit over everything",
+     "Property values",
+     "His atrocities, erased",
+     "The city's elite protect property values"
+    ]
+   }
+  },
+  "viewerGuess": "Property values and profit matter more than anything, so the city's elite protect them and his atrocities are erased."
+ },
+ {
+  "id": "b165",
+  "narration": "A bloody apartment cannot be sold, so the blood is scrubbed away. His ultimate horrifying rebellion against conformity is literally painted over and ignored.",
+  "onScreen": {
+   "device": {
+    "type": "comicStrip",
+    "shown": [
+     "Painted over and ignored",
+     "1",
+     "Cannot be sold",
+     "2",
+     "Scrubbed away",
+     "3",
+     "Painted over"
+    ]
+   }
+  },
+  "viewerGuess": "A comic strip shows the place being painted over and ignored, unsellable, scrubbed, then painted again."
+ },
+ {
+  "id": "b166",
+  "narration": "He leaves no mark on the world. Bateman stands there a few seconds longer, holding up his hands in a weak, trembling gesture of assurance",
+  "onScreen": {
+   "stage": "solo: patrick-bateman",
+   "happens": [
+    "title \"He leaves no mark\"",
+    "change patrick-bateman",
+    "shake patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He leaves no mark behind at all, however much he shakes."
+ },
+ {
+  "id": "b167",
+  "narration": "before backing slowly away into the hallway and to the elevator, where the smell of decorative roses is just overpowering. He rides the elevator down,",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"The smell of decorative roses\""
+   ]
+  },
+  "viewerGuess": "All that remains is the smell of decorative roses."
+ },
+ {
+  "id": "b168",
+  "narration": "consumed by a desperate, screaming need to explicitly confess. He needs someone to know. To force society to recognize him as a monster since it refuses to recognize him as a man.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"He needs someone to know\"",
+    "label patrick-bateman \"Recognized as a monster\""
+   ]
+  },
+  "viewerGuess": "He badly wants someone to know about him and see him as a monster."
+ },
+ {
+  "id": "b169",
+  "narration": "Stripped of his physical evidence, Bateman seeks out his lawyer to demand recognition. Going straight to the top. Station 10. The confession nobody hears.",
+  "onScreen": {
+   "stage": "row: station, patrick-bateman, harold-carnes",
+   "happens": [
+    "act patrick-bateman",
+    "change station → current",
+    "title \"The confession nobody hears\""
+   ]
+  },
+  "viewerGuess": "His confession goes out to nobody, as he reaches another numbered station."
+ },
+ {
+  "id": "b170",
+  "narration": "We are in a deafeningly noisy upscale nightclub. The base is thumping through the floorboards.",
+  "onScreen": {
+   "happens": [
+    "arrange patrick-bateman and harold-carnes",
+    "at",
+    "title \"A deafeningly noisy nightclub\"",
+    "shake patrick-bateman and harold-carnes"
+   ]
+  },
+  "viewerGuess": "He and a companion stand in a deafeningly loud nightclub, shaking and shouting."
+ },
+ {
+  "id": "b171",
+  "narration": "The worst place to have a serious by far. Bateman is standing face to face with his lawyer, Harold KS. Bateman is physically gripping KS by the lapels of his suit.",
+  "onScreen": {
+   "happens": [
+    "together patrick-bateman and harold-carnes",
+    "label harold-carnes \"His lawyer\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The man he talks to is his lawyer."
+ },
+ {
+  "id": "b172",
+  "narration": "His eyes wide and bloodshot, feeling dangerously wired. and KS. KS holds a half empty champagne glass, sighing, and looks distractedly around the crowded room,",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "change harold-carnes holds cup",
+    "change harold-carnes"
+   ]
+  },
+  "viewerGuess": "The lawyer holds a drink and reacts to what he is told."
+ },
+ {
+  "id": "b173",
+  "narration": "clearly annoyed. He is attempting to explicitly verbally confess to the murders. He wants the legal system embodied by his own lawyer to validate his crimes and arrest him.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "label harold-carnes \"The legal system\"",
+    "title \"Validate his crimes\""
+   ]
+  },
+  "viewerGuess": "The legal system is supposed to validate his crimes but does not."
+ },
+ {
+  "id": "b174",
+  "narration": "He shouts over the music, specifically stating, \"I killed Paul Owen, and I liked it.\" KN smiles condescendingly and calls him Wrong name again.",
+  "onScreen": {
+   "happens": [
+    "title \"I killed Paul Owen\"",
+    "change harold-carnes",
+    "title \"Carnes gets his name wrong\""
+   ]
+  },
+  "viewerGuess": "He announces that he killed a man, but the lawyer gets his name wrong."
+ },
+ {
+  "id": "b175",
+  "narration": "KS laughs right in his face, assuming the frantic energy is just a joke about Evelyn dumping him. When Bateman pushes further, his voice cracking, insisting he chopped Owen's head off, KS dismisses it completely.",
+  "onScreen": {
+   "happens": [
+    "act harold-carnes",
+    "stamp patrick-bateman \"A JOKE\"",
+    "change patrick-bateman",
+    "change harold-carnes"
+   ]
+  },
+  "viewerGuess": "The lawyer laughs it off and treats the confession as a joke."
+ },
+ {
+  "id": "b176",
+  "narration": "He doesn't believe a word. KS waves his hand and says the idea is ridiculous because Bateman is such a lightweight who could barely pick up an escort girl, let alone commit murder. The immediate feedback is supreme invalidation.",
+  "onScreen": {
+   "happens": [
+    "arrange patrick-bateman and harold-carnes",
+    "change harold-carnes",
+    "label patrick-bateman \"Such a lightweight\"",
+    "dim patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The lawyer dismisses him as a lightweight, and the man fades back."
+ },
+ {
+  "id": "b177",
+  "narration": "Imagine bearing the darkest, most horrifying secret of your soul, screaming it at the authorities, and being told you aren't cool enough to have done it.",
+  "onScreen": {
+   "happens": [
+    "restore patrick-bateman",
+    "change patrick-bateman",
+    "act harold-carnes",
+    "title \"Told he isn't cool enough\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The lawyer tells him he isn't cool enough to be believed and he comes back into view."
+ },
+ {
+  "id": "b178",
+  "narration": "Pessions require a recognized identity to carry weight. Wow. Yeah. Because society has deemed Bateman or Davis or whoever they think he is as a harmless, interchangeable yepy, his words have absolutely",
+  "onScreen": {
+   "device": {
+    "type": "evidenceBoard",
+    "shown": [
+     "A recognized identity",
+     "STATION 10",
+     "Bateman's confession",
+     "Bateman or Davis or whoever they think he is",
+     "A harmless, interchangeable yuppie",
+     "interchangeable",
+     "Confessions require a recognized identity",
+     "Without one, his words carry no weight"
+    ]
+   }
+  },
+  "viewerGuess": "A confession only counts if the person is recognized, and since they take him for someone interchangeable, his words weigh nothing."
+ },
+ {
+  "id": "b179",
+  "narration": "zero power to alter reality. Bateman shouts that the message he left on the answering machine was true. his throat tightening, his stress causing him to literally choke on the words, while KS politely excuses himself to go talk to someone more important.",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, harold-carnes",
+   "happens": [
+    "title \"Zero power to alter reality\"",
+    "label patrick-bateman \"The message was true\"",
+    "shake patrick-bateman",
+    "exit harold-carnes"
+   ]
+  },
+  "viewerGuess": "He has zero power to change reality; the message was true but the lawyer leaves."
+ },
+ {
+  "id": "b180",
+  "narration": "He is left standing in the club suffering a complete psychotic break. if his physical actions are erased by real estate agents and his verbal truths are ignored by his own lawyer, the boundary between reality and hallucination",
+  "onScreen": {
+   "diagram": "arrows linking labels in a chain: Actions erased / Truths ignored / Reality collapses"
+  },
+  "viewerGuess": "Actions get erased, truths get ignored, and then reality collapses."
+ },
+ {
+  "id": "b181",
+  "narration": "entirely collapses. The collapse of boundaries pushes Bateman into a frenzied, surreal chase through the city. Things go completely off the rails here.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman",
+   "happens": [
+    "change patrick-bateman",
+    "title \"Completely off the rails\""
+   ]
+  },
+  "viewerGuess": "He goes completely off the rails."
+ },
+ {
+  "id": "b182",
+  "narration": "So sec second confession. We are on the dark winding streets of Tribeca at night. The rain is falling from an ice",
+  "onScreen": {
+   "device": {
+    "type": "annotatedScene",
+    "shown": [
+     "The second confession",
+     "Dark winding streets",
+     "Rain from an ice-cold sky"
+    ]
+   }
+  },
+  "viewerGuess": "A second confession plays out along dark winding streets under rain from a cold sky."
+ },
+ {
+  "id": "b183",
+  "narration": "cold sky, but thick cinematic fog drifts unnaturally through the passageways of the skyscrapers. It feels like a movie set.",
+  "onScreen": {
+   "device": {
+    "type": "upClose",
+    "shown": [
+     "Fog between the skyscrapers",
+     "It feels like a movie set",
+     "The fog drifts unnaturally"
+    ]
+   }
+  },
+  "viewerGuess": "Fog sits between skyscrapers, it all feels like a movie set, and the fog drifts unnaturally."
+ },
+ {
+  "id": "b184",
+  "narration": "It really does. Bateman is running Helter Skelter. His lungs burning. His expensive suit covered in wet blood. He is gripping a heavy gun after fleeing a crash taxi that smashed violently into a Korean",
+  "onScreen": {
+   "stage": "solo: patrick-bateman",
+   "happens": [
+    "change patrick-bateman",
+    "title \"Running helter-skelter\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He runs wildly and helter-skelter through the city."
+ },
+ {
+  "id": "b185",
+  "narration": "deli. He decides to shoot his way through the city. He fires at a cop, a night watchman, a janitor with a mop anyone he sees.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"He fires at anyone he sees\""
+   ]
+  },
+  "viewerGuess": "He shoots at everyone he sees."
+ },
+ {
+  "id": "b186",
+  "narration": "All in a desperate, chaotic bid to force the world to finally interact with him. He wants the sirens, the SWAT teams, the undeniable",
+  "onScreen": {
+   "diagram": "arrows linking labels in a chain: Chaotic bid / The sirens / The police close in"
+  },
+  "viewerGuess": "His chaotic attempt brings sirens and then the police close in."
+ },
+ {
+  "id": "b187",
+  "narration": "physical consequence of He shoots the watchmen, leaving a bright spray of blood hanging suspended in midair, then turns and shoots the janitor right between the eyes. The massive force slamming the body backward",
+  "onScreen": {
+   "device": {
+    "type": "annotatedScene",
+    "shown": [
+     "The watchman, then the janitor",
+     "The watchman's cap",
+     "The janitor's mop"
+    ]
+   }
+  },
+  "viewerGuess": "He shoots a watchman and then a janitor, shown by a cap and a mop."
+ },
+ {
+  "id": "b188",
+  "narration": "against a marble wall. But then the sequence becomes incredibly impossibly",
+  "onScreen": {
+   "device": {
+    "type": "upClose",
+    "shown": [
+     "A marble wall",
+     "Then it becomes impossible",
+     "The sequence turns surreal"
+    ]
+   }
+  },
+  "viewerGuess": "He faces a marble wall and then things become impossible as the sequence turns surreal."
+ },
+ {
+  "id": "b189",
+  "narration": "surreal. A black helicopter with a blinding search light flies impossibly low over the river. Lightning cracking the purple sky behind it in a perfect frame. A heavily armed SWAT team drops on",
+  "onScreen": {
+   "device": {
+    "type": "annotatedScene",
+    "shown": [
+     "Impossibly low over the river",
+     "A blinding search light",
+     "Lightning in a purple sky"
+    ]
+   }
+  },
+  "viewerGuess": "A helicopter flies impossibly low over the river with a blinding search light and lightning in a purple sky."
+ },
+ {
+  "id": "b190",
+  "narration": "ropes from the helicopter onto glowing wet skyscrapers. The toll of the sequence is the total loss of narrative reliability. You read this and realize the physics of the world have stopped making sense.",
+  "onScreen": {
+   "device": {
+    "type": "upClose",
+    "shown": [
+     "Ropes onto the skyscrapers",
+     "A total loss of narrative reliability",
+     "The physics have stopped making sense"
+    ]
+   }
+  },
+  "viewerGuess": "Ropes hang onto skyscrapers and the story loses reliability as physics stops making sense."
+ },
+ {
+  "id": "b191",
+  "narration": "neither Bateman nor the reader is sure actually happened, His internal chaos has entirely consumed the external world. The violence is no longer a physical reality, but a desperate imagined plea for consequence",
+  "onScreen": {
+   "device": {
+    "type": "beforeAfterWipe",
+    "shown": [
+     "WHAT WE SEE",
+     "A physical reality",
+     "WHAT IT IS",
+     "An imagined plea for consequence"
+    ]
+   }
+  },
+  "viewerGuess": "What we see is a physical reality, but what it is is an imagined plea for consequences."
+ },
+ {
+  "id": "b192",
+  "narration": "in an empty void. Let's cut to the aftermath. In this second scene, Bateman is hiding in his new dark office at Pierce & Pierce.",
+  "onScreen": {
+   "stage": "solo: patrick-bateman",
+   "happens": [
+    "change patrick-bateman",
+    "title \"Hiding in his office\"",
+    "at pierce-and-pierce"
+   ]
+  },
+  "viewerGuess": "He hides in his office."
+ },
+ {
+  "id": "b193",
+  "narration": "He is crouching on the floor underneath his He is holding a cordless phone, sobbing uncontrollably, tears streaming down his face.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman holds phone",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He picks up the phone to make a call."
+ },
+ {
+  "id": "b194",
+  "narration": "He is leaving a long rambling voicemail on Harold K's machine. His voice pathetic and broken",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "title \"A voicemail for Harold Carnes\"",
+    "label patrick-bateman \"Pathetic and broken\""
+   ]
+  },
+  "viewerGuess": "He leaves a pathetic, broken voicemail for his lawyer."
+ },
+ {
+  "id": "b195",
+  "narration": "detailing dozens of gruesome murders crying out that he left a body in a parking lot near Dunkin Donuts. He's trying to document his insanity on magnetic tape is a final tether to reality.",
+  "onScreen": {
+   "happens": [
+    "title \"Detailing dozens of murders\"",
+    "enter video-cassette",
+    "label video-cassette \"A final tether\""
+   ]
+  },
+  "viewerGuess": "The message details dozens of murders, and a video cassette appears as his final tether."
+ },
+ {
+  "id": "b196",
+  "narration": "A permanent record of his It is the most vulnerable we ever see him trembling under a desk.",
+  "onScreen": {
+   "happens": [
+    "label video-cassette \"A permanent record\"",
+    "focus patrick-bateman",
+    "shake patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The cassette is a permanent record, and he trembles, fixed on it."
+ },
+ {
+  "id": "b197",
+  "narration": "The consequence is stripping away all remaining dignity, crying endlessly into a void.",
+  "onScreen": {
+   "happens": [
+    "wide",
+    "dim patrick-bateman",
+    "change patrick-bateman",
+    "title \"Crying into a void\""
+   ]
+  },
+  "viewerGuess": "The wide view shows him dim and weeping into a void."
+ },
+ {
+  "id": "b198",
+  "narration": "Even a recorded confession is meaningless if the society listening refuses to acknowledge the speaker He signs off the voicemail, his voice, completely exhausted,",
+  "onScreen": {
+   "happens": [
+    "stamp video-cassette \"MEANINGLESS\"",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The cassette is stamped meaningless; nobody cares about the record."
+ },
+ {
+  "id": "b199",
+  "narration": "and hangs up the He climbs out from under that desk, facing the exhausting, inescapable realization that he has no choice but to return to the sterile reality of his social circle.",
+  "onScreen": {
+   "happens": [
+    "exit video-cassette",
+    "restore patrick-bateman",
+    "change patrick-bateman holds none",
+    "enter marcus-halberstam",
+    "title \"Back to his social circle\""
+   ]
+  },
+  "viewerGuess": "The tape leaves, he relaxes his grip on it, and a friend appears as he returns to his social circle."
+ },
+ {
+  "id": "b200",
+  "narration": "Exhausted and out of options, Bateman returns to the only world that will have Back to square one,",
+  "onScreen": {
+   "happens": [
+    "act patrick-bateman",
+    "title \"Back to square one\""
+   ]
+  },
+  "viewerGuess": "He acts and ends up back where he started, at square one."
+ },
+ {
+  "id": "b201",
+  "narration": "station 12. The ending. We are back at Harry's bar, exactly where we have been so many times before.",
+  "onScreen": {
+   "stage": "row: patrick-bateman, station — at harrys-bar (drawn behind them)",
+   "happens": [
+    "change station → current",
+    "title \"Station 12: the ending\""
+   ]
+  },
+  "viewerGuess": "At the bar he reaches the last numbered station, the ending."
+ },
+ {
+  "id": "b202",
+  "narration": "The loop closes. The noise is the same. The suits are the same. Bateman is sitting in a leather booth.",
+  "onScreen": {
+   "happens": [
+    "title \"The loop closes\"",
+    "exit station",
+    "enter marcus-halberstam",
+    "change patrick-bateman"
+   ]
+  },
+  "viewerGuess": "The station leaves, a friend arrives, and the loop closes."
+ },
+ {
+  "id": "b203",
+  "narration": "He is staring across the room watching someone who looks exactly like Marcus Halberstee pay a check.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "focus marcus-halberstam",
+    "coins marcus-halberstam"
+   ]
+  },
+  "viewerGuess": "The friend takes focus, spinning coins, as the man watches."
+ },
+ {
+  "id": "b204",
+  "narration": "He resigns himself to sit quietly and engage in the exact same meaningless banter about the Shepherd account,",
+  "onScreen": {
+   "happens": [
+    "wide",
+    "change patrick-bateman",
+    "title \"The same meaningless banter\""
+   ]
+  },
+  "viewerGuess": "A wide view shows the same meaningless banter around the table."
+ },
+ {
+  "id": "b205",
+  "narration": "the same arguments about ties and water. And when someone at the table arbitrarily asks",
+  "onScreen": {
+   "happens": [
+    "change marcus-halberstam",
+    "title \"Arguments about ties and water\""
+   ]
+  },
+  "viewerGuess": "The friend argues about ties and water."
+ },
+ {
+  "id": "b206",
+  "narration": "why, he answers with a rambling, incoherent summary of his life, stating blankly that this is what being Patrick means to him.",
+  "onScreen": {
+   "happens": [
+    "change marcus-halberstam",
+    "label patrick-bateman \"A rambling summary\"",
+    "title \"What being Patrick means\""
+   ]
+  },
+  "viewerGuess": "He gives a rambling summary of what being himself means."
+ },
+ {
+  "id": "b207",
+  "narration": "At the end of the he realizes that his confession meant absolutely nothing.",
+  "onScreen": {
+   "happens": [
+    "change patrick-bateman",
+    "enter video-cassette",
+    "cross video-cassette"
+   ]
+  },
+  "viewerGuess": "The cassette returns with a cross over it, cancelling it out."
+ },
+ {
+  "id": "b208",
+  "narration": "The pain inside him remains constant and sharp, and there is no catharsis, no punishment, no release.",
+  "onScreen": {
+   "device": {
+    "type": "balanceScale",
+    "shown": [
+     "No catharsis",
+     "HIS PAIN",
+     "RELEASE",
+     "Constant and sharp",
+     "The pain inside him",
+     "No punishment",
+     "No release",
+     "Nothing weighs against the pain"
+    ]
+   }
+  },
+  "viewerGuess": "There is no catharsis: his pain is constant and sharp, with no punishment and no release to weigh against it."
+ },
+ {
+  "id": "b209",
+  "narration": "He's trapped in a purgatorial loop. The society that created him is the only thing keeping him from vanishing He carries nothing to the next station. Bateman looks up above a heavy",
+  "onScreen": {
+   "device": {
+    "type": "beforeAfterWipe",
+    "shown": [
+     "THE SURFACE",
+     "The society that created him",
+     "WITHOUT IT",
+     "He would vanish"
+    ]
+   }
+  },
+  "viewerGuess": "On the surface there is the society that created him, and without it he would vanish."
+ },
+ {
+  "id": "b210",
+  "narration": "wooden door covered by red velvet drapes and Harry's bar. His eyes tracing the glowing letters of a sign that says in a font perfectly matching the drapes, \"This is not an exit.\" Bateman is finally",
+  "onScreen": {
+   "stage": "versus: patrick-bateman, station — at harrys-bar (drawn behind them)",
+   "happens": [
+    "change patrick-bateman",
+    "focus station",
+    "title \"This is not an exit\"",
+    "wide"
+   ]
+  },
+  "viewerGuess": "He focuses on the station sign, and this is not an exit."
+ },
+ {
+  "id": "b211",
+  "narration": "certain of the one thing he can never change. He is permanently, inescapably trapped in the indistinguishable mass of his own",
+  "onScreen": {
+   "happens": [
+    "arrange patrick-bateman and paul-owen and marcus-halberstam",
+    "title \"Permanently, inescapably trapped\"",
+    "dim patrick-bateman"
+   ]
+  },
+  "viewerGuess": "He, a dead man and a friend stand together while he fades, permanently and inescapably trapped."
+ }
+]

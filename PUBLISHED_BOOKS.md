@@ -1528,3 +1528,12 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **Cleanup:** operator-ordered post-upload cleanup 2026-11-21. Local film, thumbnails, mastered audio, mp3 and split state removed; 12 worker `render/` refs purged. Five worker accounts still have un-deleted GitHub artifacts because of TLS timeouts (re-run render-github-cleanup.js).
 - **Earlier unintended deletion:** `post-render.js` removed the raw `public/captions/the-law-of-attraction.vtt` (clean.vtt kept).
 - **Kept:** committed source under `books/the-law-of-attraction/`, and `public/captions/the-law-of-attraction.clean.vtt`.
+## american-psycho (Bret Easton Ellis) — Antidote
+- **Status:** Published on YouTube (operator-confirmed, 2026-11-30).
+- **Length:** 56,926 frames (31.7 min); technical VERIFIED in cloud assembly (full decode clean, audio present, 356.5 MB, sha256 matched).
+- **Render:** 10-worker GitHub split render on pin f9d42cfd (all 10 segments in 12 min); operator-accepted quality debt (1 firewall REVIEW + NOT READY preview) for this render input only.
+- **Quality provenance:** Antidote 10x Phase 3 benchmark (minorHarm false, stylePack editorialNoir). Sealed mute test run5 WRONG 2/30 (scenes 92, 169), DEAD 2/30, ADDS 26/30 (87 %), EXPLAINS 6/30 → FAIL; readcheck WRONG 0/211; firewall 0 BLOCK / 1 REVIEW; visual-sameness nearest we-were-liars 41 %.
+- **YouTube metadata:** Claude-refined English pack, `lint-titles --pack` READY; Flux thumbnail hero (business card concept, critic 61/100), A/B/C rendered on Actions with B/C moved onto the Flux hero by operator request, hook JUST A BUSINESS CARD? visible in all three.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-11-30: render-github-cleanup.js (15 artifacts, 13 runs, ~684 MB; mastered audio, mp3 and split state removed), purge-render-branches.js --force (12 render/american-psycho refs), render-purge.js --force (out/american-psycho.mp4 and three thumbnails, ~361 MB).
+- **Earlier unintended deletion:** `post-render.js` removed the raw `public/captions/american-psycho.vtt` (clean.vtt kept).
+- **Kept:** committed source under `books/american-psycho/`, `public/captions/american-psycho.clean.vtt`, the book worktree `../wt-book-american-psycho` and the retired copies `-old-ccdf69dd` / `-old-e2b86052` (not touched).

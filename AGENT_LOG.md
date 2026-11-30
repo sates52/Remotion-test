@@ -2674,6 +2674,12 @@ ender/21-days-of-fear-one-day-one-letter-seg1..10) via purge-render-branches.js.
 
 ## Changelog (newest first)
 
+### 2026-11-30 · production american-psycho — PUBLISHED; render, record and cleanup
+- Pin f9d42cfd. Operator accepted quality debt (run5 mute FAIL WRONG 2/30 on 92/169; 1 firewall REVIEW) and authorized the render: 10/10 GitHub segments in 12 min, cloud assembly CLOUD-VERIFIED 56926/56926 frames, 31.7 min. YouTube pack hand-refined, lint-titles --pack READY; Flux thumbnail hero via gen-thumbnail.py with the main-checkout .env loaded in-process; B/C moved to sceneRank 0 by operator request.
+- Operator-confirmed upload + cleanup: render-github-cleanup.js, purge-render-branches.js --force, render-purge.js --force; recorded in PUBLISHED_BOOKS.md; book source committed.
+- for-review: american-psycho — PIPELINE: scripts/gen-thumbnail.py loads .env only from the worktree ROOT, so thumbnailHeroFlux fails in every book worktree (generate-assets.py already reads the main checkout .env via the git common dir).
+- for-review: american-psycho — ENGINE: Thumbnail.tsx uses the Flux hero only on variant A; B/C take pickHeroScenes ranks 1/2, which here were empty told rooms (no cast, no prop). cutout-hero-10x composites the cut-out over its own uncut photo (the man appears twice).
+
 ### 2026-11-14 — stills-cloud push: 240 s → 34 s, never hangs, verified on origin (every harness)
 
 - **Symptom (american-psycho A/B, preview-hazirla §2c):** `stills-cloud.js push` "succeeded" but no `ci/stills/<tag>` ref

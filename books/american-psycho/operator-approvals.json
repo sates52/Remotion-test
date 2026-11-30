@@ -1,0 +1,23 @@
+{
+  "note": "operator approvals for routine production work (preview-state.js approve). Append-only. A record matches only its attempt (engine, pin, audio, VTT). Quality debt, render, upload, publish and cleanup are NEVER recorded here.",
+  "approvals": [
+    {
+      "id": "appr-1",
+      "at": "2026-11-30T07:52:57.741Z",
+      "by": "savas",
+      "book": "american-psycho",
+      "words": "Operator approved 3rd targeted fix round after engine safe-zone fix + TOLD room/prop cleanup",
+      "scope": "fixRounds",
+      "attempt": {
+        "engine": "antidote",
+        "productionBase": "f9d42cfd453e8c97358ce446b93fc2c9b748cace",
+        "audioSha256": "e045129c9f2855beb4e384b1e061e02f7e54595bcc61fa390e0d6a49ce59c476",
+        "vttSha256": "b0447f2d22ab42aa37d8e96954adcffa171ece3710dc108afb2e7e552ffba1ab"
+      },
+      "limits": {
+        "max": 3
+      },
+      "used": []
+    }
+  ]
+}
