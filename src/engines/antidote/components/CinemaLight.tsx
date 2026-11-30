@@ -1,0 +1,140 @@
+import React from "react";
+import type { LightingName, ShotScale } from "../schema";
+import { resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
+
+/**
+ * CinemaLight — Phase 4 "Single-World Cinema" (2026-11-30). The scene's LIGHT: a key light, a colour grade, a vignette
+ * and a fixed film grain, drawn between a stage's world (backdrop, people, things) and its words (plates, titles,
+ * callouts), so the words stay legible and the picture gets an atmosphere.
+ *
+ * american-psycho (published 2026-11-30): every frame was the same flat grey-beige daylight — a horror satire of 1980s
+ * Manhattan looked like a corporate explainer. Light is chosen per scene from the place and the moment.
+ *
+ * Absent `lighting` = nothing is drawn (every config written before Phase 4 renders exactly as before). `auto` = only
+ * the palette grade + grain (the Flux images and the drawn stage share one film stock).
+ * No animation: the light is still (no idle oscillation — operator rule "no heartbeat animations").
+ */
+
+export type SceneLightValue = { lighting: LightingName | null; shotScale: ShotScale | null };
+export const SceneLightContext = React.createContext<SceneLightValue>({ lighting: null, shotScale: null });
+export const useSceneLight = (): SceneLightValue => React.useContext(SceneLightContext);
+
+type Preset = {
+  /** CSS filter for the WORLD layer (backdrop + people), applied by the stage that owns it */
+  world: string;
+  /** additive key / rim lights (mix-blend screen) */
+  keys: { at: string; size: string; color: string }[];
+  /** darkening of the frame edge 0..1 */
+  vignette: number;
+  /** a multiply tint over the world (colour of the night, of the candle) */
+  tint: string | null;
+};
+
+export const LIGHT_PRESETS: Record<Exclude<LightingName, "auto">, Preset> = {
+  noirSpotlight: { world: "saturate(0.72) contrast(1.18) brightness(0.92)", keys: [{ at: "32% 28%", size: "46% 52%", color: "rgba(255,196,120,0.42)" }], vignette: 0.78, tint: "rgba(18,16,24,0.30)" },
+  neonNight: { world: "saturate(1.15) contrast(1.22) brightness(0.86)", keys: [{ at: "8% 40%", size: "38% 70%", color: "rgba(255,46,160,0.40)" }, { at: "94% 35%", size: "34% 66%", color: "rgba(40,210,255,0.32)" }], vignette: 0.70, tint: "rgba(20,14,58,0.38)" },
+  candlelight: { world: "saturate(0.95) contrast(1.10) brightness(0.88) sepia(0.18)", keys: [{ at: "50% 62%", size: "42% 44%", color: "rgba(255,170,64,0.46)" }], vignette: 0.82, tint: "rgba(48,24,8,0.30)" },
+  coldFluorescent: { world: "saturate(0.78) contrast(1.08) brightness(1.02) hue-rotate(-8deg)", keys: [{ at: "50% 0%", size: "80% 46%", color: "rgba(196,236,255,0.30)" }], vignette: 0.42, tint: "rgba(120,170,168,0.22)" },
+  warmDaylight: { world: "saturate(1.06) contrast(1.04) brightness(1.03)", keys: [{ at: "70% 18%", size: "70% 60%", color: "rgba(255,226,170,0.26)" }], vignette: 0.24, tint: null },
+  starkContrast: { world: "saturate(0.58) contrast(1.38) brightness(0.94)", keys: [{ at: "50% 30%", size: "56% 60%", color: "rgba(255,255,255,0.18)" }], vignette: 0.64, tint: "rgba(8,8,12,0.22)" },
+};
+
+/** the CSS filter a stage puts on its world layer for this light ("" = none) */
+export function lightingWorldFilter(lighting: LightingName | null | undefined): string {
+  if (!lighting || lighting === "auto") return "";
+  return LIGHT_PRESETS[lighting]?.world ?? "";
+}
+
+// a fixed (frame-independent) grain tile: SVG turbulence as a data URI
+const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>')}")`;
+
+/**
+ * The light overlay. `soft` = vignette + grade + grain only (for stages that cannot separate their words from their
+ * picture: the light must not wash the text). Renders nothing without a lighting value.
+ */
+export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?: StageMoodName; soft?: boolean }> = ({ lighting, stageMood, soft = false }) => {
+  const ctx = useSceneLight();
+  const ad = useArtDirection();
+  const name = lighting === undefined ? ctx.lighting : lighting;
+  if (!name) return null;
+  const palette = resolveArtPalette(ad, stageMood);
+  const preset = name === "auto" ? null : LIGHT_PRESETS[name];
+  const grade = (ad as { paletteGrade?: boolean } | null)?.paletteGrade !== false;
+  const vig = preset ? preset.vignette * (soft ? 0.6 : 1) : 0.28;
+  return (
+    <div data-cinema-light={name} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {/* one film stock: the book palette's ground colour laid over everything at low strength */}
+      {grade && <div style={{ position: "absolute", inset: 0, background: palette.bg, mixBlendMode: "color", opacity: soft ? 0.08 : 0.14 }} />}
+      {preset && preset.tint && !soft && <div style={{ position: "absolute", inset: 0, background: preset.tint, mixBlendMode: "multiply" }} />}
+      {preset && !soft && preset.keys.map((k, i) => (
+        <div key={i} style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse ${k.size} at ${k.at}, ${k.color} 0%, rgba(0,0,0,0) 72%)`, mixBlendMode: "screen" }} />
+      ))}
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 78% 72% at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,0,0,${vig.toFixed(2)}) 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "240px 240px", opacity: soft ? 0.05 : 0.09, mixBlendMode: "overlay" }} />
+    </div>
+  );
+};
+
+/**
+ * Shot scale → camera for a stage whose people stand in a 1920×1080 world. Returns the zoom `k` and the world point
+ * the camera centres on, clamped so the world still covers the frame (no empty border).
+ *   wide: k 1 · medium: the focus fills ~50 % of the height · closeUp: head-to-chest fills ~70 % · twoShot: the pair
+ *   framed tighter · overShoulder: the focus framed, the other person large in the foreground (the stage draws that).
+ */
+export function shotCamera(shot: ShotScale | null | undefined, focus: { x: number; y: number; h: number } | null, pair?: { x: number; y: number; h: number } | null): { k: number; cx: number; cy: number; blur: number } {
+  if (!shot || shot === "wide" || !focus) return { k: 1, cx: 960, cy: 540, blur: 0 };
+  const top = focus.y - focus.h / 2; // the figure's top (head)
+  let k = 1, cx = focus.x, cy = focus.y, blur = 0;
+  if (shot === "medium") { k = Math.max(1, Math.min(2.2, (0.52 * 1080) / (focus.h * 0.8))); cy = top + focus.h * 0.42; }
+  else if (shot === "closeUp") { k = Math.max(1.4, Math.min(3.2, (0.72 * 1080) / (focus.h * 0.5))); cy = top + focus.h * 0.27; blur = 5; }
+  else if (shot === "twoShot") { const p = pair || focus; cx = (focus.x + p.x) / 2; k = Math.max(1, Math.min(1.9, Math.min((0.62 * 1080) / (Math.max(focus.h, p.h) * 0.9), 1700 / (Math.abs(focus.x - p.x) + Math.max(focus.h, p.h) * 0.7)))); cy = top + focus.h * 0.4; blur = 2; }
+  else if (shot === "overShoulder") { k = Math.max(1.2, Math.min(2.4, (0.6 * 1080) / (focus.h * 0.7))); cy = top + focus.h * 0.36; blur = 3; }
+  const half = (n: number) => n / 2 / k;
+  cx = Math.max(half(1920), Math.min(1920 - half(1920), cx));
+  cy = Math.max(half(1080), Math.min(1080 - half(1080), cy));
+  return { k, cx, cy, blur };
+}
+
+/**
+ * The same light INSIDE an SVG (ToldStage is ONE svg by rule — HTML layers over it composited as stale tiles,
+ * 2026-11-13): gradients and rects with mix-blend-mode, a static turbulence grain. Nothing without a lighting value.
+ */
+export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: string }> = ({ stageMood, idPrefix = "cl" }) => {
+  const ctx = useSceneLight();
+  const ad = useArtDirection();
+  const name = ctx.lighting;
+  if (!name) return null;
+  const palette = resolveArtPalette(ad, stageMood);
+  const preset = name === "auto" ? null : LIGHT_PRESETS[name];
+  const grade = (ad as { paletteGrade?: boolean } | null)?.paletteGrade !== false;
+  const vig = preset ? preset.vignette : 0.28;
+  const pct = (s: string) => s.split(" ").map((v) => parseFloat(v) / 100);
+  return (
+    <g data-cinema-light={name} pointerEvents="none">
+      <defs>
+        <radialGradient id={`${idPrefix}-vig`} cx="0.5" cy="0.46" r="0.62">
+          <stop offset="0.62" stopColor="#000" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={vig} />
+        </radialGradient>
+        {preset && preset.keys.map((k, i) => {
+          const [cx, cy] = pct(k.at), [rx] = pct(k.size);
+          return (
+            <radialGradient key={i} id={`${idPrefix}-key${i}`} cx={cx} cy={cy} r={rx}>
+              <stop offset="0" stopColor={k.color} />
+              <stop offset="0.72" stopColor="rgba(0,0,0,0)" />
+            </radialGradient>
+          );
+        })}
+        <filter id={`${idPrefix}-grain`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
+          <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0" />
+        </filter>
+      </defs>
+      {grade && <rect x={0} y={0} width={1920} height={1080} fill={palette.bg} opacity={0.14} style={{ mixBlendMode: "color" }} />}
+      {preset && preset.tint && <rect x={0} y={0} width={1920} height={1080} fill={preset.tint} style={{ mixBlendMode: "multiply" }} />}
+      {preset && preset.keys.map((_, i) => <rect key={i} x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-key${i})`} style={{ mixBlendMode: "screen" }} />)}
+      <rect x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-vig)`} />
+      <rect x={0} y={0} width={1920} height={1080} filter={`url(#${idPrefix}-grain)`} opacity={0.09} style={{ mixBlendMode: "overlay" }} />
+    </g>
+  );
+};
