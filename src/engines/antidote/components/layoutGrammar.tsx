@@ -28,6 +28,25 @@ export type StageLayout = {
   headerBox: { left: number; top: number; width: number; align: "left" | "center" | "right" };
 };
 
+/**
+ * Readable-zone limits shared by the full-bleed 10x devices (UpClose, AnnotatedScene, …).
+ * american-psycho run3 (2026-11-30): the cinemaWide top band (74 px, StageGrammarOverlay) cut the UpClose lens badge
+ * in half, and the v1 mute test's 24% bottom crop (1080 × 0.76 = 820 px) cut the UpClose annotation card and an
+ * AnnotatedScene spotlight label — the blind viewer never saw the sentence the beat was about (WRONG).
+ */
+export const CINEMA_TOP_BAND = 74;
+export const V1_MUTE_CROP_Y = 820;
+/** the lowest y a readable box / label may reach (v1 crop minus a margin) */
+export const SAFE_READ_BOTTOM_Y = 795;
+/** the highest y a readable box / label may start at: under the cinemaWide band, else under the HUD edge */
+export function safeReadTop(grammar?: string | null): number {
+  return grammar === "cinemaWide" ? 92 : 56;
+}
+/** CSS `bottom` that keeps a bottom-anchored card wholly above the v1 crop (≤ 810 px) and the caption band */
+export function safeCardBottom(layout: StageLayout): number {
+  return Math.max(layout.capPad, 236, 1080 - (V1_MUTE_CROP_Y - 10));
+}
+
 export function resolveStageLayout(ad?: ArtDirectionConfig | null): StageLayout {
   const grammar: LayoutGrammarName = (ad?.layoutGrammar as LayoutGrammarName) || "centered";
   // Calibrated for YouTube caption clearance AND v1 mute-test 24% bottom crop compatibility.

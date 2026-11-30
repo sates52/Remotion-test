@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { AnnotatedSceneSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { SAFE_READ_BOTTOM_Y, safeReadTop } from "./layoutGrammar";
 
 const HAND_FONT = "Georgia, 'Brush Script MT', cursive";
 
@@ -52,6 +53,38 @@ const StickerIcon: React.FC<{ kind?: string; color: string }> = ({ kind, color }
   }
 };
 
+type Spot = NonNullable<AnnotatedSceneSpec["spotlights"]>[number];
+
+/**
+ * Where a spotlight's label chip sits (its CENTRE — the chip is drawn translate(-50%, -50%)), clamped so the whole
+ * chip stays readable: under the cinemaWide band (top ≥ 92) and above the v1 mute crop (bottom ≤ 795).
+ * One function for the leader line AND the chip, so the line always ends on the chip.
+ * (american-psycho scene-26: a `labelPos: "bottom"` label at cy 640 + ry 150 + 90 = 880 was cut by the 820 px crop.)
+ */
+export function spotlightLabelAnchor(sp: Spot, grammar?: string | null): { lx: number; ly: number } {
+  const rx = sp.rx ?? 140;
+  const ry = sp.ry ?? rx;
+  const lx = sp.labelX ?? (sp.labelPos === "left" ? sp.cx - rx - 180 : sp.labelPos === "top" ? sp.cx : sp.labelPos === "bottom" ? sp.cx : sp.cx + rx + 180);
+  const rawY = sp.labelY ?? (sp.labelPos === "top" ? sp.cy - ry - 90 : sp.labelPos === "bottom" ? sp.cy + ry + 90 : sp.cy - 20);
+  const half = labelHalfHeight(sp.label, sp.note);
+  const minY = safeReadTop(grammar) + half;
+  const maxY = SAFE_READ_BOTTOM_Y - half;
+  return { lx, ly: Math.max(minY, Math.min(maxY, rawY)) };
+}
+
+/** a conservative half-height of a label chip (20 px label lines + 22 px note lines + padding/border) */
+export function labelHalfHeight(label?: string, note?: string): number {
+  const lines = (t?: string, perLine = 22) => (t ? Math.max(1, Math.ceil(t.length / perLine)) : 0);
+  const h = 26 + lines(label) * 23 + (note ? 3 + lines(note, 24) * 27 : 0);
+  return Math.ceil(h / 2) + 4;
+}
+
+/** a sticker's centre clamped into the same readable zone (stickers are ~90–130 px tall) */
+export function stickerSafeY(y: number, grammar?: string | null, subtitle?: string): number {
+  const half = subtitle ? 64 : 48;
+  return Math.max(safeReadTop(grammar) + half, Math.min(SAFE_READ_BOTTOM_Y - half, y));
+}
+
 /**
  * AnnotatedScene — Realm A (Single-World Illustrated Storytelling).
  *
@@ -70,6 +103,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
   const displayFont = fonts.display;
   const bodyFont = fonts.body;
   const markerStyle = spec.markerStyle ?? ad?.annotationStyle ?? "circle";
+  const grammar = ad?.layoutGrammar ?? null;
 
   const framing = spec.framing ?? "fullBleed";
   const kb = spec.kenBurns ?? "pushIn";
@@ -223,8 +257,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           const rx = sp.rx ?? 140;
           const ry = sp.ry ?? rx;
           const perim = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-          const lx = sp.labelX ?? (sp.labelPos === "left" ? sp.cx - rx - 180 : sp.labelPos === "top" ? sp.cx : sp.labelPos === "bottom" ? sp.cx : sp.cx + rx + 180);
-          const ly = sp.labelY ?? (sp.labelPos === "top" ? sp.cy - ry - 90 : sp.labelPos === "bottom" ? sp.cy + ry + 90 : sp.cy - 20);
+          const { lx, ly } = spotlightLabelAnchor(sp, grammar);
           const sx = lx < sp.cx ? sp.cx - rx * 0.78 : lx > sp.cx ? sp.cx + rx * 0.78 : sp.cx;
           const sy = ly < sp.cy ? sp.cy - ry * 0.55 : sp.cy + ry * 0.35;
           const midX = (sx + lx) / 2;
@@ -314,10 +347,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         if (dt < 0 || (!sp.label && !sp.note)) return null;
         const lp = spring({ frame: Math.max(0, dt - 4), fps, config: { damping: 15, stiffness: 150 } });
         const col = toneColor(sp.tone ?? "accent", palette);
-        const rx = sp.rx ?? 140;
-        const ry = sp.ry ?? rx;
-        const lx = sp.labelX ?? (sp.labelPos === "left" ? sp.cx - rx - 180 : sp.labelPos === "top" ? sp.cx : sp.labelPos === "bottom" ? sp.cx : sp.cx + rx + 180);
-        const ly = Math.min(860, sp.labelY ?? (sp.labelPos === "top" ? sp.cy - ry - 90 : sp.labelPos === "bottom" ? sp.cy + ry + 90 : sp.cy - 20));
+        const { lx, ly } = spotlightLabelAnchor(sp, grammar);
         return (
           <div
             key={`lbl-${si}`}
@@ -358,7 +388,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         if (dt < 0) return null;
         const sp = spring({ frame: dt, fps, config: { damping: 13, stiffness: 170 } });
         const col = toneColor(st.tone ?? "positive", palette);
-        const safeY = Math.min(860, st.y);
+        const safeY = stickerSafeY(st.y, grammar, st.subtitle);
         return (
           <div
             key={`st-${ki}`}

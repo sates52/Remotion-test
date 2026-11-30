@@ -3,7 +3,6 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { ComparisonGridSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { InlineVisualSlot } from "./InlineVisualSlot";
-import { StageGrammarOverlay } from "./layoutGrammar";
 
 /**
  * ComparisonGrid — Side-by-side framed mental-model contrast cards
@@ -119,7 +118,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
             >
               {col.heading}
             </div>
-            {col.bullets.slice(0, hasImg ? 2 : 3).map((b, bi) => (
+            {(col.bullets ?? []).slice(0, hasImg ? 2 : 3).map((b, bi) => (
               <div
                 key={bi}
                 style={{
@@ -377,7 +376,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
 
                 {/* Staggered bullet takeaways */}
                 <div style={{ marginTop: 24, display: "flex", flexDirection: "column", gap: 14 }}>
-                  {col.bullets.slice(0, 5).map((b, bi) => {
+                  {(col.bullets ?? []).slice(0, 5).map((b, bi) => {
                     const bp = interpolate(frame, [14 + i * 8 + bi * 5, 22 + i * 8 + bi * 5], [0, 1], {
                       extrapolateLeft: "clamp",
                       extrapolateRight: "clamp",

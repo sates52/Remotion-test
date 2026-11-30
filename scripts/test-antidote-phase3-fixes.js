@@ -1014,4 +1014,123 @@ test("17. Hotfix (2026-11-28): plan-antidote beatStartSec/fromSec seconds, Timel
   assert.strictEqual(okMix.maxConsecutive, 2);
 });
 
+// ─── 18. american-psycho live 10x test (82312f0c run2/run3): device crash + safe zones + told push-in ───
+/** Server-render a 10x device with a tiny `remotion` stand-in (hooks outside a composition) under an art direction. */
+function ssrDevice(file, exportName, props, ad = null) {
+  const React = require(require.resolve("react", { paths: [ROOT] }));
+  const E = (x) => (typeof x === "number" ? x : (t) => t);
+  const base = {
+    useCurrentFrame: () => props.localFrame ?? 120,
+    useVideoConfig: () => ({ fps: 30, width: 1920, height: 1080, durationInFrames: 600 }),
+    interpolate: (v, i, o) => { const t = Math.max(0, Math.min(1, (v - i[0]) / ((i[i.length - 1] - i[0]) || 1))); return o[0] + (o[o.length - 1] - o[0]) * t; },
+    spring: () => 1,
+    Easing: new Proxy({}, { get: () => E }),
+    Img: (p) => React.createElement("img", { src: p.src }),
+    staticFile: (x) => x,
+    AbsoluteFill: (p) => React.createElement("div", null, p.children),
+  };
+  const remotionStub = new Proxy(base, { get: (t, k) => (k in t ? t[k] : () => null) });
+  const compDir = path.join(ROOT, "src/engines/antidote/components");
+  const res = esbuild.buildSync({
+    stdin: {
+      contents: `import React from "react"; import { renderToStaticMarkup } from "react-dom/server";
+import { ${exportName} as C } from "./${file}"; import { ArtDirectionProvider } from "./artDirection";
+export const run = (props, ad) => renderToStaticMarkup(React.createElement(ArtDirectionProvider, { value: ad }, React.createElement(C, props)));`,
+      resolveDir: compDir, loader: "tsx",
+    },
+    bundle: true, write: false, platform: "node", format: "cjs", jsx: "automatic",
+    external: ["react", "react-dom", "remotion"], logLevel: "silent",
+  });
+  const mod = { exports: {} };
+  new Function("module", "exports", "require", res.outputFiles[0].text)(mod, mod.exports, (id) => (id === "remotion" ? remotionStub : require(require.resolve(id, { paths: [ROOT] }))));
+  return mod.exports.run(props, ad);
+}
+
+test("18. american-psycho 10x: ComparisonGrid missing bullets, UpClose/AnnotatedScene cinemaWide + v1-crop safe zones, told focus push-in", () => {
+  // A) a column without `bullets` (schema .default([]) is never applied to the raw render JSON) must not crash —
+  //    american-psycho run2 scene-88 killed the cloud render with col.bullets.slice
+  for (const layout of [undefined, "fullBleedSplit"]) {
+    const html = ssrDevice("ComparisonGrid", "ComparisonGrid", { localFrame: 120, spec: { title: "Is it Paul Owen?", layout, columns: [
+      { heading: "Glen plaid suit", tag: "PRICE", tone: "danger" },
+      { heading: "Double-breasted wool suit", tag: "BATEMAN", bullets: ["Bateman points elsewhere"] },
+    ] } });
+    assert.ok(html.includes("Glen plaid suit") && html.includes("Bateman points elsewhere"), `ComparisonGrid ${layout || "default"} renders both columns`);
+  }
+  const cgSrc = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/ComparisonGrid.tsx"), "utf8");
+  assert.ok(!/col\.bullets\.(slice|map|length)/.test(cgSrc), "no unguarded col.bullets access left");
+  //    the same class in the other devices: schema-defaulted arrays read raw
+  const dm = ssrDevice("DataMatrix", "DataMatrix", { localFrame: 120, spec: { variant: "schedule", title: "WEEK", schedule: [{ day: "MON" }, { day: "TUE", blocks: [{ label: "Gym", active: true }] }] } });
+  assert.ok(dm.includes("MON") && dm.includes("TUE"), "DataMatrix schedule: a day without blocks renders");
+  const ra = ssrDevice("RealAnchorCard", "RealAnchorCard", { localFrame: 120, spec: { title: "Pierce and Pierce" } });
+  assert.ok(ra.includes("Pierce"), "RealAnchorCard without annotations renders");
+  for (const [f, re] of [["DataMatrix", /day\.blocks\.(slice|map)/], ["RealAnchorCard", /spec\.annotations\.(filter|map|slice)/]]) {
+    assert.ok(!re.test(fs.readFileSync(path.join(ROOT, `src/engines/antidote/components/${f}.tsx`), "utf8")), `${f}: no unguarded optional array`);
+  }
+
+  // B) safe zones: the cinemaWide band is 74 px; the v1 mute test crops at 1080 × 0.76 = 820 px
+  const lg = loadTs("src/engines/antidote/components/layoutGrammar.tsx", true);
+  assert.strictEqual(lg.V1_MUTE_CROP_Y, Math.floor(1080 * 0.76));
+  assert.strictEqual(lg.CINEMA_TOP_BAND, 74);
+  assert.ok(lg.SAFE_READ_BOTTOM_Y <= lg.V1_MUTE_CROP_Y - 20, "readable zone ends above the v1 crop with a margin");
+  assert.strictEqual(lg.safeReadTop("cinemaWide"), 92, "under the cinemaWide band");
+  for (const ad of [{ layoutGrammar: "cinemaWide", captions: "minimal" }, { layoutGrammar: "cinemaWide" }, { captions: "minimal" }, {}, { layoutGrammar: "filmFrame" }]) {
+    const L = lg.resolveStageLayout(ad), b = lg.safeCardBottom(L);
+    assert.ok(b >= 236 && b >= L.capPad, `card bottom ${b} >= 236 and >= capPad (${JSON.stringify(ad)})`);
+    assert.ok(1080 - b <= 810, `card's lower edge ${1080 - b} px stays <= 810 (${JSON.stringify(ad)})`);
+  }
+  //    UpClose (scene-187): badge under the band, annotation card wholly above the crop
+  const upSpec = { image: "scenes/x.png", zoomTarget: { x: 0.32, y: 0.6, scale: 1.9 }, lensLabel: "A marble wall", annotation: { headline: "Then it becomes impossible", detail: "The sequence turns surreal", side: "right" }, zoomAt: 17 };
+  const upWide = ssrDevice("UpClose", "UpClose", { localFrame: 120, spec: upSpec }, { layoutGrammar: "cinemaWide", captions: "minimal" });
+  assert.ok(/left:84px;top:92px/.test(upWide), "cinemaWide: lens badge top = 92 (under the 74 px band)");
+  const cardBottom = Number((upWide.match(/right:84px;bottom:(\d+)px/) || [])[1]);
+  assert.ok(cardBottom >= 270, `cinemaWide: annotation card bottom ${cardBottom} -> lower edge <= 810`);
+  const upCentered = ssrDevice("UpClose", "UpClose", { localFrame: 120, spec: upSpec }, {});
+  assert.ok(/left:84px;top:56px/.test(upCentered), "other grammars keep the badge at 56");
+  assert.ok(Number((upCentered.match(/right:84px;bottom:(\d+)px/) || [])[1]) >= 270, "every grammar keeps the card above the v1 crop");
+  //    AnnotatedScene (scene-26): one clamped anchor for the leader line and the chip
+  const an = loadTs("src/engines/antidote/components/AnnotatedScene.tsx", true);
+  const spots = [{ cx: 520, cy: 640, rx: 150, label: "Same Valentino suits", labelPos: "bottom" }, { cx: 1060, cy: 330, rx: 130, label: "Same parted hair", labelPos: "top" }, { cx: 1480, cy: 480, rx: 140, label: "Same cadence", labelPos: "right" }, { cx: 900, cy: 60, rx: 40, label: "High", note: "a handwritten note", labelPos: "top" }];
+  for (const sp of spots) {
+    const { ly } = an.spotlightLabelAnchor(sp, "cinemaWide"), half = an.labelHalfHeight(sp.label, sp.note);
+    assert.ok(ly - half >= 92, `${sp.label}: chip top ${ly - half} >= 92`);
+    assert.ok(ly + half <= 795, `${sp.label}: chip bottom ${ly + half} <= 795`);
+  }
+  assert.ok(an.spotlightLabelAnchor(spots[0], "cinemaWide").ly < 880 - 80, "scene-26's bottom label (raw 880) is lifted into the frame");
+  assert.strictEqual(an.spotlightLabelAnchor(spots[2], "cinemaWide").ly, 460, "a label already inside the zone is not moved");
+  assert.ok(an.stickerSafeY(1000, "cinemaWide") + 48 <= 795 && an.stickerSafeY(0, "cinemaWide") - 48 >= 92, "stickers clamp into the same zone");
+  const anHtml = ssrDevice("AnnotatedScene", "AnnotatedScene", { localFrame: 200, spec: { image: "scenes/x.png", framing: "fullBleed", markerStyle: "pin", banner: { text: "They are clones" }, spotlights: spots.slice(0, 3) } }, { layoutGrammar: "cinemaWide" });
+  const chipTops = [...anHtml.matchAll(/position:absolute;left:[\d.]+px;top:([\d.]+)px;transform:translate\(-50%, -50%\)/g)].map((m) => Number(m[1]));
+  assert.strictEqual(chipTops.length, 3, "three label chips rendered");
+  assert.ok(Math.max(...chipTops) <= 795 - 20, `rendered chip centres ${chipTops.join(",")} keep the chips above the crop`);
+  const anSrc = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/AnnotatedScene.tsx"), "utf8");
+  assert.ok(!/Math\.min\(860,/.test(anSrc), "the old 860 px clamp is gone");
+
+  // C) told `focus` on a v5 SCENE stage keeps the thing's name plate above the v1 crop (scene-209: "STATION" plate at
+  //    822-860 px after the push-in); older stages compile exactly as before (test-told-scene golden hashes)
+  const TC = require("./lib/told-compile");
+  assert.strictEqual(TC.CAM_SAFE_BOTTOM, 795);
+  const SCENE = { viewBox: "0 0 1920 760", reads: ["bar"], sky: "#E9E2D6", ground: "#3E2C25", paths: [
+    { d: "M0 520 L300 300 L650 500 L950 260 L1350 480 L1650 320 L1920 500 V760 H0 Z", fill: "#6E6058" },
+    { d: "M0 640 Q600 600 1200 650 T1920 630 V760 H0 Z", fill: "#3E2C25" },
+  ] };
+  const SIGN = [{ d: "M244 220 H276 V490 H244 Z", fill: "ink" }, { d: "M54 80 H466 V230 H54 Z", fill: "paper", stroke: "ink", strokeWidth: 6 }, { d: "M130 138 H390 V172 H130 Z", fill: "ink" }, { d: "M196 490 H324 L310 470 H210 Z", fill: "#5A4E46" }];
+  const ENT = { "harrys-bar": { label: "HARRYS", kind: "place", backdrop: SCENE }, bateman: { label: "PATRICK BATEMAN", kind: "person" }, sign: { label: "STATION", kind: "object", reads: ["sign"], paths: SIGN } };
+  const words = (t, step = 10) => t.split(" ").map((w, i) => ({ w, f: i * step }));
+  const text = "his eyes tracing the glowing letters of a sign that says this is not an exit and then he is finally";
+  const r = TC.compileTold([{ id: "b1", frames: 330, words: words(text, 15), told: { stage: { layout: "versus", who: ["bateman", "sign"], at: "harrys-bar" }, events: [{ on: "sign", do: "focus", who: "sign" }, { on: "this", do: "title", text: "This is not an exit" }, { on: "finally", do: "wide" }] } }], ENT, { palette: { ink: "#1A1412", accent: "#C2410C", paper: "#FAF7F2" } });
+  assert.deepStrictEqual(r.errors, []);
+  const st0 = r.stages[0], sign = st0.items.find((it) => it.id === "sign"), cam = (st0.cam || []).find((k) => k.s > 1.01);
+  assert.ok(cam, "the focus pushes in");
+  const plateFoot = sign.y + ((sign.w || 312) / 2 + 66) * (sign.s ?? 1);
+  const onScreen = (plateFoot - cam.y) * cam.s + 540;
+  assert.ok(onScreen <= 795 + 0.5, `the sign's name plate ends at ${onScreen.toFixed(1)} px on screen (<= 795, above the 820 crop)`);
+  assert.ok(cam.x >= 960 / cam.s - 0.5 && cam.x <= 1920 - 960 / cam.s + 0.5, "the pushed-in frame stays inside the stage");
+  assert.ok(cam.y <= 1080 - 540 / cam.s + 0.5, "and never shows past the stage's lower edge");
+
+  // the scene-114 / scene-209 sign drawing itself is the book's (storyboard/entities.json "station": a placeholder bar,
+  // no letters) — not an engine fault; the engine draws exactly what was authored (InlineVisualSlot prefers customSvg)
+  const ivs = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/InlineVisualSlot.tsx"), "utf8");
+  assert.ok(ivs.indexOf("customSvg && typeof customSvg === \"object\"") < ivs.indexOf("if (icon && icon.trim())"), "a book's own drawing wins over a stock icon name");
+});
+
 console.log(`\nAll ${passed} Antidote 10x Phase 3 System Improvement tests passed.`);

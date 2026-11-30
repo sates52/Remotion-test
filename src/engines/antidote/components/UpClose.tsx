@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { UpCloseSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
-import { StageGrammarOverlay } from "./layoutGrammar";
+import { resolveStageLayout, safeCardBottom, safeReadTop, StageGrammarOverlay } from "./layoutGrammar";
 import { FitText } from "./textFit";
 
 /**
@@ -20,6 +20,11 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
   const palette = resolveArtPalette(ad, stageMood);
   const fonts = resolveArtFonts(ad);
   const light = isLightPalette(palette);
+  // safe zones (american-psycho scene-187): the badge sits under the cinemaWide band, the card wholly above the
+  // v1 mute crop (820 px) and the caption band — both readable in the film AND in the blind test
+  const layout = resolveStageLayout(ad);
+  const badgeTop = Math.max(56, safeReadTop(layout.grammar));
+  const cardBottom = safeCardBottom(layout);
 
   const zoomAt = spec.zoomAt ?? 24;
   const zp = interpolate(frame - zoomAt, [0, 32], [0, 1], {
@@ -70,7 +75,7 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
           style={{
             position: "absolute",
             left: 84,
-            top: 56,
+            top: badgeTop,
             padding: "8px 20px",
             borderRadius: 999,
             background: palette.accent,
@@ -90,7 +95,7 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
           style={{
             position: "absolute",
             [spec.annotation.side === "left" ? "left" : "right"]: 84,
-            bottom: ad?.captions === "minimal" ? 168 : 96,
+            bottom: cardBottom,
             width: 560,
             padding: "26px 32px",
             borderRadius: 14,

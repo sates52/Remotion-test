@@ -2,7 +2,6 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { RealAnchorSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
-import { StageGrammarOverlay } from "./layoutGrammar";
 
 /**
  * RealAnchorCard — Real-world book cover / author portrait / research document / quote
@@ -28,8 +27,8 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
     config: { damping: 16, stiffness: 120, mass: 0.95 },
   });
 
-  const leftNotes = spec.annotations.filter((a) => a.side === "left").slice(0, 3);
-  const rightNotes = spec.annotations.filter((a) => a.side !== "left").slice(0, 3);
+  const leftNotes = (spec.annotations ?? []).filter((a) => a.side === "left").slice(0, 3);
+  const rightNotes = (spec.annotations ?? []).filter((a) => a.side !== "left").slice(0, 3);
 
   return (
     <div

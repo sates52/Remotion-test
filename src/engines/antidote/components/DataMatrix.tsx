@@ -18,13 +18,6 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
   const displayFont = fonts.display;
   const bodyFont = fonts.body;
   const borderless = !!spec.borderless;
-  const captionPad = ad?.captions === "minimal" ? 148 : 104;
-
-  const titleP = interpolate(frame, [0, 12], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.poly(4)),
-  });
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame}>
@@ -342,7 +335,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 >
                   {day.day}
                 </div>
-                {day.blocks.slice(0, 6).map((blk, bi) => {
+                {(day.blocks ?? []).slice(0, 6).map((blk, bi) => {
                   const bp = interpolate(frame, [10 + di * 4 + bi * 3, 18 + di * 4 + bi * 3], [0, 1], {
                     extrapolateLeft: "clamp",
                     extrapolateRight: "clamp",

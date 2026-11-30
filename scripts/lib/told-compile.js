@@ -112,6 +112,13 @@ const UNDER_FEET = 700; // where people stand when labels go under them
 const midOf = (it, p) => (it && it.kind === "figure" ? { ...p, y: p.y - figH(it) * 0.5 * p.s } : p);
 const eyesOf = (it, p) => (it && it.kind === "figure" ? p.y - figH(it) * 0.86 * p.s : p.y - 30 * p.s);
 const SAFE = { top: 130, bottom: 860 }; // the HUD above, the subtitle band below
+// a PUSH-IN (focus / camTo) keeps the pushed subject's foot — a person's feet, a thing's name plate — at most here ON
+// SCREEN: above the v1 mute test's 24% bottom crop (820 px) with a margin, not merely above the subtitle band.
+// (american-psycho scene-209: `focus` on the sign put its "STATION" plate at 822–860 px — cut by the blind test's crop.)
+const CAM_SAFE_BOTTOM = 795;
+/** a push-in camera's centre y: the preferred y, lowered until the foot is at most CAM_SAFE_BOTTOM on screen, and never
+ * so low that the frame shows past the stage's lower edge */
+const camSafeY = (foot, preferred, s, bottom = CAM_SAFE_BOTTOM) => Math.min(1080 - 540 / s, Math.max(preferred, foot - (bottom - 540) / s));
 // EXTRAS EXPIRE, THINGS STAY (dracula, the first real told book: 123 label events and no `clear` — one scene carried
 // 16 labels and two crosses). How many beats AFTER the one it lands in an extra stays: a label is the fact of this
 // sentence and the next; an effect (a burst, a cross, coins) belongs to its own beat; a stamp / a cover and a set of
@@ -259,7 +266,7 @@ function compileTold(beats, written = {}, opts = {}) {
       const s = SCENE_PUSH, cx = ps.reduce((a, q) => a + q.p.x, 0) / ps.length;
       const foot = Math.max(...ps.map(({ it, p }) => (it.kind === "figure" ? p.y : it.kind === "icon" ? p.y + ((it.w || 312) / 2 + 66) * p.s : p.y + 180 * p.s)));
       const x = Math.max(960 - (960 - 960 / s), Math.min(960 + (960 - 960 / s), cx)); // the frame stays inside the stage
-      Object.assign(curCam, { x, y: Math.max(Math.min(foot - 300, 520), foot - (SAFE.bottom - 540) / s), s });
+      Object.assign(curCam, { x, y: camSafeY(foot, Math.min(foot - 300, 520), s), s });
       camKeys.push({ at: Math.max(22, when), dur: 20, ease: "inout", ...curCam });
     };
     const ensure = (ent, at, slot, from) => {
@@ -549,7 +556,12 @@ function compileTold(beats, written = {}, opts = {}) {
           // the push-in keeps the thing's foot (a person's feet, a thing's name plate) above the subtitle band
           // (dracula: "PORTABLE TYPEWRITER" pushed under the captions by the zoom)
           const g = find(who[0]), foot = g.kind === "figure" ? p.y : g.kind === "icon" ? p.y + ((g.w || 312) / 2 + 66) * p.s : p.y + 180 * p.s;
-          Object.assign(curCam, { x: p.x + (p.x < 960 ? 200 : -200), y: Math.max(Math.min(p.y, 520), foot - (SAFE.bottom - 540) / s), s }); camKeys.push({ at: Math.max(22, at), dur: 22, ease: "inout", ...curCam }); } break;
+          // on a v5 SCENE stage (a place drawn with sky and ground, where camTo works too) the foot stays above the v1
+          // crop and, like camTo, the frame stays inside the stage; older told stages compile exactly as they did
+          const onScene = !!sceneAt(), fx0 = p.x + (p.x < 960 ? 200 : -200);
+          const fx = onScene ? Math.max(960 / s, Math.min(1920 - 960 / s, fx0)) : fx0;
+          const fy = onScene ? camSafeY(foot, Math.min(p.y, 520), s) : Math.max(Math.min(p.y, 520), foot - (SAFE.bottom - 540) / s);
+          Object.assign(curCam, { x: fx, y: fy, s }); camKeys.push({ at: Math.max(22, at), dur: 22, ease: "inout", ...curCam }); } break;
         case "wide": Object.assign(curCam, { x: 960, y: 540, s: 1 }); camKeys.push({ at: Math.max(24, at), dur: 24, ease: "inout", ...curCam }); break;
         case "clear": { const what = ev.what || "extras", roles = what === "titles" ? ["title"] : what === "labels" ? ["label"] : what === "rows" ? ["row"] : ["title", "label", "row", "fx", "deco"]; for (const it of items.filter((x) => roles.includes(x._role) && !x._gone)) leave(it, at); if (roles.includes("row")) { st8.rows = 0; st8.dates = 0; } break; }
         case "change": if (need(1)) {
@@ -823,4 +835,4 @@ function compileTold(beats, written = {}, opts = {}) {
   return { stages, errors, warnings };
 }
 
-module.exports = { compileTold, validateEntities, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };
+module.exports = { compileTold, validateEntities, CAM_SAFE_BOTTOM, camSafeY, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };
