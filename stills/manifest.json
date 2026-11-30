@@ -1,0 +1,38 @@
+{
+ "schema": "stills/1",
+ "name": "p4 single-world cinema proof",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/american-psycho/ap-hook-two-cards.png",
+  "public/scenes/american-psycho/ap-hook-one-card.png",
+  "public/scenes/american-psycho/ap-office-glass-desk.png",
+  "public/scenes/p4-cinema-proof/p4-banker-navy.png",
+  "public/scenes/american-psycho/ap5-tribeca-rain-fog.png",
+  "public/scenes/p4-cinema-proof/p4-banker-grey.png",
+  "public/scenes/american-psycho/ap-clones-booth.png"
+ ],
+ "jobs": [
+  {
+   "id": "p4",
+   "config": "configs/config.json",
+   "frames": [
+    150,
+    330,
+    570,
+    810,
+    1000,
+    1180,
+    1330,
+    1528
+   ]
+  }
+ ],
+ "inputHash": "2e5078c09016b19c",
+ "files": {
+  "stills/configs/config.json": "6ed9cd39e085df0c4d5fe140bb47d937194096728b336353c92287cb4eede895"
+ },
+ "builtAt": "2026-11-30T16:51:36.902Z"
+}
