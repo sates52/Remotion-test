@@ -1792,8 +1792,10 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return man.take && man.take.by === "operator" && man.take.note ? { take: { note: String(man.take.note).slice(0, 200) } } : {}; } catch { return {}; } })(),
       // the book's graphic hand (book.json skin, lib/book-skin.js): subtitles, name plates, typeface
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return require("./lib/book-skin").validSkin(man.skin) ? { skin: { caption: man.skin.caption, plate: man.skin.plate, font: man.skin.font } } : {}; } catch { return {}; } })(),
-      // Phase 5c: a very soft room tone (MusicBed.tsx) — the DNA's bed unless book.json says musicBed: false / another id
-      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); if (man.musicBed === false) return {}; const bed = typeof man.musicBed === "string" ? man.musicBed : man.visualDna && man.visualDna.bed; return bed ? { musicBed: bed } : {}; } catch { return {}; } })(),
+      // Phase 5c room tone (MusicBed.tsx) is OPT-IN only: book.json musicBed: "<bed id>" or { bed, gain }. Operator
+      // 2026-12-01 heard it on a real film and turned it off by default (a synthetic hiss, no YPP value, 4 beds shared
+      // across books). The DNA's suggested bed is NOT applied on its own.
+      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); const mb = man.musicBed; return (typeof mb === "string" && mb) || (mb && typeof mb === "object" && mb.bed) ? { musicBed: mb } : {}; } catch { return {}; } })(),
       // Phase 4 Single-World Cinema (2026-11-30): book.json `cinema` (4 = the cinema rules bind: lib/cinema-metrics.js)
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return Number(man.cinema) >= 4 ? { cinema: Number(man.cinema) } : {}; } catch { return {}; } })(),
       // Antidote 10x (opt-in): per-book stylePack / artDirection from book.json

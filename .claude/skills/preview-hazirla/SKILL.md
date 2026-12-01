@@ -135,9 +135,10 @@ authors run, `status` asks for the look-dev — routine, no approval needed to m
 2. write `storyboard/lookdev.json` — 8 representative frames (hookPoster, cutoutStage, two annotatedScene,
    editorialSpread, a diagram, one hero moment, the thumbnail), each a config scene with `shotScale` and `lighting`,
    plus the `assetRequests` (Flux) it needs; an illustrated (painted) book draws NO told stage and no flat cast;
-3. `node scripts/lookdev-preview.js --slug=<slug> --cloud` — Flux images, 8 stills + three 15 s clips WITH the book's
-   very soft room tone (cold open, the people, the hero moment) on Actions, the contact sheet and `cinema-audit.json`
-   (the room tone is the DNA's `bed`; book.json `musicBed: false` turns it off — operator 2026-12-01: soft, never in the way);
+3. `node scripts/lookdev-preview.js --slug=<slug> --cloud` — Flux images, 8 stills + three 15 s clips (cold open, the
+   people, the hero moment) on Actions, the contact sheet and `cinema-audit.json`. The room tone (MusicBed) is OFF by
+   default (operator 2026-12-01: heard on a real film, a hiss with no YPP value); only an explicit book.json
+   `musicBed: "<bed id>"` turns it on — never set it unasked;
 4. `status` stops at **OPERATOR · LOOKDEV_APPROVAL**: show the contact sheet (and the clip). merge refuses authored
    chunks until the operator approves; a changed lookdev.json is a new question.
 

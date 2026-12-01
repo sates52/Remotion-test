@@ -51,12 +51,12 @@ test("2. MusicBed level: fades in/out, ducks under every caption with a ramp, ne
   assert.ok(BED_GAIN <= 0.32 && DUCK <= 0.6, "the operator's 'çok soft': -10 dB under the file, -5 dB more under speech");
 });
 
-test("3. wiring: DNA picks a bed; plan-antidote writes meta.musicBed (book musicBed:false turns it off); index mounts it; sfx stays off", () => {
+test("3. wiring: DNA suggests a bed; plan-antidote writes meta.musicBed ONLY on book.json opt-in; index mounts it; sfx stays off", () => {
   const DNA = require("./lib/visual-dna");
   const d = DNA.planDna({ slug: "z", registry: { films: {} }, opts: { medium: "pastelNoir" } });
   assert.ok(["noirLow", "warmPad", "coldAir", "nightRain"].includes(d.bed));
   const pa = fs.readFileSync(path.join(ROOT, "scripts/plan-antidote.js"), "utf8");
-  assert.ok(/man\.musicBed === false/.test(pa) && /musicBed: bed/.test(pa));
+  assert.ok(/OPT-IN only/.test(pa) && /musicBed: mb/.test(pa) && !/man\.visualDna && man\.visualDna\.bed/.test(pa), "the bed is opt-in, never the DNA's on its own");
   const ix = fs.readFileSync(path.join(ROOT, "src/engines/antidote/index.tsx"), "utf8");
   assert.ok(/<MusicBed bed=\{/.test(ix));
   assert.ok(/if \(!\(config\.meta as \{ sfx\?: boolean \}\)\.sfx\) return null;/.test(fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/AudioEngine.tsx"), "utf8")), "meta.sfx stays opt-in");
@@ -76,11 +76,11 @@ test("4. the render bundle ships the bed; stills / silent clips never ask for it
   assert.ok(/muted: !j\.clip\.audio/.test(rs) && /musicBed: undefined/.test(rs));
 });
 
-test("5. look-dev: the config carries the room tone; three 15 s clips with sound", () => {
+test("5. look-dev: room tone only on explicit opt-in; three 15 s clips", () => {
   const LP = require("./lookdev-preview");
   const c = LP.buildLookdevConfig({ slug: "bk", book: { stylePack: "editorialNoir", visualDna: { bed: "warmPad" } }, frames: [{ id: "a", role: "hookPoster", scene: { hookPoster: {} } }] });
-  assert.strictEqual(c.meta.musicBed, "warmPad");
-  assert.strictEqual(LP.buildLookdevConfig({ slug: "bk", book: { musicBed: false, visualDna: { bed: "warmPad" } }, frames: [{ id: "a", role: "hookPoster", scene: {} }] }).meta.musicBed, undefined);
+  assert.strictEqual(c.meta.musicBed, undefined, "off by default even when the DNA suggests a bed");
+  assert.strictEqual(LP.buildLookdevConfig({ slug: "bk", book: { musicBed: "warmPad" }, frames: [{ id: "a", role: "hookPoster", scene: {} }] }).meta.musicBed, "warmPad", "explicit opt-in");
   const src = fs.readFileSync(path.join(ROOT, "scripts/lookdev-preview.js"), "utf8");
   assert.ok(/\["cold-open", 0\], \["people"/.test(src) && /audio: !!bedFile/.test(src));
 });

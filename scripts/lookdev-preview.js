@@ -53,7 +53,7 @@ function buildLookdevConfig({ slug, book, frames }) {
       slug, title: book.title || slug, author: book.author || "", genre: book.genre || "fiction", fps: FPS, width: 1920, height: 1080,
       durationInFrames: t, multiplane: true, cinema: 4, lookdev: true,
       // Phase 5c: the look-dev clips carry the book's room tone (the operator hears it before the film is made)
-      ...(book.musicBed !== false && ((typeof book.musicBed === "string" && book.musicBed) || (book.visualDna && book.visualDna.bed)) ? { musicBed: (typeof book.musicBed === "string" && book.musicBed) || book.visualDna.bed } : {}),
+      ...(typeof book.musicBed === "string" && book.musicBed ? { musicBed: book.musicBed } : {}), // opt-in only (operator 2026-12-01)
       hud: { enabled: false }, ...(artDirection ? { artDirection } : {}),
     },
     scenes, captions: [], promises: [], audioEvents: [],
