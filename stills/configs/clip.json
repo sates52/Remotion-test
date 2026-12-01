@@ -1,0 +1,487 @@
+{
+ "meta": {
+  "slug": "p5b-proof",
+  "title": "Phase 5b proof",
+  "author": "",
+  "genre": "fiction",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 1230,
+  "multiplane": true,
+  "cinema": 4,
+  "hud": {
+   "enabled": false
+  },
+  "artDirection": {
+   "stylePack": "editorialNoir",
+   "style": "thick oil impasto painting, heavy visible brush strokes, rich chiaroscuro, deep magenta, teal and pale magenta color palette",
+   "mood": "crimsonNight",
+   "polarity": "dark",
+   "typography": "condensed",
+   "annotationStyle": "spotlightMask",
+   "nodeShape": "filmStrip",
+   "layoutGrammar": "cinemaWide",
+   "transitionFamily": "cinema",
+   "captionAlign": "center",
+   "captionStyle": "editorialBar",
+   "surfaceFinish": "studioClean",
+   "castMode": "illustrated",
+   "captions": "minimal",
+   "hud": "off",
+   "motionDoctrine": true,
+   "palette": {
+    "bg": "#471452",
+    "bgAlt": "#5E206A",
+    "surface": "#6C2A79",
+    "surfaceBorder": "#814B8B",
+    "ink": "#E1ACEC",
+    "muted": "#C6AFCA",
+    "accent": "#51ECD2",
+    "accent2": "#85B3E0",
+    "danger": "#4CA6E6",
+    "positive": "#59CF8A"
+   },
+   "fontDisplay": "\"DM Serif Display\"",
+   "fontBody": "\"Crimson Pro\"",
+   "dnaMedium": "oilImpasto",
+   "dnaTexture": "canvasWeave",
+   "frame": "anamorphic239",
+   "captionArch": "condensedCaps"
+  }
+ },
+ "scenes": [
+  {
+   "durationFrames": 270,
+   "lighting": "noirSpotlight",
+   "atmosphere": "dust",
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   },
+   "annotatedScene": {
+    "image": "scenes/p5a-oil/oil-cards.png",
+    "markerStyle": "spotlightMask",
+    "banner": {
+     "text": "WHOSE CARD WINS?",
+     "at": 0
+    },
+    "spotlights": [
+     {
+      "cx": 640,
+      "cy": 520,
+      "rx": 230,
+      "label": "BONE",
+      "note": "Silian Rail",
+      "at": 50
+     },
+     {
+      "cx": 1280,
+      "cy": 520,
+      "rx": 230,
+      "label": "EGGSHELL",
+      "note": "Romalian type",
+      "at": 150
+     }
+    ],
+    "traces": [],
+    "stickers": []
+   },
+   "id": "p5b-s1",
+   "fromFrame": 0,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#471452"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   }
+  },
+  {
+   "durationFrames": 300,
+   "lighting": "neonNight",
+   "atmosphere": "rain",
+   "transition": {
+    "type": "inkBleed",
+    "frames": 16
+   },
+   "cutoutStage": {
+    "backdrop": {
+     "image": "scenes/p5a-oil/oil-street.png",
+     "kenBurns": "none"
+    },
+    "actors": [
+     {
+      "id": "a",
+      "image": "scenes/p5a-oil/oil-banker.png",
+      "x": 640,
+      "y": 660,
+      "width": 330,
+      "height": 720,
+      "at": 0
+     },
+     {
+      "id": "b",
+      "image": "scenes/p5a-oil/oil-banker.png",
+      "x": 1300,
+      "y": 660,
+      "width": 330,
+      "height": 720,
+      "flip": true,
+      "at": 0,
+      "says": {
+       "text": "Look at that subtle off-white coloring.",
+       "at": 170,
+       "side": "left"
+      }
+     }
+    ],
+    "cameraBeats": [
+     {
+      "at": 0,
+      "shot": "wide"
+     },
+     {
+      "at": 90,
+      "shot": "closeUp",
+      "focus": "a"
+     },
+     {
+      "at": 170,
+      "shot": "overShoulder",
+      "focus": "b"
+     }
+    ],
+    "props": []
+   },
+   "id": "p5b-s2",
+   "fromFrame": 270,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#471452"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   }
+  },
+  {
+   "durationFrames": 240,
+   "lighting": "candlelight",
+   "atmosphere": "embers",
+   "transition": {
+    "type": "filmSplice",
+    "frames": 14
+   },
+   "editorialSpread": {
+    "image": "scenes/p5a-oil/oil-office.png",
+    "mediaSide": "left",
+    "kicker": "THE CLONES",
+    "headline": "Interchangeable men",
+    "points": [
+     {
+      "label": "Same suit",
+      "at": 30
+     },
+     {
+      "label": "Same table",
+      "at": 70
+     },
+     {
+      "label": "No one is sure who is who",
+      "at": 120,
+      "tone": "danger"
+     }
+    ]
+   },
+   "id": "p5b-s3",
+   "fromFrame": 570,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#471452"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   }
+  },
+  {
+   "durationFrames": 240,
+   "lighting": "starkContrast",
+   "atmosphere": "fog",
+   "transition": {
+    "type": "venetianWipe",
+    "frames": 16
+   },
+   "beforeAfterWipe": {
+    "direction": "diagonal",
+    "wipeAt": 60,
+    "endSplit": 0.5,
+    "before": {
+     "image": "scenes/p5a-oil/oil-office.png",
+     "label": "BY DAY",
+     "headline": "The deal"
+    },
+    "after": {
+     "image": "scenes/p5a-oil/oil-street.png",
+     "label": "BY NIGHT",
+     "headline": "The hunt",
+     "tone": "danger"
+    }
+   },
+   "id": "p5b-s4",
+   "fromFrame": 810,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#471452"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   }
+  },
+  {
+   "durationFrames": 180,
+   "lighting": "noirSpotlight",
+   "transition": {
+    "type": "irisShutter",
+    "frames": 16
+   },
+   "heroMoment": true,
+   "upClose": {
+    "image": "scenes/p5a-oil/oil-cards.png",
+    "zoomTarget": {
+     "x": 0.35,
+     "y": 0.5,
+     "scale": 2
+    },
+    "zoomAt": 20,
+    "lensLabel": "SILIAN RAIL",
+    "annotation": {
+     "headline": "A watermark he cannot match",
+     "side": "right"
+    }
+   },
+   "id": "p5b-s5",
+   "fromFrame": 1050,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#471452"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   }
+  }
+ ],
+ "captions": [
+  {
+   "startFrame": 10,
+   "endFrame": 265,
+   "text": "Two cards on the marble. Bone. Then eggshell.",
+   "words": [
+    {
+     "w": "Two",
+     "s": 10,
+     "e": 21
+    },
+    {
+     "w": "cards",
+     "s": 22,
+     "e": 33
+    },
+    {
+     "w": "on",
+     "s": 34,
+     "e": 45
+    },
+    {
+     "w": "the",
+     "s": 46,
+     "e": 57
+    },
+    {
+     "w": "marble.",
+     "s": 58,
+     "e": 69
+    },
+    {
+     "w": "Bone.",
+     "s": 70,
+     "e": 81
+    },
+    {
+     "w": "Then",
+     "s": 82,
+     "e": 93
+    },
+    {
+     "w": "eggshell.",
+     "s": 94,
+     "e": 105
+    }
+   ]
+  },
+  {
+   "startFrame": 280,
+   "endFrame": 565,
+   "text": "He looks. The other man smiles.",
+   "words": [
+    {
+     "w": "He",
+     "s": 280,
+     "e": 291
+    },
+    {
+     "w": "looks.",
+     "s": 292,
+     "e": 303
+    },
+    {
+     "w": "The",
+     "s": 304,
+     "e": 315
+    },
+    {
+     "w": "other",
+     "s": 316,
+     "e": 327
+    },
+    {
+     "w": "man",
+     "s": 328,
+     "e": 339
+    },
+    {
+     "w": "smiles.",
+     "s": 340,
+     "e": 351
+    }
+   ]
+  },
+  {
+   "startFrame": 580,
+   "endFrame": 805,
+   "text": "Same suit, same table, same face.",
+   "words": [
+    {
+     "w": "Same",
+     "s": 580,
+     "e": 591
+    },
+    {
+     "w": "suit,",
+     "s": 592,
+     "e": 603
+    },
+    {
+     "w": "same",
+     "s": 604,
+     "e": 615
+    },
+    {
+     "w": "table,",
+     "s": 616,
+     "e": 627
+    },
+    {
+     "w": "same",
+     "s": 628,
+     "e": 639
+    },
+    {
+     "w": "face.",
+     "s": 640,
+     "e": 651
+    }
+   ]
+  },
+  {
+   "startFrame": 820,
+   "endFrame": 1045,
+   "text": "By day the deal, by night the hunt.",
+   "words": [
+    {
+     "w": "By",
+     "s": 820,
+     "e": 831
+    },
+    {
+     "w": "day",
+     "s": 832,
+     "e": 843
+    },
+    {
+     "w": "the",
+     "s": 844,
+     "e": 855
+    },
+    {
+     "w": "deal,",
+     "s": 856,
+     "e": 867
+    },
+    {
+     "w": "by",
+     "s": 868,
+     "e": 879
+    },
+    {
+     "w": "night",
+     "s": 880,
+     "e": 891
+    },
+    {
+     "w": "the",
+     "s": 892,
+     "e": 903
+    },
+    {
+     "w": "hunt.",
+     "s": 904,
+     "e": 915
+    }
+   ]
+  },
+  {
+   "startFrame": 1060,
+   "endFrame": 1225,
+   "text": "A watermark he cannot match.",
+   "words": [
+    {
+     "w": "A",
+     "s": 1060,
+     "e": 1071
+    },
+    {
+     "w": "watermark",
+     "s": 1072,
+     "e": 1083
+    },
+    {
+     "w": "he",
+     "s": 1084,
+     "e": 1095
+    },
+    {
+     "w": "cannot",
+     "s": 1096,
+     "e": 1107
+    },
+    {
+     "w": "match.",
+     "s": 1108,
+     "e": 1119
+    }
+   ]
+  }
+ ],
+ "promises": [],
+ "audioEvents": []
+}

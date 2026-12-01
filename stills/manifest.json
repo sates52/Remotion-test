@@ -1,0 +1,63 @@
+{
+ "schema": "stills/1",
+ "name": "p5b motion proof",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 2,
+ "extra": [
+  "public/scenes/p5a-oil/oil-cards.png",
+  "public/scenes/p5a-oil/oil-street.png",
+  "public/scenes/p5a-oil/oil-office.png",
+  "public/scenes/p5a-oil/oil-banker.png"
+ ],
+ "jobs": [
+  {
+   "id": "p5b",
+   "config": "configs/clip.json",
+   "frames": [
+    41,
+    122,
+    216,
+    266,
+    272,
+    278,
+    315,
+    405,
+    510,
+    566,
+    572,
+    578,
+    606,
+    678,
+    762,
+    806,
+    812,
+    818,
+    846,
+    918,
+    1002,
+    1046,
+    1052,
+    1058,
+    1077,
+    1131,
+    1194
+   ]
+  },
+  {
+   "id": "p5b-clip",
+   "config": "configs/clip.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 1229
+   }
+  }
+ ],
+ "inputHash": "ec6067ecd26b971b",
+ "files": {
+  "stills/configs/clip.json": "40ae75c82045985450477b389ccc3e62eca0319fc5ad23adea5ea4b32b17efaa"
+ },
+ "builtAt": "2026-12-01T09:14:27.440Z"
+}
