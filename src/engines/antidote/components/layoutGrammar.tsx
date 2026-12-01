@@ -23,6 +23,8 @@ export type LayoutGrammarName =
 
 export type StageLayout = {
   grammar: LayoutGrammarName;
+  /** Phase 5b: the book's frame (anamorphic239 = 138 px matte top and bottom) — the boxes below already respect it */
+  frame?: string;
   capPad: number;
   contentBox: { left: number; top: number; width: number; height: number };
   headerBox: { left: number; top: number; width: number; align: "left" | "center" | "right" };
@@ -39,15 +41,40 @@ export const V1_MUTE_CROP_Y = 820;
 /** the lowest y a readable box / label may reach (v1 crop minus a margin) */
 export const SAFE_READ_BOTTOM_Y = 795;
 /** the highest y a readable box / label may start at: under the cinemaWide band, else under the HUD edge */
-export function safeReadTop(grammar?: string | null): number {
-  return grammar === "cinemaWide" ? 92 : 56;
+export function safeReadTop(grammar?: string | null, frame?: string | null): number {
+  return Math.max(grammar === "cinemaWide" ? 92 : 56, frameTopInset(frame));
+}
+/** Phase 5b anamorphic 2.39:1 frame: the matte height (top and bottom) and the first readable y under it */
+export const ANAMORPHIC_MATTE = Math.round((1080 - 1920 / 2.39) / 2); // 138
+export function frameTopInset(frame?: string | null): number {
+  return frame === "anamorphic239" ? ANAMORPHIC_MATTE + 18 : 0;
+}
+/** the lowest y of the picture inside the frame (the bottom matte starts there) */
+export function framePictureBottom(frame?: string | null): number {
+  return frame === "anamorphic239" ? 1080 - ANAMORPHIC_MATTE : 1080;
 }
 /** CSS `bottom` that keeps a bottom-anchored card wholly above the v1 crop (≤ 810 px) and the caption band */
 export function safeCardBottom(layout: StageLayout): number {
   return Math.max(layout.capPad, 236, 1080 - (V1_MUTE_CROP_Y - 10));
 }
 
+/**
+ * The stage layout of the book's grammar, inside the book's FRAME. An anamorphic frame (Phase 5b) moves the header box
+ * under the top matte and ends the content box above the bottom matte; every device that reads resolveStageLayout /
+ * safeReadTop follows. Any other frame = the grammar's layout unchanged.
+ */
 export function resolveStageLayout(ad?: ArtDirectionConfig | null): StageLayout {
+  const base = resolveGrammarLayout(ad);
+  const frame = (ad as { frame?: string } | null | undefined)?.frame;
+  if (frame !== "anamorphic239") return base;
+  const inset = frameTopInset(frame), bottom = framePictureBottom(frame) - 16;
+  const headerTop = Math.max(base.headerBox.top, inset - 6);
+  const contentTop = Math.max(base.contentBox.top, base.headerBox.top < base.contentBox.top ? headerTop + 70 : inset);
+  const contentBottom = Math.min(base.contentBox.top + base.contentBox.height, bottom);
+  return { ...base, frame, headerBox: { ...base.headerBox, top: headerTop }, contentBox: { ...base.contentBox, top: contentTop, height: Math.max(240, contentBottom - contentTop) } };
+}
+
+function resolveGrammarLayout(ad?: ArtDirectionConfig | null): StageLayout {
   const grammar: LayoutGrammarName = (ad?.layoutGrammar as LayoutGrammarName) || "centered";
   // Calibrated for YouTube caption clearance AND v1 mute-test 24% bottom crop compatibility.
   const capPad = ad?.captions === "minimal" ? 216 : 160;

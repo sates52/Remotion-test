@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import type { GravityPileSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { GrammarStage } from "./layoutGrammar";
+import { GrammarStage, frameTopInset } from "./layoutGrammar";
 
 /**
  * GravityPile — Deterministic seeded rigid-drop heap (ZERO Math.random()).
@@ -119,7 +119,7 @@ export const GravityPile: React.FC<{ spec: GravityPileSpec; localFrame?: number;
           <div
             style={{
               position: "absolute",
-              top: 14,
+              top: Math.max(14, frameTopInset((ad as { frame?: string } | null)?.frame)),
               right: 20,
               fontFamily: fonts.display,
               fontWeight: 800,

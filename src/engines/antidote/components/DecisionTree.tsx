@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { DecisionTreeSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { frameTopInset } from "./layoutGrammar";
 
 /**
  * DecisionTree — Animated Left-to-Right Branching Choice & Pruning Tree.
@@ -41,7 +42,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
         <div
           style={{
             position: "absolute",
-            top: 46,
+            top: Math.max(46, frameTopInset((ad as { frame?: string } | null)?.frame)),
             left: 110,
             right: 110,
             opacity: titleP,

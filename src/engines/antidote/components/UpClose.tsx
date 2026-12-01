@@ -23,7 +23,7 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
   // safe zones (american-psycho scene-187): the badge sits under the cinemaWide band, the card wholly above the
   // v1 mute crop (820 px) and the caption band — both readable in the film AND in the blind test
   const layout = resolveStageLayout(ad);
-  const badgeTop = Math.max(56, safeReadTop(layout.grammar));
+  const badgeTop = Math.max(56, safeReadTop(layout.grammar, layout.frame));
   const cardBottom = safeCardBottom(layout);
 
   const zoomAt = spec.zoomAt ?? 24;

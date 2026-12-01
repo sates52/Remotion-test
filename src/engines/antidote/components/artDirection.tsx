@@ -84,7 +84,7 @@ export type ArtDirectionConfig = {
   /** Phase 5a BookVisualDNA (scripts/lib/visual-dna.js): the medium, its surface texture, the frame and the caption style */
   dnaMedium?: string;
   dnaTexture?: string;
-  frame?: "fullBleed16x9" | "matBoard";
+  frame?: "fullBleed16x9" | "matBoard" | "anamorphic239";
   captionArch?: string;
   paletteGrade?: boolean;
 };

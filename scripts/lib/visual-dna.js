@@ -39,7 +39,7 @@ const MEDIUM_IDS = Object.keys(MEDIA);
 
 // matBoard: the whole picture scaled to 90 % inside the book's textured mat (nothing is covered — a 2.39 matte would hide
 // the top titles of 7 devices; a true anamorphic frame needs per-device safe zones: Phase 5b)
-const FRAMES = { fullBleed16x9: { scale: 1 }, matBoard: { scale: 0.9 } };
+const FRAMES = { fullBleed16x9: { scale: 1 }, matBoard: { scale: 0.9 }, anamorphic239: { scale: 1, matte: 138 } };
 /** 6 caption styles — ALL in the bottom band (top edge >= 820) */
 const CAPTIONS = ["cinemaSubtitle", "editorialBar", "typewriterStrip", "serifItalicPlain", "condensedCaps", "inkLabel"];
 
@@ -168,7 +168,13 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   const m = MEDIA[medium];
   const pal = allocateUniquePalette({ slug, medium, registry, polarity: opts.polarity || null });
   const seed = seedOf(slug + ":frame");
-  const frame = opts.frame && FRAMES[opts.frame] ? opts.frame : (["copperEngraving", "gildedMiniature", "ukiyoeWoodblock", "inkWatercolor", "charcoalSanguine"].includes(medium) || seed > 0.6 ? "matBoard" : "fullBleed16x9");
+  // Phase 5b: the 2.39 anamorphic frame only for a PAINTED book (its devices keep their words under the matte; a flat-rig
+  // told stage puts its titles at y 96–160, under the matte)
+  let illustrated = false;
+  try { const { STYLE_PACKS } = require("./style-packs"); const p = book.stylePack && STYLE_PACKS[book.stylePack]; illustrated = !!(p && p.castMode === "illustrated") && !minorHarm; } catch { illustrated = false; }
+  const frame = opts.frame && FRAMES[opts.frame] ? opts.frame
+    : illustrated && (medium === "anamorphicCinema" || medium === "pastelNoir" || medium === "oilImpasto") ? "anamorphic239"
+    : (["copperEngraving", "gildedMiniature", "ukiyoeWoodblock", "inkWatercolor", "charcoalSanguine"].includes(medium) || seed > 0.6 ? "matBoard" : "fullBleed16x9");
   const usedCaps = Object.values(registry.films || {}).map((f) => f.caption).filter(Boolean).slice(-5);
   const caption = opts.caption && CAPTIONS.includes(opts.caption) ? opts.caption : CAPTIONS.slice().sort((a, b) => usedCaps.filter((u) => u === a).length - usedCaps.filter((u) => u === b).length || (CAPTIONS.indexOf(a) + Math.floor(seedOf(slug + ":cap") * 6)) % 6 - (CAPTIONS.indexOf(b) + Math.floor(seedOf(slug + ":cap") * 6)) % 6)[0];
   // ONE SOURCE, colours too (Phase 5a proof r2: the three DNA films still shared 46–56 % of their colour histogram —

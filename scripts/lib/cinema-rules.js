@@ -84,6 +84,15 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
       "  184 / 187): name the act on screen in 2–4 words on the verb. Flux surfaces are clean, blank and unlabelled (wordless editorial",
       "  art) — the engine writes the words.");
   }
+  L.push("", "### Motion — film the passage, not the slide (Phase 5b)", "",
+    "- **Sequences of 3–5 beats**: establish (wide, the place; an `atmosphere`: rain / snow / dust / fog / embers) → escalate",
+    "  (medium, the people; `cameraBeats` cut shot / reverse shot inside one cutoutStage) → detail (closeUp or an",
+    "  annotatedScene whose camera TOURS its spotlights on their words — on by default) → turn (a light change, a",
+    "  `matchCut` / `inkBleed` / `filmSplice` / `irisShutter` / `venetianWipe` transition) → payoff (the hero image, held).",
+    "- **Something changes every 4 s**: a tour stop, an in-scene cut, a pose (`poses`), an entry on a word. A still picture",
+    "  under 4+ s of narration is reported (cinema-audit \"motion\"). Transitions carry the movement through the cut (the",
+    "  outgoing scene moves with the incoming one); before a hero moment, hold still.",
+    "- **No idle wobble**: atmosphere falls, rises or drifts one way; nothing bobs, breathes or flickers.");
   if (heroMoments.length) {
     L.push("", "### HERO MOMENTS — the scenes a viewer who knows the book waits for", "",
       "Each is staged as **2–3 consecutive beats from different angles** (establishing → detail → reaction), each with its own Flux",

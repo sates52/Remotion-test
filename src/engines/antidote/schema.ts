@@ -113,6 +113,8 @@ export const transitionType = z.enum([
   "slideCarryLeft", "slideCarryUp", "zoomPush", "zoomPull", "blurCut",
   // Antidote 10x Phase 2 (Book-Skin-Bound CPU-Safe Transitions)
   "pageTurn", "paperTear", "pushThrough", "focusPull", "halftoneCut", "whipPan",
+  // Phase 5b (2026-12-01): two-sided cinema seams — the outgoing scene moves too (Scene.tsx exit), velocity-matched
+  "matchCut", "inkBleed", "filmSplice", "irisShutter", "venetianWipe",
 ]);
 export type TransitionType = z.infer<typeof transitionType>;
 export const transitionSchema = z.object({
@@ -1141,6 +1143,9 @@ export const annotatedSceneSchema = z.object({
   kenBurns: z.enum(["none", "pushIn", "pullOut", "panLeft", "panRight", "dollyZoom"]).optional(),
   dim: z.number().min(0).max(0.8).optional(),
   framing: z.enum(["fullBleed", "editorialPrint"]).optional(),
+  /** Phase 5b: the camera TOURS the picture — wide, then to each spotlight on its word (eased), then breathes out.
+   *  true / {scale} (default on for a BookVisualDNA book's full-bleed scene; false turns it off) */
+  cameraTour: z.union([z.boolean(), z.object({ scale: z.number().min(1.2).max(2.6).optional() })]).optional(),
   markerStyle: z.enum(["circle", "bracket", "underline", "spotlightMask", "pin"]).optional(),
   banner: z.object({ text: z.string(), at: z.number().optional() }).optional(),
   spotlights: z.array(z.object({
@@ -1308,6 +1313,9 @@ export const cutoutStageSchema = z.object({
   /** Phase 4: shot scale (absent = wide, as before) and the actor the camera favours in a closeUp / overShoulder */
   shotScale: shotScaleSchema.optional(),
   focus: z.string().optional(),
+  /** Phase 5b: in-scene CUTS — at frame `at` the camera cuts to another shot scale / focus (shot / reverse shot, the
+   *  object close-up) without a new Flux image; sorted by `at`, the first applies from 0 */
+  cameraBeats: z.array(z.object({ at: z.number(), shot: shotScaleSchema.optional(), focus: z.string().optional() })).optional(),
 });
 export type CutoutStageSpec = z.infer<typeof cutoutStageSchema>;
 
@@ -1633,6 +1641,10 @@ export const sceneSchema = z.object({
   /** Phase 4 Single-World Cinema: the scene's light layer and shot scale (absent = unchanged) */
   lighting: lightingSchema.optional(),
   shotScale: shotScaleSchema.optional(),
+  /** Phase 5b: the world's weather / air (AtmosphereOverlay.tsx) — deterministic, frame-driven, never an idle wobble */
+  atmosphere: z.enum(["none", "rain", "snow", "dust", "fog", "embers"]).optional(),
+  /** Phase 5b: a hero moment of the bible — the scene before it holds still (stillness before the climax) */
+  heroMoment: z.boolean().optional(),
   shotIntent: shotIntentSchema.optional(),
   annotatedScene: annotatedSceneSchema.optional(),
   cohortGrid: cohortGridSchema.optional(),

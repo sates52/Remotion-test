@@ -6,7 +6,8 @@ import { Backdrop } from "./Backdrop";
 import { ChapterCard } from "./ChapterCard";
 import { Diagram } from "./Diagram";
 import { RelationshipStage } from "./RelationshipStage";
-import { transitionRender } from "./Transition";
+import { transitionRender, transitionExit } from "./Transition";
+import { AtmosphereOverlay } from "./AtmosphereOverlay";
 import { Motif } from "../motifs";
 import { resolveBody, shotPreset, stageChar, stageText } from "../shots";
 import { fitGroundedFigure, holdLift, liftHold } from "../groundFit";
@@ -20,7 +21,7 @@ import { interpolate } from "remotion";
 import { camera } from "../movements";
 import { SpeechBalloon } from "./SpeechBalloon";
 import { resolveChoreographedLookAt, resolveDynamicExpression, resolveVisualArcTransform } from "../choreography";
-import type { SceneSpec, CharacterSpec, ShotName, VariantSpec, CastBible, BodyPlan, HandProp, CharEmotion } from "../schema";
+import type { SceneSpec, CharacterSpec, ShotName, VariantSpec, CastBible, BodyPlan, HandProp, CharEmotion, TransitionSpec } from "../schema";
 import type { ScenePlan, RestCarry } from "../continuity";
 import { actionCueFrame, facesEachOther, handOffFrame, sameObject, SETTLED_FRAME } from "../continuity";
 import { composeRest } from "../endState";
@@ -421,7 +422,29 @@ const slotOrdered = (bodies: CharacterSpec[], plan: ScenePlan): CharacterSpec[] 
 };
 
 // ── the scene: backdrop + camera-transformed stage + transition reveal ──────
-export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible; multiplane?: boolean; continuity?: ScenePlan; prevBg?: SceneSpec["bg"]; singleRelation?: boolean }> = ({ scene, transIn = 0, cast, multiplane = false, continuity, prevBg, singleRelation = false }) => {
+/**
+ * Phase 5b two-sided seams: `exitTransition` is the NEXT scene's transition (index.tsx passes it only when the next scene
+ * really enters with one — not a cut, an authored continuation, a scene after a staged one, or a climax that wants a
+ * still frame before it). `exitStart` is the frame of THIS scene's sequence at which the next scene's sequence starts
+ * (= where its entry begins); `exitFrames` is that overlap. Absent = the scene draws exactly as before (no wrapper).
+ */
+export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible; multiplane?: boolean; continuity?: ScenePlan; prevBg?: SceneSpec["bg"]; singleRelation?: boolean; exitTransition?: TransitionSpec | null; exitFrames?: number; exitStart?: number }> = (props) => {
+  const { scene, transIn = 0, exitTransition, exitFrames = 0, exitStart } = props;
+  const frame = useCurrentFrame();
+  const body = <SceneBody {...props} />;
+  if (!exitTransition || !(exitFrames > 0)) return body;
+  // sequence-relative: the next scene's sequence starts at exitStart (default: the last exitFrames of this sequence)
+  const start = exitStart ?? scene.durationFrames + transIn - exitFrames;
+  const ex = transitionExit(exitTransition, frame - start, exitFrames);
+  return (
+    <AbsoluteFill style={ex.style ?? {}}>
+      {body}
+      {ex.overlay ?? null}
+    </AbsoluteFill>
+  );
+};
+
+const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible; multiplane?: boolean; continuity?: ScenePlan; prevBg?: SceneSpec["bg"]; singleRelation?: boolean }> = ({ scene, transIn = 0, cast, multiplane = false, continuity, prevBg, singleRelation = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ad = useArtDirection();
@@ -517,6 +540,8 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
           />
         )) : null}
         {!ownLight && scene.lighting ? <CinemaLight stageMood={bg.stageMood} soft /> : null}
+        {/* Phase 5b: the air of the place (rain / snow / dust / fog / embers) — absent = nothing */}
+        {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}
         {t.overlay}
       </AbsoluteFill>
       </SceneLightContext.Provider>
@@ -533,6 +558,7 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
         <Sequence from={transIn} layout="none" name="told">
           <ToldStage spec={told} absBase={sceneFlow.base + transIn} speech={sceneFlow.speech} stageMood={bg.stageMood} />
         </Sequence>
+        {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}
         {t.overlay}
       </AbsoluteFill>
       </SceneLightContext.Provider>
@@ -816,6 +842,8 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
       ) : null}
       {/* Phase 4: the scene light on a figure scene — over the place and the people, under the words */}
       {scene.lighting ? <CinemaLight lighting={scene.lighting} stageMood={bg.stageMood} /> : null}
+      {/* Phase 5b: the air of the place — over the place and the people, under the words */}
+      {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}
       {texts.map((tx, i) => {
         const st = stageText(scene.shot, tx, i);
         const textColor =

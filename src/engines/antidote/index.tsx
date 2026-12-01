@@ -81,6 +81,18 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
         // an authored continuation is the same stage: always a 0-frame cut (continuity.ts)
         const continues = isAuthoredContinuation(scene, i);
         const transIn = sceneTransIn(config.scenes, i);
+        // PHASE 5b TWO-SIDED SEAMS: this scene LEAVES with the next scene's transition (Transition.tsx transitionExit),
+        // over exactly the frames the next scene's entry plays. sceneTransIn(next) is already 0 for every seam that is not a
+        // real transition (cut, 0 frames, an authored continuation, a scene after a relationship-staged one).
+        // STILLNESS BEFORE CLIMAX: a next scene that is a hero moment, or that enters on a matchCut, gets a still frame
+        // before it — the outgoing scene holds (no exit motion).
+        const next = config.scenes[i + 1];
+        const nextTransIn = next ? sceneTransIn(config.scenes, i + 1) : 0;
+        const nextTransition = next ? next.transition ?? DEFAULT_TRANSITION : null;
+        const nextHero = !!next && ((next as { heroMoment?: boolean }).heroMoment === true || nextTransition?.type === "matchCut");
+        const exitTransition = next && nextTransIn > 0 && !nextHero ? nextTransition : null;
+        // frame of THIS scene's sequence at which the next scene's sequence (and so its entry) starts
+        const exitStartSeq = next ? next.fromFrame - nextTransIn - (scene.fromFrame - transIn) : 0;
         return (
           <Sequence
             key={scene.id}
@@ -92,12 +104,15 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
               const beat = continues ? { ...scene, transition: { ...transition, type: "cut" as const, frames: 0, color: keptAccent[i] } } : afterStaged ? { ...scene, transition: { ...transition, type: "cut" as const, frames: 0 } } : scene;
               const prevBg = i > 0 && beat.depthCarry ? config.scenes[i - 1].bg : undefined;
               const shots = (scene as { shots?: BeatShot[] }).shots;
-              if (!shots || !shots.length) return <FlowContext.Provider value={flowAt(scene.fromFrame - transIn)}><Scene scene={beat} transIn={transIn} cast={config.meta.cast} multiplane={config.meta.multiplane} continuity={continues ? continuity[i] : undefined} singleRelation={(config.meta as { singleRelation?: boolean }).singleRelation === true} prevBg={prevBg} /></FlowContext.Provider>;
+              if (!shots || !shots.length) return <FlowContext.Provider value={flowAt(scene.fromFrame - transIn)}><Scene scene={beat} transIn={transIn} cast={config.meta.cast} multiplane={config.meta.multiplane} continuity={continues ? continuity[i] : undefined} singleRelation={(config.meta as { singleRelation?: boolean }).singleRelation === true} prevBg={prevBg} exitTransition={exitTransition} exitFrames={nextTransIn} exitStart={exitStartSeq} /></FlowContext.Provider>;
               // C19 BEAT SHOTS: the beat keeps its id, order, start, length and transition; its shots are cut INSIDE it
               // on the narrator's words (from/to are beat-relative). The beat transition enters the first shot only;
               // every later shot is a hard cut. A shot carries its own staging and inherits only the beat's records.
               return shots.map((sh, k) => {
                 const len = sh.to - sh.from;
+                // only the LAST shot is on screen when the beat ends, so only it leaves with the next beat's exit
+                const last = k === shots.length - 1;
+                const shotSeqFrom = k === 0 ? 0 : transIn + sh.from;
                 const sub = { ...beat, shot: sh.shot ?? beat.shot, bg: { ...(beat.bg || {}), ...(sh.bg || {}) }, camera: sh.camera ?? { zoom: [1, 1], panX: [0, 0], panY: [0, 0] },
                   characters: sh.characters ?? [], props: sh.props ?? [], texts: sh.texts ?? [], id: `${scene.id}#${k + 1}`, fromFrame: scene.fromFrame + sh.from, durationFrames: len,
                   transition: k === 0 ? beat.transition : { type: "cut" as const, frames: 0 },
@@ -105,11 +120,12 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
                   // continued icon popped in again); only the inner cuts start fresh
                   continueFromPrev: k === 0 ? beat.continueFromPrev : undefined, carryState: k === 0 ? beat.carryState : undefined } as typeof scene;
                 return (
-                  <Sequence key={`${scene.id}-shot${k}`} from={k === 0 ? 0 : transIn + sh.from} durationInFrames={k === 0 ? transIn + len : len} name={`${scene.id}#${k + 1}`} layout="none">
+                  <Sequence key={`${scene.id}-shot${k}`} from={shotSeqFrom} durationInFrames={k === 0 ? transIn + len : len} name={`${scene.id}#${k + 1}`} layout="none">
                     <FlowContext.Provider value={flowAt(k === 0 ? scene.fromFrame - transIn : scene.fromFrame + sh.from)}>
                     <Scene scene={sub} transIn={k === 0 ? transIn : 0} cast={config.meta.cast} multiplane={config.meta.multiplane}
                       continuity={k === 0 && continues ? continuity[i] : undefined}
-                      singleRelation={(sh as { kept?: boolean }).kept === true && (config.meta as { singleRelation?: boolean }).singleRelation === true} />
+                      singleRelation={(sh as { kept?: boolean }).kept === true && (config.meta as { singleRelation?: boolean }).singleRelation === true}
+                      exitTransition={last ? exitTransition : null} exitFrames={last ? nextTransIn : 0} exitStart={exitStartSeq - shotSeqFrom} />
                     </FlowContext.Provider>
                   </Sequence>
                 );

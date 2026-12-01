@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { CutoutStageSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CinemaLight, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";
+import { frameTopInset } from "./layoutGrammar";
 
 /**
  * CutoutStage — Book-Specific Illustrated Character & Prop Theatre.
@@ -29,14 +30,19 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
   // twoShot / overShoulder) with a slow push; the scene light (CinemaLight) sits between the world and its words.
   // wide / absent + no lighting = the stage exactly as before (no wrapper transform, no filter, no overlay).
   const sl = useSceneLight();
-  const shot = spec.shotScale ?? sl.shotScale ?? null;
+  // PHASE 5b IN-SCENE CUTS: cameraBeats switch the shot scale / focus at their frame — a hard cut (shot / reverse shot,
+  // the object close-up) inside one scene, each new shot with its own slow push. No beats = the Phase 4 single shot.
+  const beat = [...(spec.cameraBeats ?? [])].sort((a, b) => a.at - b.at).filter((b) => frame >= b.at).pop() ?? null;
+  const beatStart = beat ? beat.at : 0;
+  const shot = (beat && beat.shot) ?? spec.shotScale ?? sl.shotScale ?? null;
   const actors = spec.actors ?? [];
-  const focusA = (spec.focus ? actors.find((a) => a.id === spec.focus) : null) ?? actors[0] ?? null;
+  const focusId = (beat && beat.focus) ?? spec.focus;
+  const focusA = (focusId ? actors.find((a) => a.id === focusId) : null) ?? actors[0] ?? null;
   const pairA = actors.find((a) => a !== focusA) ?? null;
   const box = (a: (typeof actors)[number] | null) => (a ? { x: a.x, y: Math.min(820, a.y), h: a.height ?? 560 } : null);
   const cam0 = shotCamera(shot, box(focusA), box(pairA), { minTop: spec.banner ? 110 : 84 });
   const filmed = cam0.k !== 1;
-  const push = filmed ? interpolate(frame, [0, 300], [0.955, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : 1;
+  const push = filmed ? interpolate(frame - beatStart, [0, 300], [0.955, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : 1;
   const k = cam0.k * push;
   const cx = Math.max(960 / k, Math.min(1920 - 960 / k, cam0.cx)), cy = Math.max(540 / k, Math.min(1080 - 540 / k, cam0.cy));
   const toScreen = (x: number, y: number) => (filmed ? { x: (x - cx) * k + 960, y: (y - cy) * k + 540 } : { x, y });
@@ -86,7 +92,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
           <div
             style={{
               position: "absolute",
-              top: 30,
+              top: Math.max(30, frameTopInset((ad as { frame?: string } | null)?.frame) - 6),
               left: "50%",
               transform: `translateX(-50%) translateY(${(1 - p) * -14}px)`,
               opacity: p,
@@ -290,7 +296,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
             style={{
               position: "absolute",
               left: Math.max(120, Math.min(1800, at.x)),
-              top: Math.max(96, Math.min(780, at.y)),
+              top: Math.max(96, frameTopInset((ad as { frame?: string } | null)?.frame) + 24, Math.min(780, at.y)),
               transform: `translate(-50%, -50%) scale(${0.86 + lp * 0.14})`,
               opacity: lp,
               padding: "6px 14px",
@@ -319,7 +325,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
         const side = actor.says.side ?? (actor.x < 960 ? "right" : "left");
         const head = toScreen(side === "right" ? ax + w * 0.34 : ax - w * 0.34, ay - h * 0.5 - 48);
         const bx = Math.max(250, Math.min(1670, head.x));
-        const by = Math.max(96, head.y);
+        const by = Math.max(96, frameTopInset((ad as { frame?: string } | null)?.frame) + 44, head.y); // Phase 5b: under an anamorphic matte too
         const col = toneColor(actor.says.tone ?? "accent", palette);
         return (
           <div

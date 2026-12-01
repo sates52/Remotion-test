@@ -13,7 +13,7 @@ export const CARD_TYPE = { heading: 46, body: 30, bodyMin: 28, secondary: 26, ch
 
 /** The readable band of a full-frame 10x device: under the cinemaWide top band, above the v1 mute-test crop. */
 export function fullFrameSafeBand(ad?: ArtDirectionConfig | null): { top: number; bottom: number } {
-  return { top: safeReadTop(ad?.layoutGrammar), bottom: SAFE_READ_BOTTOM_Y };
+  return { top: safeReadTop(ad?.layoutGrammar, (ad as { frame?: string } | null | undefined)?.frame), bottom: SAFE_READ_BOTTOM_Y };
 }
 
 /**
@@ -29,7 +29,7 @@ export function grammarSafeBand(
   const shift = hasHeader && L.grammar === "centered" ? 96 : 0;
   const boxTop = L.contentBox.top + shift;
   const boxH = L.contentBox.height - shift;
-  const top = Math.max(boxTop, safeReadTop(L.grammar));
+  const top = Math.max(boxTop, safeReadTop(L.grammar, L.frame));
   const bottom = Math.min(SAFE_READ_BOTTOM_Y, boxTop + boxH);
   const dy = Math.floor((top + bottom) / 2 - (boxTop + boxH / 2));
   return { top, bottom, height: bottom - top, width: L.contentBox.width, dy };

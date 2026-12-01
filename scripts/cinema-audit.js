@@ -56,6 +56,9 @@ function audit(config, { book = null, bible = null } = {}) {
   const geo = GEO ? GEO.layoutGeometry(config) : { violations: [], note: "qa-layout-geometry not available" };
   for (const v of geo.violations || []) findings.push({ area: "geometry", code: v.code, message: v.message });
   const hero = heroCoverage(config, bible);
+  // Phase 5b: motion pacing (report)
+  const motion = require("./lib/qa-motion-pacing").motionPacing(config);
+  for (const f of motion.findings) findings.push({ area: "motion", code: f.code, message: f.message });
   const cinema4 = Number(config && config.meta && config.meta.cinema) >= 4;
   if (cinema4 && hero.count < 5) findings.push({ area: "hero", code: "HERO_MOMENTS_MISSING", message: `${hero.count} hero moment(s) in the bible (5–8)` });
   for (const m of hero.moments) if (!m.covered) findings.push({ area: "hero", code: "HERO_MOMENT_THIN", message: `hero moment "${m.title}"${m.beats ? ` (beats ${m.beats[0]}–${m.beats[1]})` : ""}: ${m.why || "not staged as >= 2 picture beats"}` });
@@ -68,6 +71,7 @@ function audit(config, { book = null, bible = null } = {}) {
     text: { voEcho: text.echo, structureLeaks: text.structure, namePlateRepeatShare: Number(text.plates.share.toFixed(3)), geometryViolations: (geo.violations || []).length },
     hero: { count: hero.count, covered: hero.covered },
     cards: { textCardShare: Number(comp.textCardShare.toFixed(3)), max: CM.TARGETS.textCardShareMax },
+    motion: { eventsPerMin: motion.eventsPerMin, deadStretches: motion.dead, kenBurnsRuns: motion.kenBurnsRuns },
   };
   return { cinema: cinema4 ? 4 : 0, summary, hero, findings, geometry: geo };
 }
@@ -81,6 +85,7 @@ function printAudit(r, label) {
   console.log(`  4 text           VO echo ${s.text.voEcho.count}/${s.text.voEcho.of} (short echo ${s.text.voEcho.short.count}/${s.text.voEcho.short.of}) · plate repeats ${pc(s.text.namePlateRepeatShare)} · structure leaks ${s.text.structureLeaks} · geometry ${s.text.geometryViolations}`);
   console.log(`  5 hero moments   ${s.hero.covered}/${s.hero.count} staged as picture sequences`);
   console.log(`  6 cards          text cards ${pc(s.cards.textCardShare)} (max ${pc(s.cards.max)})`);
+  if (s.motion) console.log(`  7 motion         ${s.motion.eventsPerMin} visual events / min · ${s.motion.deadStretches} dead stretch(es) > 4 s · ${s.motion.kenBurnsRuns} drift-only run(s)`);
   const by = {}; for (const f of r.findings) by[f.code] = (by[f.code] || 0) + 1;
   console.log(`  findings: ${r.findings.length}${r.findings.length ? ` — ${Object.entries(by).map(([k, n]) => `${k} ×${n}`).join(", ")}` : ""}`);
 }

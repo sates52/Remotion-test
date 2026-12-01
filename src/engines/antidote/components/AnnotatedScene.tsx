@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { AnnotatedSceneSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { SAFE_READ_BOTTOM_Y, safeReadTop } from "./layoutGrammar";
+import { SAFE_READ_BOTTOM_Y, frameTopInset, safeReadTop } from "./layoutGrammar";
 import { CinemaLight, lightingWorldFilter, useSceneLight } from "./CinemaLight";
 
 const HAND_FONT = "Georgia, 'Brush Script MT', cursive";
@@ -62,13 +62,13 @@ type Spot = NonNullable<AnnotatedSceneSpec["spotlights"]>[number];
  * One function for the leader line AND the chip, so the line always ends on the chip.
  * (american-psycho scene-26: a `labelPos: "bottom"` label at cy 640 + ry 150 + 90 = 880 was cut by the 820 px crop.)
  */
-export function spotlightLabelAnchor(sp: Spot, grammar?: string | null): { lx: number; ly: number } {
+export function spotlightLabelAnchor(sp: Spot, grammar?: string | null, frame?: string | null): { lx: number; ly: number } {
   const rx = sp.rx ?? 140;
   const ry = sp.ry ?? rx;
   const lx = sp.labelX ?? (sp.labelPos === "left" ? sp.cx - rx - 180 : sp.labelPos === "top" ? sp.cx : sp.labelPos === "bottom" ? sp.cx : sp.cx + rx + 180);
   const rawY = sp.labelY ?? (sp.labelPos === "top" ? sp.cy - ry - 90 : sp.labelPos === "bottom" ? sp.cy + ry + 90 : sp.cy - 20);
   const half = labelHalfHeight(sp.label, sp.note);
-  const minY = safeReadTop(grammar) + half;
+  const minY = safeReadTop(grammar, frame) + half;
   const maxY = SAFE_READ_BOTTOM_Y - half;
   return { lx, ly: Math.max(minY, Math.min(maxY, rawY)) };
 }
@@ -81,9 +81,9 @@ export function labelHalfHeight(label?: string, note?: string): number {
 }
 
 /** a sticker's centre clamped into the same readable zone (stickers are ~90–130 px tall) */
-export function stickerSafeY(y: number, grammar?: string | null, subtitle?: string): number {
+export function stickerSafeY(y: number, grammar?: string | null, subtitle?: string, frame?: string | null): number {
   const half = subtitle ? 64 : 48;
-  return Math.max(safeReadTop(grammar) + half, Math.min(SAFE_READ_BOTTOM_Y - half, y));
+  return Math.max(safeReadTop(grammar, frame) + half, Math.min(SAFE_READ_BOTTOM_Y - half, y));
 }
 
 /**
@@ -93,6 +93,34 @@ export function stickerSafeY(y: number, grammar?: string | null, subtitle?: stri
  * Word-synced spotlights, rising/routed trace beams, and tactile paper-collage stickers
  * guide the viewer's eye in lockstep with the narration.
  */
+/**
+ * Phase 5b — where the tour camera is on a frame: { k, cx, cy } (cx/cy = the picture point at the frame centre), or
+ * null when the tour is off. Stops = the spotlights in word order; each is reached over 22 frames ending 12 frames after
+ * its word (eased in-out); the camera holds there until the next; 90 frames after the last it eases back out (30 frames).
+ * The world always covers the frame (no empty edge).
+ */
+export function cameraTourAt(spec: { cameraTour?: boolean | { scale?: number }; spotlights?: { cx: number; cy: number; at?: number }[]; framing?: string }, frame: number, opts: { dna?: boolean; fullBleed?: boolean } = {}): { k: number; cx: number; cy: number } | null {
+  const on = spec.cameraTour === undefined ? !!opts.dna : spec.cameraTour !== false;
+  const stops = [...(spec.spotlights ?? [])].filter((p) => Number.isFinite(p.cx) && Number.isFinite(p.cy)).sort((a, b) => (a.at ?? 0) - (b.at ?? 0));
+  if (!on || !opts.fullBleed || !stops.length) return null;
+  const K = typeof spec.cameraTour === "object" && spec.cameraTour && spec.cameraTour.scale ? spec.cameraTour.scale : 1.55;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const clampCam = (c: { k: number; cx: number; cy: number }) => ({ k: c.k, cx: Math.max(960 / c.k, Math.min(1920 - 960 / c.k, c.cx)), cy: Math.max(540 / c.k, Math.min(1080 - 540 / c.k, c.cy)) });
+  const states = [{ at: -1e9, k: 1, cx: 960, cy: 540 }, ...stops.map((p) => ({ at: p.at ?? 0, ...clampCam({ k: K, cx: p.cx, cy: p.cy }) }))];
+  const lastAt = stops[stops.length - 1].at ?? 0;
+  states.push({ at: lastAt + 90 + 10, k: 1.05, cx: 960, cy: 540 });
+  let cur = states[0];
+  for (let i = 1; i < states.length; i++) {
+    const st = states[i], a = st.at - 10, b = st.at + 12;
+    if (frame <= a) break;
+    const t = ease(Math.max(0, Math.min(1, (frame - a) / (b - a))));
+    cur = { at: st.at, k: cur.k + (st.k - cur.k) * t, cx: cur.cx + (st.cx - cur.cx) * t, cy: cur.cy + (st.cy - cur.cy) * t };
+    if (frame < b) break;
+    cur = st;
+  }
+  return clampCam(cur);
+}
+
 export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: number; stageMood?: StageMoodName }> = ({ spec, localFrame, stageMood }) => {
   const ctxFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -105,6 +133,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
   const bodyFont = fonts.body;
   const markerStyle = spec.markerStyle ?? ad?.annotationStyle ?? "circle";
   const grammar = ad?.layoutGrammar ?? null;
+  const frameName = (ad as { frame?: string } | null)?.frame ?? null; // Phase 5b: the anamorphic matte moves the readable zone
 
   const framing = spec.framing ?? "fullBleed";
   const kb = spec.kenBurns ?? "pushIn";
@@ -114,9 +143,15 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
   // Phase 4: the scene light grades the artwork (world filter) and lies between the picture and its labels
   const sceneLight = useSceneLight();
   const worldFilter = lightingWorldFilter(sceneLight.lighting);
+  // PHASE 5b CAMERA TOUR: the camera starts wide and travels to each spotlight ON ITS WORD (eased in-out, landing as the
+  // word is said), holds, and breathes back out after the last one — one Flux picture filmed as 3–4 shots. On by default
+  // for a BookVisualDNA book's full-bleed scene; cameraTour: false keeps the old still frame (every older config).
+  const tour = cameraTourAt(spec, frame, { dna: !!(ad as { dnaMedium?: string } | null)?.dnaMedium, fullBleed: framing === "fullBleed" });
+  const tourStyle: React.CSSProperties | null = tour ? { position: "absolute", inset: 0, transform: `translate(${(960 - tour.cx * tour.k).toFixed(1)}px, ${(540 - tour.cy * tour.k).toFixed(1)}px) scale(${tour.k.toFixed(4)})`, transformOrigin: "0 0" } : null;
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+      <div data-camera-tour={tour ? "on" : undefined} style={tourStyle ?? { position: "absolute", inset: 0 }}>
       {/* 1. Artwork Layer */}
       {framing === "fullBleed" ? (
         <div
@@ -145,7 +180,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           style={{
             position: "absolute",
             left: 370,
-            top: 105,
+            top: Math.max(105, frameTopInset(frameName)),
             width: 1180,
             height: 740,
             borderRadius: light ? 8 : 16,
@@ -171,6 +206,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         </div>
       )}
 
+      </div>
       {/* THE LIGHT (Phase 4) — nothing without a scene lighting */}
       <CinemaLight stageMood={stageMood} soft={framing !== "fullBleed"} />
 
@@ -185,7 +221,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           <div
             style={{
               position: "absolute",
-              top: 30,
+              top: Math.max(30, frameTopInset(frameName) - 6),
               left: "50%",
               transform: `translateX(-50%) translateY(${(1 - bp) * -14}px)`,
               opacity: bp,
@@ -207,6 +243,8 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         );
       })()}
 
+      {/* the marks and their labels travel with the picture (the same camera) */}
+      <div style={tourStyle ?? { position: "absolute", inset: 0 }}>
       {/* 3. Word-Synced Traces & Spotlight Rings (1920x1080 SVG overlay) */}
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         {(spec.traces ?? []).map((tr, ti) => {
@@ -265,7 +303,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           const rx = sp.rx ?? 140;
           const ry = sp.ry ?? rx;
           const perim = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-          const { lx, ly } = spotlightLabelAnchor(sp, grammar);
+          const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
           const sx = lx < sp.cx ? sp.cx - rx * 0.78 : lx > sp.cx ? sp.cx + rx * 0.78 : sp.cx;
           const sy = ly < sp.cy ? sp.cy - ry * 0.55 : sp.cy + ry * 0.35;
           const midX = (sx + lx) / 2;
@@ -355,7 +393,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         if (dt < 0 || (!sp.label && !sp.note)) return null;
         const lp = spring({ frame: Math.max(0, dt - 4), fps, config: { damping: 15, stiffness: 150 } });
         const col = toneColor(sp.tone ?? "accent", palette);
-        const { lx, ly } = spotlightLabelAnchor(sp, grammar);
+        const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
         return (
           <div
             key={`lbl-${si}`}
@@ -396,7 +434,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         if (dt < 0) return null;
         const sp = spring({ frame: dt, fps, config: { damping: 13, stiffness: 170 } });
         const col = toneColor(st.tone ?? "positive", palette);
-        const safeY = stickerSafeY(st.y, grammar, st.subtitle);
+        const safeY = stickerSafeY(st.y, grammar, st.subtitle, frameName);
         return (
           <div
             key={`st-${ki}`}
@@ -436,6 +474,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           </div>
         );
       })}
+      </div>
     </div>
   );
 };

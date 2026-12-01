@@ -36,10 +36,22 @@ export const TEXTURES: Record<string, Tex> = {
 };
 
 export const MAT_SCALE = 0.9;
+export const ANAMORPHIC_BAR = Math.round((1080 - 1920 / 2.39) / 2); // 138 (= layoutGrammar ANAMORPHIC_MATTE)
 
 /** the picture inside the book's frame: matBoard scales every scene to 90 % on the mat; anything else passes through */
 export const FramedPicture: React.FC<{ ad: ArtDirectionConfig | null; children: React.ReactNode }> = ({ ad, children }) => {
   const frame = (ad as { frame?: string } | null)?.frame;
+  // Phase 5b: a true 2.39:1 frame — 138 px matte top and bottom over the picture (every device's readable zone moves
+  // under it: layoutGrammar resolveStageLayout / safeReadTop / frameTopInset); the captions sit in the bottom matte
+  if (frame === "anamorphic239") {
+    return (
+      <>
+        {children}
+        <div data-dna-frame="anamorphic239" style={{ position: "absolute", left: 0, right: 0, top: 0, height: ANAMORPHIC_BAR, background: "#060607", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: ANAMORPHIC_BAR, background: "#060607", pointerEvents: "none" }} />
+      </>
+    );
+  }
   if (frame !== "matBoard") return <>{children}</>;
   const pal = resolveArtPalette(ad);
   const w = 1920 * MAT_SCALE, h = 1080 * MAT_SCALE, l = (1920 - w) / 2, t = (1080 - h) / 2;
