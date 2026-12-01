@@ -8,7 +8,7 @@
  *    editorial illustrations (validated fail-closed before any Flux call).
  *
  * Usage:
- *   node scripts/antidote-10x-assets.js --slug=<slug> [--max-calls=80] [--dry-run] [--retry-failed] [--allow-missing]
+ *   node scripts/antidote-10x-assets.js --slug=<slug> [--max-calls=N (default: no cap)] [--dry-run] [--retry-failed] [--allow-missing]
  *
  * 2026-11-30 (american-psycho audit): a pre-flight prints the Flux refusal triggers (vox-image-recovery.js TRIGGERS,
  * the same list Vox uses) and text-prone subjects of every prompt -- warnings, never a block. generate-assets.py exits
@@ -31,7 +31,7 @@ const args = Object.fromEntries(
 
 const SLUG = args.slug;
 if (!SLUG) {
-  console.error("Usage: node scripts/antidote-10x-assets.js --slug=<slug> [--max-calls=80] [--dry-run]");
+  console.error("Usage: node scripts/antidote-10x-assets.js --slug=<slug> [--max-calls=N (default: no cap)] [--dry-run]");
   process.exit(1);
 }
 
@@ -54,7 +54,7 @@ const requestedCap = args["max-calls"] != null ? Number(args["max-calls"]) : (P.
 const maxCalls = computeFluxBudget({ minorHarm: isMinorHarm, maxCalls: requestedCap });
 const scenes = Array.isArray(P.scenes) ? P.scenes : [];
 
-console.log(`Book ${SLUG}: ${scenes.length} asset(s) declared (budget max-calls=${maxCalls}${isMinorHarm ? ", minorHarm symbolic-only cap=" + MINOR_HARM_MAX_FLUX : ""})`);
+console.log(`Book ${SLUG}: ${scenes.length} asset(s) declared (${Number.isFinite(maxCalls) ? `max-calls=${maxCalls}` : "no Flux cap (operator 2026-12-01)"}${isMinorHarm ? ", minorHarm symbolic-only cap=" + MINOR_HARM_MAX_FLUX : ""})`);
 if (scenes.length > maxCalls) {
   console.error(`✗ Asset count ${scenes.length} exceeds --max-calls=${maxCalls}`);
   process.exit(1);

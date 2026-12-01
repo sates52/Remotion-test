@@ -47,14 +47,20 @@ const violent = (book) => { const v = book && book.engineProfile && book.engineP
 function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } = {}) {
   const L = [];
   L.push("", "## Single-World Cinema (Phase 4 — this book is held to it: `cinema: 4`)", "");
+  const dna = book && book.visualDna;
+  if (dna && dna.medium) {
+    L.push(`**This book's visual DNA (Phase 5a — its own, allocated away from every film on the channel):** medium **${dna.label}** —`,
+      `every Flux image is drawn in it ("${dna.artLock}" is added to each prompt: never write another style, "photo" or "3D" into a`,
+      `prompt). Palette: ${dna.polarity}, ground ${dna.palette.bg}, accent ${dna.palette.accent}. Frame: ${dna.frame}. Captions: ${dna.caption}.`, "");
+  }
   L.push("The film is a cinematic documentary of ONE world, not a slide deck. What a muted viewer sees changes shot to shot:", "");
   if (illustrated) {
     L.push("- **Painted world only.** This book's style is painted (castMode \"illustrated\"): **no `told` stage and no flat-vector `cast`** — merge refuses them.",
       "  People appear as Flux cutouts on a painted stage (`cutoutStage` with `shotScale`), places and objects as `annotatedScene`,",
       "  `editorialSpread`, `upClose`, `comicStrip` (image panels), `hookPoster`, `evidenceBoard` / `beforeAfterWipe` with images.",
-      "- **At least half the film shows a Flux image of the book's world** (`illustratedShare` ≥ 50 %, goal 60–75 %). The budget is 80–90",
-      "  calls: plan ~35–65 images and REUSE each one from several angles (`upClose` on a detail, `annotatedScene` spotlights, `cutoutStage`",
-      "  backdrop with different actors). Word/graphic cards at most 25 % of the film.");
+      "- **At least half the film shows a Flux image of the book's world** (`illustratedShare` ≥ 50 %, goal 60–75 %). There is NO Flux",
+      "  budget (operator 2026-12-01): give every important beat its own image; a hero moment gets several (establishing, detail,",
+      "  reaction). Reuse an image from another angle only when it is the same place at the same moment. Word/graphic cards at most 25 %.");
   } else {
     L.push("- **Told stages are filmed, not diagrammed.** Give each told stage a `shot` (wide / medium / closeUp / twoShot / overShoulder);",
       "  a close-up fills 60–75 % of the frame height. The default far wide shot is for establishing a place, not for every beat.");

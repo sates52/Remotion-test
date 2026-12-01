@@ -1795,7 +1795,8 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       // Phase 4 Single-World Cinema (2026-11-30): book.json `cinema` (4 = the cinema rules bind: lib/cinema-metrics.js)
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return Number(man.cinema) >= 4 ? { cinema: Number(man.cinema) } : {}; } catch { return {}; } })(),
       // Antidote 10x (opt-in): per-book stylePack / artDirection from book.json
-      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); if (man.artDirection) return { artDirection: man.artDirection }; if (man.stylePack) return { artDirection: require("./lib/style-packs").toArtDirection(man.stylePack) }; return {}; } catch { return {}; } })(),
+      // Phase 5a: a book with a BookVisualDNA wears it over its pack (medium lock, palette, fonts, frame, caption, surface)
+      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); const dnaAd = require("./lib/visual-dna").artDirectionOf(man.visualDna); const base = man.artDirection ? man.artDirection : man.stylePack ? require("./lib/style-packs").toArtDirection(man.stylePack) : null; if (!base && !Object.keys(dnaAd).length) return {}; return { artDirection: { ...(base || {}), ...dnaAd } }; } catch { return {}; } })(),
       // the book's narrative form and the parts its hosts announced (lib/narrative-form.js): the film's frame draws them
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); const ff = require("./lib/narrative-form").filmForm(man.form, scenes.map((x) => ({ text: x.text, from: x.from }))); return ff ? { form: ff } : {}; } catch { return {}; } })(),
     },

@@ -181,12 +181,11 @@ if (ENGINE === "antidote") {
     step(1.4, "Semantik Görsel Düzenleme & Üç Katman Kuralı", `node scripts/apply-semantic-arcs.js --slug=${SLUG}`, { optional: true });
     if (fs.existsSync(path.join(ROOT, "books", SLUG, "prompts.10x.json")) && !args["skip-images"]) {
       const isMinorHarm = Boolean(MANIFEST?.minorHarm === true || MANIFEST?.engineProfile?.minorHarm === true || MANIFEST?.profile?.minorHarm === true);
-      const defaultCap = isMinorHarm ? 25 : 80;
-      const cap = isMinorHarm
-        ? Math.min(25, Number(args["image-max-calls"]) || defaultCap)
-        : Math.min(90, Number(args["image-max-calls"]) || defaultCap);
-      step(1.45, isMinorHarm ? "Antidote 10x sembolik varlık üretimi (minorHarm safe Flux <=25)" : "Antidote 10x varlık üretimi (Flux + cutout)",
-        `node scripts/antidote-10x-assets.js --slug=${SLUG} --max-calls=${cap}${args["images-dry-run"] ? " --dry-run" : ""}${args["allow-missing-images"] ? " --allow-missing" : ""}`); // a still-missing Flux image stops here, named (2026-11-30); --allow-missing-images = the operator lets it render without
+      // operator 2026-12-01: no Flux cap for a non-minorHarm book (an explicit --image-max-calls is still honoured);
+      // a minorHarm book keeps its safety cap of 25
+      const cap = isMinorHarm ? Math.min(25, Number(args["image-max-calls"]) || 25) : (Number(args["image-max-calls"]) > 0 ? Number(args["image-max-calls"]) : null);
+      step(1.45, isMinorHarm ? "Antidote 10x sembolik varlık üretimi (minorHarm safe Flux <=25)" : "Antidote 10x varlık üretimi (Flux + cutout, sınırsız)",
+        `node scripts/antidote-10x-assets.js --slug=${SLUG}${cap ? ` --max-calls=${cap}` : ""}${args["images-dry-run"] ? " --dry-run" : ""}${args["allow-missing-images"] ? " --allow-missing" : ""}`); // a still-missing Flux image stops here, named (2026-11-30); --allow-missing-images = the operator lets it render without
     }
   } else if (!fs.existsSync(path.join(ROOT, ACFG))) {
     console.error(`❌ --skip-plan ama ${ACFG} yok.`); process.exit(1);

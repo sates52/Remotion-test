@@ -13,6 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 
+// historical (superseded 2026-12-01 — no cap for non-minorHarm books); kept exported for old callers / tests
 const DEFAULT_FLUX_BUDGET = 80;
 const MAX_FLUX_BUDGET = 90;
 const MINOR_HARM_MAX_FLUX = 25;
@@ -31,16 +32,20 @@ const FORBIDDEN_HARM_RE = /\b(abuse|abused|abduct|abducted|abduction|kidnap|kidn
 
 const FORBIDDEN_PHOTOREAL_RE = /\b(photoreal|photorealistic|photograph|photographic|photo|hyperrealistic|ultra-?realistic|dslr|85mm|50mm|35mm\s+lens|raw\s+photo|bokeh\s+portrait|candid\s+photo|live-?action|film\s+still)\b/i;
 
+/**
+ * The Flux call budget of a book. OPERATOR 2026-12-01: "Flux bütçende sınır yok" — a non-minorHarm book has NO cap
+ * (Infinity; the old 80..90 is gone): as many images as an original film needs. An explicit maxCalls (an operator's
+ * --image-max-calls) is honoured as given. minorHarm books keep their SAFETY cap (symbolic places / objects only, 25):
+ * that is a child-safety posture, not a budget. `durationMin` is kept for callers; it no longer scales anything.
+ */
 function computeFluxBudget({ durationMin = 40, minorHarm = false, maxCalls = null } = {}) {
+  void durationMin;
   if (minorHarm) {
     const req = maxCalls != null && Number.isFinite(Number(maxCalls)) ? Number(maxCalls) : MINOR_HARM_MAX_FLUX;
     return Math.max(1, Math.min(MINOR_HARM_MAX_FLUX, Math.round(req)));
   }
-  const scaled = Math.max(DEFAULT_FLUX_BUDGET, Math.min(MAX_FLUX_BUDGET, Math.round(Number(durationMin || 40) * 2)));
-  if (maxCalls != null && Number.isFinite(Number(maxCalls))) {
-    return Math.max(1, Math.min(MAX_FLUX_BUDGET, Math.round(Number(maxCalls))));
-  }
-  return scaled;
+  if (maxCalls != null && Number.isFinite(Number(maxCalls)) && Number(maxCalls) > 0) return Math.round(Number(maxCalls));
+  return Infinity;
 }
 
 /**

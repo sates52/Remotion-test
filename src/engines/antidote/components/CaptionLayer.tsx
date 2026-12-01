@@ -16,6 +16,39 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, useArtDirection } f
  * Rendered at the composition's top level → uses the ABSOLUTE frame, so caption
  * frames (startFrame/endFrame/words) are global, independent of scene Sequences.
  */
+export const DNA_CAPTIONS = ["cinemaSubtitle", "editorialBar", "typewriterStrip", "serifItalicPlain", "condensedCaps", "inkLabel"];
+/** the bottom band every DNA caption lives in: its block never rises above this y (tested) */
+export const DNA_CAPTION_TOP_MIN = 832;
+
+const DnaCaption: React.FC<{ arch: string; words: { w: string; s: number; e: number }[]; frame: number }> = ({ arch, words, frame }) => {
+  const ad = useArtDirection();
+  const pal = resolveArtPalette(ad);
+  const fonts = resolveArtFonts(ad);
+  const light = isLightPalette(pal);
+  const onDark = "#F7F3EA";
+  // per style: font, size, case, the block (box / strip / rule / none) and the spoken-word mark
+  const S = {
+    cinemaSubtitle: { font: fonts.body, size: 42, weight: 600, upper: false, italic: false, color: onDark, box: null as React.CSSProperties | null, shadow: "0 2px 6px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.6)", mark: "color" },
+    editorialBar: { font: fonts.body, size: 40, weight: 600, upper: false, italic: false, color: pal.ink, box: { background: `${pal.surface}EE`, borderLeft: `8px solid ${pal.accent}`, padding: "12px 28px", borderRadius: 2 }, shadow: "none", mark: "underline" },
+    typewriterStrip: { font: fonts.body, size: 40, weight: 500, upper: false, italic: false, color: light ? pal.ink : onDark, box: { background: light ? `${pal.bgAlt}F2` : "rgba(12,12,12,0.86)", padding: "14px 40px", borderTop: `2px solid ${pal.accent}` }, shadow: "none", mark: "color" },
+    serifItalicPlain: { font: fonts.display, size: 44, weight: 500, upper: false, italic: true, color: onDark, box: null, shadow: "0 2px 8px rgba(0,0,0,0.9)", mark: "color" },
+    condensedCaps: { font: fonts.display, size: 40, weight: 700, upper: true, italic: false, color: onDark, box: { background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.72) 60%)", padding: "18px 40px 10px" }, shadow: "0 2px 6px rgba(0,0,0,0.8)", mark: "color" },
+    inkLabel: { font: fonts.body, size: 40, weight: 600, upper: false, italic: false, color: pal.ink, box: { background: pal.surface, border: `3px solid ${pal.accent}`, padding: "10px 26px", borderRadius: 6, boxShadow: "0 8px 0 rgba(0,0,0,0.35)" }, shadow: "none", mark: "background" },
+  }[arch as "cinemaSubtitle"] ?? null;
+  if (!S) return null;
+  return (
+    <div data-dna-caption={arch} style={{ position: "absolute", left: 0, right: 0, bottom: 30, display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: 20 }}>
+      <div style={{ maxWidth: 1560, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `0 ${Math.round(S.size * 0.28)}px`, fontFamily: S.font, fontSize: S.size, fontWeight: S.weight, fontStyle: S.italic ? "italic" : "normal", lineHeight: 1.22, letterSpacing: S.upper ? "0.04em" : undefined, textTransform: S.upper ? "uppercase" : undefined, color: S.color, textShadow: S.shadow, textAlign: "center", ...(S.box || {}) }}>
+        {words.map((w, i) => {
+          const on = w.s >= 0 && frame >= w.s && frame <= w.e;
+          const mark: React.CSSProperties = !on ? {} : S.mark === "underline" ? { boxShadow: `inset 0 -4px 0 ${pal.accent}` } : S.mark === "background" ? { background: `${pal.accent}44` } : { color: S.color === onDark ? (light ? pal.accent : pal.accent) : pal.accent };
+          return <span key={i} style={{ ...mark }}>{w.w}</span>;
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const CaptionLayer: React.FC<{ captions: CaptionSpec[]; accent?: string }> = ({ captions, accent = "#F5C544" }) => {
   const frame = useCurrentFrame();
   const ad = useArtDirection();
@@ -24,6 +57,10 @@ export const CaptionLayer: React.FC<{ captions: CaptionSpec[]; accent?: string }
   if (!cap) return null;
 
   const words = cap.words && cap.words.length ? cap.words : cap.text.split(/\s+/).map((w) => ({ w, s: -1, e: -1 }));
+  // PHASE 5a BookVisualDNA: the book's own caption style — six hands, ALL in the bottom band (the block's top edge stays
+  // below y 820, the v1 mute crop: a caption on the picture would put the narration's words into the blind test frame)
+  const arch = (ad as { captionArch?: string } | null)?.captionArch;
+  if (arch && DNA_CAPTIONS.includes(arch)) return <DnaCaption arch={arch} words={words} frame={frame} />;
   if (ad?.captions === "minimal") {
     const pal = resolveArtPalette(ad);
     const light = isLightPalette(pal);

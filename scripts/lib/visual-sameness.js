@@ -53,8 +53,52 @@ function phash(gray) {
 const hamming = (a, b) => { let d = 0; for (let i = 0; i < 64; i++) if (a[i] !== b[i]) d++; return d; };
 const cosine = (a, b) => { let d = 0, na = 0, nb = 0; for (let i = 0; i < a.length; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return na && nb ? d / Math.sqrt(na * nb) : 0; };
 
+/**
+ * Phase 5a (2026-12-01): an EDGE-ORIENTATION signature — 4×4 cells of the 32×32 grey frame, 8 gradient-direction bins
+ * each (magnitude-weighted, 128 values): the framing and the drawing medium (a 2.39 matte, a split, ink hatching vs flat
+ * fills) as a frame embedding sees them, independent of colour.
+ */
+function edgeSig(gray) {
+  const out = new Float64Array(128);
+  for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
+    const gx = gray[y * N + x + 1] - gray[y * N + x - 1], gy = gray[(y + 1) * N + x] - gray[(y - 1) * N + x];
+    const m = Math.hypot(gx, gy); if (m < 4) continue;
+    const a = (Math.atan2(gy, gx) + Math.PI) % Math.PI; // orientation, not direction
+    const bin = Math.min(7, Math.floor((a / Math.PI) * 8)), cell = Math.min(3, Math.floor((y * 4) / N)) * 4 + Math.min(3, Math.floor((x * 4) / N));
+    out[cell * 8 + bin] += m;
+  }
+  return out;
+}
+
 /** PNG buffer → one frame record */
-function frameOf(buf) { const f = features(PNG.decode(buf)); return { hash: phash(f.gray), hist: f.hist, dark: f.dark }; }
+function frameOf(buf) { const f = features(PNG.decode(buf)); return { hash: phash(f.gray), hist: f.hist, dark: f.dark, edge: edgeSig(f.gray) }; }
+
+// ── Phase 5a CALIBRATED sameness (report only; the old layout / palette / alike and their bar are unchanged) ──────────
+// The old `layout` is a nearest-of-N Hamming similarity: two films with nothing in common still score ~0.55–0.65 on it
+// (measured on the channel's own films), so `alike` can never approach 0. The calibrated measures subtract CHANCE,
+// computed per pair from the films themselves: the same nearest-of-N search against B's frames with their hash bits
+// (layout) / edge cells (edge) put through a fixed permutation — the bit and energy statistics kept, the structure gone.
+const PERM64 = Array.from({ length: 64 }, (_, i) => (i === 0 ? 0 : 1 + ((i * 37 + 11) % 63)));
+const PERM16 = [5, 10, 15, 0, 9, 14, 3, 4, 13, 2, 7, 8, 1, 6, 11, 12];
+const permHash = (h) => PERM64.map((j) => h[j]);
+const permEdge = (e) => { const o = new Float64Array(128); for (let c = 0; c < 16; c++) for (let b = 0; b < 8; b++) o[PERM16[c] * 8 + b] = e[c * 8 + b]; return o; };
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+/** the weights of trueSameness (documented in AGENT_LOG 2026-12-01; equal thirds — no measured reason to favour one) */
+const TRUE_WEIGHTS = { layout: 1 / 3, palette: 1 / 3, edge: 1 / 3 };
+
+function calibrated(A, B) {
+  if (!A.length || !B.length) return null;
+  const nearestLay = (X, Y, hashOf) => { let s = 0; for (const x of X) { let best = 65; for (const y of Y) { const d = hamming(x.hash, hashOf(y)); if (d < best) best = d; } s += 1 - best / 64; } return s / X.length; };
+  const nearestEdge = (X, Y, edgeOf) => { let s = 0; for (const x of X) { let best = -1; for (const y of Y) { const c = cosine(x.edge, edgeOf(y)); if (c > best) best = c; } s += best; } return s / X.length; };
+  const hasEdge = A[0].edge && B[0].edge;
+  const lay = (nearestLay(A, B, (y) => y.hash) + nearestLay(B, A, (y) => y.hash)) / 2;
+  const layNull = (nearestLay(A, B, (y) => permHash(y.hash)) + nearestLay(B, A, (y) => permHash(y.hash))) / 2;
+  const edge = hasEdge ? (nearestEdge(A, B, (y) => y.edge) + nearestEdge(B, A, (y) => y.edge)) / 2 : null;
+  const edgeNull = hasEdge ? (nearestEdge(A, B, (y) => permEdge(y.edge)) + nearestEdge(B, A, (y) => permEdge(y.edge))) / 2 : null;
+  const excessLayout = clamp01((lay - layNull) / Math.max(1e-6, 1 - layNull));
+  const excessEdge = hasEdge ? clamp01((edge - edgeNull) / Math.max(1e-6, 1 - edgeNull)) : null;
+  return { layNull, excessLayout, edge, edgeNull, excessEdge };
+}
 
 /** two films (arrays of frame records) → { layout, palette, alike } */
 function compareFilms(A, B) {
@@ -67,7 +111,13 @@ function compareFilms(A, B) {
   const ab = oneWay(A, B), ba = oneWay(B, A);
   const layout = (ab.lay + ba.lay) / 2, palette = (ab.pal + ba.pal) / 2;
   const r3 = (x) => Math.round(x * 1000) / 1000;
-  return { layout: r3(layout), palette: r3(palette), alike: r3((layout + palette) / 2) };
+  const c = calibrated(A, B);
+  const extra = c ? {
+    layoutChance: r3(c.layNull), excessLayout: r3(c.excessLayout),
+    ...(c.excessEdge != null ? { edge: r3(c.edge), edgeChance: r3(c.edgeNull), excessEdge: r3(c.excessEdge) } : {}),
+    trueSameness: r3(c.excessEdge != null ? TRUE_WEIGHTS.layout * c.excessLayout + TRUE_WEIGHTS.palette * palette + TRUE_WEIGHTS.edge * c.excessEdge : (c.excessLayout + palette) / 2),
+  } : {};
+  return { layout: r3(layout), palette: r3(palette), alike: r3((layout + palette) / 2), ...extra };
 }
 
 /** films: { id: [frames] } → { pairs: [{a, b, layout, palette, alike}], nearest: { id: {to, alike} }, dark: { id } } */
@@ -83,4 +133,4 @@ function compareAll(films) {
   return { pairs: pairs.sort((x, y) => y.alike - x.alike), nearest, dark };
 }
 
-module.exports = { features, phash, hamming, cosine, frameOf, compareFilms, compareAll, N };
+module.exports = { features, phash, hamming, cosine, frameOf, compareFilms, compareAll, edgeSig, calibrated, TRUE_WEIGHTS, N };

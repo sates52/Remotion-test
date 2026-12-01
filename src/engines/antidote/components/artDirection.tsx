@@ -81,6 +81,12 @@ export type ArtDirectionConfig = {
   captions?: "off" | "minimal" | "box";
   hud?: "off" | "minimal" | "default";
   motionDoctrine?: boolean;
+  /** Phase 5a BookVisualDNA (scripts/lib/visual-dna.js): the medium, its surface texture, the frame and the caption style */
+  dnaMedium?: string;
+  dnaTexture?: string;
+  frame?: "fullBleed16x9" | "matBoard";
+  captionArch?: string;
+  paletteGrade?: boolean;
 };
 
 export const STAGE_MOODS: Record<

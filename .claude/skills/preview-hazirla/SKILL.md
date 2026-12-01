@@ -125,6 +125,11 @@ inputs changed is shown stale), the sealed sample is never re-drawn, an unchange
 A NEW Antidote book is a cinema book: the first `storyboard.js prep` writes `"cinema": 4` to book.json. Before the
 authors run, `status` asks for the look-dev — routine, no approval needed to make it:
 
+0. **visual DNA (Phase 5a):** prep gives the book its own medium (Flux style + surface + fonts), a palette allocated away
+   from every film on the channel (`data/visual-dna-registry.json`), a frame (full bleed / mat board) and a caption
+   style, written to book.json `visualDna`. The medium should FIT the book: when the automatic pick does not, set it
+   (`node scripts/plan-visual-dna.js plan --slug=<s> --medium=<id> --write`, ids in `scripts/lib/visual-dna.js` MEDIA)
+   before the look-dev — the operator sees and approves it there. There is no Flux budget (operator 2026-12-01).
 1. the story bible names the book's **5–8 hero moments** (`heroMoments: [{title, beatsHint, whyIconic, visualTreatment}]`;
    prep refuses a cinema book without them);
 2. write `storyboard/lookdev.json` — 8 representative frames (hookPoster, cutoutStage, two annotatedScene,

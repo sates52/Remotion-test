@@ -244,9 +244,10 @@ test("P0.3: 5 minorHarmSafe packs span 5 distinct layoutGrammars & polarities an
 
 // ── Operator Decisions #1 & #2: Flux budget 80..90 & minorHarm <= 25 symbolic guard ──
 test("Decisions #1 & #2: Flux budgets (80..90 / minorHarm <=25) + deterministic minorHarm prompt guard + full image ref collector", () => {
-  assert.strictEqual(computeFluxBudget({ durationMin: 35, minorHarm: false }), 80);
-  assert.strictEqual(computeFluxBudget({ durationMin: 45, minorHarm: false }), 90);
-  assert.strictEqual(computeFluxBudget({ durationMin: 60, minorHarm: false }), 90);
+  // operator 2026-12-01: no Flux cap for a non-minorHarm book (Decision #1 superseded); an explicit cap is honoured as given
+  assert.strictEqual(computeFluxBudget({ durationMin: 35, minorHarm: false }), Infinity);
+  assert.strictEqual(computeFluxBudget({ durationMin: 60, minorHarm: false }), Infinity);
+  assert.strictEqual(computeFluxBudget({ durationMin: 45, minorHarm: false, maxCalls: 140 }), 140);
   assert.strictEqual(computeFluxBudget({ durationMin: 45, minorHarm: true }), 25);
   assert.strictEqual(computeFluxBudget({ durationMin: 45, minorHarm: true, maxCalls: 80 }), 25);
 

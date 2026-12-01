@@ -91,7 +91,10 @@ What the kept stage must be (P1 blind sequence strips, 2026-10-23, `framecheck.j
 
 ## Single-World Cinema — a cinema book (book.json `cinema: 4`, Phase 4, 2026-11-30)
 
-rules.md carries a "Single-World Cinema" section for these books; merge and qa hold you to it:
+rules.md carries a "Single-World Cinema" section for these books; merge and qa hold you to it. It opens with the
+book's **visual DNA** (Phase 5a): its medium and palette are added to every Flux prompt — never write another style,
+"photo" or "3D" into an `assetRequests` prompt, and never a word Flux refuses (bleeding, blood, knife …). There is no
+Flux budget: give a beat the image it needs.
 
 - **A painted (illustrated) book has no told stage and no flat cast.** People are Flux cutouts on a painted stage
   (`cutoutStage`), places and objects `annotatedScene` / `editorialSpread` / `upClose` / image `comicStrip`. At least

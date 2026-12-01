@@ -1088,7 +1088,9 @@ export const Backdrop: React.FC<{ bg: BgSpec; cam: { x: number; y: number; scale
     <AbsoluteFill style={{ overflow: "hidden" }}>
       {/* Ground layer */}
       {hasUnifiedMood ? (
-        <AbsoluteFill style={{ background: moodSpec ? moodSpec.background : "#101319" }} />
+        // Phase 5a BookVisualDNA: a DNA book's ground is ITS palette (the mood keeps its texture / vignette): the
+        // channel's shared mood gradients made every dark film the same colour (proof r1: three DNAs, one maroon)
+        <AbsoluteFill style={{ background: (ad as { dnaMedium?: string; palette?: { bg?: string; bgAlt?: string } } | null)?.dnaMedium && ad?.palette?.bg ? `radial-gradient(ellipse at 50% 38%, ${ad.palette.bgAlt || ad.palette.bg} 0%, ${ad.palette.bg} 70%)` : moodSpec ? moodSpec.background : "#101319" }} />
       ) : bg.split && bg.split.length >= 2 ? (
         <AbsoluteFill>
           <div style={{ position: "absolute", inset: 0, width: "50%", background: bg.split[0] }} />

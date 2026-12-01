@@ -3,6 +3,8 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Scene } from "./components/Scene";
 import { RelationshipHold, HOLD_FRAMES } from "./components/RelationshipStage";
 import { CaptionLayer } from "./components/CaptionLayer";
+import { FramedPicture, SurfaceTexture } from "./components/FrameAndSurface";
+import { ensureDnaFonts } from "./components/dnaFonts";
 import { AudioEngine } from "./components/AudioEngine";
 import { RetentionHUD } from "./components/RetentionHUD";
 import { FormTrack, hasFormTrack } from "./components/FormTrack";
@@ -54,12 +56,16 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
     ? { ...rawArtDir, fontDisplay: SKIN_FONT[rawArtDir.typography] }
     : rawArtDir;
   const hideHud = artDir?.hud === "off";
+  // Phase 5a BookVisualDNA: the medium's type families (only a family a DNA names is loaded)
+  ensureDnaFonts(artDir?.fontDisplay, artDir?.fontBody);
   const stageBg = artDir ? resolveArtPalette(artDir).bg : "#0b0b0b";
   return (
     <ArtDirectionContext.Provider value={artDir}>
     <SkinContext.Provider value={{ skin: skinOf(config.meta as { skin?: Record<string, string> }), accent: artDir?.palette?.accent ?? config.meta.hud?.accent ?? "#F5C544" }}>
     <AbsoluteFill style={{ backgroundColor: stageBg }}>
       {config.meta.audio ? <Audio src={staticFile(config.meta.audio)} /> : null}
+      {/* Phase 5a: the book's FRAME (matBoard = the picture at 90 % on its mat; otherwise unchanged) */}
+      <FramedPicture ad={artDir}>
       {config.scenes.map((scene, i) => {
         // NOTE: Remotion hands `defaultProps` to the renderer as-is — it does NOT
         // run them through the zod schema — so fields added after a config was
@@ -122,6 +128,9 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
           </Sequence>
         );
       })}
+      </FramedPicture>
+      {/* Phase 5a: the medium's SURFACE (paper, canvas, riso, engraving …) over the picture, under the words */}
+      <SurfaceTexture />
       {/* when a part of the book's narrative form is announced, its board comes up over the scene for three seconds */}
       {!hideHud && config.meta.hud?.enabled !== false && hasFormTrack(config) && <FormBoard config={config} />}
       {/* Subtitles sit above every scene, on the absolute timeline, in the reserved bottom band. */}

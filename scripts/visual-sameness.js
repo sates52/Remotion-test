@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const VS = require("./lib/visual-sameness");
+const TRUE_TARGET = 0.10; // Phase 5a calibrated target (report only)
 
 const args = Object.fromEntries(process.argv.slice(3).map((a) => { const m = a.match(/^--([^=]+)=(.*)$/); return m ? [m[1], m[2]] : [a.replace(/^--/, ""), true]; }));
 const cmd = process.argv[2];
@@ -97,7 +98,11 @@ function report(films, where) {
   console.log(`── visual sameness · ${ids.length} films · ${Object.values(out.frames).reduce((a, b) => a + b, 0)} frames · layout = pHash nearest frame, palette = colour histogram, alike = mean${review != null ? ` · REVIEW ≥ ${pct(review)}` : ""}`);
   for (const id of ids) console.log(`   ${review != null ? (r.nearest[id].alike >= review ? "✗" : "·") : " "} ${id.padEnd(44).slice(0, 44)} nearest ${String(r.nearest[id].to).padEnd(30).slice(0, 30)} alike ${pct(r.nearest[id].alike)} · dark ${pct(r.dark[id])} · ${films[id].length} frames`);
   console.log(`   pairs:`);
-  for (const p of r.pairs) console.log(`     ${p.a.slice(0, 28).padEnd(28)} ↔ ${p.b.slice(0, 28).padEnd(28)} layout ${pct(p.layout)} palette ${pct(p.palette)} alike ${pct(p.alike)}`);
+  for (const p of r.pairs) console.log(`     ${p.a.slice(0, 28).padEnd(28)} ↔ ${p.b.slice(0, 28).padEnd(28)} layout ${pct(p.layout)} palette ${pct(p.palette)} alike ${pct(p.alike)}${p.trueSameness != null ? ` │ calibrated: structure ${pct(p.excessLayout)} edge ${p.excessEdge != null ? pct(p.excessEdge) : "  – "} trueSameness ${pct(p.trueSameness)}${p.trueSameness > TRUE_TARGET ? " !" : ""}` : ""}`);
+  // Phase 5a (2026-12-01): the CALIBRATED measure (chance subtracted per pair — lib/visual-sameness.js calibrated()); a
+  // report next to the old bar, never a stop. Measured: the channel's flat-rig films 25–52 % to each other, the painted
+  // american-psycho 7–16 % to them. Target for a new book: <= 10 % to every film it is compared with.
+  { const worst = r.pairs.filter((p) => p.trueSameness != null).sort((x, y) => y.trueSameness - x.trueSameness)[0]; if (worst) console.log(`   calibrated trueSameness: highest pair ${worst.a} ↔ ${worst.b} ${pct(worst.trueSameness)} (target ≤ ${pct(TRUE_TARGET)}; report only — the operator decides whether it becomes a bar)`); }
   console.log(`   → ${path.relative(ROOT, path.join(DIR, "visual-sameness.json")).replace(/\\/g, "/")} (report; the bar is quality-policy visualSameness.reviewAlike — no stage stops on it yet)`);
 }
 const run = (label, argv) => { console.log(`\n── ${label}`); const r = spawnSync(process.execPath, [path.join(__dirname, "stills-cloud.js"), ...argv], { cwd: CODE, stdio: "inherit" }); if (r.status !== 0) { console.error(`visual-sameness: ${label} failed (exit ${r.status}). Nothing was rendered on this PC.`); process.exit(r.status || 1); } };

@@ -538,7 +538,7 @@ ${ownIconSection(v)}
 - Never mix flat-vector \`characters\` with \`annotatedScene\`, \`cohortGrid\`, \`timelineScrub\`, \`statSlam\`, \`cutoutStage\`, \`editorialSpread\`, \`kineticManifesto\`, \`decisionTree\`, \`balanceScale\`, \`stackReveal\`, \`liveInterface\`, \`comicStrip\`, \`beforeAfterWipe\`, \`spatialJourney\`, \`chapterInterstitial\`, \`vennMerge\`, \`explodedView\`, \`gravityPile\`, \`crumpleToss\`, \`analyticsFunnel\`, \`barRace\`, \`upClose\`, \`bookBlueprint\`, \`mechanismChain\`, \`evidenceBoard\`, \`quoteDialogue\`, \`hookPoster\`, \`comparisonGrid\`, or a \`bgImage\` lacking \`emptyStage: true\`. Full-stage 10x beats must use \`cast: []\` (or omit \`cast\`) and \`concept: null\` (no legacy \`diagram\` or \`told\`).
 - **ADDS anti-text-slide rule (CRITICAL):** NEVER replace a dead solo \`CAST\` beat with a text-only slide (\`kineticManifesto\`, \`quoteDialogue\`, \`stackReveal\`, \`decisionTree\`, imageless \`beforeAfterWipe\`/\`comparisonGrid\`). On story/character beats, upgrade dead solo \`CAST\` to an active \`twoShot\` (both faces + partner action), a drawn \`told\` stage, or a visual/drawn device (\`customSvg\`/\`icon\` slot or image-backed \`hookPoster\`/\`annotatedScene\`/\`editorialSpread\`/\`evidenceBoard\`/\`beforeAfterWipe\`/\`comicStrip\`). Keep \`textHeavy10x <= 25%\` (non-fiction) or \`<= 20%\` (fiction / \`minorHarm\`).
 - 31 Devices by narrative job: \`cutoutStage\` (transparent Flux character/prop theatre over \`emptyStage\`, supports \`kenBurns: "dollyZoom"\` — forbidden on \`minorHarm\`), \`editorialSpread\` (asymmetric magazine spread), \`kineticManifesto\` (typographic pattern interrupt with strike-throughs), \`decisionTree\` (branching choice & pruning tree), \`balanceScale\` (tilting trade-off seesaw), \`stackReveal\` (\`burners\` 2x2 dials or \`strata\`), \`liveInterface\` (\`calendarTetris\`/\`notificationFlood\`/\`chatThread\`/\`metricBoard\`), \`comicStrip\` (\`triptych\`/\`quad2x2\`/\`asymmetric3\`, supports \`image\`/\`customSvg\`/\`icon\`), \`beforeAfterWipe\` (\`horizontal\`/\`diagonal\`, supports \`image\`/\`customSvg\`/\`icon\`), \`spatialJourney\` (\`constellation\`/\`routeMap\`/\`topoExpedition\`/\`worldArc\`), \`chapterInterstitial\` (4 chapter openers), \`annotatedScene\` (\`bracket\`/\`underline\`/\`spotlightMask\`/\`pin\`/\`circle\`), \`cohortGrid\` (50/50 split), \`timelineScrub\` (chronological rail + loop, supports \`customSvg\`/\`icon\`), \`statSlam\` (monumental law/ratio bars), \`comparisonGrid\` (\`fullBleedSplit\`/\`borderless\`, supports \`image\`/\`customSvg\`/\`icon\`), \`visualEquation\` (\`borderless\`, supports \`image\`/\`customSvg\`/\`icon\`), \`dataMatrix\` (\`borderless: true\`), \`realAnchor\`, \`vennMerge\` (2-3 overlapping circles + intersection), \`explodedView\` (2-6 isometric layers expanding on \`expandCue\`), \`gravityPile\` (3-14 rigid-drop items), \`crumpleToss\` (myth crumpled & tossed on \`tossCue\` -> truth), \`analyticsFunnel\` (2-6 stage funnel + bottleneck), \`barRace\` (2-6 epochs overtaking bars), \`upClose\` (optical macro-zoom over image), \`bookBlueprint\` (\`pillarColumns\`/\`radialMindMap\`/\`chapterPath\`), \`mechanismChain\` (\`linearChain\`/\`feedbackLoop\`/\`dominoBreak\`), \`evidenceBoard\` (case evidence -> principle, supports \`image\`/\`customSvg\`/\`icon\`), \`quoteDialogue\` (two-speaker exchange + subtext), \`hookPoster\` (0:00-0:05 cold-open before/after anomaly, supports \`beforeImage\`/\`afterImage\`/\`customSvg\`/\`icon\`).
-- Optional stage, visual-slot & transition fields: \`stageMood\` (25 moods across dark / light / chromaticMid polarities), \`bgImage\`, \`depthCarry\`, \`thumbnailHero: true\` (pin best visual hero scene for the cover), \`transitionOverride\` (\`pageTurn\`, \`paperTear\`, \`pushThrough\`, \`focusPull\`, \`halftoneCut\`, \`whipPan\`), word-anchored cues (\`tossCue\`, \`splitCue\`, \`wipeCue\`, \`zoomCue\`, \`expandCue\`, \`calloutCue\`, \`loopCue\`, \`breakCue\`, \`revealLessonCue\`, \`synthesisCue\`, \`payoffCue\`, \`changeCue\`, plus item \`cue\`, \`strikeCue\`, \`pruneCue\`, \`changeCue\`), and \`assetRequests: [{ id, prompt, mode: "scene"|"cutout"|"poses2x2" }]\` (non-fiction/standard: up to 80–90 duration-scaled Flux assets; \`minorHarm: true\`: max 25 strictly human-free, child-free symbolic place/object editorial illustrations ONLY on \`hookPoster\`/\`annotatedScene\`/\`editorialSpread\`/\`evidenceBoard\`/\`upClose\` — NEVER over Everyman characters).
+- Optional stage, visual-slot & transition fields: \`stageMood\` (25 moods across dark / light / chromaticMid polarities), \`bgImage\`, \`depthCarry\`, \`thumbnailHero: true\` (pin best visual hero scene for the cover), \`transitionOverride\` (\`pageTurn\`, \`paperTear\`, \`pushThrough\`, \`focusPull\`, \`halftoneCut\`, \`whipPan\`), word-anchored cues (\`tossCue\`, \`splitCue\`, \`wipeCue\`, \`zoomCue\`, \`expandCue\`, \`calloutCue\`, \`loopCue\`, \`breakCue\`, \`revealLessonCue\`, \`synthesisCue\`, \`payoffCue\`, \`changeCue\`, plus item \`cue\`, \`strikeCue\`, \`pruneCue\`, \`changeCue\`), and \`assetRequests: [{ id, prompt, mode: "scene"|"cutout"|"poses2x2" }]\` (non-fiction/standard: NO Flux cap — operator 2026-12-01, as many original images as the film needs; \`minorHarm: true\`: max 25 strictly human-free, child-free symbolic place/object editorial illustrations ONLY on \`hookPoster\`/\`annotatedScene\`/\`editorialSpread\`/\`evidenceBoard\`/\`upClose\` — NEVER over Everyman characters).
 - Variety & YPP rules: \`boxed-card <= 20%\`, \`maxConsecutive <= 2\`, no single non-story mode \`> 35%\`, \`live-story <= 65%\` (non-fiction) or \`<= 80%\` (fiction / \`minorHarm\`), \`textHeavy10x <= 25%\` (non-fiction) or \`<= 20%\` (fiction / \`minorHarm\`), and every 10x beat declares \`shotIntent: { job, subject, action, payoff }\`.
 
 ## How staging reads (measured in mute tests)
@@ -832,6 +832,21 @@ function prep() {
     console.log("✓ book.json cinema: 4 — Single-World Cinema rules + the day-1 look-dev gate apply to this book");
   }
   const CINEMA4 = ENGINE === "antidote" && Number(book.cinema) >= 4;
+  // PHASE 5a BookVisualDNA: a cinema book gets its own medium / palette / frame / caption (lib/visual-dna.js), allocated
+  // away from every film in data/visual-dna-registry.json; the look-dev shows it to the operator, who can change it
+  // (node scripts/plan-visual-dna.js plan --slug=<s> --medium=<id> --write) before the authors start
+  if (CINEMA4 && !book.visualDna) {
+    const DNA = require("./lib/visual-dna");
+    const reg = DNA.readRegistry(ROOT);
+    book.visualDna = DNA.planDna({ slug: SLUG, book, registry: reg });
+    fs.writeFileSync(path.join(BOOK, "book.json"), JSON.stringify(book, null, 2) + "\n");
+    // the registry is a record, never a reason to stop prep (a checkout without data/ gets the folder)
+    try {
+      fs.mkdirSync(path.dirname(DNA.REGISTRY_FILE(ROOT)), { recursive: true });
+      fs.writeFileSync(DNA.REGISTRY_FILE(ROOT), JSON.stringify({ ...reg, films: DNA.registerFilm(reg, SLUG, { source: "planned", medium: book.visualDna.medium, caption: book.visualDna.caption, frame: book.visualDna.frame, hist: book.visualDna.fingerprint, at: new Date().toISOString().slice(0, 10) }).films }, null, 1) + "\n");
+    } catch (e) { console.warn(`⚠ visual DNA registry not written: ${e.message}`); }
+    console.log(`✓ visual DNA: ${book.visualDna.medium} (${book.visualDna.label}) · ${book.visualDna.polarity} palette ${book.visualDna.palette.bg}/${book.visualDna.palette.accent} · ${book.visualDna.frame} · caption ${book.visualDna.caption} — nearest film ${book.visualDna.nearest.slug || "-"} ${Math.round(book.visualDna.nearest.cosine * 100)} %`);
+  }
   const NO_RIG = IS_10X_ILLUSTRATED && CINEMA4; // a painted book draws no flat rig: no entities heads / cast sheet to impose
   if (ENGINE === "antidote" && book.skin && typeof book.skin === "object" && !IS_10X_ILLUSTRATED) {
     const gaps = require("./lib/own-drawings").ownGaps(TOLD_ENTITIES), why = typeof args["own-incomplete"] === "string" ? args["own-incomplete"].trim() : "";
@@ -904,14 +919,6 @@ function prep() {
   // Phase 4: the book's 5–8 hero moments are named in the bible before the authors start (lib/cinema-rules.js)
   const CR = require("./lib/cinema-rules");
   const HERO = CR.heroMomentsOf(bible);
-  if (CINEMA4) {
-    const hp = CR.heroMomentProblems(bible), why = typeof args["skip-hero-moments"] === "string" ? args["skip-hero-moments"].trim() : "";
-    if (hp.length && why.length < 20) {
-      hp.forEach((m) => console.error(`  ✗ ${m}`));
-      console.error(`❌ story-bible.json has no usable heroMoments — list the book's 5–8 iconic moments (plan-bible: heroMoments [{title, beatsHint, whyIconic, visualTreatment}]). A real reason not to (≥ 20 characters): --skip-hero-moments="<reason>"`);
-      process.exit(1);
-    }
-  }
   if (!bible.cast || !Object.keys(bible.cast).length) {
     console.warn(`⚠ story bible has no cast — author it first (plan-bible --emit -> Claude -> --bible). WWL shipped a cast without its three mothers.`);
   }
@@ -955,6 +962,15 @@ function prep() {
     if (castIssues.stop.length && !args["skip-cast-check"]) {
       castIssues.stop.forEach((e) => console.error(`❌ ${e}`));
       console.error(`   Give each cast member a \`variant\` in story-bible.json from its look (STORYBOARD_RUNBOOK.md §1c).`);
+      process.exit(1);
+    }
+  }
+  // Phase 4: the hero moments are checked AFTER the engine check (a refusal before it left engineCheck stale)
+  if (CINEMA4) {
+    const hp = CR.heroMomentProblems(bible), why = typeof args["skip-hero-moments"] === "string" ? args["skip-hero-moments"].trim() : "";
+    if (hp.length && why.length < 20) {
+      hp.forEach((m) => console.error(`  ✗ ${m}`));
+      console.error(`❌ story-bible.json has no usable heroMoments — list the book's 5–8 iconic moments (plan-bible: heroMoments [{title, beatsHint, whyIconic, visualTreatment}]). A real reason not to (≥ 20 characters): --skip-hero-moments="<reason>"`);
       process.exit(1);
     }
   }
@@ -1601,7 +1617,8 @@ function merge() {
       const built = buildPrompts10x({
         slug: SLUG,
         beats: out,
-        pack,
+        // Phase 5a: the book's medium is ONE source — its Flux lock replaces the pack's
+        pack: require("./lib/visual-dna").packWithDna(pack, book),
         minorHarm: isMinorHarm,
         maxCalls,
         publicRoot: path.join(ROOT, "public"),

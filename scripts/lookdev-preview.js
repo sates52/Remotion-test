@@ -37,7 +37,10 @@ const FPS = 30, DEFAULT_DUR = 150;
 function buildLookdevConfig({ slug, book, frames }) {
   const { STYLE_PACKS, toArtDirection } = require("./lib/style-packs");
   const pack = book.stylePack && STYLE_PACKS[book.stylePack] ? STYLE_PACKS[book.stylePack] : null;
-  const artDirection = book.artDirection || (pack ? toArtDirection(pack) : undefined);
+  const base = book.artDirection || (pack ? toArtDirection(pack) : undefined);
+  // Phase 5a: the look-dev wears the book's DNA (medium, palette, fonts, frame, caption, surface)
+  const dnaAd = require("./lib/visual-dna").artDirectionOf(book.visualDna);
+  const artDirection = base || Object.keys(dnaAd).length ? { ...(base || {}), ...dnaAd } : undefined;
   let t = 0;
   const scenes = frames.map((f) => {
     const dur = Math.max(60, Math.round(Number(f.scene.durationFrames) || DEFAULT_DUR));
@@ -108,14 +111,14 @@ function main() {
 
   // 1. Flux assets the frames ask for (cached images are never regenerated; the implied-violence guard applies)
   const B10 = require("./lib/build-10x-prompts");
-  const built = B10.buildPrompts10x({ slug, beats: frames.map((f, k) => ({ i: k, assetRequests: f.assetRequests || [], narration: f.narration || "" })), pack: { artLock: (book.artDirection && book.artDirection.style) || "" },
+  const built = B10.buildPrompts10x({ slug, beats: frames.map((f, k) => ({ i: k, assetRequests: f.assetRequests || [], narration: f.narration || "" })), pack: require("./lib/visual-dna").packWithDna({ artLock: (book.artDirection && book.artDirection.style) || "" }, book),
     minorHarm: !!(book.engineProfile && book.engineProfile.minorHarm), violence: book.engineProfile && book.engineProfile.violence, cinema: Number(book.cinema) || 0 });
   built.warnings.forEach((w) => console.warn(`  ⚠ ${w}`));
   if (built.scenes.length) {
     const { STYLE_PACKS } = require("./lib/style-packs");
     const pack = book.stylePack && STYLE_PACKS[book.stylePack];
     const promptsFile = path.join(P.dir, "prompts.lookdev.json");
-    fs.writeFileSync(promptsFile, JSON.stringify({ slug, outDir: `scenes/${slug}`, artLock: (pack && pack.artLock) || "editorial illustration", scenes: built.scenes.map((s) => ({ id: s.id, prompt: s.prompt, ...(s.mode ? { mode: s.mode } : {}), ...(s.cutout ? { cutout: true } : {}) })) }, null, 2) + "\n");
+    fs.writeFileSync(promptsFile, JSON.stringify({ slug, outDir: `scenes/${slug}`, artLock: (book.visualDna && book.visualDna.artLock) || (pack && pack.artLock) || "editorial illustration", scenes: built.scenes.map((s) => ({ id: s.id, prompt: s.prompt, ...(s.mode ? { mode: s.mode } : {}), ...(s.cutout ? { cutout: true } : {}) })) }, null, 2) + "\n");
     if (!args["skip-flux"] && !args.dry) {
       console.log(`  Flux: ${built.scenes.length} look-dev image(s) (cached ones are skipped)`);
       const r = spawnSync("python", [path.join(ROOT, "scripts", "antidote-v2-pilot", "generate-assets.py"), `--prompts=${promptsFile}`], { cwd: ROOT, stdio: "inherit" });
