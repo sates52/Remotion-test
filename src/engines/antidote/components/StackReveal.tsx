@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { StackRevealSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
 /**
@@ -18,6 +19,9 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
   const light = isLightPalette(palette);
   const fonts = resolveArtFonts(ad);
 
+  // P4 card legibility: ≥ 40 px labels, bigger burners, centred in the readable band (cinemaWide band / v1 crop)
+  const band = grammarSafeBand(ad, !!(spec.title || spec.subtitle));
+  const items = spec.items ?? [];
   const titleP = interpolate(frame, [0, 14], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -26,16 +30,17 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${band.dy}px)` }}>
 
       {spec.variant === "burners" ? (
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(2, 460px)",
+            gridTemplateColumns: `repeat(2, ${Math.min(560, Math.floor((band.width - 26) / 2))}px)`,
             gap: 26,
           }}
         >
-          {spec.items.slice(0, 4).map((item, i) => {
+          {items.slice(0, 4).map((item, i) => {
             const ep = spring({ frame: Math.max(0, frame - i * 6), fps, config: { damping: 16, stiffness: 145 } });
             const startLvl = item.level ?? 0.85;
             const endLvl = item.targetLevel ?? startLvl;
@@ -51,7 +56,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
               <div
                 key={i}
                 style={{
-                  height: 230,
+                  height: 250,
                   padding: "22px 26px",
                   boxSizing: "border-box",
                   borderRadius: 12,
@@ -66,8 +71,8 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                 }}
               >
                 {/* Concentric Burner Rings */}
-                <div style={{ position: "relative", width: 150, height: 150, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width={150} height={150} viewBox="0 0 150 150">
+                <div style={{ position: "relative", width: 176, height: 176, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width={176} height={176} viewBox="0 0 150 150">
                     <circle cx={75} cy={75} r={66} fill="none" stroke={palette.surfaceBorder} strokeWidth={6} />
                     <circle cx={75} cy={75} r={46} fill="none" stroke={col} strokeWidth={7} opacity={0.25 + lvl * 0.75} />
                     <circle cx={75} cy={75} r={26} fill={col} opacity={0.15 + lvl * 0.75} />
@@ -77,11 +82,11 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                 {/* Label + Status + Rotary Dial */}
                 <div style={{ flex: 1, paddingLeft: 20, display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
                   <div>
-                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 30, color: palette.ink, lineHeight: 1.1 }}>
+                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: palette.ink, lineHeight: 1.1 }}>
                       {item.label}
                     </div>
                     {item.detail && (
-                      <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 18, color: palette.muted, marginTop: 4 }}>
+                      <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: CARD_TYPE.secondary, color: palette.muted, marginTop: 4 }}>
                         {item.detail}
                       </div>
                     )}
@@ -91,9 +96,9 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                       style={{
                         fontFamily: fonts.display,
                         fontWeight: 800,
-                        fontSize: 16,
+                        fontSize: CARD_TYPE.chip,
                         letterSpacing: "0.08em",
-                        padding: "5px 12px",
+                        padding: "5px 14px",
                         borderRadius: 4,
                         background: isOff ? `${palette.muted}22` : `${col}22`,
                         color: col,
@@ -102,7 +107,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                       {isOff ? "OFF" : lvl > 0.7 ? "HIGH" : "LOW"}
                     </span>
                     {/* Rotary Knob */}
-                    <svg width={46} height={46} viewBox="0 0 46 46">
+                    <svg width={56} height={56} viewBox="0 0 46 46">
                       <circle cx={23} cy={23} r={20} fill={palette.bgAlt} stroke={palette.ink} strokeWidth={2.5} />
                       <g transform={`rotate(${dialDeg.toFixed(1)} 23 23)`}>
                         <line x1={23} y1={23} x2={23} y2={7} stroke={col} strokeWidth={4} strokeLinecap="round" />
@@ -115,8 +120,8 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
           })}
         </div>
       ) : (
-        <div style={{ width: 920, display: "flex", flexDirection: "column", gap: 14 }}>
-          {spec.items.slice(0, 5).map((item, i) => {
+        <div style={{ width: Math.min(1100, band.width - 32), display: "flex", flexDirection: "column", gap: 14 }}>
+          {items.slice(0, 5).map((item, i) => {
             const ep = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 16, stiffness: 145 } });
             const col = toneColor(item.tone ?? "accent", palette);
             return (
@@ -135,11 +140,11 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                   justifyContent: "space-between",
                 }}
               >
-                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 28, color: palette.ink }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: palette.ink }}>
                   {item.label}
                 </div>
                 {item.detail && (
-                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 20, color: palette.muted }}>
+                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: CARD_TYPE.bodyMin, color: palette.muted }}>
                     {item.detail}
                   </div>
                 )}
@@ -159,7 +164,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 23,
+            fontSize: CARD_TYPE.body,
             color: palette.ink,
             opacity: interpolate(frame - (spec.calloutAt ?? 40), [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
@@ -167,6 +172,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
           {spec.callout}
         </div>
       )}
+      </div>
     </GrammarStage>
   );
 };

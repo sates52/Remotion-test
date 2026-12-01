@@ -286,6 +286,9 @@ if (ENGINE === "antidote") {
       step(1.8988, "Antidote 10x QA Kapısı (Variety + Safe-Zone + Grounding)",
         `node scripts/qa-antidote-10x.js --slug=${SLUG}`);
     }
+    // Phase 4 Single-World Cinema: the craft report (never a mute bar) → books/<slug>/cinema-audit.json
+    step(1.8989, "Cinema audit (Single-World, kompozisyon, yazı hijyeni, kahraman sahneler — rapor)",
+      `node scripts/cinema-audit.js --slug=${SLUG}`, { optional: true });
   } catch {}
   // Mastering is NOT Vox-specific: raw NotebookLM audio sits ~-25 LUFS and
   // YouTube never boosts quiet uploads, so an un-mastered Antidote book plays

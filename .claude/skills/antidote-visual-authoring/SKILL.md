@@ -89,6 +89,28 @@ What the kept stage must be (P1 blind sequence strips, 2026-10-23, `framecheck.j
 - Invent events, numbers or objects the narration does not have (`docs/PROVENANCE-PRINCIPLE.md`).
 - Edit a published book (`PUBLISHED_BOOKS.md` Summary Table) — authoring changes apply to new books only.
 
+## Single-World Cinema — a cinema book (book.json `cinema: 4`, Phase 4, 2026-11-30)
+
+rules.md carries a "Single-World Cinema" section for these books; merge and qa hold you to it:
+
+- **A painted (illustrated) book has no told stage and no flat cast.** People are Flux cutouts on a painted stage
+  (`cutoutStage`), places and objects `annotatedScene` / `editorialSpread` / `upClose` / image `comicStrip`. At least
+  half the film shows a Flux image of the book's world (goal 60–75 %); reuse each image from several angles.
+- **Film it.** `shotScale`: `wide` establishes a place; `medium`, `closeUp` (head-to-chest fills ~70 %), `twoShot`,
+  `overShoulder` carry the people (`focus`: who the camera favours). The same shot + place at most 2 scenes in a row
+  (`continue` counts); one place at most 25 % of the film.
+- **Light it.** `lighting`: `noirSpotlight`, `neonNight`, `candlelight`, `coldFluorescent`, `warmDaylight`,
+  `starkContrast` (or `auto`) — from the place and the moment.
+- **Few, new words.** No headline that repeats the sentence being said; no "STATION ONE" / "ACT I" (structure is the
+  chapterInterstitial's); a person's name plate only on their first appearance (the engine hides the rest; `forceLabel`
+  keeps one). Cards: the picture fills a third, body ≥ 28 px.
+- **Hero moments** (rules.md lists them with their beats): 2–3 consecutive beats from different angles, each with its
+  own image — never a text slide or a blank sign.
+- **Violent books:** the deed is never drawn or prompted (blood, weapon, wound, body: the prompt is rejected); the
+  aftermath object, the place after, the face before — and the act named on screen in 2–4 words.
+
+`node scripts/cinema-audit.js --slug=<slug>` prints the six measures; `qa-antidote-10x.js` binds them for a cinema book.
+
 ## Told stages — when the narration NAMES something (Film Flow 2, every new book)
 
 A beat that names a company, a product, a person, a place, a year or an object shows THAT THING, and what the

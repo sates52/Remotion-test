@@ -472,7 +472,18 @@ function analyzeNarrative(config, opts = {}) {
     }
   }
 
-  return { ok: errors.length === 0, errors, warnings, checks, localMotion: localMotionSummary };
+  // 7. Phase 4 text hygiene (lib/text-hygiene.js, 2026-11-30 american-psycho): a headline that repeats the narration
+  // (> 5 words, >= 70 % said) is a warning; the narration's structure on screen ("STATION ONE") is an error for a
+  // cinema book (meta.cinema >= 4) and a warning for every older config
+  const textHygiene = require("./text-hygiene").textHygieneOf(config);
+  const cinema4 = Number(config?.meta?.cinema) >= 4;
+  for (const f of textHygiene.findings) {
+    if (f.code === "STRUCTURE_LEAK" && cinema4) errors.push(`[text] ${f.message}`);
+    else warnings.push(`[text] ${f.message}`);
+  }
+  if (cinema4 && textHygiene.plates.shown >= 10 && textHygiene.plates.share > 0.5) warnings.push(`[text] name plates: ${Math.round(textHygiene.plates.share * 100)}% of the plates shown repeat a person seen in the last 8 scenes — a plate on the first appearance only`);
+
+  return { ok: errors.length === 0, errors, warnings, checks, localMotion: localMotionSummary, textHygiene };
 }
 
 function assertNarrativeQuality(config, opts = {}) {

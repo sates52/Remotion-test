@@ -228,10 +228,24 @@ function applyTold(config, toldByScene, entities = {}, drawings = {}) {
   const bad = new Set(errors.filter((e) => e.beat).map((e) => e.beat));
   const global = errors.filter((e) => !e.beat);
   let applied = 0;
+  // PHASE 4 (2026-11-30): a cinema book's name plates stand on a person's FIRST appearance and again only after a long
+  // absence (>= 8 scenes) — american-psycho showed "PATRICK BATEMAN" on 97 % of its plates. ToldStage reads
+  // `plates: "first"` and hides the plate of a figure marked `known`. Every older book compiles as before.
+  const CINEMA4 = Number((config.meta || {}).cinema) >= 4;
+  const lastSeen = new Map();
   const next = scenes.map((s, i) => {
-    const stage = stages[i];
+    let stage = stages[i];
     if (!stage || bad.has(s.id) || global.length) return s;
     applied++;
+    if (CINEMA4) {
+      stage = { ...stage, plates: "first", items: (stage.items || []).map((it) => {
+        if (!it || it.kind !== "figure" || !it.label) return it;
+        const who = String(it.id).split("~")[0];
+        const seen = lastSeen.has(who) && i - lastSeen.get(who) < 8;
+        lastSeen.set(who, i);
+        return seen ? { ...it, known: true } : (() => { const o = { ...it }; delete o.known; return o; })();
+      }) };
+    }
     const prevTold = i > 0 && stages[i - 1] && !bad.has(scenes[i - 1].id);
     const before = s._beforeTold || { shot: s.shot, characters: s.characters, props: s.props, texts: s.texts, diagram: s.diagram, transition: s.transition, camera: s.camera, shots: s.shots };
     const out = { ...s, told: stage, _beforeTold: before, characters: [], props: [], texts: [], camera: { zoom: [1, 1], panX: [0, 0], panY: [0, 0] } };

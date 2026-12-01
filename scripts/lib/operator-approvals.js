@@ -17,6 +17,7 @@
  *            images      limits {beats[], maxCalls}  Vox: re-generate exactly these beats' images, at most maxCalls calls
  *            engineKeep  limits {conditions}         keep book.json's engine despite the narration check
  *            technicalFix limits {files[] | beats[]} a named technical fix the operator allowed
+ *            lookdev     limits {specSha256, reportSha256} the operator approved THIS look (Phase 4 day-1 gate, lib/lookdev.js)
  *   attempt  {engine, productionBase, audioSha256, vttSha256, productionStartAt} — the approval holds only for THIS
  *            attempt: a new engine, a moved pin, a new recording or a new VTT is a new question (status says which
  *            field changed). Exception (2026-11-30, american-psycho): a fixRounds total is about the PRODUCTION, so an
@@ -32,13 +33,13 @@ const path = require("path");
 const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
-const SCOPES = ["fixRounds", "images", "engineKeep", "technicalFix"];
+const SCOPES = ["fixRounds", "images", "engineKeep", "technicalFix", "lookdev"];
 // spelled every way an agent might try: these approvals live elsewhere, with their own binding
 const REFUSED = /^(quality[-_ ]?debt|render|production[-_ ]?render|final[-_ ]?render|upload|publish|cleanup|clean[-_ ]?up|purge)$/i;
 // routine scopes: any non-empty verbatim words ("Antidote kalsın" is a whole decision — cycle-16 friction audit)
 const MIN_WORDS = 1;
 // the brief's CLI spellings (fix-rounds / image-calls / engine-confirm) name the same scopes
-const ALIASES = { "fix-rounds": "fixRounds", "image-calls": "images", "engine-confirm": "engineKeep", "technical-fix": "technicalFix" };
+const ALIASES = { "fix-rounds": "fixRounds", "image-calls": "images", "engine-confirm": "engineKeep", "technical-fix": "technicalFix", "look-dev": "lookdev", "lookDev": "lookdev" };
 const canonScope = (s) => ALIASES[String(s || "").trim()] || String(s || "").trim();
 const NOTE = "operator approvals for routine production work (preview-state.js approve). Append-only. A record matches only its attempt (engine, pin, audio, VTT). Quality debt, render, upload, publish and cleanup are NEVER recorded here.";
 
@@ -79,6 +80,8 @@ function limitsProblem(scope, limits) {
   if (scope === "images") return isIds(limits.beats) && Number.isInteger(limits.maxCalls) && limits.maxCalls >= 1 ? null : "images needs limits {\"beats\": [\"beat-012\", …], \"maxCalls\": <N>}";
   if (scope === "engineKeep") return typeof limits.conditions === "string" && limits.conditions.trim() ? null : "engineKeep needs limits {\"conditions\": \"<what the operator kept it under>\"}";
   if (scope === "technicalFix") return isIds(limits.files) || isIds(limits.beats) ? null : "technicalFix needs limits {\"files\": [\"…\"]} or {\"beats\": [\"…\"]}";
+  // Phase 4 look-dev gate (lib/lookdev.js): bound to the look the operator was shown (preview-state fills it)
+  if (scope === "lookdev") return typeof limits.specSha256 === "string" && typeof limits.reportSha256 === "string" ? null : "lookdev needs the look-dev identity — run lookdev-preview.js first (preview-state approve fills {specSha256, reportSha256})";
   return `unknown scope ${scope}`;
 }
 

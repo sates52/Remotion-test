@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { BeforeAfterWipeSpec } from "../schema";
 import { contrastInkOn, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { InlineVisualSlot } from "./InlineVisualSlot";
+import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 import { StageGrammarOverlay } from "./layoutGrammar";
 import { RoughMarks } from "./RoughMarks";
 
@@ -20,6 +20,8 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
   const palette = resolveArtPalette(ad, stageMood);
   const fonts = resolveArtFonts(ad);
 
+  // P4 card legibility: the card sits in the readable band (cinemaWide top band / v1 mute-test crop)
+  const band = fullFrameSafeBand(ad);
   const wipeAt = spec.wipeAt ?? 36;
   const endSplit = spec.endSplit ?? 0.5;
   const wp = interpolate(frame - wipeAt, [0, 26], [1, endSplit], {
@@ -42,6 +44,8 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
   const renderHalf = (side: BeforeAfterWipeSpec["before"], align: "left" | "right", isAfter: boolean) => {
     const col = toneColor(side.tone ?? "accent", palette);
     const hasImg = Boolean(side.image);
+    const points = side.points ?? [];
+    const panelH = points.length >= 3 ? 190 : points.length === 2 ? 230 : 270;
     return (
       <div style={{ position: "absolute", inset: 0, background: hasImg ? undefined : (align === "left" ? palette.bg : palette.bgAlt) }}>
         {hasImg ? (
@@ -64,8 +68,8 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
         <div
           style={{
             position: "absolute",
-            top: hasImg ? 64 : "50%",
-            transform: hasImg ? undefined : "translateY(-54%)",
+            top: hasImg ? band.top + 8 : Math.round((band.top + band.bottom) / 2),
+            transform: hasImg ? undefined : "translateY(-50%)",
             [align]: hasImg ? 64 : 110,
             width: hasImg ? 740 : 680,
             padding: hasImg ? 0 : "38px 42px",
@@ -82,7 +86,7 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
                 display: "inline-block",
                 fontFamily: fonts.display,
                 fontWeight: 900,
-                fontSize: 18,
+                fontSize: CARD_TYPE.chip,
                 letterSpacing: "0.14em",
                 color: contrastInkOn(col),
                 background: col,
@@ -94,8 +98,20 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
             </span>
           </div>
           {!hasImg && (side.customSvg || side.icon) && (
-            <div style={{ display: "flex", justifyContent: align === "left" ? "flex-start" : "flex-end", marginBottom: 14 }}>
-              <InlineVisualSlot customSvg={side.customSvg} icon={side.icon} accent={col} ink={palette.ink} size={132} />
+            <div
+              data-visual-box={`596x${panelH}`}
+              style={{
+                height: panelH,
+                marginBottom: 16,
+                borderRadius: 14,
+                background: `${col}14`,
+                border: `1.5px solid ${col}55`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <InlineVisualSlot customSvg={side.customSvg} icon={side.icon} accent={col} ink={palette.ink} size={panelH - 20} />
             </div>
           )}
           <div>
@@ -104,7 +120,7 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
                 style={{
                   fontFamily: fonts.display,
                   fontWeight: 900,
-                  fontSize: hasImg ? 44 : 52,
+                  fontSize: hasImg ? 52 : 56,
                   color: hasImg ? "#FFFFFF" : palette.ink,
                   lineHeight: 1.08,
                   textShadow: hasImg ? "0 4px 18px rgba(0,0,0,0.55)" : "none",
@@ -141,15 +157,15 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
               )}
             </div>
           </div>
-          {(side.points ?? []).length > 0 && (
+          {points.length > 0 && (
             <div style={{ marginTop: 18, display: "flex", flexDirection: "column", gap: 10 }}>
-              {(side.points ?? []).map((pt, pi) => (
+              {points.map((pt, pi) => (
                 <div
                   key={pi}
                   style={{
                     fontFamily: fonts.body,
                     fontWeight: 600,
-                    fontSize: hasImg ? 22 : 25,
+                    fontSize: hasImg ? CARD_TYPE.bodyMin : CARD_TYPE.body,
                     color: hasImg ? "#F4F4F5" : palette.ink,
                     padding: hasImg ? 0 : "10px 16px",
                     borderRadius: 10,

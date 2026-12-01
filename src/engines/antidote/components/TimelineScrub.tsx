@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { TimelineScrubSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { InlineVisualSlot } from "./InlineVisualSlot";
+import { CARD_TYPE, grammarSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
 /**
@@ -21,8 +21,20 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
   const displayFont = fonts.display;
   const bodyFont = fonts.body;
 
-  const events = spec.events.slice(0, 6);
+  const events = (spec.events ?? []).slice(0, 6);
   const n = Math.max(2, events.length);
+  // P4 card legibility: event cards, icons and type sized from the readable band (cinemaWide band / v1 crop)
+  const band = grammarSafeBand(ad, !!(spec.title || spec.subtitle));
+  const railW = Math.round(Math.min(1560, band.width - 32));
+  const spacing = (railW - 140) / (n - 1);
+  const cardW = Math.round(Math.min(440, Math.max(240, 2 * spacing - 40)));
+  const anyDetail = events.some((ev) => !!ev.detail);
+  const anyIcon = events.some((ev) => !!(ev.customSvg || ev.icon));
+  const calloutH = spec.callout ? (spec.loopLabel ? 56 : 24) + 64 : 0;
+  const halfBudget = (band.height - calloutH) / 2 - 32;
+  const iconSize = Math.round(Math.max(72, Math.min(160, halfBudget - 40 - 74 - (anyDetail ? 66 : 0) - 8)));
+  const cardEst = 40 + (anyIcon ? iconSize + 8 : 0) + 74 + (anyDetail ? 66 : 0);
+  const railH = Math.max(340, 2 * (32 + cardEst));
   const firstAt = events[0]?.at ?? 0;
   const lastAt = events[n - 1]?.at ?? 120;
   const span = Math.max(1, lastAt - firstAt);
@@ -44,9 +56,10 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame}>
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${band.dy}px)` }}>
 
       {/* Horizontal Scrubbing Rail + Events */}
-      <div style={{ position: "relative", width: "100%", maxWidth: 1560, height: 340, display: "flex", alignItems: "center" }}>
+      <div style={{ position: "relative", width: "100%", maxWidth: railW, height: railH, display: "flex", alignItems: "center" }}>
         {/* Base Rail */}
         <div style={{ position: "absolute", left: 70, right: 70, top: "50%", height: 6, marginTop: -3, borderRadius: 999, background: palette.surfaceBorder }} />
         {/* Active Progress Rail */}
@@ -117,7 +130,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
                   ...(above ? { bottom: 32 } : { top: 32 }),
                   transform: `translateX(-50%) translateY(${(1 - ep) * (above ? 14 : -14)}px)`,
                   opacity: ep,
-                  width: 240,
+                  width: cardW,
                   textAlign: "center",
                   pointerEvents: "none",
                 }}
@@ -127,9 +140,9 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
                     display: "inline-block",
                     fontFamily: displayFont,
                     fontWeight: 900,
-                    fontSize: 16,
+                    fontSize: CARD_TYPE.chip,
                     letterSpacing: "0.08em",
-                    padding: "4px 12px",
+                    padding: "5px 14px",
                     borderRadius: 999,
                     background: `${col}26`,
                     color: col,
@@ -140,14 +153,14 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
                 </span>
                 {(ev.customSvg || ev.icon) && (
                   <div style={{ display: "flex", justifyContent: "center", marginBottom: 4 }}>
-                    <InlineVisualSlot customSvg={ev.customSvg} icon={ev.icon} accent={col} ink={palette.ink} size={52} />
+                    <InlineVisualSlot customSvg={ev.customSvg} icon={ev.icon} accent={col} ink={palette.ink} size={iconSize} />
                   </div>
                 )}
-                <div style={{ fontFamily: displayFont, fontWeight: 800, fontSize: 23, lineHeight: 1.15, color: palette.ink }}>
+                <div style={{ fontFamily: displayFont, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: palette.ink }}>
                   {ev.title}
                 </div>
                 {ev.detail && (
-                  <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 17, lineHeight: 1.25, color: palette.muted, marginTop: 4 }}>
+                  <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: CARD_TYPE.secondary, lineHeight: 1.25, color: palette.muted, marginTop: 4 }}>
                     {ev.detail}
                   </div>
                 )}
@@ -158,7 +171,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
 
         {/* Optional Feedback Loop Arc */}
         {spec.loopLabel && loopP > 0 && (
-          <svg width={1560} height={110} viewBox="0 0 1560 110" style={{ position: "absolute", left: 0, bottom: -54, pointerEvents: "none", overflow: "visible" }}>
+          <svg width={1560} height={110} viewBox="0 0 1560 110" style={{ position: "absolute", left: 0, top: "calc(50% + 114px)", pointerEvents: "none", overflow: "visible" }}>
             <path
               d="M 1460 10 Q 780 118 100 10"
               fill="none"
@@ -168,8 +181,8 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
               opacity={loopP}
             />
             <polygon points="100,10 118,2 114,22" fill={palette.danger} opacity={loopP} />
-            <rect x={600} y={48} width={360} height={34} rx={17} fill={palette.bg} stroke={palette.danger} strokeWidth={2} opacity={loopP} />
-            <text x={780} y={71} textAnchor="middle" fill={palette.danger} fontFamily={displayFont} fontWeight={900} fontSize={18} letterSpacing={2} opacity={loopP}>
+            <rect x={560} y={44} width={440} height={44} rx={22} fill={palette.bg} stroke={palette.danger} strokeWidth={2} opacity={loopP} />
+            <text x={780} y={74} textAnchor="middle" fill={palette.danger} fontFamily={displayFont} fontWeight={900} fontSize={24} letterSpacing={2} opacity={loopP}>
               {spec.loopLabel}
             </text>
           </svg>
@@ -186,7 +199,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
             border: `1.5px solid ${palette.accent}66`,
             fontFamily: bodyFont,
             fontWeight: 700,
-            fontSize: 23,
+            fontSize: CARD_TYPE.body,
             color: palette.ink,
             opacity: calloutP,
           }}
@@ -194,6 +207,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
           {spec.callout}
         </div>
       )}
+      </div>
     </GrammarStage>
   );
 };

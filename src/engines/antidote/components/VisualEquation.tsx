@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { VisualEquationSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { InlineVisualSlot } from "./InlineVisualSlot";
+import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 
 /**
  * VisualEquation — Antidote 2.0 explanatory mental-model flow.
@@ -22,12 +22,15 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
   const bodyFont = fonts.body;
   const nodeShape = spec.nodeShape ?? ad?.nodeShape ?? "circle";
 
-  const nodes = spec.nodes.slice(0, 4);
+  const nodes = (spec.nodes ?? []).slice(0, 4);
   const n = nodes.length;
   const operator = spec.operator ?? "arrow";
   const layout = spec.layout ?? "cards";
   const isBorderless = layout === "borderless";
-  const captionPad = ad?.captions === "minimal" ? 150 : 110;
+  // P4 card legibility: the row lives in [safeReadTop, SAFE_READ_BOTTOM_Y]; the picture box takes the height the text leaves
+  const band = fullFrameSafeBand(ad);
+  const padTop = band.top + 8;
+  const bottomPad = 1080 - band.bottom;
 
   // Title waterfall entrance (cut-the-curve power4.out feel)
   const titleP = interpolate(frame, [0, 14], [0, 1], {
@@ -36,9 +39,34 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
     easing: Easing.out(Easing.poly(4)),
   });
 
-  const cardWidth = n <= 2 ? 500 : n === 3 ? 430 : 340;
-  const arrowWidth = n <= 2 ? 120 : n === 3 ? 88 : 56;
-  const cardHeight = n <= 3 ? 410 : 370;
+  const arrowWidth = n <= 2 ? 150 : n === 3 ? 100 : 64;
+  const labelFont = n <= 2 ? 44 : n === 3 ? 40 : 34;
+  const subFont = n <= 3 ? 28 : 26;
+  const headerH = (spec.title ? 64 : 0) + (spec.subtitle ? 44 : 0) + (spec.title || spec.subtitle ? 32 : 0);
+  const footH = spec.footnote ? 32 + 40 + 28 + 4 : 0;
+  const rowH = band.bottom - padTop - headerH - footH;
+  const anySub = nodes.some((nd) => !!nd.sublabel);
+  const textH = 38 + 14 + Math.ceil(labelFont * 1.15) + (anySub ? 8 + Math.ceil(subFont * 1.32 * 2) : 0) + 14 + (isBorderless ? 16 : 64);
+  const availW = 1920 - 144 - sideInsetLeft;
+  const nodeWMax = (availW - (n - 1) * arrowWidth) / Math.max(1, n);
+  const S = Math.max(160, Math.min(n <= 2 ? 420 : n === 3 ? 340 : 270, rowH - textH));
+  const isFilm = isBorderless && nodeShape === "filmStrip";
+  let nodeW: number;
+  let boxW: number;
+  let boxH: number;
+  if (isBorderless) {
+    boxW = Math.min(isFilm ? S * 1.4 : S, nodeWMax - 28);
+    boxH = isFilm ? Math.min(S, boxW / 1.4) : boxW;
+    nodeW = Math.min(nodeWMax, Math.max(boxW + 28, n <= 2 ? 520 : n === 3 ? 440 : 340));
+  } else {
+    nodeW = Math.min(nodeWMax, n <= 2 ? 620 : n === 3 ? 500 : 400);
+    boxW = nodeW - 62;
+    boxH = Math.min(S, boxW * 0.8);
+  }
+  boxW = Math.round(boxW);
+  boxH = Math.round(boxH);
+  nodeW = Math.round(nodeW);
+  const slotSize = Math.round(Math.min(boxW, boxH) * 0.86);
 
   return (
     <div
@@ -49,7 +77,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: `76px 72px ${captionPad}px ${sideInsetLeft + 72}px`,
+        padding: `${padTop}px 72px ${bottomPad}px ${sideInsetLeft + 72}px`,
         boxSizing: "border-box",
       }}
     >
@@ -58,7 +86,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
         <div
           style={{
             textAlign: "center",
-            marginBottom: 46,
+            marginBottom: 32,
             opacity: titleP,
             transform: `translateY(${(1 - titleP) * 24}px)`,
           }}
@@ -123,8 +151,8 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
             <React.Fragment key={i}>
               <div
                 style={{
-                  width: isBorderless ? (n <= 2 ? 440 : n === 3 ? 380 : 300) : cardWidth,
-                  minHeight: isBorderless ? 360 : cardHeight,
+                  width: nodeW,
+                  minHeight: isBorderless ? undefined : boxH + textH,
                   borderRadius: isBorderless ? 0 : 28,
                   background: isBorderless ? "transparent" : palette.surface,
                   border: isBorderless ? "none" : `3px solid ${hasTone ? accent : palette.surfaceBorder}`,
@@ -150,7 +178,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
                     style={{
                       fontFamily: displayFont,
                       fontWeight: 800,
-                      fontSize: 18,
+                      fontSize: CARD_TYPE.chip,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
                       color: hasTone ? accent : palette.muted,
@@ -165,25 +193,15 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
 
                 {/* Bespoke Flux illustration / cutout OR crisp symbolic emblem */}
                 <div
+                  data-visual-box={`${boxW}x${boxH}`}
                   style={{
-                    width: isBorderless
-                      ? nodeShape === "filmStrip"
-                        ? 280
-                        : n <= 3
-                          ? 250
-                          : 210
-                      : "100%",
-                    height: isBorderless
-                      ? nodeShape === "filmStrip"
-                        ? 185
-                        : n <= 3
-                          ? 250
-                          : 210
-                      : 196,
+                    width: boxW,
+                    height: boxH,
+                    flexShrink: 0,
                     margin: isBorderless ? "6px 0" : "16px 0",
                     borderRadius: isBorderless
                       ? nodeShape === "arch"
-                        ? "130px 130px 14px 14px"
+                        ? `${Math.round(boxW / 2)}px ${Math.round(boxW / 2)}px 14px 14px`
                         : nodeShape === "tornPaper"
                           ? 4
                           : nodeShape === "filmStrip"
@@ -223,13 +241,13 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
                       }}
                     />
                   ) : (node.customSvg || node.icon) ? (
-                    <InlineVisualSlot customSvg={node.customSvg} icon={node.icon} accent={accent} ink={palette.ink} size={isBorderless ? 156 : 148} />
+                    <InlineVisualSlot customSvg={node.customSvg} icon={node.icon} accent={accent} ink={palette.ink} size={slotSize} />
                   ) : (
                     <div
                       style={{
                         fontFamily: displayFont,
                         fontWeight: 900,
-                        fontSize: 64,
+                        fontSize: Math.round(boxH * 0.42),
                         color: accent,
                         letterSpacing: "-0.02em",
                       }}
@@ -245,7 +263,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
                     style={{
                       fontFamily: displayFont,
                       fontWeight: 800,
-                      fontSize: n <= 3 ? 31 : 26,
+                      fontSize: labelFont,
                       lineHeight: 1.15,
                       color: hasTone ? accent : palette.ink,
                     }}
@@ -257,7 +275,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
                       style={{
                         fontFamily: bodyFont,
                         fontWeight: 500,
-                        fontSize: 21,
+                        fontSize: subFont,
                         lineHeight: 1.32,
                         color: palette.muted,
                         marginTop: 8,
@@ -286,13 +304,13 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
                       style={{
                         fontFamily: displayFont,
                         fontWeight: 900,
-                        fontSize: 34,
+                        fontSize: arrowWidth >= 100 ? 44 : 28,
                         color: palette.danger,
                         background: `${palette.danger}20`,
-                        border: `2px solid ${palette.danger}`,
+                        border: `3px solid ${palette.danger}`,
                         borderRadius: "50%",
-                        width: 68,
-                        height: 68,
+                        width: Math.min(96, arrowWidth - 8),
+                        height: Math.min(96, arrowWidth - 8),
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -331,14 +349,14 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
       {spec.footnote && (
         <div
           style={{
-            marginTop: 40,
+            marginTop: 32,
             padding: "14px 32px",
             borderRadius: 14,
             background: `${palette.accent}1E`,
             border: `2px solid ${palette.accent}77`,
             fontFamily: bodyFont,
             fontWeight: 700,
-            fontSize: 27,
+            fontSize: CARD_TYPE.body,
             color: palette.ink,
             opacity: interpolate(frame, [20, 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}

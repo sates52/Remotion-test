@@ -58,6 +58,7 @@ const report = {
   modes: variety.counts,
   varietyOk,
   varietyError,
+  cinema: { optIn: variety.cinema, composition: variety.composition, findings: variety.cinemaFindings },
   narrative,
 };
 
@@ -67,6 +68,9 @@ if (args.json) {
   console.log(`QA Antidote 10x: ${report.config} (${variety.total} scenes)`);
   console.log(`  Variety:   ${varietyOk ? "PASS" : "FAIL"} (${Object.keys(variety.counts).length} distinct modes, maxConsecutive=${variety.maxConsecutive})`);
   if (!varietyOk) console.log(`    ✗ ${varietyError}`);
+  { const c = variety.composition || {}; const pc = (x) => `${Math.round((x || 0) * 100)}%`;
+    console.log(`  Cinema:    illustrated ${pc(c.illustratedShare)} · told ${pc(c.toldShare)} · text cards ${pc(c.textCardShare)} · ${c.fluxImages || 0} Flux image(s) · top place ${c.topPlace ? `${c.topPlace.id} ${pc(c.topPlace.share)}` : "-"} · same-shot runs ${(c.runs || []).length}${variety.cinema >= 4 ? " (binding: meta.cinema 4)" : " (advisory: book predates Phase 4)"}`);
+    if (variety.cinema < 4) for (const f of (variety.cinemaFindings || []).slice(0, 6)) console.log(`    ! ${f.code}: ${f.message}`); }
   console.log(`  Narrative: ${narrative.ok ? "PASS" : "FAIL"} (${narrative.errors.length} errors, ${narrative.warnings.length} warnings)`);
   for (const e of narrative.errors) console.log(`    ✗ ${e}`);
   for (const w of narrative.warnings.slice(0, 10)) console.log(`    ! ${w}`);

@@ -11,9 +11,13 @@
  *  3. Minimal captions are populated when `artDirection.captions === "minimal"`.
  *  4. Single-World rule: flat-vector `characters` NEVER collide with full-stage 10x devices, `bg.image` lacking
  *     `emptyStage: true`, or `castMode === "illustrated"`. On `minorHarm: true` books, `cutoutStage` is forbidden.
+ *  5. Phase 4 Single-World Cinema (lib/cinema-metrics.js): illustrated books carry >= 50% Flux-image scenes and no flat
+ *     rig, text cards <= 25%, one place <= 25%, the same shot + place <= 2 in a row (told stages and continuations
+ *     included). Errors when meta.cinema >= 4 (new books); warnings (stats.cinemaFindings) for every older config.
  */
 
 const { ALWAYS_FULL_STAGE_10X_KEYS } = require("./antidote-10x-keys");
+const CM = require("./cinema-metrics");
 
 const PURE_TEXT_HEAVY_10X = [
   "kineticManifesto",
@@ -229,6 +233,10 @@ function analyzeVariety(config, opts = {}) {
     singleWorldViolations,
     castCount,
     genreContext: ctx,
+    // Phase 4 (2026-11-30): the composition picture (lib/cinema-metrics.js) — told stages included, continuations counted
+    composition: CM.compositionOf(config),
+    cinemaFindings: CM.compositionFindings(config, opts.book || null),
+    cinema: Number(config?.meta?.cinema) || 0,
   };
 }
 
@@ -275,6 +283,9 @@ function assertVariety(config, opts = {}) {
     const detail = (stats.shotPlaceOffenders || []).map((o) => `${o.shotPlace}: ${o.fromId}..${o.toId} (${o.count})`).join(", ");
     errors.push(`maxIdenticalShotPlace=${stats.maxIdenticalShotPlace} exceeds 2 identical shot+place scenes without continueFromPrev${detail ? ` (${detail})` : ""}`);
   }
+  // Phase 4 Single-World Cinema: a book that opted in (meta.cinema >= 4, set at its storyboard start) is held to the
+  // composition rules; every older book gets them as warnings only (stats.cinemaFindings) and renders as before
+  if (stats.cinema >= 4) for (const f of stats.cinemaFindings) errors.push(`[cinema] ${f.code}: ${f.message}`);
   if (config?.meta?.artDirection?.captions === "minimal" && (!Array.isArray(config.captions) || config.captions.length === 0)) {
     errors.push(`artDirection.captions === "minimal" but config.captions is empty`);
   }

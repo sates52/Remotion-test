@@ -55,6 +55,32 @@ function compareFramePair(bufA, bufB, opts = {}) {
   };
 }
 
+/**
+ * Phase 4 (2026-11-30): ACTIVE-PIXEL DENSITY — the share of a frame (above the caption band) that is not the frame's
+ * own ground colour. american-psycho's dark 10x cards were tiny icons in a navy void (scene-16, 73, 120, 142): a card
+ * whose picture does not carry the frame reads as an empty slide on a phone. -> { density, ground: [r,g,b] }
+ */
+function activeDensity(buf, opts = {}) {
+  const img = decode(buf);
+  const ch = img.channels || Math.round(img.data.length / (img.width * img.height)) || 4;
+  const step = opts.step ?? 6, maxY = Math.floor(img.height * (opts.captionTopRatio ?? 0.84));
+  const hist = new Map(), px = [];
+  for (let y = 0; y < maxY; y += step) for (let x = 0; x < img.width; x += step) {
+    const i = (y * img.width + x) * ch, r = img.data[i], g = ch >= 3 ? img.data[i + 1] : r, b = ch >= 3 ? img.data[i + 2] : r;
+    px.push([r, g, b]);
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    hist.set(key, (hist.get(key) || 0) + 1);
+  }
+  let best = 0, bestKey = 0;
+  for (const [k, n] of hist) if (n > best) { best = n; bestKey = k; }
+  const ground = [((bestKey >> 8) & 15) * 16 + 8, ((bestKey >> 4) & 15) * 16 + 8, (bestKey & 15) * 16 + 8];
+  const thr = opts.threshold ?? 28;
+  let active = 0;
+  for (const [r, g, b] of px) if (Math.max(Math.abs(r - ground[0]), Math.abs(g - ground[1]), Math.abs(b - ground[2])) > thr) active++;
+  return { density: Number((active / Math.max(1, px.length)).toFixed(3)), ground };
+}
+const LOW_DENSITY = 0.18; // below: a near-empty frame (craft warning, never a bar)
+
 function findPairs(files) {
   const set = new Set(files);
   const pairs = [];
@@ -132,7 +158,9 @@ if (require.main === module) {
     if (args.polarity === "light" && mean < 85) {
       warnings.push(`${f}: expected light polarity but mean luma=${mean.toFixed(1)}`);
     }
-    stats.push({ file: f, width, height, meanLuma: Number(mean.toFixed(1)), lumaStd: Number(std.toFixed(1)) });
+    const dens = activeDensity(buf);
+    if (std >= 6 && dens.density < LOW_DENSITY) warnings.push(`${f}: low active-pixel density ${(dens.density * 100).toFixed(1)}% (< ${LOW_DENSITY * 100}%) — the picture does not carry the frame (an empty card / tiny icons in a void)`);
+    stats.push({ file: f, width, height, meanLuma: Number(mean.toFixed(1)), lumaStd: Number(std.toFixed(1)), activeDensity: dens.density });
   }
 
   for (const [fa, fb] of findPairs(files)) {
@@ -159,4 +187,4 @@ if (require.main === module) {
   process.exit(ok ? 0 : 1);
 }
 
-module.exports = { compareFramePair, findPairs };
+module.exports = { compareFramePair, findPairs, activeDensity, LOW_DENSITY };

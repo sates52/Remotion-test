@@ -1,7 +1,39 @@
 import React from "react";
 import { Motif } from "../motifs";
 import type { PropSpec } from "../schema";
-import { resolveArtPalette, useArtDirection } from "./artDirection";
+import { resolveArtPalette, useArtDirection, type ArtDirectionConfig } from "./artDirection";
+import { resolveStageLayout, safeReadTop, SAFE_READ_BOTTOM_Y } from "./layoutGrammar";
+
+/**
+ * Card legibility (Phase 4, american-psycho 2026-11-30): 10x cards rendered 100–140 px icons and 18–27 px text in a
+ * dark void (1.4–10 % active pixels) — on a phone they read as empty slides. Minimum type at 1920×1080:
+ * body ≥ 28, secondary ≥ 24, headings ≥ 46; 1–3-word chips (tags, badges, kickers) ≥ 20.
+ */
+export const CARD_TYPE = { heading: 46, body: 30, bodyMin: 28, secondary: 26, chip: 22 } as const;
+
+/** The readable band of a full-frame 10x device: under the cinemaWide top band, above the v1 mute-test crop. */
+export function fullFrameSafeBand(ad?: ArtDirectionConfig | null): { top: number; bottom: number } {
+  return { top: safeReadTop(ad?.layoutGrammar), bottom: SAFE_READ_BOTTOM_Y };
+}
+
+/**
+ * The readable band of a device rendered inside <GrammarStage>, plus `dy`: the translateY that moves a block GrammarStage
+ * centres in its content box to the centre of the band (GrammarStage's cinemaWide box reaches y 884, below the v1 crop).
+ * Mirrors GrammarStage's own content-box rule (centered grammar + header → box starts 96 px lower).
+ */
+export function grammarSafeBand(
+  ad: ArtDirectionConfig | null | undefined,
+  hasHeader: boolean,
+): { top: number; bottom: number; height: number; width: number; dy: number } {
+  const L = resolveStageLayout(ad);
+  const shift = hasHeader && L.grammar === "centered" ? 96 : 0;
+  const boxTop = L.contentBox.top + shift;
+  const boxH = L.contentBox.height - shift;
+  const top = Math.max(boxTop, safeReadTop(L.grammar));
+  const bottom = Math.min(SAFE_READ_BOTTOM_Y, boxTop + boxH);
+  const dy = Math.floor((top + bottom) / 2 - (boxTop + boxH / 2));
+  return { top, bottom, height: bottom - top, width: L.contentBox.width, dy };
+}
 
 export type InlineCustomSvg =
   | string
@@ -30,6 +62,7 @@ export const InlineVisualSlot: React.FC<{
   size?: number;
   style?: React.CSSProperties;
 }> = ({ customSvg, icon, accent, ink, size = 128, style }) => {
+  size = Math.max(1, Math.round(size));
   const ad = useArtDirection();
   const pal = ad ? resolveArtPalette(ad) : null;
   const resolveToken = (v: string | undefined, fallback: string) => {
@@ -47,6 +80,7 @@ export const InlineVisualSlot: React.FC<{
     const viewBox = customSvg.viewBox || "0 0 520 520";
     return (
       <div
+        data-slot-size={size}
         style={{
           width: size,
           height: size,
@@ -86,6 +120,7 @@ export const InlineVisualSlot: React.FC<{
     if (isPathData) {
       return (
         <div
+          data-slot-size={size}
           style={{
             width: size,
             height: size,
@@ -119,6 +154,7 @@ export const InlineVisualSlot: React.FC<{
     } as unknown as PropSpec;
     return (
       <div
+        data-slot-size={size}
         style={{
           position: "relative",
           width: size,

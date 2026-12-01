@@ -2,7 +2,12 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { ComparisonGridSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
-import { InlineVisualSlot } from "./InlineVisualSlot";
+import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
+import { FitText } from "./textFit";
+
+/** rough line count of a heading/bullet at a size in a width (condensed display ≈ 0.5 em per char) */
+const lineCount = (text: string | undefined, size: number, width: number, em = 0.52) =>
+  text ? Math.max(1, Math.ceil((text.length * size * em) / Math.max(1, width))) : 0;
 
 /**
  * ComparisonGrid — Side-by-side framed mental-model contrast cards
@@ -19,10 +24,12 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
   const displayFont = fonts.display;
   const bodyFont = fonts.body;
 
-  const cols = spec.columns.slice(0, 3);
+  const cols = (spec.columns ?? []).slice(0, 3);
   const n = cols.length;
   const layout = spec.layout ?? "cards";
-  const captionPad = ad?.captions === "minimal" ? 148 : 88;
+  // P4 card legibility: every readable box stays in [safeReadTop, SAFE_READ_BOTTOM_Y] (cinemaWide band / v1 crop)
+  const band = fullFrameSafeBand(ad);
+  const bottomPad = 1080 - band.bottom;
   const titleP = interpolate(frame, [0, 12], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -40,11 +47,25 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
     const kbLeft = interpolate(frame, [0, 420], [1.02, 1.07], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const kbRight = interpolate(frame, [10, 420], [1.03, 1.08], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
+    const titleH = spec.title ? 96 : 24;
+    const halfTop = band.top + titleH;
+    const halfAvail = band.bottom - halfTop;
+    const halfInnerW = 960 - 128;
+    // the picture panel takes the height the text leaves (≥ 35–45 % of the half's readable area); both halves share
+    // the smaller one so the two pictures read as a matched pair
+    const halfTextH = (col: typeof left) =>
+      (col.tag ? 44 + 14 : 0) +
+      lineCount(col.heading, 60, halfInnerW) * 65 + 14 +
+      (col.bullets ?? []).slice(0, 3).reduce((h, b) => h + lineCount(b, CARD_TYPE.body, halfInnerW, 0.5) * 39 + 14, 0) +
+      (col.highlight ? 70 : 0);
+    const panelH = Math.round(Math.max(160, Math.min(400, halfAvail - Math.max(halfTextH(left), halfTextH(right)) - 14)));
+    const slot = panelH - 24;
     const renderHalf = (col: typeof left, align: "left" | "right", kb: number) => {
       const accent = toneColor(col.tone, palette);
       const hasTone = col.tone && col.tone !== "neutral";
       const hasImg = Boolean(col.image);
       const colAccent = hasTone ? accent : palette.accent;
+      const bullets = (col.bullets ?? []).slice(0, hasImg ? 2 : 3);
       return (
         <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: hasImg ? palette.bg : (align === "left" ? palette.bg : palette.bgAlt) }}>
           {hasImg ? (
@@ -76,17 +97,30 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
               position: "absolute",
               left: 64,
               right: 64,
-              ...(hasImg ? { bottom: captionPad + 20 } : { top: 136, bottom: captionPad + 56, justifyContent: "center" }),
+              ...(hasImg ? { bottom: bottomPad } : { top: halfTop, bottom: bottomPad, justifyContent: "center" }),
               textAlign: align,
               display: "flex",
               flexDirection: "column",
               alignItems: align === "left" ? "flex-start" : "flex-end",
-              gap: 12,
+              gap: 14,
             }}
           >
             {!hasImg && (col.customSvg || col.icon) && (
-              <div style={{ marginBottom: 8 }}>
-                <InlineVisualSlot customSvg={col.customSvg} icon={col.icon} accent={colAccent} ink={palette.ink} size={140} />
+              <div
+                data-visual-box={`${halfInnerW}x${panelH}`}
+                style={{
+                  width: "100%",
+                  height: panelH,
+                  borderRadius: 18,
+                  background: `${colAccent}14`,
+                  border: `1.5px solid ${colAccent}55`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <InlineVisualSlot customSvg={col.customSvg} icon={col.icon} accent={colAccent} ink={palette.ink} size={slot} />
               </div>
             )}
             {col.tag && (
@@ -94,10 +128,10 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                 style={{
                   fontFamily: displayFont,
                   fontWeight: 900,
-                  fontSize: 18,
+                  fontSize: CARD_TYPE.chip,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  padding: "6px 16px",
+                  padding: "7px 18px",
                   borderRadius: 6,
                   background: colAccent,
                   color: "#FFFFFF",
@@ -110,7 +144,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
               style={{
                 fontFamily: displayFont,
                 fontWeight: 900,
-                fontSize: hasImg ? 48 : 52,
+                fontSize: hasImg ? 56 : 60,
                 lineHeight: 1.08,
                 color: hasImg ? "#F8F5EE" : palette.ink,
                 textShadow: hasImg ? "0 4px 18px rgba(0,0,0,0.72)" : "none",
@@ -118,13 +152,13 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
             >
               {col.heading}
             </div>
-            {(col.bullets ?? []).slice(0, hasImg ? 2 : 3).map((b, bi) => (
+            {bullets.map((b, bi) => (
               <div
                 key={bi}
                 style={{
                   fontFamily: bodyFont,
                   fontWeight: 600,
-                  fontSize: hasImg ? 25 : 27,
+                  fontSize: CARD_TYPE.body,
                   lineHeight: 1.28,
                   color: hasImg ? "rgba(248,245,238,0.88)" : palette.muted,
                   textShadow: hasImg ? "0 2px 10px rgba(0,0,0,0.8)" : "none",
@@ -136,14 +170,14 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
             {!hasImg && col.highlight && (
               <div
                 style={{
-                  marginTop: 6,
-                  padding: "8px 16px",
-                  borderRadius: 8,
+                  marginTop: 4,
+                  padding: "10px 20px",
+                  borderRadius: 10,
                   background: `${colAccent}18`,
-                  border: `1.5px solid ${colAccent}`,
+                  border: `2px solid ${colAccent}`,
                   fontFamily: displayFont,
                   fontWeight: 800,
-                  fontSize: 20,
+                  fontSize: 28,
                   color: colAccent,
                 }}
               >
@@ -190,29 +224,48 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
           <div
             style={{
               position: "absolute",
-              top: 36,
+              top: band.top,
               left: "50%",
               transform: `translateX(-50%) translateY(${(1 - titleP) * -16}px)`,
               opacity: titleP,
-              padding: "10px 28px",
+              padding: "6px 32px",
               borderRadius: 999,
-              background: "rgba(8,10,15,0.72)",
+              background: "rgba(8,10,15,0.78)",
               border: `1px solid ${palette.surfaceBorder}`,
-              fontFamily: displayFont,
-              fontWeight: 900,
-              fontSize: 30,
-              letterSpacing: "0.04em",
-              color: palette.accent,
               whiteSpace: "nowrap",
               textShadow: "0 2px 12px rgba(0,0,0,0.7)",
             }}
           >
-            {spec.title}
+            <FitText text={spec.title} maxWidth={1640} maxLines={1} baseSize={CARD_TYPE.heading} minSize={34} fontFamily={displayFont} fontWeight={900} lineHeight={1.2} color={palette.accent} />
           </div>
         )}
       </div>
     );
   }
+
+  // cards / borderless: the picture slot takes the height the text leaves, the same for every column
+  const isBorderless = layout === "borderless";
+  const padTop = band.top + 8;
+  const headerH = (spec.title ? 62 : 0) + (spec.subtitle ? 42 : 0) + (spec.title || spec.subtitle ? 28 : 0);
+  const gridW = 1680;
+  const colW = (gridW - 36 * Math.max(0, n - 1)) / Math.max(1, n);
+  const colInnerW = colW - (isBorderless ? 72 : 70);
+  const colChromeH = isBorderless ? 24 : 68;
+  const bulletFont = n <= 2 ? CARD_TYPE.body : CARD_TYPE.bodyMin;
+  const colAvail = band.bottom - padTop - headerH - colChromeH;
+  const colTextH = Math.max(
+    0,
+    ...cols.map((col) => {
+      const bl = (col.bullets ?? []).slice(0, 5);
+      return (
+        lineCount(col.heading, CARD_TYPE.heading, colInnerW - (col.tag ? 160 : 0)) * 52 + 18 +
+        (bl.length ? 24 + bl.reduce((h, b) => h + lineCount(b, bulletFont, colInnerW - 48, 0.5) * bulletFont * 1.32, 0) + 14 * (bl.length - 1) : 0) +
+        (col.highlight ? 26 + 64 : 0)
+      );
+    }),
+  );
+  const visualH = Math.round(Math.max(170, Math.min(n <= 2 ? 400 : 340, colAvail - colTextH)));
+  const slotSize = Math.round(Math.min(visualH - 28, colInnerW - 40));
 
   return (
     <div
@@ -223,7 +276,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: `70px 96px ${ad?.captions === "minimal" ? 148 : 104}px`,
+        padding: `${padTop}px 96px ${bottomPad}px`,
         boxSizing: "border-box",
       }}
     >
@@ -231,7 +284,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
         <div
           style={{
             textAlign: "center",
-            marginBottom: 40,
+            marginBottom: 28,
             opacity: titleP,
             transform: `translateY(${(1 - titleP) * 20}px)`,
           }}
@@ -256,7 +309,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
               style={{
                 fontFamily: bodyFont,
                 fontWeight: 500,
-                fontSize: 26,
+                fontSize: 28,
                 color: palette.muted,
                 marginTop: 10,
               }}
@@ -273,7 +326,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
           gridTemplateColumns: `repeat(${Math.max(1, n)}, minmax(0, 1fr))`,
           gap: 36,
           width: "100%",
-          maxWidth: 1680,
+          maxWidth: gridW,
           alignItems: "stretch",
         }}
       >
@@ -286,7 +339,6 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
           const accent = toneColor(col.tone, palette);
           const hasTone = col.tone && col.tone !== "neutral";
 
-          const isBorderless = layout === "borderless";
           return (
             <div
               key={i}
@@ -311,7 +363,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                     style={{
                       fontFamily: displayFont,
                       fontWeight: 800,
-                      fontSize: n <= 2 ? 38 : 30,
+                      fontSize: CARD_TYPE.heading,
                       lineHeight: 1.12,
                       color: hasTone ? accent : palette.ink,
                     }}
@@ -323,10 +375,10 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                       style={{
                         fontFamily: displayFont,
                         fontWeight: 800,
-                        fontSize: 18,
+                        fontSize: CARD_TYPE.chip,
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
-                        padding: "6px 14px",
+                        padding: "7px 16px",
                         borderRadius: 10,
                         background: `${accent}24`,
                         color: accent,
@@ -341,10 +393,11 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                 {/* Optional Flux visual OR book-own customSvg/icon drawing */}
                 {col.image ? (
                   <div
+                    data-visual-box={`${Math.round(colInnerW)}x${visualH}`}
                     style={{
                       width: "100%",
-                      height: n <= 2 ? 260 : 210,
-                      marginTop: 22,
+                      height: visualH,
+                      marginTop: 18,
                       borderRadius: 18,
                       overflow: "hidden",
                       border: `1.5px solid ${palette.surfaceBorder}`,
@@ -358,9 +411,10 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                   </div>
                 ) : (col.customSvg || col.icon) ? (
                   <div
+                    data-visual-box={`${Math.round(colInnerW)}x${visualH}`}
                     style={{
                       width: "100%",
-                      height: n <= 2 ? 176 : 150,
+                      height: visualH,
                       marginTop: 18,
                       borderRadius: 16,
                       background: `${accent}12`,
@@ -370,7 +424,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                       justifyContent: "center",
                     }}
                   >
-                    <InlineVisualSlot customSvg={col.customSvg} icon={col.icon} accent={accent} ink={palette.ink} size={n <= 2 ? 140 : 120} />
+                    <InlineVisualSlot customSvg={col.customSvg} icon={col.icon} accent={accent} ink={palette.ink} size={slotSize} />
                   </div>
                 ) : null}
 
@@ -395,17 +449,17 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                       >
                         <span
                           style={{
-                            width: 28,
-                            height: 28,
-                            minWidth: 28,
+                            width: 34,
+                            height: 34,
+                            minWidth: 34,
                             borderRadius: "50%",
-                            marginTop: 3,
+                            marginTop: 4,
                             background: `${accent}28`,
                             border: `2px solid ${accent}`,
                             color: accent,
                             fontFamily: displayFont,
                             fontWeight: 900,
-                            fontSize: 16,
+                            fontSize: 20,
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -417,7 +471,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                           style={{
                             fontFamily: bodyFont,
                             fontWeight: 600,
-                            fontSize: n <= 2 ? 26 : 22,
+                            fontSize: bulletFont,
                             lineHeight: 1.32,
                             color: palette.ink,
                           }}
@@ -434,14 +488,14 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
               {col.highlight && (
                 <div
                   style={{
-                    marginTop: 26,
-                    padding: "14px 20px",
+                    marginTop: 22,
+                    padding: "14px 22px",
                     borderRadius: 14,
                     background: `${accent}22`,
                     borderLeft: `6px solid ${accent}`,
                     fontFamily: displayFont,
                     fontWeight: 800,
-                    fontSize: n <= 2 ? 26 : 22,
+                    fontSize: n <= 2 ? CARD_TYPE.body : CARD_TYPE.bodyMin,
                     color: hasTone ? accent : palette.ink,
                   }}
                 >

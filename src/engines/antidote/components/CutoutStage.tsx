@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CutoutStageSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { CinemaLight, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";
 
 /**
  * CutoutStage — Book-Specific Illustrated Character & Prop Theatre.
@@ -24,32 +25,59 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
   const bgScale = kb === "dollyZoom" ? 1.0 + bp * 0.18 : kb === "pushIn" ? 1.01 + bp * 0.04 : kb === "pullOut" ? 1.05 - bp * 0.04 : 1.0;
   const bgTx = kb === "panLeft" ? (0.5 - bp) * 32 : kb === "panRight" ? (bp - 0.5) * 32 : 0;
 
-  return (
-    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-      {/* 1. Empty Painted Stage Backdrop */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          transform: `translate(${bgTx.toFixed(1)}px, 0) scale(${bgScale.toFixed(4)})`,
-          transformOrigin: "center",
-        }}
-      >
-        <Img src={staticFile(spec.backdrop.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        {(spec.backdrop.dim ?? 0) > 0 && (
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundColor: light ? `rgba(250,247,240,${spec.backdrop.dim})` : `rgba(8,10,15,${spec.backdrop.dim})`,
-            }}
-          />
-        )}
-      </div>
+  // PHASE 4 SINGLE-WORLD CINEMA (2026-11-30): the stage is FILMED. shotScale frames the focus actor (medium / closeUp /
+  // twoShot / overShoulder) with a slow push; the scene light (CinemaLight) sits between the world and its words.
+  // wide / absent + no lighting = the stage exactly as before (no wrapper transform, no filter, no overlay).
+  const sl = useSceneLight();
+  const shot = spec.shotScale ?? sl.shotScale ?? null;
+  const actors = spec.actors ?? [];
+  const focusA = (spec.focus ? actors.find((a) => a.id === spec.focus) : null) ?? actors[0] ?? null;
+  const pairA = actors.find((a) => a !== focusA) ?? null;
+  const box = (a: (typeof actors)[number] | null) => (a ? { x: a.x, y: Math.min(820, a.y), h: a.height ?? 560 } : null);
+  const cam0 = shotCamera(shot, box(focusA), box(pairA), { minTop: spec.banner ? 110 : 84 });
+  const filmed = cam0.k !== 1;
+  const push = filmed ? interpolate(frame, [0, 300], [0.955, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : 1;
+  const k = cam0.k * push;
+  const cx = Math.max(960 / k, Math.min(1920 - 960 / k, cam0.cx)), cy = Math.max(540 / k, Math.min(1080 - 540 / k, cam0.cy));
+  const toScreen = (x: number, y: number) => (filmed ? { x: (x - cx) * k + 960, y: (y - cy) * k + 540 } : { x, y });
+  const worldFilter = lightingWorldFilter(sl.lighting);
+  const worldStyle: React.CSSProperties = { position: "absolute", inset: 0, ...(filmed ? { transform: `translate(${(960 - cx * k).toFixed(1)}px, ${(540 - cy * k).toFixed(1)}px) scale(${k.toFixed(4)})`, transformOrigin: "0 0" } : {}), ...(worldFilter ? { filter: worldFilter } : {}) };
+  // depth: the other person of an overShoulder is the large soft shoulder in the foreground; of a twoShot a step back
+  const depthOf = (a: (typeof actors)[number]) => (!filmed || a === focusA ? null : shot === "overShoulder" ? { s: 1.55, blur: 4 / k, x: (focusA && focusA.x < 960 ? 1 : -1) * 260 } : shot === "twoShot" ? { s: 0.94, blur: 1.2 / k, x: 0 } : null);
 
-      {/* 2. Top Editorial Banner */}
-      {spec.banner && frame >= (spec.banner.at ?? 0) && (() => {
-        const p = interpolate(frame - (spec.banner.at ?? 0), [0, 14], [0, 1], {
+  // one actor's place on the stage at this frame (world coordinates) — shared by the figure and its speech bubble
+  const layoutOf = (actor: (typeof actors)[number], ai: number) => {
+    const dt = frame - (actor.at ?? 0);
+    if (dt < 0) return null;
+    const ep = spring({ frame: dt, fps, config: { damping: 16, stiffness: 130 } });
+    const enterDir = actor.enter ?? "fade";
+    const enterTx = enterDir === "left" ? (1 - ep) * -140 : enterDir === "right" ? (1 - ep) * 140 : 0;
+    const enterTy = enterDir === "up" ? (1 - ep) * 90 : 0;
+    const enterScale = enterDir === "pop" ? 0.8 + ep * 0.2 : 1;
+    const actAt = actor.actionAt ?? 36;
+    const actP = frame >= actAt
+      ? interpolate(frame - actAt, [0, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) })
+      : 0;
+    const action = actor.action ?? "stand";
+    const breath = 1 + Math.sin(frame * 0.06 + ai * 2.1) * 0.008;
+    const actRot = action === "leanIn" ? actP * (actor.flip ? -4.5 : 4.5) : action === "overwhelmed" ? actP * -4 : 0;
+    const actTx = action === "stepIn" ? actP * (actor.x < 960 ? 75 : -75) : action === "leanIn" ? actP * (actor.flip ? -18 : 18) : 0;
+    const actTy = action === "nod" ? Math.sin(Math.max(0, frame - actAt) * 0.16) * 5 : action === "overwhelmed" ? actP * 14 : 0;
+    const depth = depthOf(actor);
+    const w = actor.width ?? 340;
+    const h = actor.height ?? 560;
+    const safeY = Math.min(820, actor.y);
+    const ax = actor.x + enterTx + actTx + (depth ? depth.x : 0);
+    const ay = safeY + enterTy + actTy + (depth && depth.s > 1 ? h * (depth.s - 1) * 0.35 : 0);
+    const activePose = (actor.poses ?? []).filter((ps) => frame >= ps.at).sort((a, b) => b.at - a.at)[0];
+    const actorImg = activePose ? activePose.image : actor.image;
+    return { ep, ax, ay, w, h, scale: enterScale * breath * (depth ? depth.s : 1), actRot, actorImg, depth };
+  };
+
+  const renderBanner = () => {
+    if (!(spec.banner && frame >= (spec.banner.at ?? 0))) return null;
+    const banner = spec.banner;
+        const p = interpolate(frame - (banner.at ?? 0), [0, 14], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
           easing: Easing.out(Easing.poly(4)),
@@ -75,10 +103,38 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               boxShadow: light ? "0 8px 24px rgba(24,24,27,0.12)" : "0 10px 28px rgba(0,0,0,0.45)",
             }}
           >
-            {spec.banner.text}
+            {banner.text}
           </div>
         );
-      })()}
+  };
+
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+      <div data-cinema-world={shot || "wide"} style={worldStyle}>
+      {/* 1. Empty Painted Stage Backdrop */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `translate(${bgTx.toFixed(1)}px, 0) scale(${bgScale.toFixed(4)})`,
+          transformOrigin: "center",
+          ...(filmed && cam0.blur ? { filter: `blur(${(cam0.blur / k).toFixed(2)}px)` } : {}),
+        }}
+      >
+        <Img src={staticFile(spec.backdrop.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        {(spec.backdrop.dim ?? 0) > 0 && (
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundColor: light ? `rgba(250,247,240,${spec.backdrop.dim})` : `rgba(8,10,15,${spec.backdrop.dim})`,
+            }}
+          />
+        )}
+      </div>
+
+      {/* 2. Top Editorial Banner (in the words layer when the stage is filmed) */}
+      {!filmed && renderBanner()}
 
       {/* 3. Animated Cutout Props / Clutter */}
       {(spec.props ?? []).map((pr, pi) => {
@@ -166,66 +222,12 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
           );
         })}
       </svg>
-      {(spec.connectors ?? []).map((cn, ci) => {
-        const dt = frame - (cn.at ?? 0);
-        if (dt < 0 || !cn.label) return null;
-        const lp = spring({ frame: dt, fps, config: { damping: 15, stiffness: 160 } });
-        const col = toneColor(cn.tone ?? "danger", palette);
-        return (
-          <div
-            key={`cnl-${ci}`}
-            style={{
-              position: "absolute",
-              left: cn.from.x,
-              top: cn.from.y,
-              transform: `translate(-50%, -50%) scale(${0.86 + lp * 0.14})`,
-              opacity: lp,
-              padding: "6px 14px",
-              borderRadius: 6,
-              background: palette.surface,
-              border: `2px solid ${col}`,
-              fontFamily: fonts.display,
-              fontWeight: 800,
-              fontSize: 16,
-              color: col,
-              whiteSpace: "nowrap",
-              boxShadow: light ? "0 8px 18px rgba(24,24,27,0.12)" : "0 10px 24px rgba(0,0,0,0.45)",
-              pointerEvents: "none",
-            }}
-          >
-            {cn.label}
-          </div>
-        );
-      })}
-
-      {/* 4. Book-Specific Illustrated Cutout Actors */}
-      {spec.actors.map((actor, ai) => {
-        const dt = frame - (actor.at ?? 0);
-        if (dt < 0) return null;
-        const ep = spring({ frame: dt, fps, config: { damping: 16, stiffness: 130 } });
-        const enterDir = actor.enter ?? "fade";
-        const enterTx = enterDir === "left" ? (1 - ep) * -140 : enterDir === "right" ? (1 - ep) * 140 : 0;
-        const enterTy = enterDir === "up" ? (1 - ep) * 90 : 0;
-        const enterScale = enterDir === "pop" ? 0.8 + ep * 0.2 : 1;
-
-        const actAt = actor.actionAt ?? 36;
-        const actP = frame >= actAt
-          ? interpolate(frame - actAt, [0, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) })
-          : 0;
-        const action = actor.action ?? "stand";
-        const breath = 1 + Math.sin(frame * 0.06 + ai * 2.1) * 0.008;
-        const actRot = action === "leanIn" ? actP * (actor.flip ? -4.5 : 4.5) : action === "overwhelmed" ? actP * -4 : 0;
-        const actTx = action === "stepIn" ? actP * (actor.x < 960 ? 75 : -75) : action === "leanIn" ? actP * (actor.flip ? -18 : 18) : 0;
-        const actTy = action === "nod" ? Math.sin(Math.max(0, frame - actAt) * 0.16) * 5 : action === "overwhelmed" ? actP * 14 : 0;
-
-        const w = actor.width ?? 340;
-        const h = actor.height ?? 560;
-        const safeY = Math.min(820, actor.y);
-        const ax = actor.x + enterTx + actTx;
-        const ay = safeY + enterTy + actTy;
-        const activePose = (actor.poses ?? []).filter((ps) => frame >= ps.at).sort((a, b) => b.at - a.at)[0];
-        const actorImg = activePose ? activePose.image : actor.image;
-
+      {/* 4. Book-Specific Illustrated Cutout Actors (the overShoulder foreground person is drawn last: in front) */}
+      {[...actors].sort((a, b) => (shot === "overShoulder" ? (a === focusA ? -1 : b === focusA ? 1 : 0) : 0)).map((actor) => {
+        const ai = actors.indexOf(actor);
+        const L = layoutOf(actor, ai);
+        if (!L) return null;
+        const { ep, ax, ay, w, h, scale, actRot, actorImg, depth } = L;
         return (
           <React.Fragment key={actor.id}>
             {/* Grounded floor contact shadow */}
@@ -250,7 +252,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
                 top: ay,
                 width: w,
                 height: h,
-                transform: `translate(-50%, -50%) scale(${(enterScale * breath).toFixed(4)}) scaleX(${actor.flip ? -1 : 1}) rotate(${actRot.toFixed(2)}deg)`,
+                transform: `translate(-50%, -50%) scale(${scale.toFixed(4)}) scaleX(${actor.flip ? -1 : 1}) rotate(${actRot.toFixed(2)}deg)`,
                 transformOrigin: "center bottom",
                 opacity: Math.min(1, ep * 1.4),
                 pointerEvents: "none",
@@ -262,64 +264,107 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
                   width: "100%",
                   height: "100%",
                   objectFit: "contain",
-                  filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.20))",
+                  filter: `drop-shadow(0 18px 28px rgba(0,0,0,0.20))${depth && depth.blur ? ` blur(${depth.blur.toFixed(2)}px)` : ""}`,
                 }}
               />
             </div>
-
-            {/* Guaranteed Face-Safe Speech Callout Bubble + Tail */}
-            {actor.says && frame >= (actor.says.at ?? 0) && (() => {
-              const sp = spring({ frame: Math.max(0, frame - (actor.says!.at ?? 0)), fps, config: { damping: 14, stiffness: 165 } });
-              const side = actor.says!.side ?? (actor.x < 960 ? "right" : "left");
-              const bx = Math.max(250, Math.min(1670, side === "right" ? ax + w * 0.34 : ax - w * 0.34));
-              const by = Math.max(96, ay - h * 0.5 - 48);
-              const col = toneColor(actor.says!.tone ?? "accent", palette);
-              return (
-                <div
-                  style={{
-                    position: "absolute",
-                    left: bx,
-                    top: by,
-                    transform: `translate(-50%, -50%) scale(${0.86 + sp * 0.14})`,
-                    opacity: sp,
-                    maxWidth: 380,
-                    padding: "14px 22px",
-                    borderRadius: 12,
-                    background: palette.surface,
-                    border: `2.5px solid ${col}`,
-                    boxShadow: light ? "0 14px 32px rgba(24,24,27,0.16)" : "0 18px 40px rgba(0,0,0,0.52)",
-                    pointerEvents: "none",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: fonts.body,
-                      fontWeight: 700,
-                      fontSize: 24,
-                      lineHeight: 1.26,
-                      color: palette.ink,
-                    }}
-                  >
-                    {actor.says!.text}
-                  </div>
-                  <div
-                    style={{
-                      position: "absolute",
-                      bottom: -11,
-                      left: side === "right" ? 36 : undefined,
-                      right: side === "left" ? 36 : undefined,
-                      width: 16,
-                      height: 16,
-                      background: palette.surface,
-                      borderRight: `2.5px solid ${col}`,
-                      borderBottom: `2.5px solid ${col}`,
-                      transform: "rotate(45deg)",
-                    }}
-                  />
-                </div>
-              );
-            })()}
           </React.Fragment>
+        );
+      })}
+      </div>
+
+      {/* THE LIGHT (Phase 4): between the world and its words — nothing without a scene lighting */}
+      <CinemaLight stageMood={stageMood} />
+
+      {/* WORDS: drawn on the screen, never scaled by the camera */}
+      {filmed && renderBanner()}
+      {(spec.connectors ?? []).map((cn, ci) => {
+        const dt = frame - (cn.at ?? 0);
+        if (dt < 0 || !cn.label) return null;
+        const lp = spring({ frame: dt, fps, config: { damping: 15, stiffness: 160 } });
+        const col = toneColor(cn.tone ?? "danger", palette);
+        const at = toScreen(cn.from.x, cn.from.y);
+        return (
+          <div
+            key={`cnl-${ci}`}
+            style={{
+              position: "absolute",
+              left: Math.max(120, Math.min(1800, at.x)),
+              top: Math.max(96, Math.min(780, at.y)),
+              transform: `translate(-50%, -50%) scale(${0.86 + lp * 0.14})`,
+              opacity: lp,
+              padding: "6px 14px",
+              borderRadius: 6,
+              background: palette.surface,
+              border: `2px solid ${col}`,
+              fontFamily: fonts.display,
+              fontWeight: 800,
+              fontSize: 16,
+              color: col,
+              whiteSpace: "nowrap",
+              boxShadow: light ? "0 8px 18px rgba(24,24,27,0.12)" : "0 10px 24px rgba(0,0,0,0.45)",
+              pointerEvents: "none",
+            }}
+          >
+            {cn.label}
+          </div>
+        );
+      })}
+      {actors.map((actor, ai) => {
+        const L = layoutOf(actor, ai);
+        if (!L || !actor.says || frame < (actor.says.at ?? 0)) return null;
+        const { ax, ay, w, h } = L;
+        // Guaranteed Face-Safe Speech Callout Bubble + Tail — placed from the actor's SCREEN position
+        const sp = spring({ frame: Math.max(0, frame - (actor.says.at ?? 0)), fps, config: { damping: 14, stiffness: 165 } });
+        const side = actor.says.side ?? (actor.x < 960 ? "right" : "left");
+        const head = toScreen(side === "right" ? ax + w * 0.34 : ax - w * 0.34, ay - h * 0.5 - 48);
+        const bx = Math.max(250, Math.min(1670, head.x));
+        const by = Math.max(96, head.y);
+        const col = toneColor(actor.says.tone ?? "accent", palette);
+        return (
+          <div
+            key={`says-${actor.id}`}
+            style={{
+              position: "absolute",
+              left: bx,
+              top: by,
+              transform: `translate(-50%, -50%) scale(${0.86 + sp * 0.14})`,
+              opacity: sp,
+              maxWidth: 380,
+              padding: "14px 22px",
+              borderRadius: 12,
+              background: palette.surface,
+              border: `2.5px solid ${col}`,
+              boxShadow: light ? "0 14px 32px rgba(24,24,27,0.16)" : "0 18px 40px rgba(0,0,0,0.52)",
+              pointerEvents: "none",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: fonts.body,
+                fontWeight: 700,
+                fontSize: 24,
+                lineHeight: 1.26,
+                color: palette.ink,
+              }}
+            >
+              {actor.says.text}
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                bottom: -11,
+                left: side === "right" ? 36 : undefined,
+                right: side === "left" ? 36 : undefined,
+                width: 16,
+                height: 16,
+                background: palette.surface,
+                borderRight: `2.5px solid ${col}`,
+                borderBottom: `2.5px solid ${col}`,
+                transform: "rotate(45deg)",
+              }}
+            />
+          </div>
         );
       })}
 

@@ -199,7 +199,16 @@ function violenceEmptyPlaceWarning(beat, promptByPath = new Map()) {
   return `violence beat ${beat.i ?? beat.id ?? "?"}: the narration says "${verb[0]}" but its Flux image ${empty.map((x) => `"${x}"`).join(", ")} is an empty place and nothing on screen names the act; a muted viewer reads only the place (american-psycho run3 184/187 WRONG). Name the act in a told title / word on the verb's word and put the aftermath object in focus (an own drawing, blind-checked); never draw the deed.`;
 }
 
-function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null, durationMin = 40, publicRoot = null } = {}) {
+// Phase 4 Single-World Cinema (2026-11-30): a violent adult book (engineProfile.violence "central" / "some") on the cinema
+// rules (cinema >= 4) never asks Flux for the deed: a prompt naming blood, a weapon, a wound or a body is REJECTED (named,
+// re-author it as aftermath / object / place / face), and every prompt carries the implied-tension tail. Older books:
+// unchanged (no tail, no rejection — their cached images keep their prompt hash).
+const GORE_RE = /\b(blood\w*|bloody|gore|gory|corpses?|dead bod(y|ies)|bod(y|ies) (on|in|of)|wounds?|wounded|stab\w*|slash\w*|severed|decapitat\w*|dismember\w*|guns?|pistols?|revolvers?|rifles?|shotguns?|firearms?|knife|knives|axes?|chainsaws?|nail ?guns?|weapons?|murder\w*|killing|killed|corpse)\b/i;
+const IMPLIED_TAIL = ", quiet cinematic psychological tension, clean blank unlabelled surfaces, wordless editorial art";
+function impliedViolence(violence, cinema) { return (violence === "central" || violence === "some") && Number(cinema) >= 4; }
+
+function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null, durationMin = 40, publicRoot = null, violence = null, cinema = 0 } = {}) {
+  const IMPLIED = impliedViolence(violence, cinema);
   const isMinorHarm = Boolean(minorHarm || (pack && pack.minorHarmSafe === true));
   const budget = computeFluxBudget({ durationMin, minorHarm: isMinorHarm, maxCalls });
   const byId = new Map();
@@ -229,10 +238,17 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
         }
       }
 
+      if (IMPLIED && GORE_RE.test(String(req.prompt))) {
+        const hit = String(req.prompt).match(GORE_RE)[0];
+        const msg = `implied-violence guard rejected "${id}" (beat ${b.i ?? b.id ?? "?"}): "${hit}" — this book never shows the deed; re-author as the aftermath object, the place after, or the face before (rules.md "Violence is implied")`;
+        rejected.push({ id, reason: msg });
+        warnings.push(msg);
+        continue;
+      }
       byId.set(id, {
         id,
         path: req.path ? String(req.path).trim() : `scenes/${slug}/${id}.png`,
-        prompt: String(req.prompt).trim(),
+        prompt: IMPLIED && !String(req.prompt).includes(IMPLIED_TAIL.slice(2)) ? String(req.prompt).trim() + IMPLIED_TAIL : String(req.prompt).trim(),
         ...(req.mode ? { mode: req.mode } : {}),
         ...(req.cutout != null ? { cutout: !!req.cutout } : {}),
         ...(req.grid ? { grid: req.grid } : {}),
@@ -301,6 +317,9 @@ module.exports = {
   collectReferencedImages,
   promptPreflight,
   textProneWarning,
+  GORE_RE,
+  IMPLIED_TAIL,
+  impliedViolence,
   violenceEmptyPlaceWarning,
   onScreenStrings,
   TEXT_PRONE_RE,

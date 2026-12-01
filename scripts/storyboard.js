@@ -823,6 +823,16 @@ function prep() {
   const { STYLE_PACKS } = require("./lib/style-packs");
   const BOOK_PACK = book.stylePack && STYLE_PACKS[book.stylePack] ? STYLE_PACKS[book.stylePack] : null;
   const IS_10X_ILLUSTRATED = ENGINE === "antidote" && !!BOOK_PACK && BOOK_PACK.castMode === "illustrated" && !(book.engineProfile && book.engineProfile.minorHarm);
+  // PHASE 4 SINGLE-WORLD CINEMA (2026-11-30): a book whose storyboard STARTS on this code is a cinema book (book.json
+  // "cinema": 4 — lib/cinema-metrics.js, lib/cinema-rules.js, lib/lookdev.js bind it). A book already authored keeps
+  // the rules it was made under (no art.json / authored chunk yet = a new book).
+  if (ENGINE === "antidote" && book.cinema == null && !fs.existsSync(path.join(BOOK, "art.json")) && !(fs.existsSync(SB) && fs.readdirSync(SB).some((f) => /^authored-\d+\.json$/.test(f)))) {
+    book.cinema = 4;
+    fs.writeFileSync(path.join(BOOK, "book.json"), JSON.stringify(book, null, 2) + "\n");
+    console.log("✓ book.json cinema: 4 — Single-World Cinema rules + the day-1 look-dev gate apply to this book");
+  }
+  const CINEMA4 = ENGINE === "antidote" && Number(book.cinema) >= 4;
+  const NO_RIG = IS_10X_ILLUSTRATED && CINEMA4; // a painted book draws no flat rig: no entities heads / cast sheet to impose
   if (ENGINE === "antidote" && book.skin && typeof book.skin === "object" && !IS_10X_ILLUSTRATED) {
     const gaps = require("./lib/own-drawings").ownGaps(TOLD_ENTITIES), why = typeof args["own-incomplete"] === "string" ? args["own-incomplete"].trim() : "";
     if (gaps.any && why.length < 30) {
@@ -891,6 +901,17 @@ function prep() {
     process.exit(1);
   }
   }
+  // Phase 4: the book's 5–8 hero moments are named in the bible before the authors start (lib/cinema-rules.js)
+  const CR = require("./lib/cinema-rules");
+  const HERO = CR.heroMomentsOf(bible);
+  if (CINEMA4) {
+    const hp = CR.heroMomentProblems(bible), why = typeof args["skip-hero-moments"] === "string" ? args["skip-hero-moments"].trim() : "";
+    if (hp.length && why.length < 20) {
+      hp.forEach((m) => console.error(`  ✗ ${m}`));
+      console.error(`❌ story-bible.json has no usable heroMoments — list the book's 5–8 iconic moments (plan-bible: heroMoments [{title, beatsHint, whyIconic, visualTreatment}]). A real reason not to (≥ 20 characters): --skip-hero-moments="<reason>"`);
+      process.exit(1);
+    }
+  }
   if (!bible.cast || !Object.keys(bible.cast).length) {
     console.warn(`⚠ story bible has no cast — author it first (plan-bible --emit -> Claude -> --bible). WWL shipped a cast without its three mothers.`);
   }
@@ -908,7 +929,7 @@ function prep() {
     // told v2: a drawing in entities.json must BE a drawing (dracula's first objects were three polygons each) and
     // must have been seen — the authors cannot fix a drawing, so it is settled here, before they start
     const drawProblems = [...OWN_DRAWINGS.errors, ...OD.drawingProblems(OWN_DRAWINGS.drawings)];
-    if (drawProblems.length && !args["skip-own-drawings"]) {
+    if (!NO_RIG && drawProblems.length && !args["skip-own-drawings"]) {
       drawProblems.forEach((m) => console.error(`  ✗ ${m}`));
       console.error(`❌ ${drawProblems.length} problem(s) in the drawings of books/${SLUG}/storyboard/entities.json.`);
       console.error(`   Fix them (how to draw one: storyboard/entities.candidates.json "drawing"; STORYBOARD_RUNBOOK.md §1b), remove a drawing's paths to fall back to its emblem, or pass --skip-own-drawings="<why>".`);
@@ -916,13 +937,13 @@ function prep() {
     }
     // told v3: the people — two drawn alike, or (once the book has taken up the blind "who is this?" test) one nobody has seen
     const peopleProblems = OD.peopleProblems(OWN_DRAWINGS.people, OWN_DRAWINGS.entities);
-    for (const w of peopleProblems.warnings || []) console.warn(`  ⚠ ${w}`); // 2026-11-30: a reading that fits 2+ people names nobody (cast-sheet prints it too)
-    if (peopleProblems.length && !args["skip-own-people"]) {
+    if (!NO_RIG) for (const w of peopleProblems.warnings || []) console.warn(`  ⚠ ${w}`); // 2026-11-30: a reading that fits 2+ people names nobody (cast-sheet prints it too)
+    if (!NO_RIG && peopleProblems.length && !args["skip-own-people"]) {
       peopleProblems.forEach((m) => console.error(`  ✗ ${m}`));
       console.error(`❌ ${peopleProblems.length} problem(s) with the people of books/${SLUG}/storyboard/entities.json (told.md "People"; --skip-own-people="<why>" only with a reason).`);
       process.exit(1);
     }
-    const unseen = OD.gatePeople(OWN_DRAWINGS.people, OWN_DRAWINGS.peopleVerdict);
+    const unseen = NO_RIG ? [] : OD.gatePeople(OWN_DRAWINGS.people, OWN_DRAWINGS.peopleVerdict);
     if (unseen.length) console.warn(`⚠ ${unseen.length} of ${OWN_DRAWINGS.people.length} people not seen blind as intended yet — node scripts/cast-sheet.js --slug=${SLUG} --cloud (merge refuses a told beat that uses one):\n${unseen.map((m) => `    ${m}`).join("\n")}`);
     for (const f of OD.fallbacksOf(TOLD_ENTITIES)) console.warn(`↩ fallback ${f.key}: read as "${f.read}" in ${f.rounds} blind rounds — ${f.standsIn} stands in (entities.json keeps the drawing under pathsFallback / drawnFallback)`);
     const unnamed = OD.gate(OWN_DRAWINGS.drawings, OWN_DRAWINGS.verdict);
@@ -967,6 +988,7 @@ function prep() {
     const { eventRelayRulesBlock } = require("./lib/cold-open");
     rulesText += eventRelayRulesBlock();
   }
+  if (CINEMA4) rulesText += CR.cinemaRulesBlock({ book, illustrated: IS_10X_ILLUSTRATED, heroMoments: HERO });
   fs.writeFileSync(path.join(SB, "rules.md"), rulesText);
   fs.writeFileSync(path.join(SB, "policy.json"), JSON.stringify(authoringRunRecord(rulesText), null, 2) + "\n");
   const size = parseInt(args.chunk || "40", 10);
@@ -989,10 +1011,11 @@ ONE idea over several beats and author those as a sequence (one kept stage that 
 growing diagram where the narration builds a cause -> effect, the signature object that changes; the people react to
 it — start -> change -> result, \`continue\` on kept beats); passages of separate points stay single beats. No chunk
 needs a sequence. Then
-consider every beat individually (rules.md "The question for every beat").` : `Author every beat by rules.md ("The image test" first, then "Coverage").`} Write the JSON array to ${abs(`authored-${k + 1}.json`)}.
+consider every beat individually (rules.md "The question for every beat").` : `Author every beat by rules.md ("The image test" first, then "Coverage").`}${CINEMA4 && CR.heroMomentsIn(HERO, a, z).length ? `\nHERO MOMENTS in your chunk (rules.md "HERO MOMENTS": 2–3 consecutive beats from different angles, each with its own image or a rich sequence): ${CR.heroMomentsIn(HERO, a, z).map((h) => `"${h.title}" (beats ${h.beats[0]}–${h.beats[1]}): ${h.visualTreatment}`).join("; ")}.` : ""} Write the JSON array to ${abs(`authored-${k + 1}.json`)}.
 Validate it parses and has one entry per beat with matching \`i\`. Do not modify any other file.
 Reply with one line: count written.`).join("\n\n");
-  fs.writeFileSync(path.join(SB, "PROMPTS.md"), `# Author prompts — ${SLUG} (${ENGINE}, ${beats.length} beats, ${chunks.length} authors)\n\nRun all authors in parallel, then:\n\n    node scripts/storyboard.js merge --slug=${SLUG}\n    node scripts/storyboard.js merge --slug=${SLUG} --write\n\n${prompts}\n`);
+  const LOOKDEV_HEAD = CINEMA4 ? `## FIRST: the day-1 look-dev (cinema book — lib/lookdev.js)\n\nBefore any author runs: write ${abs("lookdev.json")} — 8 representative frames of THIS book (hookPoster, cutoutStage, two annotatedScene, editorialSpread, a diagram, one hero moment, the thumbnail), each {id, role, scene: <a config scene: the device fields + shotScale + lighting>, assetRequests?: [{id, prompt}]}; then\n\n    node scripts/lookdev-preview.js --slug=${SLUG} --cloud\n\nand STOP for the operator's look approval (preview-state: OPERATOR · LOOKDEV_APPROVAL). merge refuses authored chunks until the look is approved.\n\n` : "";
+  fs.writeFileSync(path.join(SB, "PROMPTS.md"), `# Author prompts — ${SLUG} (${ENGINE}, ${beats.length} beats, ${chunks.length} authors)\n\n${LOOKDEV_HEAD}Run all authors in parallel, then:\n\n    node scripts/storyboard.js merge --slug=${SLUG}\n    node scripts/storyboard.js merge --slug=${SLUG} --write\n\n${prompts}\n`);
   console.log(`✓ books/${SLUG}/storyboard/ — ${beats.length} beats, ${chunks.length} chunks, ${ENGINE}${ENGINE === "antidote" ? `, ${v.icons.length} icons` : ""}`);
   console.log(`  Next: run the ${chunks.length} author prompts in books/${SLUG}/storyboard/PROMPTS.md in parallel (fresh agents, background; wait for all, then merge).`);
   console.log(`  Running the authors is a ${require("./lib/next-step").ROUTINE}`);
@@ -1067,6 +1090,11 @@ function merge() {
     arr.forEach((b) => { authored.set(b.i, b); owner.set(b.i, f); });
   }
   const problems = [], warnings = [];
+  // PHASE 4 DAY-1 LOOK-DEV GATE (lib/lookdev.js): a cinema book's chunks are merged only after the operator approved
+  // the look (8 frames, lookdev-preview.js). Older books: never required.
+  { const LD = require("./lib/lookdev"); const ld = LD.status(ROOT, SLUG);
+    if (ld.required && !ld.approved && files.length) problems.push(`LOOKDEV: ${files.length} authored chunk(s) but the operator has not approved this book's look — ${ld.next}${ld.stale ? ` (${ld.stale})` : ""}`); }
+  const CINEMA4 = ENGINE === "antidote" && Number(book.cinema) >= 4;
   let placeAuditWarnings = []; // lib/place-audit.js (2026-11-30): printed after the warnings, WARN only, never a problem
   const shared = { own: 0, library: 0, by: {} }, OWN_ICON_KEYS = new Set(Object.keys(ownMotifs()).map((k) => k.toLowerCase())); // Film Flow 6: whose icons the figure beats use
   const nowhere = { all: 0, none: 0 }; // Film Flow 6: figure beats, and those that stand at no place of the book
@@ -1166,6 +1194,8 @@ function merge() {
           }
         }
       }
+      // Phase 4 Single-World Cinema: a painted (illustrated) cinema book has no flat-rig told stage either
+      if (IS_10X_ILLUSTRATED && CINEMA4 && a.told) P(i, `castMode "illustrated" (${BOOK_PACK.id}) is a painted world: no told stage — stage it as cutoutStage (shotScale) / annotatedScene / editorialSpread / upClose / comicStrip (rules.md "Single-World Cinema")`);
       if (IS_10X_ILLUSTRATED && !a.told && Array.isArray(a.cast) && a.cast.length > 0) {
         P(i, `castMode "illustrated" (${BOOK_PACK.id}) cannot use flat-vector cast — use cutoutStage or another 10x device with cast: []`);
       }
@@ -1575,6 +1605,9 @@ function merge() {
         minorHarm: isMinorHarm,
         maxCalls,
         publicRoot: path.join(ROOT, "public"),
+        // Phase 4: a violent cinema book gets the implied-violence guard + tail (lib/build-10x-prompts.js)
+        violence: book.engineProfile && book.engineProfile.violence,
+        cinema: Number(book.cinema) || 0,
       });
       if (built.warnings.length) built.warnings.forEach((w) => console.warn(`⚠ ${w}`));
       if (!built.skipped && built.scenes.length > 0) {

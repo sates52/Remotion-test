@@ -1247,6 +1247,13 @@ export const statSlamSchema = z.object({
 });
 export type StatSlamSpec = z.infer<typeof statSlamSchema>;
 
+/** Phase 4 Single-World Cinema (2026-11-30): the shot scale of a staged scene (CutoutStage / told stage). Absent = the
+ *  stage's own default (wide), so every config written before draws as before. */
+export const shotScaleSchema = z.enum(["wide", "medium", "closeUp", "twoShot", "overShoulder"]);
+export type ShotScale = z.infer<typeof shotScaleSchema>;
+/** Phase 4: the scene's light (vignette, key light, colour grade) — `auto` / absent = no light layer (unchanged look). */
+export const lightingSchema = z.enum(["auto", "noirSpotlight", "neonNight", "candlelight", "coldFluorescent", "warmDaylight", "starkContrast"]);
+export type LightingName = z.infer<typeof lightingSchema>;
 export const cutoutStageSchema = z.object({
   backdrop: z.object({
     image: z.string(),
@@ -1298,6 +1305,9 @@ export const cutoutStageSchema = z.object({
   callout: z.string().optional(),
   calloutAt: z.number().optional(),
   at: z.number().optional(),
+  /** Phase 4: shot scale (absent = wide, as before) and the actor the camera favours in a closeUp / overShoulder */
+  shotScale: shotScaleSchema.optional(),
+  focus: z.string().optional(),
 });
 export type CutoutStageSpec = z.infer<typeof cutoutStageSchema>;
 
@@ -1620,6 +1630,9 @@ export const sceneSchema = z.object({
   durationFrames: z.number(),
   /** Antidote 2.0 / 10x (opt-in): visual-thinking explanatory canvases & spatial depth-carry */
   depthCarry: z.boolean().optional(),
+  /** Phase 4 Single-World Cinema: the scene's light layer and shot scale (absent = unchanged) */
+  lighting: lightingSchema.optional(),
+  shotScale: shotScaleSchema.optional(),
   shotIntent: shotIntentSchema.optional(),
   annotatedScene: annotatedSceneSchema.optional(),
   cohortGrid: cohortGridSchema.optional(),

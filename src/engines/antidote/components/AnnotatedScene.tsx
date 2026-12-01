@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { AnnotatedSceneSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { SAFE_READ_BOTTOM_Y, safeReadTop } from "./layoutGrammar";
+import { CinemaLight, lightingWorldFilter, useSceneLight } from "./CinemaLight";
 
 const HAND_FONT = "Georgia, 'Brush Script MT', cursive";
 
@@ -110,6 +111,9 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
   const p = interpolate(frame, [0, 480], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const imgScale = kb === "dollyZoom" ? 1.0 + p * 0.14 : kb === "pushIn" ? 1.01 + p * 0.045 : kb === "pullOut" ? 1.055 - p * 0.045 : kb === "none" ? 1 : 1.03;
   const imgTx = kb === "panLeft" ? (0.5 - p) * 32 : kb === "panRight" ? (p - 0.5) * 32 : 0;
+  // Phase 4: the scene light grades the artwork (world filter) and lies between the picture and its labels
+  const sceneLight = useSceneLight();
+  const worldFilter = lightingWorldFilter(sceneLight.lighting);
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
@@ -121,6 +125,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
             inset: 0,
             transform: `translate(${imgTx.toFixed(1)}px, 0) scale(${imgScale.toFixed(4)})`,
             transformOrigin: "center",
+            ...(worldFilter ? { filter: worldFilter } : {}),
           }}
         >
           <Img src={staticFile(spec.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -165,6 +170,9 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           )}
         </div>
       )}
+
+      {/* THE LIGHT (Phase 4) — nothing without a scene lighting */}
+      <CinemaLight stageMood={stageMood} soft={framing !== "fullBleed"} />
 
       {/* 2. Top Editorial Banner */}
       {spec.banner && frame >= (spec.banner.at ?? 0) && (() => {

@@ -38,6 +38,7 @@ import { CohortGrid } from "./CohortGrid";
 import { TimelineScrub } from "./TimelineScrub";
 import { StatSlam } from "./StatSlam";
 import { CutoutStage } from "./CutoutStage";
+import { CinemaLight, SceneLightContext } from "./CinemaLight";
 import { EditorialSpread } from "./EditorialSpread";
 import { KineticManifesto } from "./KineticManifesto";
 import { DecisionTree } from "./DecisionTree";
@@ -450,7 +451,13 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
     const strip10xPlace = !hasCoCast && Boolean(bg.stageMood);
     const stageBg = strip10xPlace ? { ...bg, set: "none" as const, own: undefined } : bg;
     const stagePrevBg = prevBg && strip10xPlace ? { ...prevBg, set: "none" as const, own: undefined } : prevBg;
+    // Phase 4 Single-World Cinema: the scene's light + shot scale reach every stage (CinemaLight.tsx). CutoutStage and
+    // AnnotatedScene draw the light between their world and their words; the other image devices get the SOFT light
+    // (grade, vignette, grain) over the whole frame so a Flux image and a drawn stage share one film stock.
+    const lightValue = { lighting: scene.lighting ?? null, shotScale: scene.shotScale ?? null };
+    const ownLight = Boolean(scene.cutoutStage || scene.annotatedScene);
     return (
+      <SceneLightContext.Provider value={lightValue}>
       <AbsoluteFill style={t.style}>
         <Backdrop bg={stageBg} cam={cam} durationFrames={scene.durationFrames} />
         {scene.depthCarry && stagePrevBg ? (
@@ -509,8 +516,10 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
             overImage={!!bg.image}
           />
         )) : null}
+        {!ownLight && scene.lighting ? <CinemaLight stageMood={bg.stageMood} soft /> : null}
         {t.overlay}
       </AbsoluteFill>
+      </SceneLightContext.Provider>
     );
   }
 
@@ -519,12 +528,14 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
   const told = sceneFlow.level >= 2 ? (scene as { told?: ToldSpec }).told : undefined;
   if (told) {
     return (
+      <SceneLightContext.Provider value={{ lighting: scene.lighting ?? null, shotScale: scene.shotScale ?? null }}>
       <AbsoluteFill style={t.style}>
         <Sequence from={transIn} layout="none" name="told">
           <ToldStage spec={told} absBase={sceneFlow.base + transIn} speech={sceneFlow.speech} stageMood={bg.stageMood} />
         </Sequence>
         {t.overlay}
       </AbsoluteFill>
+      </SceneLightContext.Provider>
     );
   }
 
@@ -803,6 +814,8 @@ export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBi
           <Motif spec={{ ...(place.prop as (typeof props)[number]), at: 0, enter: "none", arc: "none", motion: undefined, x: place.dest.x, y: place.dest.y, scale: place.dest.scale }} accent={accent} ink={ink} />
         </AbsoluteFill>
       ) : null}
+      {/* Phase 4: the scene light on a figure scene — over the place and the people, under the words */}
+      {scene.lighting ? <CinemaLight lighting={scene.lighting} stageMood={bg.stageMood} /> : null}
       {texts.map((tx, i) => {
         const st = stageText(scene.shot, tx, i);
         const textColor =

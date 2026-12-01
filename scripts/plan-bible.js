@@ -362,6 +362,10 @@ function draft(nar) {
         mentions: p.count,
       }])),
       objects: objects.map((o) => ({ concept: o.concept, mentions: o.count, why: "" })),
+      // Phase 4 Single-World Cinema (2026-11-30): the 5–8 moments a viewer who knows the book waits for (the business card
+      // scene, the morning routine …). Claude: [{ title, beatsHint: "12-16", whyIconic, visualTreatment }] — prep refuses a
+      // cinema book without them; each is staged as 2–3 beats from different angles with its own images.
+      heroMoments: [],
       spine: findSpine(nar.cfg, sents, nar.fps),
     },
     evidence: {
@@ -454,6 +458,8 @@ function validate(b) {
   for (const o of b.objects || []) {
     if (o.concept && !known.has(o.concept)) warns.push(`objects: "${o.concept}" has no icon yet (Phase 4 draws it)`);
   }
+  // Phase 4: hero moments (a cinema book's prep refuses without 5–8; here a warning, the bible may be authored in steps)
+  { const hp = require("./lib/cinema-rules").heroMomentProblems(b); if (hp.length) warns.push(...hp); }
   return { errs, warns };
 }
 

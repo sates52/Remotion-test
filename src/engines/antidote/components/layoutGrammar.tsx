@@ -72,7 +72,7 @@ export function resolveStageLayout(ad?: ArtDirectionConfig | null): StageLayout 
         grammar,
         capPad: 196,
         contentBox: { left: 96, top: 120, width: 1728, height: 1080 - 120 - 196 },
-        headerBox: { left: 96, top: 30, width: 1360, align: "left" },
+        headerBox: { left: 96, top: 20, width: 1360, align: "left" },
       };
     case "magazineMasthead":
       return {
@@ -350,8 +350,9 @@ export const GrammarStage: React.FC<{
             <FitText
               text={title}
               maxWidth={layout.headerBox.width}
-              maxLines={g === "editorialLeft" || g === "editorialRight" ? 3 : 2}
-              baseSize={g === "cinemaWide" ? 34 : g === "swissPoster" ? 54 : 46}
+              maxLines={g === "editorialLeft" || g === "editorialRight" ? 3 : g === "cinemaWide" ? 1 : 2}
+              // Phase 4 (2026-11-30): the cinemaWide band title is read on a phone too — 46 px, one line in its 108 px bar
+              baseSize={g === "cinemaWide" ? 46 : g === "swissPoster" ? 54 : 46}
               minSize={24}
               fontFamily={fonts.display}
               fontWeight={900}
@@ -363,7 +364,7 @@ export const GrammarStage: React.FC<{
               text={subtitle}
               maxWidth={layout.headerBox.width}
               maxLines={2}
-              baseSize={g === "cinemaWide" ? 18 : 23}
+              baseSize={g === "cinemaWide" ? 22 : 23}
               minSize={15}
               fontFamily={fonts.body}
               fontWeight={500}

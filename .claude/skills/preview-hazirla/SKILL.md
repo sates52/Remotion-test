@@ -120,6 +120,24 @@ provider) is started and waited for — never "this will take long, continue?".
 `status` already enforces the order: resume is automatic (a finished, current step is never redone; a step whose
 inputs changed is shown stale), the sealed sample is never re-drawn, an unchanged film never gets a new holdout.
 
+### Day-1 look-dev (Phase 4 Single-World Cinema, 2026-11-30)
+
+A NEW Antidote book is a cinema book: the first `storyboard.js prep` writes `"cinema": 4` to book.json. Before the
+authors run, `status` asks for the look-dev — routine, no approval needed to make it:
+
+1. the story bible names the book's **5–8 hero moments** (`heroMoments: [{title, beatsHint, whyIconic, visualTreatment}]`;
+   prep refuses a cinema book without them);
+2. write `storyboard/lookdev.json` — 8 representative frames (hookPoster, cutoutStage, two annotatedScene,
+   editorialSpread, a diagram, one hero moment, the thumbnail), each a config scene with `shotScale` and `lighting`,
+   plus the `assetRequests` (Flux) it needs; an illustrated (painted) book draws NO told stage and no flat cast;
+3. `node scripts/lookdev-preview.js --slug=<slug> --cloud` — Flux images, 8 stills + a 15 s cold-open clip on Actions,
+   the contact sheet and `cinema-audit.json`;
+4. `status` stops at **OPERATOR · LOOKDEV_APPROVAL**: show the contact sheet (and the clip). merge refuses authored
+   chunks until the operator approves; a changed lookdev.json is a new question.
+
+american-psycho (published 2026-11-30) is why: the operator first saw its look after the upload ("güvenli bir sunum
+gibi"). Books started before Phase 4 never see this step.
+
 ## 3. When you stop — and only then
 
 | `status` code / situation | what it means |
@@ -131,6 +149,7 @@ inputs changed is shown stale), the sealed sample is never re-drawn, an unchange
 | `FROZEN` | a published book — never re-planned |
 | `BOOK_START_STALE`, or production-guard exit 2 at the book start | the checkout's engine code is not the current `origin/god-mode`: the book starts in its own worktree (`preview-state.js worktree --slug=<s>` from the main checkout — yours to run when your session may); if that fails (origin cannot be fetched) or the operator wants older code, only the operator can allow it (`PRODUCTION_ALLOW_BEHIND`, recorded) |
 | `TECHNICAL_RETRY_LIMIT` | the same step failed transiently 3 times in a row (§4) |
+| `LOOKDEV_APPROVAL` | a cinema book (book.json `cinema: 4`, set by the first `storyboard.js prep` of a NEW book): the 8 look-dev frames are rendered (`books/<slug>/lookdev/lookdev-contact-sheet.png` + the 15 s cold-open clip + `cinema-audit.json`) — show them; the operator approves the LOOK in their own words (`preview-state.js approve --slug=<s> --scope=lookdev --words="…"`) before the authors write the rest. Taste, not a bar: never argue it with numbers |
 | `FIX_ROUNDS_EXHAUSTED` | 2 fix rounds used (or the total the operator approved: `fixRounds` below) and there is still no fresh PASS on the current film |
 | `HOLDOUT_EXHAUSTED` | the last holdout had to reuse frames (a short book has no unseen beats left): no fresh verdict is possible — a PASS on reused frames is never READY |
 | `ENGINE_LIMIT` (or your own finding) | a gate or mute failure that no storyboard change can clear: the cause-ledger attributes every failure to ENGINE / VOCABULARY / RATER, or you looked at the stills and found no authoring class — after `prep` refreshed the vocabulary (never report a limit that was already fixed). Log it as `for-review: <slug> — <problem>` (scene id, file, what you saw); work around it in the storyboard where you can |

@@ -9,7 +9,8 @@ import { DEFAULT_VARIANT } from "../schema";
 import type { VariantSpec, CharAction, HandProp } from "../schema";
 import { useSkin, plateStyle } from "./skin";
 import { contrastInkOn, isLightPalette, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
-import { toldState, itemState, backdropOpacity, backdropFit, backdropScene, standsOn, spotsOf, SPOT_REACH, plateW, type ToldItem, type ToldSpec } from "../told";
+import { toldState, itemState, backdropOpacity, backdropFit, backdropScene, standsOn, spotsOf, SPOT_REACH, plateW, type ToldItem, type ToldSpec } from "../told"
+import { CinemaLightSvg, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";;
 
 /** How strongly a place is drawn behind the stage: a quarter — there, and never louder than what stands in it. */
 const BACKDROP_OPACITY = 0.26;
@@ -187,7 +188,55 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
   const darkTagPal = darkStage && artPal ? { surface: artPal.surface, ink: artPal.ink, accent: artPal.accent } : null;
   const tileBg = darkStage && artPal ? artPal.bgAlt : "#fff";
 
-  const cam = toldState({ x: 960, y: 540, s: 1, o: 1, r: 0 }, spec.cam, frame);
+  const cam0 = toldState({ x: 960, y: 540, s: 1, o: 1, r: 0 }, spec.cam, frame);
+  // PHASE 4 SINGLE-WORLD CINEMA (2026-11-30) — THE STAGE IS FILMED (american-psycho: 150 told stages, nearly all one far
+  // wide shot of a small figure). A scene's shotScale (or the stage's own `shot`) frames the focus person — medium,
+  // closeUp (head-to-chest fills ~70 %), twoShot, overShoulder — with a slow push and a soft background. Absent / wide =
+  // the stage's own camera exactly as before.
+  const sceneLight = useSceneLight();
+  const shot = (spec as { shot?: string }).shot ?? sceneLight.shotScale ?? null;
+  const figuresNow = shot && shot !== "wide" ? spec.items.filter((it) => it.kind === "figure" && !it.screen).map((it) => ({ it, st: itemState(it, frame) })).filter((x) => x.st && x.st.o > 0.3) : [];
+  const figBox = (x: { it: ToldItem; st: ReturnType<typeof itemState> } | undefined) => { if (!x || !x.st) return null; const fw = x.it.w ?? 300, fh = fw * (x.it.body === "full" ? 2.25 : 1.5) * x.st.s; return { x: x.st.x, y: x.st.y - fh / 2, h: fh }; };
+  const focusId = (spec as { focus?: string }).focus;
+  const focusF = figuresNow.find((x) => focusId && String(x.it.id).split("~")[0] === focusId) ?? figuresNow[0];
+  // the title band (screen items) the heads must stay under, plus room for a visible name plate over the focus head
+  const titleBottom = spec.items.filter((it) => it.screen && (it.kind === "word" || it.kind === "tile")).reduce((m, it) => { const st = itemState(it, frame); if (!st || st.o <= 0.05) return m; const size = it.size ?? (it.kind === "word" ? 84 : 40); return Math.max(m, st.y + (it.kind === "word" ? size * 0.4 : (size + 44) / 2) * st.s); }, 96);
+  // room for the tallest VISIBLE name plate of anyone in the shot (the focus may be introduced already, the other not)
+  const focusPlate = figuresNow.reduce((m, x) => (x.it.label && !((spec as { plates?: string }).plates === "first" && x.it.known && !(x.it as { forceLabel?: boolean }).forceLabel) ? Math.max(m, (x.it.size ?? 38) + 22 + 40) : m), 16);
+  const sc0 = shot && shot !== "wide" && focusF ? shotCamera(shot as Parameters<typeof shotCamera>[0], figBox(focusF), figBox(figuresNow.find((x) => x !== focusF)), { minTop: titleBottom + 24 + focusPlate * 1.4 }) : null;
+  const pushK = sc0 ? 0.955 + 0.045 * Math.min(1, frame / 300) : 1;
+  const cam = sc0 ? { x: sc0.cx, y: sc0.cy, s: sc0.k * pushK, o: 1, r: 0 } : cam0;
+  const dof = sc0 && sc0.blur ? sc0.blur / (sc0.k * pushK) : 0;
+  const worldFilter = lightingWorldFilter(sceneLight.lighting);
+  // the plate discipline of a cinema stage (told-apply sets plates: "first"): a person's name stands on their first
+  // appearance (or after a long absence); a person already introduced carries no plate unless the author forces it
+  const platesFirst = (spec as { plates?: string }).plates === "first";
+  const plateHidden = (it: ToldItem) => platesFirst && !!it.known && !(it as { forceLabel?: boolean }).forceLabel;
+  // NAME PLATES STAY ON SCREEN AND APART (american-psycho: "RICK BATEMAN" cut at the edge, two plates on each other):
+  // each visible figure plate is pushed inside [60, 1860] on screen and, when two overlap, the later one steps up
+  const plateShift = new Map<string, { dx: number; dy: number }>();
+  {
+    const fitPlates = (spec.v ?? 1) >= 2 && spec.plate === "fit";
+    const rows: { l: number; r: number; t: number }[] = [];
+    for (const it of spec.items) {
+      if (it.kind !== "figure" || it.screen || !it.label || plateHidden(it)) continue;
+      const st = itemState(it, frame);
+      if (!st || st.o <= 0.001) continue;
+      const size = it.size ?? 38, fw = it.w ?? 300, fh = fw * (it.body === "full" ? 2.25 : 1.5);
+      const pw = fitPlates ? plateW(it.label, size) : textW(it.label, size) + 40;
+      const k = st.s * cam.s; // stage px of the figure → screen px
+      const sx = (st.x - cam.x) * cam.s + 960;
+      const sy = (st.y - fh * st.s - cam.y) * cam.s + 540;
+      let dx = 0;
+      if (sx - (pw / 2) * k < 60) dx = (60 - (sx - (pw / 2) * k)) / k;
+      if (sx + (pw / 2) * k > 1860) dx = (1860 - (sx + (pw / 2) * k)) / k;
+      const l = sx + dx * k - (pw / 2) * k, r = sx + dx * k + (pw / 2) * k, ph = (size + 22) * k;
+      let dy = 0;
+      for (const o of rows) if (l < o.r + 8 && r > o.l - 8 && Math.abs(sy + dy * k - o.t) < ph + 6) dy -= (ph + 10) / k;
+      rows.push({ l, r, t: sy + dy * k });
+      if (dx || dy) plateShift.set(it.id, { dx, dy });
+    }
+  }
   const voice = speech ? voiceAt(speech, absBase + frame) : undefined;
   // told v2 — THE PLACE BEHIND THE STAGE: the book's drawing of where this happens, pale (the things, their names, the
   // title and the subtitles are read over it), inside the title band and the subtitle band, in the same SVG and under
@@ -200,6 +249,7 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
   return (
     <AbsoluteFill style={{ backgroundColor: stageBg }}>
       <svg viewBox="0 0 1920 1080" width="100%" height="100%">
+        {dof ? <defs><filter id="told-dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={dof.toFixed(2)} /></filter></defs> : null}
         {spec.grid !== false ? (
           <g opacity={0.5 * (1 - placed)}>
             {Array.from({ length: 17 }, (_, i) => <line key={`v${i}`} x1={i * 120} y1={0} x2={i * 120} y2={1080} stroke={gridStroke} strokeWidth={2} />)}
@@ -207,10 +257,10 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
           </g>
         ) : null}
         {/* the camera looks AT a point (cam.x, cam.y) with a zoom: a push-in on the thing being talked about */}
-        <g transform={`translate(960 540) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`}>
-          {/* v5: the sky and the ground of a scene backdrop, under its paths; they fade with it */}
+        <g transform={`translate(960 540) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`} style={worldFilter ? { filter: worldFilter } : undefined}>
+          {/* v5: the sky and the ground of a scene backdrop, under its paths; they fade with it (soft in a close shot) */}
           {scenes.map(({ b, o, sc }) => (
-            <g key={`sky-${b.id}`} opacity={o}>
+            <g key={`sky-${b.id}`} opacity={o} filter={dof ? "url(#told-dof)" : undefined}>
               <rect x={-FAR} y={-FAR} width={1920 + 2 * FAR} height={sc!.groundTop + FAR} fill={sc!.sky} />
               <rect x={-FAR} y={sc!.groundTop} width={1920 + 2 * FAR} height={1080 - sc!.groundTop + FAR} fill={sc!.ground} />
             </g>
@@ -218,7 +268,7 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
           {places.map(({ b, o }) => {
             if (b.image) {
               return (
-                <g key={`img-${b.id}`} opacity={o}>
+                <g key={`img-${b.id}`} opacity={o} filter={dof ? "url(#told-dof)" : undefined}>
                   <image href={staticFile(b.image)} x={0} y={0} width={1920} height={1080} preserveAspectRatio="xMidYMid slice" />
                   {(b.dim ?? 0) > 0 ? <rect x={0} y={0} width={1920} height={1080} fill={`rgba(10,12,18,${b.dim})`} /> : null}
                 </g>
@@ -227,7 +277,7 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
             const fit = backdropFit(b);
             const asScene = scenes.some((p) => p.b === b); // drawn as itself, not as a wash
             return (
-              <g key={`at-${b.id}`} opacity={(asScene ? 1 : BACKDROP_OPACITY) * o} transform={`translate(${fit.x} ${fit.y}) scale(${fit.k})`}>
+              <g key={`at-${b.id}`} opacity={(asScene ? 1 : BACKDROP_OPACITY) * o} transform={`translate(${fit.x} ${fit.y}) scale(${fit.k})`} filter={dof ? "url(#told-dof)" : undefined}>
                 {b.paths.map((pa, k) => <path key={k} d={pa.d} fill={pa.fill ?? "none"} stroke={pa.stroke ?? (pa.fill ? "none" : stageInk)} strokeWidth={pa.strokeWidth ?? (pa.fill ? 0 : 7)} strokeLinecap="round" strokeLinejoin="round" opacity={pa.opacity ?? 1} />)}
               </g>
             );
@@ -287,13 +337,15 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
                   <g transform={`translate(${it.flip ? w / 2 : -w / 2} ${-h}) scale(${it.flip ? -1 : 1} 1)`}>
                     <Everyman variant={v} pose={p} width={w} body={full ? "full" : "bust"} holds={it.holds as HandProp | undefined} />
                   </g>
-                  {it.label ? (() => {
-                    const size = it.size ?? 38, py = -h + headTop - size - 34 + ((spec.v ?? 1) >= 3 ? it.labelDy ?? 0 : 0);
+                  {it.label && !plateHidden(it) ? (() => {
+                    const sh = plateShift.get(it.id) ?? { dx: 0, dy: 0 };
+                    const size = it.size ?? 38, py = -h + headTop - size - 34 + ((spec.v ?? 1) >= 3 ? it.labelDy ?? 0 : 0) + sh.dy;
                     // v5 (slice 2): a person already introduced in an earlier beat (`known`) carries a RECEDED plate —
                     // smaller and lighter around its own centre; the full plate stands where a person first appears
                     const recede = (spec.v ?? 1) >= 5 && it.known;
                     const cy = py + (size + 22) / 2;
-                    return recede ? <g opacity={0.72} transform={`translate(0 ${cy}) scale(0.8) translate(0 ${-cy})`}><Tag label={it.label} size={size} y={py} fit={fit} darkPalette={darkTagPal} /></g> : <Tag label={it.label} size={size} y={py} fit={fit} darkPalette={darkTagPal} />;
+                    const tag = recede ? <g opacity={0.72} transform={`translate(0 ${cy}) scale(0.8) translate(0 ${-cy})`}><Tag label={it.label} size={size} y={py} fit={fit} darkPalette={darkTagPal} /></g> : <Tag label={it.label} size={size} y={py} fit={fit} darkPalette={darkTagPal} />;
+                    return sh.dx ? <g transform={`translate(${sh.dx.toFixed(1)} 0)`}>{tag}</g> : tag;
                   })() : null}
                 </g>
               );
@@ -328,6 +380,8 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
             );
           })}
         </g>
+        {/* THE LIGHT (Phase 4) — in the same svg, between the stage and its on-screen words; nothing without a lighting */}
+        <CinemaLightSvg stageMood={stageMood} idPrefix="told-light" />
         {/* ON THE SCREEN, not in the scene: a title stays where it is while the camera goes to something */}
         {spec.items.filter((it) => it.screen).map((it) => {
           const st = itemState(it, frame);

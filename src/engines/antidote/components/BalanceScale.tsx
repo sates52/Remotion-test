@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { BalanceScaleSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
 /**
@@ -26,21 +27,25 @@ export const BalanceScale: React.FC<{
 
   let leftMass = 0;
   let rightMass = 0;
-  for (const w of spec.leftWeights) {
+  // P4 card legibility: weight cards ≥ 30 px, the rig centred in the readable band (cinemaWide band / v1 crop)
+  const band = grammarSafeBand(ad, !!(spec.title || spec.subtitle));
+  const leftWeights = (spec.leftWeights ?? []).slice(0, 4);
+  const rightWeights = (spec.rightWeights ?? []).slice(0, 4);
+  for (const w of leftWeights) {
     const p = spring({ frame: Math.max(0, frame - (w.at ?? 0)), fps, config: { damping: 14, stiffness: 120 } });
-    if (frame >= (w.at ?? 0)) leftMass += w.weight * p;
+    if (frame >= (w.at ?? 0)) leftMass += (w.weight ?? 1) * p;
   }
-  for (const w of spec.rightWeights) {
+  for (const w of rightWeights) {
     const p = spring({ frame: Math.max(0, frame - (w.at ?? 0)), fps, config: { damping: 14, stiffness: 120 } });
-    if (frame >= (w.at ?? 0)) rightMass += w.weight * p;
+    if (frame >= (w.at ?? 0)) rightMass += (w.weight ?? 1) * p;
   }
   const total = Math.max(1, leftMass + rightMass);
   const tiltDeg = Math.max(-13, Math.min(13, ((rightMass - leftMass) / total) * 15));
   const rad = (tiltDeg * Math.PI) / 180;
 
   const cx = 590;
-  const cy = 220;
-  const panDrop = 165;
+  const cy = 280;
+  const panDrop = 150;
   const halfBeam = 340;
   const lx = cx - halfBeam * Math.cos(rad);
   const ly = cy - halfBeam * Math.sin(rad);
@@ -59,7 +64,7 @@ export const BalanceScale: React.FC<{
         position: "absolute",
         left: px,
         top: py + panDrop,
-        width: 340,
+        width: 380,
         transform: "translate(-50%, -100%)",
         display: "flex",
         flexDirection: "column-reverse",
@@ -71,7 +76,7 @@ export const BalanceScale: React.FC<{
     >
       <div
         style={{
-          width: 310,
+          width: 350,
           height: 14,
           borderRadius: 6,
           background: palette.ink,
@@ -81,10 +86,10 @@ export const BalanceScale: React.FC<{
       <div
         style={{
           position: "absolute",
-          bottom: -40,
+          bottom: -44,
           fontFamily: fonts.display,
           fontWeight: 800,
-          fontSize: 21,
+          fontSize: 24,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: palette.muted,
@@ -102,8 +107,8 @@ export const BalanceScale: React.FC<{
           <div
             key={wi}
             style={{
-              width: 290,
-              padding: "12px 16px",
+              width: 330,
+              padding: "12px 18px",
               borderRadius: 8,
               background: palette.surface,
               border: `2.5px solid ${col}`,
@@ -113,11 +118,11 @@ export const BalanceScale: React.FC<{
               boxShadow: light ? "0 10px 24px rgba(24,24,27,0.12)" : "0 12px 28px rgba(0,0,0,0.42)",
             }}
           >
-            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 21, color: palette.ink, lineHeight: 1.15 }}>
+            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: CARD_TYPE.body, color: palette.ink, lineHeight: 1.15 }}>
               {w.label}
             </div>
             {w.sublabel && (
-              <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 16, color: palette.muted, marginTop: 4 }}>
+              <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 24, color: palette.muted, marginTop: 4 }}>
                 {w.sublabel}
               </div>
             )}
@@ -129,18 +134,19 @@ export const BalanceScale: React.FC<{
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame} chapterLabel={chapterLabel}>
-      <div style={{ position: "relative", width: 1180, height: 530 }}>
-        <svg width={1180} height={530} viewBox="0 0 1180 530" style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
-          <polygon points={`${cx - 52},470 ${cx + 52},470 ${cx},235`} fill={palette.ink} opacity={0.85} />
-          <rect x={cx - 130} y={470} width={260} height={14} rx={4} fill={palette.ink} />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `translateY(${band.dy}px)` }}>
+      <div style={{ position: "relative", width: 1180, height: 580 }}>
+        <svg width={1180} height={580} viewBox="0 0 1180 580" style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
+          <polygon points={`${cx - 52},${cy + 250} ${cx + 52},${cy + 250} ${cx},${cy + 15}`} fill={palette.ink} opacity={0.85} />
+          <rect x={cx - 130} y={cy + 250} width={260} height={14} rx={4} fill={palette.ink} />
           <line x1={lx} y1={ly} x2={rx} y2={ry} stroke={palette.ink} strokeWidth={10} strokeLinecap="round" />
           <circle cx={cx} cy={cy} r={16} fill={palette.accent} stroke={palette.ink} strokeWidth={4} />
           <line x1={lx} y1={ly} x2={lx} y2={ly + panDrop} stroke={palette.muted} strokeWidth={3} />
           <line x1={rx} y1={ry} x2={rx} y2={ry + panDrop} stroke={palette.muted} strokeWidth={3} />
         </svg>
 
-        {renderPan(lx, ly, spec.leftLabel, spec.leftWeights, "danger")}
-        {renderPan(rx, ry, spec.rightLabel, spec.rightWeights, "positive")}
+        {renderPan(lx, ly, spec.leftLabel, leftWeights, "danger")}
+        {renderPan(rx, ry, spec.rightLabel, rightWeights, "positive")}
       </div>
 
       {spec.verdict && frame >= (spec.verdictAt ?? 60) && (() => {
@@ -161,7 +167,7 @@ export const BalanceScale: React.FC<{
               border: `2px solid ${palette.accent}`,
               fontFamily: fonts.body,
               fontWeight: 700,
-              fontSize: 22,
+              fontSize: CARD_TYPE.body,
               color: palette.ink,
               boxShadow: light ? "0 10px 24px rgba(0,0,0,0.08)" : "0 12px 28px rgba(0,0,0,0.4)",
             }}
@@ -170,6 +176,7 @@ export const BalanceScale: React.FC<{
           </div>
         );
       })()}
+      </div>
     </GrammarStage>
   );
 };

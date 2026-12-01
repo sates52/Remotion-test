@@ -1792,6 +1792,8 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return man.take && man.take.by === "operator" && man.take.note ? { take: { note: String(man.take.note).slice(0, 200) } } : {}; } catch { return {}; } })(),
       // the book's graphic hand (book.json skin, lib/book-skin.js): subtitles, name plates, typeface
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return require("./lib/book-skin").validSkin(man.skin) ? { skin: { caption: man.skin.caption, plate: man.skin.plate, font: man.skin.font } } : {}; } catch { return {}; } })(),
+      // Phase 4 Single-World Cinema (2026-11-30): book.json `cinema` (4 = the cinema rules bind: lib/cinema-metrics.js)
+      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return Number(man.cinema) >= 4 ? { cinema: Number(man.cinema) } : {}; } catch { return {}; } })(),
       // Antidote 10x (opt-in): per-book stylePack / artDirection from book.json
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); if (man.artDirection) return { artDirection: man.artDirection }; if (man.stylePack) return { artDirection: require("./lib/style-packs").toArtDirection(man.stylePack) }; return {}; } catch { return {}; } })(),
       // the book's narrative form and the parts its hosts announced (lib/narrative-form.js): the film's frame draws them

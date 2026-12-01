@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { DataMatrixSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
+import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
 /**
@@ -18,14 +19,19 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
   const displayFont = fonts.display;
   const bodyFont = fonts.body;
   const borderless = !!spec.borderless;
+  // P4 card legibility: content centred in the readable band (cinemaWide band / v1 mute-test crop)
+  const band = grammarSafeBand(ad, !!(spec.title || spec.subtitle));
+  const calloutRoom = spec.callout ? (spec.variant === "quadrant2x2" && spec.xLabel ? 68 : 34) + 66 : 0;
+  const quadH = Math.round(Math.max(380, Math.min(540, band.height - calloutRoom - (spec.xLabel ? 44 : 0))));
+  const curveH = Math.round(Math.max(380, Math.min(500, band.height - calloutRoom - 52)));
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame}>
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `translateY(${band.dy}px)` }}>
 
       {/* ── VARIANT 1: 2x2 QUADRANT MATRIX ───────────────────────────────── */}
       {spec.variant === "quadrant2x2" && (
-        <div style={{ position: "relative", width: sideInsetLeft ? 1040 : 1220, height: 540 }}>
+        <div style={{ position: "relative", width: sideInsetLeft ? 1040 : 1220, height: quadH }}>
           {/* Axis labels */}
           {spec.yLabel && (
             <div
@@ -36,7 +42,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 transform: "translateY(-50%) rotate(-90deg)",
                 fontFamily: displayFont,
                 fontWeight: 800,
-                fontSize: 22,
+                fontSize: 24,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: palette.muted,
@@ -55,7 +61,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 transform: "translateX(-50%)",
                 fontFamily: displayFont,
                 fontWeight: 800,
-                fontSize: 22,
+                fontSize: 24,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: palette.muted,
@@ -121,7 +127,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                     style={{
                       fontFamily: displayFont,
                       fontWeight: 900,
-                      fontSize: 38,
+                      fontSize: CARD_TYPE.heading,
                       lineHeight: 1.12,
                       color: isActive ? accent : palette.ink,
                     }}
@@ -133,11 +139,11 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                       style={{
                         fontFamily: bodyFont,
                         fontWeight: 500,
-                        fontSize: 23,
-                        lineHeight: 1.32,
+                        fontSize: CARD_TYPE.bodyMin,
+                        lineHeight: 1.28,
                         color: isActive ? palette.ink : palette.muted,
-                        marginTop: 12,
-                        maxWidth: 460,
+                        marginTop: 10,
+                        maxWidth: 500,
                       }}
                     >
                       {q.sublabel}
@@ -153,7 +159,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
       {/* ── VARIANT 2: DUAL-CURVE INTENSITY VS TIME ──────────────────────── */}
       {spec.variant === "dualCurve" && (() => {
         const W = sideInsetLeft ? 1240 : 1420;
-        const H = 500;
+        const H = curveH;
         const padL = 150;
         const padR = 340;
         const padT = 44;
@@ -223,7 +229,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 fill={palette.muted}
                 fontFamily={displayFont}
                 fontWeight={800}
-                fontSize={22}
+                fontSize={24}
                 letterSpacing={2}
               >
                 {spec.yLabel ?? "INTENSITY"}
@@ -235,7 +241,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 fill={palette.muted}
                 fontFamily={displayFont}
                 fontWeight={800}
-                fontSize={24}
+                fontSize={26}
                 letterSpacing={3}
               >
                 {spec.xLabel ?? "TIME"}
@@ -275,7 +281,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                       fill={col}
                       fontFamily={displayFont}
                       fontWeight={800}
-                      fontSize={25}
+                      fontSize={CARD_TYPE.body}
                       opacity={labelP}
                     >
                       {c.label}
@@ -346,7 +352,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                     <div
                       key={bi}
                       style={{
-                        height: 62,
+                        minHeight: 68,
                         borderRadius: 14,
                         background: active ? `${col}30` : "rgba(255,255,255,0.06)",
                         border: `2px solid ${active ? col : "rgba(255,255,255,0.1)"}`,
@@ -357,7 +363,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                         textAlign: "center",
                         fontFamily: bodyFont,
                         fontWeight: 700,
-                        fontSize: 19,
+                        fontSize: 24,
                         color: active ? palette.ink : palette.muted,
                         opacity: bp,
                         transform: `scale(${0.92 + bp * 0.08})`,
@@ -384,7 +390,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
             border: `2px solid ${palette.accent}`,
             fontFamily: displayFont,
             fontWeight: 800,
-            fontSize: 26,
+            fontSize: CARD_TYPE.body,
             color: palette.ink,
             opacity: interpolate(frame, [24, 38], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
