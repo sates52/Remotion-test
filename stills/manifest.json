@@ -1,0 +1,32 @@
+{
+ "schema": "stills/1",
+ "name": "p5c sound proof",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/p5a-oil/oil-cards.png",
+  "public/scenes/p5a-oil/oil-street.png",
+  "public/scenes/p5a-oil/oil-office.png",
+  "public/scenes/p5a-oil/oil-banker.png",
+  "public/sfx/beds/noirLow.wav"
+ ],
+ "jobs": [
+  {
+   "id": "p5c-clip",
+   "config": "configs/clip.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 1229,
+    "audio": true
+   }
+  }
+ ],
+ "inputHash": "f4a84f550eb92057",
+ "files": {
+  "stills/configs/clip.json": "935dd58e6eb120a46f4a98bb43a7d0d1def6bf28c981de2065489621edc5475a"
+ },
+ "builtAt": "2026-12-01T10:47:37.579Z"
+}
