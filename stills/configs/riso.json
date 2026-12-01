@@ -1,0 +1,1961 @@
+{
+ "meta": {
+  "slug": "p5a-riso",
+  "title": "Phase 5a proof",
+  "author": "",
+  "genre": "fiction",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 1454,
+  "multiplane": true,
+  "cinema": 4,
+  "hud": {
+   "enabled": false
+  },
+  "artDirection": {
+   "stylePack": "editorialNoir",
+   "style": "1960s Swiss risograph print, two spot inks, misregistered overprint, bold geometric shapes",
+   "mood": "crimsonNight",
+   "polarity": "dark",
+   "typography": "condensed",
+   "annotationStyle": "spotlightMask",
+   "nodeShape": "filmStrip",
+   "layoutGrammar": "cinemaWide",
+   "transitionFamily": "cinema",
+   "captionAlign": "center",
+   "captionStyle": "editorialBar",
+   "surfaceFinish": "studioClean",
+   "castMode": "illustrated",
+   "captions": "minimal",
+   "hud": "off",
+   "motionDoctrine": true,
+   "palette": {
+    "bg": "#50085E",
+    "bgAlt": "#68107A",
+    "surface": "#771A89",
+    "surfaceBorder": "#814B8B",
+    "ink": "#E1ACEC",
+    "muted": "#C6AFCA",
+    "accent": "#B8EC51",
+    "accent2": "#85E085",
+    "danger": "#4CA6E6",
+    "positive": "#59CF8A"
+   },
+   "fontDisplay": "\"Archivo Black\"",
+   "fontBody": "\"Space Grotesk\"",
+   "dnaMedium": "swissRiso",
+   "dnaTexture": "risoSpeckle",
+   "frame": "matBoard",
+   "captionArch": "inkLabel"
+  }
+ },
+ "scenes": [
+  {
+   "durationFrames": 150,
+   "lighting": "auto",
+   "annotatedScene": {
+    "image": "scenes/p5a-riso/riso-cards.png",
+    "markerStyle": "spotlightMask",
+    "banner": {
+     "text": "WHOSE CARD WINS?",
+     "at": 0
+    },
+    "spotlights": [
+     {
+      "cx": 640,
+      "cy": 520,
+      "rx": 240,
+      "label": "BONE",
+      "at": 5
+     },
+     {
+      "cx": 1280,
+      "cy": 520,
+      "rx": 240,
+      "label": "EGGSHELL",
+      "at": 20
+     }
+    ],
+    "traces": [],
+    "stickers": []
+   },
+   "id": "riso-s1",
+   "fromFrame": 0,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "durationFrames": 150,
+   "lighting": "auto",
+   "upClose": {
+    "image": "scenes/p5a-riso/riso-cards.png",
+    "zoomTarget": {
+     "x": 0.35,
+     "y": 0.5,
+     "scale": 2
+    },
+    "zoomAt": 5,
+    "lensLabel": "SILIAN RAIL",
+    "annotation": {
+     "headline": "A watermark he cannot match",
+     "side": "right"
+    }
+   },
+   "id": "riso-s2",
+   "fromFrame": 150,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "durationFrames": 180,
+   "lighting": "auto",
+   "cutoutStage": {
+    "backdrop": {
+     "image": "scenes/p5a-riso/riso-office.png",
+     "kenBurns": "none"
+    },
+    "shotScale": "closeUp",
+    "focus": "b",
+    "actors": [
+     {
+      "id": "b",
+      "image": "scenes/p5a-riso/riso-banker.png",
+      "x": 760,
+      "y": 640,
+      "width": 360,
+      "height": 760,
+      "at": 0
+     }
+    ],
+    "props": []
+   },
+   "id": "riso-s3",
+   "fromFrame": 300,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "durationFrames": 180,
+   "lighting": "auto",
+   "cutoutStage": {
+    "backdrop": {
+     "image": "scenes/p5a-riso/riso-street.png",
+     "kenBurns": "none"
+    },
+    "shotScale": "medium",
+    "focus": "b",
+    "actors": [
+     {
+      "id": "b",
+      "image": "scenes/p5a-riso/riso-banker.png",
+      "x": 900,
+      "y": 660,
+      "width": 340,
+      "height": 720,
+      "at": 0
+     }
+    ],
+    "props": []
+   },
+   "id": "riso-s4",
+   "fromFrame": 480,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "durationFrames": 150,
+   "lighting": "auto",
+   "editorialSpread": {
+    "image": "scenes/p5a-riso/riso-office.png",
+    "mediaSide": "left",
+    "kicker": "THE CLONES",
+    "headline": "Interchangeable men",
+    "points": [
+     {
+      "label": "Same suit",
+      "at": 10
+     },
+     {
+      "label": "Same table",
+      "at": 20
+     }
+    ]
+   },
+   "id": "riso-s5",
+   "fromFrame": 660,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "durationFrames": 150,
+   "lighting": "auto",
+   "beforeAfterWipe": {
+    "direction": "diagonal",
+    "wipeAt": 20,
+    "endSplit": 0.5,
+    "before": {
+     "image": "scenes/p5a-riso/riso-office.png",
+     "label": "BY DAY",
+     "headline": "The deal"
+    },
+    "after": {
+     "image": "scenes/p5a-riso/riso-street.png",
+     "label": "BY NIGHT",
+     "headline": "The hunt",
+     "tone": "danger"
+    }
+   },
+   "id": "riso-s6",
+   "fromFrame": 810,
+   "bg": {
+    "type": "flat",
+    "colors": [
+     "#50085E"
+    ],
+    "set": "none",
+    "texture": "none",
+    "stageMood": "crimsonNight"
+   },
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   }
+  },
+  {
+   "id": "riso-s7",
+   "fromFrame": 960,
+   "durationFrames": 304,
+   "hud": {
+    "badge": "STATION 01 / 10",
+    "topic": "SETUP"
+   },
+   "_narration": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immediately by pulling out his own card and just slapping it next to the Oh boy. It is ",
+   "_noIcon": true,
+   "_authorship": {
+    "src": "art",
+    "propTypes": [],
+    "diagramAuthored": false,
+    "intent": null,
+    "lock": {
+     "planShot": "insert",
+     "shot": "insert",
+     "cast": [],
+     "concept": null,
+     "props": [],
+     "propTypes": [],
+     "fullStage10x": true
+    }
+   },
+   "_semanticAdapter": {
+    "archetype": "contrast",
+    "requiredActions": [
+     "show_two_opposing_states_or_polarities"
+    ],
+    "reason": "preserved_authored_composition",
+    "applied": false,
+    "provenance": {
+     "archetype": "contrast",
+     "domain": "philosophy_ideas",
+     "requiredActions": [
+      "show_two_opposing_states_or_polarities"
+     ],
+     "requiredAttributes": {
+      "mood": "analytical",
+      "visualRegister": "diagrammatic_editorial",
+      "lightingOrTone": "neutral"
+     },
+     "forbiddenTropes": [
+      "static_idle_actor_wallpaper",
+      "meaningless_abstract_blobs"
+     ],
+     "semanticRequirements": [
+      "cognitive_domain_coherence",
+      "two_distinct_comparative_elements"
+     ]
+    },
+    "grammar": null,
+    "payload": null
+   },
+   "_beat": "story",
+   "_act": "setup",
+   "shot": "insert",
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   },
+   "bg": {
+    "type": "gradient",
+    "colors": [
+     "rgb(243,241,235)",
+     "rgb(239,237,230)"
+    ],
+    "texture": "rays",
+    "accent": "#1E1B4B",
+    "act": "setup",
+    "stageMood": "crimsonNight"
+   },
+   "camera": {
+    "zoom": [
+     1,
+     1.08
+    ],
+    "panX": [
+     0,
+     0
+    ],
+    "panY": [
+     0,
+     0
+    ],
+    "punch": {
+     "at": 167,
+     "amount": 0.05
+    },
+    "pulses": [
+     67,
+     141,
+     276
+    ]
+   },
+   "characters": [],
+   "props": [],
+   "texts": [],
+   "_visualStrategy": {
+    "strategy": "DIRECT_SCENE",
+    "risks": [],
+    "capabilityConfidence": 0.938,
+    "semanticSignature": {
+     "action": "",
+     "subject": "",
+     "relation": "",
+     "state": "",
+     "world": "",
+     "metaphor": ""
+    },
+    "levers": [],
+    "requirement": null,
+    "evidence": {},
+    "resolution": {
+     "kind": "none",
+     "repairs": [],
+     "invalidActions": [],
+     "note": null
+    },
+    "staging": {
+     "staged": [],
+     "skipped": "no_requirement"
+    },
+    "provenance": {
+     "decidedAt": "plan",
+     "capabilityMap": "data/visual-capability.json"
+    },
+    "note": "declarative metadata — the record of a decision, never a trusted flag; the firewall judges the scene and contract evidence",
+    "postPlanDeltas": [
+     {
+      "engine": "semantic_beat",
+      "pass": "1-story+visual-director",
+      "field": "narrative+visualJob+visualArc+attention",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative",
+       "visualJob",
+       "visualArc",
+       "attention"
+      ],
+      "reason": "narrative function + visual director layer rewrite",
+      "detail": "narrative: null -> {\"function\":\"REVEAL\",\"escalates\":true,\"conceptual\":true,\"emotional\":false}; visualJob: undefined -> \"reveal\"; visualArc: null -> {\"startState\":\"surface_facade\",\"endState\":\"underlying_reality\",\"transformatio...; attention: null -> [\"motif\",\"text\"]",
+      "sigBefore": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "chapter_arcs",
+      "pass": "3",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "chapter curiosity cycles",
+      "detail": "narrative: {\"function\":\"REVEAL\",\"escalates\":true,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false}",
+      "sigBefore": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "promise_engine",
+      "pass": "4",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "multi-beat curiosity lifecycles",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal...",
+      "sigBefore": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "semantic_beat",
+      "pass": "1-story+visual-director",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "narrative function + visual director layer rewrite",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal... -> {\"function\":\"REVEAL\",\"escalates\":true,\"conceptual\":true,\"emotional\":false}",
+      "sigBefore": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "chapter_arcs",
+      "pass": "3",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "chapter curiosity cycles",
+      "detail": "narrative: {\"function\":\"REVEAL\",\"escalates\":true,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false}",
+      "sigBefore": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "promise_engine",
+      "pass": "4",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "multi-beat curiosity lifecycles",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal...",
+      "sigBefore": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     }
+    ]
+   },
+   "comparisonGrid": {
+    "title": "Van Patten's own card",
+    "layout": "fullBleedSplit",
+    "columns": [
+     {
+      "heading": "Bateman",
+      "tag": "Bone",
+      "icon": "business-card",
+      "bullets": [
+       "Silian Rail"
+      ],
+      "customSvg": {
+       "viewBox": "0 0 520 520",
+       "paths": [
+        {
+         "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+         "fill": "#5A4E46"
+        },
+        {
+         "d": "M78 168 H428 V368 H78 Z",
+         "fill": "#8A7F76"
+        },
+        {
+         "d": "M68 156 H418 V356 H68 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 4
+        },
+        {
+         "d": "M84 172 H402 V340 H84 Z",
+         "fill": "none",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M112 218 H322 V240 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 268 H282 V275 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 292 H252 V299 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        },
+        {
+         "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        }
+       ]
+      }
+     },
+     {
+      "heading": "Van Patten",
+      "tag": "Eggshell",
+      "icon": "business-card",
+      "bullets": [
+       "Slapped right next to it"
+      ],
+      "highlight": "Eggshell",
+      "tone": "accent",
+      "customSvg": {
+       "viewBox": "0 0 520 520",
+       "paths": [
+        {
+         "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+         "fill": "#5A4E46"
+        },
+        {
+         "d": "M78 168 H428 V368 H78 Z",
+         "fill": "#8A7F76"
+        },
+        {
+         "d": "M68 156 H418 V356 H68 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 4
+        },
+        {
+         "d": "M84 172 H402 V340 H84 Z",
+         "fill": "none",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M112 218 H322 V240 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 268 H282 V275 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 292 H252 V299 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        },
+        {
+         "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shotIntent": {
+    "job": "contrast",
+    "subject": "Bateman's card vs Van Patten's card",
+    "action": "a second near-identical card lands beside the first",
+    "payoff": "the rival card is eggshell"
+   },
+   "narrative": {
+    "function": "EXPLANATION",
+    "escalates": false,
+    "conceptual": true,
+    "emotional": false,
+    "promiseRole": "standalone"
+   },
+   "visualJob": "reveal",
+   "visualArc": {
+    "startState": "surface_facade",
+    "endState": "underlying_reality",
+    "transformation": "reveal_truth"
+   },
+   "attention": [
+    "motif",
+    "text"
+   ],
+   "audioEvents": [
+    {
+     "type": "whoosh",
+     "frameOffset": -6,
+     "volume": 0.14,
+     "durationFrames": 17,
+     "reason": "transition_focusPull"
+    },
+    {
+     "type": "ding",
+     "frameOffset": 6,
+     "volume": 0.16,
+     "durationFrames": 36,
+     "reason": "promise_payoff_revelation"
+    }
+   ],
+   "visualMode": "character_drama",
+   "visualProposition": {
+    "claim": "The card is essentially a proxy for his Yeah.",
+    "claimType": "assertion",
+    "epistemicStance": "affirmed",
+    "thesis": "The card is essentially a proxy for his Yeah.",
+    "counterThesisEvidence": "absent",
+    "visualQuestion": "What must the viewer see while hearing: \"The card is essentially a proxy for his Yeah.\"?",
+    "visualAnswer": "UNANSWERED — no authored storyboard answer for this beat",
+    "subject": "argument",
+    "mechanism": "exposition",
+    "stakes": "theoretical_principle",
+    "stateIndex": 0,
+    "stateTotal": 1,
+    "statePhase": "discourse"
+   },
+   "visualInformationGain": "medium",
+   "vigScore": 1.19,
+   "vigBreakdown": {
+    "claimCoverage": 0.2,
+    "relationshipCoverage": 0.25,
+    "mechanismCoverage": 0.2,
+    "stateChange": 0.4,
+    "audioSurplus": 0.15
+   },
+   "director": {
+    "viewerFocus": "speaker",
+    "visualSubject": "narrator",
+    "secondarySubject": "abstract",
+    "relationship": "exposition",
+    "cameraIntent": "observe spoken discourse",
+    "composition": "foreground: speaker center; background: abstract",
+    "blocking": "foreground: speaker center; background: abstract",
+    "compositionRationale": "observe spoken discourse",
+    "motionIntent": "steady contemplative hold",
+    "revealOrder": [
+     "speaker",
+     "environment"
+    ]
+   },
+   "narrativeAtom": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "setup",
+    "narrativeSubject": "Bateman's card vs Van Patten's card",
+    "narrativeRelation": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immedia",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ]
+   },
+   "visualIntent": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "setup",
+    "narrativeSubject": "Bateman's card vs Van Patten's card",
+    "narrativeRelation": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immedia",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ],
+    "archetype": "contrast",
+    "domain": "philosophy_ideas",
+    "requiredActions": [
+     "show_two_opposing_states_or_polarities"
+    ],
+    "requiredAttributes": {
+     "mood": "analytical",
+     "visualRegister": "diagrammatic_editorial",
+     "lightingOrTone": "neutral"
+    },
+    "forbiddenTropes": [
+     "static_idle_actor_wallpaper",
+     "meaningless_abstract_blobs"
+    ],
+    "semanticRequirements": [
+     "cognitive_domain_coherence",
+     "two_distinct_comparative_elements"
+    ],
+    "semanticGrammar": {
+     "kind": "comparison",
+     "subject": "Bateman's card vs Van Patten's card",
+     "relation": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immedia",
+     "state": "reflective"
+    },
+    "provenance": {
+     "derivedAt": "plan",
+     "source": "inject-provenance",
+     "atomText": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immediately by pulling out his own card and just slapping it next to the Oh boy. It is "
+    }
+   },
+   "visualContract": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "setup",
+    "narrativeSubject": "Bateman's card vs Van Patten's card",
+    "narrativeRelation": "The card is essentially a proxy for his Yeah. But then Van Patton reacts immedia",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ],
+    "visualEvidence": {
+     "subjects": [
+      "Bateman's card vs Van Patten's card"
+     ],
+     "relations": [
+      "The card is essentially a proxy for his Yeah. But then Van Patton reacts immedia"
+     ],
+     "states": [
+      "reflective"
+     ]
+    },
+    "characterIntent": []
+   },
+   "lighting": "auto"
+  },
+  {
+   "id": "riso-s8",
+   "fromFrame": 1264,
+   "durationFrames": 190,
+   "hud": {
+    "badge": "STATION 07 / 10",
+    "topic": "TURN"
+   },
+   "_narration": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes Bateman for Halberstam.",
+   "_noIcon": true,
+   "_authorship": {
+    "src": "art",
+    "propTypes": [],
+    "diagramAuthored": false,
+    "intent": null,
+    "lock": {
+     "planShot": "insert",
+     "shot": "insert",
+     "cast": [],
+     "concept": null,
+     "props": [],
+     "propTypes": [],
+     "fullStage10x": true
+    }
+   },
+   "_semanticAdapter": {
+    "archetype": "static_reflection",
+    "requiredActions": [],
+    "reason": "no_semantic_requirement",
+    "applied": false,
+    "provenance": {
+     "archetype": "static_reflection",
+     "domain": "philosophy_ideas",
+     "requiredActions": [],
+     "requiredAttributes": {
+      "mood": "analytical",
+      "visualRegister": "diagrammatic_editorial",
+      "lightingOrTone": "neutral"
+     },
+     "forbiddenTropes": [
+      "static_idle_actor_wallpaper",
+      "meaningless_abstract_blobs"
+     ],
+     "semanticRequirements": [
+      "cognitive_domain_coherence"
+     ]
+    },
+    "grammar": null,
+    "payload": null
+   },
+   "_beat": "neutral",
+   "_act": "turn",
+   "shot": "insert",
+   "transition": {
+    "type": "cut",
+    "frames": 0
+   },
+   "bg": {
+    "type": "gradient",
+    "colors": [
+     "rgb(252,227,184)",
+     "rgb(240,238,232)"
+    ],
+    "texture": "rays",
+    "accent": "#1E1B4B",
+    "act": "turn",
+    "stageMood": "crimsonNight"
+   },
+   "camera": {
+    "zoom": [
+     1,
+     1.08
+    ],
+    "panX": [
+     0,
+     0
+    ],
+    "panY": [
+     0,
+     0
+    ],
+    "pulses": [
+     79,
+     161
+    ]
+   },
+   "characters": [],
+   "props": [],
+   "texts": [],
+   "_visualStrategy": {
+    "strategy": "DIRECT_SCENE",
+    "risks": [],
+    "capabilityConfidence": 0.938,
+    "semanticSignature": {
+     "action": "",
+     "subject": "",
+     "relation": "",
+     "state": "",
+     "world": "",
+     "metaphor": ""
+    },
+    "levers": [],
+    "requirement": null,
+    "evidence": {},
+    "resolution": {
+     "kind": "none",
+     "repairs": [],
+     "invalidActions": [],
+     "note": null
+    },
+    "staging": {
+     "staged": [],
+     "skipped": "no_requirement"
+    },
+    "provenance": {
+     "decidedAt": "plan",
+     "capabilityMap": "data/visual-capability.json"
+    },
+    "note": "declarative metadata — the record of a decision, never a trusted flag; the firewall judges the scene and contract evidence",
+    "postPlanDeltas": [
+     {
+      "engine": "semantic_beat",
+      "pass": "1-story+visual-director",
+      "field": "narrative+visualJob+visualArc+attention",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative",
+       "visualJob",
+       "visualArc",
+       "attention"
+      ],
+      "reason": "narrative function + visual director layer rewrite",
+      "detail": "narrative: null -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false}; visualJob: undefined -> \"explain\"; visualArc: null -> {\"startState\":\"stable\",\"endState\":\"focused\",\"transformation\":\"grow\"}; attention: null -> [\"motif\",\"text\"]",
+      "sigBefore": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "promise_engine",
+      "pass": "4",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "multi-beat curiosity lifecycles",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal...",
+      "sigBefore": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "semantic_beat",
+      "pass": "1-story+visual-director",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "narrative function + visual director layer rewrite",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal... -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false}",
+      "sigBefore": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     },
+     {
+      "engine": "promise_engine",
+      "pass": "4",
+      "field": "narrative",
+      "from": null,
+      "to": null,
+      "fields": [
+       "narrative"
+      ],
+      "reason": "multi-beat curiosity lifecycles",
+      "detail": "narrative: {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":false} -> {\"function\":\"EXPLANATION\",\"escalates\":false,\"conceptual\":true,\"emotional\":fal...",
+      "sigBefore": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "sigAfter": {
+       "action": "",
+       "subject": "argument",
+       "relation": "",
+       "state": "",
+       "world": "",
+       "metaphor": ""
+      },
+      "changedKeys": [],
+      "semanticChange": false,
+      "stagedOverride": null,
+      "requirementBroken": null,
+      "reviewRequired": false
+     }
+    ]
+   },
+   "comparisonGrid": {
+    "title": "Mistaken for Halberstam",
+    "layout": "borderless",
+    "columns": [
+     {
+      "heading": "Patrick Bateman",
+      "icon": "business-card",
+      "tone": "neutral",
+      "customSvg": {
+       "viewBox": "0 0 520 520",
+       "paths": [
+        {
+         "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+         "fill": "#5A4E46"
+        },
+        {
+         "d": "M78 168 H428 V368 H78 Z",
+         "fill": "#8A7F76"
+        },
+        {
+         "d": "M68 156 H418 V356 H68 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 4
+        },
+        {
+         "d": "M84 172 H402 V340 H84 Z",
+         "fill": "none",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M112 218 H322 V240 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 268 H282 V275 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 292 H252 V299 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        },
+        {
+         "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        }
+       ]
+      }
+     },
+     {
+      "heading": "Marcus Halberstam",
+      "icon": "business-card",
+      "highlight": "Constantly mistaken",
+      "tone": "danger",
+      "customSvg": {
+       "viewBox": "0 0 520 520",
+       "paths": [
+        {
+         "d": "M10 410 H510 V432 H10 Z M10 432 H510 V448 H10 Z",
+         "fill": "#5A4E46"
+        },
+        {
+         "d": "M78 168 H428 V368 H78 Z",
+         "fill": "#8A7F76"
+        },
+        {
+         "d": "M68 156 H418 V356 H68 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 4
+        },
+        {
+         "d": "M84 172 H402 V340 H84 Z",
+         "fill": "none",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M112 218 H322 V240 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 268 H282 V275 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M112 292 H252 V299 H112 Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M512 150 H392 Q362 150 362 172 Q362 194 392 194 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        },
+        {
+         "d": "M372 158 Q366 172 372 186 H396 Q402 172 396 158 Z",
+         "fill": "#EFE6D2",
+         "stroke": "ink",
+         "strokeWidth": 2
+        },
+        {
+         "d": "M512 340 H402 Q376 340 376 360 Q376 380 402 380 H512 Z",
+         "fill": "#C9B8A6",
+         "stroke": "ink",
+         "strokeWidth": 3
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shotIntent": {
+    "job": "contrast",
+    "subject": "two identical business cards",
+    "action": "Bateman's card and Halberstam's card stand side by side, the same",
+    "payoff": "why Owen keeps mixing them up"
+   },
+   "narrative": {
+    "function": "EXPLANATION",
+    "escalates": false,
+    "conceptual": true,
+    "emotional": false,
+    "promiseRole": "standalone"
+   },
+   "visualJob": "explain",
+   "visualArc": {
+    "startState": "stable",
+    "endState": "focused",
+    "transformation": "grow"
+   },
+   "attention": [
+    "motif",
+    "text"
+   ],
+   "audioEvents": [
+    {
+     "type": "whoosh",
+     "frameOffset": -6,
+     "volume": 0.14,
+     "durationFrames": 17,
+     "reason": "transition_focusPull"
+    }
+   ],
+   "visualMode": "character_drama",
+   "visualProposition": {
+    "claim": "The same guy who kept mistaking him for Exactly.",
+    "claimType": "assertion",
+    "epistemicStance": "affirmed",
+    "thesis": "The same guy who kept mistaking him for Exactly.",
+    "counterThesisEvidence": "absent",
+    "visualQuestion": "What must the viewer see while hearing: \"The same guy who kept mistaking him for Exactly.\"?",
+    "visualAnswer": "UNANSWERED — no authored storyboard answer for this beat",
+    "subject": "argument",
+    "mechanism": "exposition",
+    "stakes": "theoretical_principle",
+    "stateIndex": 0,
+    "stateTotal": 1,
+    "statePhase": "discourse"
+   },
+   "visualInformationGain": "medium",
+   "vigScore": 1.19,
+   "vigBreakdown": {
+    "claimCoverage": 0.2,
+    "relationshipCoverage": 0.25,
+    "mechanismCoverage": 0.2,
+    "stateChange": 0.4,
+    "audioSurplus": 0.15
+   },
+   "director": {
+    "viewerFocus": "speaker",
+    "visualSubject": "narrator",
+    "secondarySubject": "abstract",
+    "relationship": "exposition",
+    "cameraIntent": "observe spoken discourse",
+    "composition": "foreground: speaker center; background: abstract",
+    "blocking": "foreground: speaker center; background: abstract",
+    "compositionRationale": "observe spoken discourse",
+    "motionIntent": "steady contemplative hold",
+    "revealOrder": [
+     "speaker",
+     "environment"
+    ]
+   },
+   "narrativeAtom": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "turn",
+    "narrativeSubject": "two identical business cards",
+    "narrativeRelation": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ]
+   },
+   "visualIntent": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "turn",
+    "narrativeSubject": "two identical business cards",
+    "narrativeRelation": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ],
+    "archetype": "static_reflection",
+    "domain": "philosophy_ideas",
+    "requiredActions": [],
+    "requiredAttributes": {
+     "mood": "analytical",
+     "visualRegister": "diagrammatic_editorial",
+     "lightingOrTone": "neutral"
+    },
+    "forbiddenTropes": [
+     "static_idle_actor_wallpaper",
+     "meaningless_abstract_blobs"
+    ],
+    "semanticRequirements": [
+     "cognitive_domain_coherence"
+    ],
+    "semanticGrammar": {
+     "kind": "none",
+     "subject": "two identical business cards",
+     "relation": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes",
+     "state": "reflective"
+    },
+    "provenance": {
+     "derivedAt": "plan",
+     "source": "inject-provenance",
+     "atomText": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes Bateman for Halberstam."
+    }
+   },
+   "visualContract": {
+    "bookId": "american-psycho",
+    "worldId": "manhattan-1980s",
+    "sourceChapter": "turn",
+    "narrativeSubject": "two identical business cards",
+    "narrativeRelation": "The same guy who kept mistaking him for Exactly. The man who constantly mistakes",
+    "narrativeState": "reflective",
+    "allowedMotifs": [
+     "mask",
+     "mirror",
+     "notes",
+     "phone",
+     "work",
+     "home",
+     "food",
+     "shield",
+     "gift",
+     "inheritance"
+    ],
+    "forbiddenMotifs": [
+     "rocketLaunch",
+     "codeWindow",
+     "laptopMockup",
+     "startupGarage",
+     "serverRoom"
+    ],
+    "allowedCharacters": [
+     "patrick-bateman",
+     "evelyn",
+     "paul-owen",
+     "donald-kimball",
+     "harold-carnes",
+     "marcus-halberstam"
+    ],
+    "allowedLocations": [
+     "office",
+     "cafe",
+     "kitchen",
+     "street",
+     "room"
+    ],
+    "allowedProps": [
+     "business card",
+     "suit",
+     "tie",
+     "reservation",
+     "phone",
+     "mirror"
+    ],
+    "visualEvidence": {
+     "subjects": [
+      "two identical business cards"
+     ],
+     "relations": [
+      "The same guy who kept mistaking him for Exactly. The man who constantly mistakes"
+     ],
+     "states": [
+      "reflective"
+     ]
+    },
+    "characterIntent": []
+   },
+   "lighting": "auto"
+  }
+ ],
+ "captions": [
+  {
+   "startFrame": 0,
+   "endFrame": 149,
+   "text": "Two business cards lie side by side.",
+   "words": [
+    {
+     "w": "Two",
+     "s": 0,
+     "e": 7
+    },
+    {
+     "w": "business",
+     "s": 8,
+     "e": 15
+    },
+    {
+     "w": "cards",
+     "s": 16,
+     "e": 23
+    },
+    {
+     "w": "lie",
+     "s": 24,
+     "e": 31
+    },
+    {
+     "w": "side",
+     "s": 32,
+     "e": 39
+    },
+    {
+     "w": "by",
+     "s": 40,
+     "e": 47
+    },
+    {
+     "w": "side.",
+     "s": 48,
+     "e": 55
+    }
+   ]
+  },
+  {
+   "startFrame": 150,
+   "endFrame": 299,
+   "text": "The office is glass and silence.",
+   "words": [
+    {
+     "w": "The",
+     "s": 150,
+     "e": 157
+    },
+    {
+     "w": "office",
+     "s": 158,
+     "e": 165
+    },
+    {
+     "w": "is",
+     "s": 166,
+     "e": 173
+    },
+    {
+     "w": "glass",
+     "s": 174,
+     "e": 181
+    },
+    {
+     "w": "and",
+     "s": 182,
+     "e": 189
+    },
+    {
+     "w": "silence.",
+     "s": 190,
+     "e": 197
+    }
+   ]
+  },
+  {
+   "startFrame": 300,
+   "endFrame": 479,
+   "text": "He stands perfectly still.",
+   "words": [
+    {
+     "w": "He",
+     "s": 300,
+     "e": 307
+    },
+    {
+     "w": "stands",
+     "s": 308,
+     "e": 315
+    },
+    {
+     "w": "perfectly",
+     "s": 316,
+     "e": 323
+    },
+    {
+     "w": "still.",
+     "s": 324,
+     "e": 331
+    }
+   ]
+  },
+  {
+   "startFrame": 480,
+   "endFrame": 659,
+   "text": "Rain on an empty street at night.",
+   "words": [
+    {
+     "w": "Rain",
+     "s": 480,
+     "e": 487
+    },
+    {
+     "w": "on",
+     "s": 488,
+     "e": 495
+    },
+    {
+     "w": "an",
+     "s": 496,
+     "e": 503
+    },
+    {
+     "w": "empty",
+     "s": 504,
+     "e": 511
+    },
+    {
+     "w": "street",
+     "s": 512,
+     "e": 519
+    },
+    {
+     "w": "at",
+     "s": 520,
+     "e": 527
+    },
+    {
+     "w": "night.",
+     "s": 528,
+     "e": 535
+    }
+   ]
+  },
+  {
+   "startFrame": 660,
+   "endFrame": 809,
+   "text": "Four men in identical suits.",
+   "words": [
+    {
+     "w": "Four",
+     "s": 660,
+     "e": 667
+    },
+    {
+     "w": "men",
+     "s": 668,
+     "e": 675
+    },
+    {
+     "w": "in",
+     "s": 676,
+     "e": 683
+    },
+    {
+     "w": "identical",
+     "s": 684,
+     "e": 691
+    },
+    {
+     "w": "suits.",
+     "s": 692,
+     "e": 699
+    }
+   ]
+  },
+  {
+   "startFrame": 810,
+   "endFrame": 959,
+   "text": "By day the deal, by night the hunt.",
+   "words": [
+    {
+     "w": "By",
+     "s": 810,
+     "e": 817
+    },
+    {
+     "w": "day",
+     "s": 818,
+     "e": 825
+    },
+    {
+     "w": "the",
+     "s": 826,
+     "e": 833
+    },
+    {
+     "w": "deal,",
+     "s": 834,
+     "e": 841
+    },
+    {
+     "w": "by",
+     "s": 842,
+     "e": 849
+    },
+    {
+     "w": "night",
+     "s": 850,
+     "e": 857
+    },
+    {
+     "w": "the",
+     "s": 858,
+     "e": 865
+    },
+    {
+     "w": "hunt.",
+     "s": 866,
+     "e": 873
+    }
+   ]
+  },
+  {
+   "startFrame": 960,
+   "endFrame": 1263,
+   "text": "Bone, eggshell, Silian Rail.",
+   "words": [
+    {
+     "w": "Bone,",
+     "s": 960,
+     "e": 967
+    },
+    {
+     "w": "eggshell,",
+     "s": 968,
+     "e": 975
+    },
+    {
+     "w": "Silian",
+     "s": 976,
+     "e": 983
+    },
+    {
+     "w": "Rail.",
+     "s": 984,
+     "e": 991
+    }
+   ]
+  },
+  {
+   "startFrame": 1264,
+   "endFrame": 1453,
+   "text": "Each card a declaration of worth.",
+   "words": [
+    {
+     "w": "Each",
+     "s": 1264,
+     "e": 1271
+    },
+    {
+     "w": "card",
+     "s": 1272,
+     "e": 1279
+    },
+    {
+     "w": "a",
+     "s": 1280,
+     "e": 1287
+    },
+    {
+     "w": "declaration",
+     "s": 1288,
+     "e": 1295
+    },
+    {
+     "w": "of",
+     "s": 1296,
+     "e": 1303
+    },
+    {
+     "w": "worth.",
+     "s": 1304,
+     "e": 1311
+    }
+   ]
+  }
+ ],
+ "promises": [],
+ "audioEvents": []
+}
