@@ -59,7 +59,7 @@ const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest
     try {
       const config = JSON.parse(fs.readFileSync(path.join(BASE, j.config), "utf8"));
       // silent: no narration and no sound effects (a clip would fetch every SFX file; the runner has none)
-      if (man.silent !== false && config.meta) { config.meta = { ...config.meta, audio: null }; config.audioEvents = []; }
+      if (man.silent !== false && config.meta) { config.meta = { ...config.meta, audio: null, ...(j.clip && j.clip.audio ? {} : { musicBed: undefined }) }; config.audioEvents = []; } // Phase 5c: a still or silent clip never asks for the room tone
       const inputProps = { config };
       const composition = await selectComposition({ serveUrl, id: man.composition || "Antidote-lab", puppeteerInstance: browser, inputProps, timeoutInMilliseconds: 240000 });
       const parts = [];
@@ -86,7 +86,8 @@ const sha = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest
       // clip: a silent video of a frame range (human video studies), h264, half size
       if (j.clip) {
         const c = path.join(OUT, "clips", `${j.id}.mp4`);
-        await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: c, inputProps, frameRange: [j.clip.from, j.clip.to], muted: true,
+        // clip.audio (Phase 5c look-dev): keep the sound the config carries (its room tone; narration only if not silent)
+        await renderMedia({ composition, serveUrl, codec: "h264", outputLocation: c, inputProps, frameRange: [j.clip.from, j.clip.to], muted: !j.clip.audio,
           // clip.concurrency (default 2): how many browser tabs render the clip's frames in turn
           crf: j.clip.crf || 23, scale: j.clip.scale || 0.5, puppeteerInstance: browser, timeoutInMilliseconds: 240000, concurrency: Math.max(1, Number(j.clip.concurrency) || 2) });
         files[`clips/${j.id}.mp4`] = sha(c);

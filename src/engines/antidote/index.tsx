@@ -6,6 +6,7 @@ import { CaptionLayer } from "./components/CaptionLayer";
 import { FramedPicture, SurfaceTexture } from "./components/FrameAndSurface";
 import { ensureDnaFonts } from "./components/dnaFonts";
 import { AudioEngine } from "./components/AudioEngine";
+import { MusicBed } from "./components/MusicBed";
 import { RetentionHUD } from "./components/RetentionHUD";
 import { FormTrack, hasFormTrack } from "./components/FormTrack";
 import { FormBoard } from "./components/FormBoard";
@@ -157,6 +158,8 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
       {!hideHud && config.meta.hud?.enabled !== false && (hasFormTrack(config) ? <FormTrack config={config} /> : <RetentionHUD config={config} />)}
       {/* Frame-accurate sound design (transitions, ticks, chapter hits) */}
       <AudioEngine config={config} />
+      {/* Phase 5c: the book's very soft room tone, ducked under the narration (meta.musicBed; absent = none) */}
+      <MusicBed bed={(config.meta as { musicBed?: unknown }).musicBed} captions={config.captions as { startFrame: number; endFrame: number }[]} />
     </AbsoluteFill>
     </SkinContext.Provider>
     </ArtDirectionContext.Provider>

@@ -52,6 +52,8 @@ function buildLookdevConfig({ slug, book, frames }) {
     meta: {
       slug, title: book.title || slug, author: book.author || "", genre: book.genre || "fiction", fps: FPS, width: 1920, height: 1080,
       durationInFrames: t, multiplane: true, cinema: 4, lookdev: true,
+      // Phase 5c: the look-dev clips carry the book's room tone (the operator hears it before the film is made)
+      ...(book.musicBed !== false && ((typeof book.musicBed === "string" && book.musicBed) || (book.visualDna && book.visualDna.bed)) ? { musicBed: (typeof book.musicBed === "string" && book.musicBed) || book.visualDna.bed } : {}),
       hud: { enabled: false }, ...(artDirection ? { artDirection } : {}),
     },
     scenes, captions: [], promises: [], audioEvents: [],
@@ -143,18 +145,23 @@ function main() {
   const frac = Number(args["frame-at"]) || 0.7;
   const stills = stillFrames(config, frames, frac);
   const clip = !args["no-clip"];
+  // Phase 5c: THREE 15 s clips with sound — the cold open (frame 0), the people (the cutoutStage frame) and the hero
+  // moment — so the operator watches the moving film, not stills, before approving the look
+  const clipAt = (role) => { const k = frames.findIndex((f) => f.role === role); return k >= 0 ? config.scenes[k].fromFrame : null; };
+  const clipStarts = [["cold-open", 0], ["people", clipAt("cutoutStage")], ["hero", clipAt("heroMoment")]].filter(([, s]) => s != null);
+  const bedFile = config.meta.musicBed ? `sfx/beds/${config.meta.musicBed}.wav` : null;
   const manifest = {
     schema: "stills/1", name: `lookdev ${slug}`, composition: "Antidote-lab", entry: "src/index.ts", silent: true, shards: 1,
-    extra: imagesOf(config).filter((r) => fs.existsSync(path.join(ROOT, "public", r))).map((r) => `public/${r}`),
+    extra: [...imagesOf(config), ...(bedFile ? [bedFile] : [])].filter((r) => fs.existsSync(path.join(ROOT, "public", r))).map((r) => `public/${r}`),
     jobs: [
       { id: "lookdev", config: "configs/config.json", frames: stills.map((s) => s.frame) },
-      ...(clip ? [{ id: "cold-open", config: "configs/config.json", frames: [], clip: { from: 0, to: Math.min(config.meta.durationInFrames - 1, 15 * FPS - 1) } }] : []),
+      ...(clip ? clipStarts.map(([id, s]) => ({ id, config: "configs/config.json", frames: [], clip: { from: s, to: Math.min(config.meta.durationInFrames - 1, s + 15 * FPS - 1), audio: !!bedFile } })) : []),
     ],
   };
   const mf = path.join(P.dir, "cloud", "manifest.json");
   fs.writeFileSync(mf, JSON.stringify(manifest, null, 1) + "\n");
   const specSha256 = sha(specRaw);
-  console.log(`✓ ${rel(mf)} — ${stills.length} stills${clip ? " + 15 s clip" : ""}, ${manifest.extra.length} image(s)`);
+  console.log(`✓ ${rel(mf)} — ${stills.length} stills${clip ? ` + ${clipStarts.length} × 15 s clip(s)${bedFile ? " with the room tone" : ""}` : ""}, ${manifest.extra.length} file(s)`);
   if (args.dry || !args.cloud) { console.log("  (dry: nothing pushed — run with --cloud)"); return; }
 
   // 4. Actions: push, wait, fetch
@@ -175,6 +182,7 @@ function main() {
     cloud: { tag, runId: run.run || null, url: run.url || null, conclusion: run.conclusion || null },
     frames: sheetSpec.map((s) => ({ id: s.id, role: s.role, frame: s.frame, png: rel(path.join(rawDir, s.png)) })),
     clip: clip ? rel(path.join(outDir, "clips", "cold-open.mp4")) : null,
+    clips: clip ? clipStarts.map(([id]) => rel(path.join(outDir, "clips", `${id}.mp4`))) : [],
     sheet: rel(P.sheet), audit: rel(P.audit), auditSummary: audit.summary,
   };
   fs.writeFileSync(P.report, JSON.stringify(report, null, 2) + "\n");

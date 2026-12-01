@@ -156,6 +156,11 @@ function resolveFiles(slug, { root = ROOT } = {}) {
     else missing.push(`public/${cands[0]}`);
   }
 
+  // ── Phase 5c: the book's room tone is named by id (meta.musicBed), not by path — ship its file ──
+  { const mb = cfg.meta && cfg.meta.musicBed; const id = typeof mb === "string" ? mb : mb && typeof mb === "object" ? mb.bed : null;
+    if (id) { const p = `public/sfx/beds/${id}.wav`; if (onDisk(p)) files.add(p); else missing.push(p); } }
+  // ── Phase 5a: the DNA fonts load from Google at render; the surface textures are inline SVG — nothing to ship ──
+
   // ── raw narration audio (belt-and-braces: config may name only the mastered one) ──
   if (![...files].some((f) => f.startsWith("public/audio/"))) {
     const raw = `public/${rawAudioFor(root, `audio/${slug}.mastered.m4a`, slug)}`;

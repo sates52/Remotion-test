@@ -181,8 +181,10 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   // the Flux images carry most of a frame's colour, and they were drawn in Flux's own greys and marble whites): the
   // palette is named in every Flux prompt, so the images are painted in the book's colours
   const paletteWords = `${colorName(pal.palette.bg)}, ${colorName(pal.palette.accent)} and ${colorName(pal.palette.ink)} color palette`;
+  // Phase 5c: the book's room tone (scripts/gen-ambient-beds.js), chosen from the medium's light
+  const bed = { noirSpotlight: "noirLow", neonNight: "nightRain", candlelight: "warmPad", warmDaylight: "warmPad", coldFluorescent: "coldAir", starkContrast: "noirLow" }[m.light] || "warmPad";
   return {
-    version: 1, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
+    version: 1, bed, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
     palette: pal.palette, polarity: pal.polarity, hue: pal.hue, accentHue: pal.accentHue, frame, frameScale: FRAMES[frame].scale, caption,
     fingerprint: pal.fingerprint.map((v) => Math.round(v * 1000) / 1000), nearest: { slug: pal.nearest.slug, cosine: Math.round(pal.nearest.cosine * 1000) / 1000 }, meetsTarget: pal.meetsTarget,
   };
