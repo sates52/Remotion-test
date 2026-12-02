@@ -117,7 +117,7 @@ Rewrite the block in `books/<slug>/prompt.notebooklm.md` exactly as make-prompt 
 non-obvious lens + one arguable thesis, then the numbered PARTS of this book in the form make-prompt
 printed (exhibits / rounds / stations / portraits …), each with the book's own scene, evidence or
 number, the honest criticism and the ending this form asks for; keep THE FORM, HOW EACH … IS
-DEVELOPED, SPEECH and LENGTH blocks (45-60 min, no padding); English only; ~4.5-5k characters
+DEVELOPED, SPEECH and LENGTH blocks (28-40 min band, floor 25, no padding); English only; ~4.5-5k characters
 (the fixed blocks alone are ~3.9k; `--check` warns above 5000, so keep each part to one tight sentence).
 
 **The body is this book's own NARRATIVE FORM (2026-11-18, YPP "generic or repetitive content").** Until then every
@@ -168,7 +168,7 @@ book-specific; `--check` refuses a prompt without them:**
   `narration-form-check.js` prints the verdict. The prompt still states the higher targets below — they are what kept
   the measured recording at 33 minutes, not a bar to meet.
 - **The length follows the book — never shorten (operator, 2026-11-11).** Pass `--pages=<n>` (from the brief):
-  up to 300 pages → 45-60 min, 10 parts; 301-500 → 60-75 min, 12 parts; over 500 → 75-90 min, 14 parts (measured 2026-11-18: a part runs about 3.3 minutes, so 10 parts is the floor for a 30-minute film). NotebookLM
+  up to 300 pages → 28-40 min, 10 parts; 301-500 → 32-40 min, 11 parts; over 500 → 35-40 min, 12 parts — one 28-40 minute band, floor 25, no 45-65 minute bloat (operator, 2026-12-02; measured 2026-11-18: a part runs about 3.3 minutes, so 10 parts ≈ 33 minutes). NotebookLM
   decides the real length; the floor in the prompt and the beat count are what move it.
 - Never write "audiobook" in the prompt, titles or tags: people who search for the audiobook leave within seconds.
 

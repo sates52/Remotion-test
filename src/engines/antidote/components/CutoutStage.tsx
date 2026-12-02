@@ -65,10 +65,13 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
       ? interpolate(frame - actAt, [0, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) })
       : 0;
     const action = actor.action ?? "stand";
-    const breath = 1 + Math.sin(frame * 0.06 + ai * 2.1) * 0.008;
+    // Phase 6C: no idle breathing (a perpetual sin() scale on every cut-out read as wobble — motion must perform, not
+    // breathe); `ai` kept for the call signature
+    void ai;
+    const breath = 1;
     const actRot = action === "leanIn" ? actP * (actor.flip ? -4.5 : 4.5) : action === "overwhelmed" ? actP * -4 : 0;
     const actTx = action === "stepIn" ? actP * (actor.x < 960 ? 75 : -75) : action === "leanIn" ? actP * (actor.flip ? -18 : 18) : 0;
-    const actTy = action === "nod" ? Math.sin(Math.max(0, frame - actAt) * 0.16) * 5 : action === "overwhelmed" ? actP * 14 : 0;
+    const actTy = action === "nod" ? (frame - actAt < 40 ? Math.sin(Math.max(0, frame - actAt) * 0.16) * 5 * (1 - Math.max(0, frame - actAt) / 40) : 0) : action === "overwhelmed" ? actP * 14 : 0;
     const depth = depthOf(actor);
     const w = actor.width ?? 340;
     const h = actor.height ?? 560;

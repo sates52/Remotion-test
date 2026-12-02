@@ -74,14 +74,14 @@ try {
   t("opening: an unknown opening is refused", r.status === 1 && /--opening=/.test(r.stderr), r.stderr);
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--pages=420");
   let long = fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8");
-  t("length: a 420-page book targets 60-75 minutes with 12 parts, recorded", r.status === 0 && /LENGTH \(target 60-75 minutes, minimum 55/.test(long) && /- THE PARTS: 12 /.test(long) && /\*\*Target:\*\* 60-75 min/.test(long) && book().pages === 420, r.stderr);
+  t("length: a 420-page book targets 32-40 minutes with 11 parts, recorded (Phase 6D band)", r.status === 0 && /LENGTH \(target 32-40 minutes, minimum 25/.test(long) && /- THE PARTS: 11 /.test(long) && /\*\*Target:\*\* 32-40 min/.test(long) && book().pages === 420, r.stderr);
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--pages=640");
   long = fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8");
-  t("length: a 640-page book targets 75-90 minutes with 14 parts", /LENGTH \(target 75-90 minutes, minimum 70/.test(long) && /- THE PARTS: 14 /.test(long));
+  t("length: a 640-page book targets 35-40 minutes with 12 parts (never an hour)", /LENGTH \(target 35-40 minutes, minimum 25/.test(long) && /- THE PARTS: 12 /.test(long));
   r = run("--check", `--slug=${SLUG}`);
   t("length: a long-form scaffold is still NOT READY (its beats line is generic at any tier)", r.status === 1 && /still generic|scaffold sentence/.test(r.stdout), r.stdout);
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--pages=200");
-  t("length: a short book stays at 45-60 minutes, 10 parts — never shorter", /LENGTH \(target 45-60 minutes, minimum 45/.test(fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8")));
+  t("length: a short book asks 28-40 minutes, floor 25, 10 parts (Phase 6D band, no 45-65 bloat)", /LENGTH \(target 28-40 minutes, minimum 25/.test(fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8")));
   r = run("--brief", "--title=Zz Portal Probe", "--author=A. Writer", `--slug=${SLUG}`);
   const briefMd = fs.existsSync(path.join(DIR, "notebooklm-brief.md")) ? fs.readFileSync(path.join(DIR, "notebooklm-brief.md"), "utf8") : "";
   t("brief: the question for the NotebookLM chat is written; the book is never asked from the operator", r.status === 0 && /Answer only from the uploaded source of "Zz Portal Probe"/.test(briefMd) && /source-brief\.md/.test(r.stdout), r.stderr || r.stdout);

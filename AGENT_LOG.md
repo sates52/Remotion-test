@@ -86,6 +86,36 @@ Conventions:
 - **Operator decisions locked for Phase 6A–6D:** (1) No `humanIntro` at this stage (and no silent photo watermark); (2) NotebookLM narration stays for now (with `narrative-form` + first-30s anti-banter lint); (3) Existing `>= 25 min` length policy unchanged (keep upper focus in `28–40 min`); (4) Unlimited Flux + `flux.1-kontext-dev`, per-book bespoke parametric captions, and ultra-soft zero-hiss M4A soundscape (opt-in/ear-tested); (5) `the-remains-of-the-day` proceeds as-is.
 - **Next dev priority before new book merge:** Ship Phase 6A P0 fixes (`conciseArtLock` truncating `visualDna.artLock`, OKLCH 4-tier triad allocator replacing the 64-bin 4-book-collapse allocator, `visual-sameness.js` missing `extraFiles`, `Thumbnail.tsx` `ensureDnaFonts` + `SurfaceTexture`, worktree DNA registry scan, `cinema-metrics` parity).
 
+### 🧩 2026-12-02 — Phase 6C + 6D (Sprints 3–4): explain beats that DRAW how, in-world chapter bridges, 28–40 min band, YPP dossier, hook telemetry
+- **6C explain beats:** `shotIntent.mechanismSpec {cause, mechanism[1..5], effect, evidence?}` (schema); `mechanismChain.steps[].image` +
+  `progressiveStep` (the step the narration is on is lit, earlier ones recede to 55 %); `diagram.image` and, on a BookVisualDNA book, the
+  diagram in the book's palette + body face + surface texture (the 16 hard-coded `fontFamily="Poppins…"` SVG texts now inherit — the no-DNA
+  look is unchanged); `annotatedScene.connectors [{from, to, verb}]` — a bowed arrow between two spotlights with the verb on it (the mechanism
+  drawn ON the picture). `CutoutStage` idle breathing (perpetual sin scale) removed; a `nod` now ends after 40 frames.
+- **`scripts/explains-lint.js`** (+ `lib/explains-lint.js`), REPORT ONLY: per explain beat — mechanismSpec present, each part on screen,
+  a picture or a drawn connector (not words in boxes), beforeAfterWipe with BOTH pictures, comicStrip 3–4 picture panels, a contrast as a wipe.
+  First readings: american-psycho 11/55 explain beats ready (5 % of all beats), trust-fall 0/30. The authoring rules (storyboard.js →
+  rules.md) now say how to draw an explain beat.
+- **`WHY_BOILERPLATE`** (`evidence-integrity.js`): an EXPLAINS = YES item whose `whyC` names nothing ("the image explains the concept") —
+  a SIGNAL beside the verdict when >= 50 % of >= 5 such items; never a block, never a total, no bar changed.
+- **Kontext smoke test (2 images, NOT shipped):** the hosted `flux.1-kontext-dev` on this account rejects our own reference image —
+  inline base64 → 422 "Expected: example_id, got: base64"; the NVCF asset upload (`api.nvcf.nvidia.com/v2/nvcf/assets`) → 410 Gone; the
+  documented example image timed out at 240 s. Also: `aspect_ratio` "16:9" is not an accepted value (17 ratios + `match_input_image`), and
+  `seed` is rejected ("extra inputs are not permitted"). No character/place-anchor code was built on it; minorHarm ban untouched. Next step
+  needs a self-hosted / other Kontext endpoint (operator decision).
+- **6D:** `lib/first-30s.js` in `narration-form-check.js` — show banter, affirmation share, when the book is first named (target <= 10 s);
+  REVIEW / OK, report only. `ChapterInterstitial` = an **in-world bridge** on a DNA book or with `image`: the part's name over the book's
+  picture for <= 54 frames (1.8 s), then the picture stays; `bridge: false` / older configs keep the card. **`make-prompt` band 28–40 min,
+  floor 25 for every tier** (10 / 11 / 12 parts ≈ 33 / 36 / 40 min at the measured 3.3 min per part; no 45–90 tiers), skill text + test-step0
+  updated. **`scripts/export-ypp-dossier.js`** — read-only `audit/ypp-dossier/<date>/dossier.{md,json}`: per film engine, form, DNA (medium,
+  pigment palette, caption recipe), own images, authored beats, sealed mute test, explain-ready share, producer note, title angles, length;
+  channel: media / caption hands / smallest palette ΔE / latest trueSamenessV2 pair. **`retention-diagnose.js`**: hook (retention at 30 / 60 s,
+  lost by 1:00, what filled the first minute) + DNA labels (dna / medium / caption / frame) to compare films by — 20 films today, none with a
+  DNA yet (median 37 % of the starting audience still there at 1:00).
+- **Tests:** `test-antidote-phase6c-explains.js` (7), `test-antidote-phase6d-ypp.js` (6); full suite + test-step0 + agent entrypoints pass.
+  **Not done / gates still open:** the pilot-book gate (WRONG <= 1, DEAD <= 5, ADDS >= 85 %, EXPLAINS >= 50 %, V2 <= 10 %) needs a real book
+  authored with these tools and a sealed mute run; Kontext anchors blocked (above); tsc not run locally.
+
 ### 🔤 2026-12-02 — Phase 6B (Sprint 2): the book's own caption hand (6-axis CaptionRecipe), FONT_CAPS, softFoley, Vox Cinema merged — NO new sound bed
 - **Operator: the bed is OUT of this sprint** ("ses yatağı hariç"). No `gen-book-soundscape.js`, no MusicBed change; the bed stays opt-in (5d866f1c).
 - **Captions:** `src/engines/antidote/components/captionRecipe.ts` + `scripts/lib/caption-recipe.js` — face × size × block × align × mark × edge

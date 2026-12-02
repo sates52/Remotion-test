@@ -1,5 +1,7 @@
 import React from "react";
-import { interpolate, spring, Easing } from "remotion";
+import { interpolate, spring, Easing, Img, staticFile } from "remotion";
+import { resolveArtFonts, resolveArtPalette, useArtDirection } from "./artDirection";
+import { SurfaceTexture } from "./FrameAndSurface";
 import type { DiagramSpec } from "../schema";
 import { fitLabel, DIAGRAM_VW as VW, DIAGRAM_VH as VH, type FittedLabel } from "../labelFit";
 import { builtFrame, shellFrame, SETTLED_FRAME, type DiagramCarry } from "../continuity";
@@ -76,7 +78,7 @@ const FitText: React.FC<{
   const lh = fit.size * 1.18;
   const top = y - ((fit.lines.length - 1) * lh) / 2;
   return (
-    <text x={x} y={top} textAnchor={anchor} fontFamily="Poppins, Arial, sans-serif" fontWeight={fontWeight}
+    <text x={x} y={top} textAnchor={anchor} fontWeight={fontWeight}
       fontSize={fit.size} fill={fill} letterSpacing={letterSpacing}>
       {fit.lines.map((line, i) => (
         <tspan key={i} x={x} dy={i === 0 ? 0 : lh}>{line}</tspan>
@@ -175,7 +177,7 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
             {c.owner ? <FitText fit={fitLabel(c.owner.toUpperCase(), { maxW: 400, baseSize: 30, minSize: 18, maxLines: 1 })} x={36} y={y - 78} anchor="start" fill={accent} letterSpacing={2} /> : null}
             <FitText fit={lab} x={36} y={y - 34} anchor="start" fill={ink} />
             <rect x={36} y={y} width={Math.max(8, WMAX * c.weight * e)} height={44} rx={10} fill={ink} />
-            {c.weightText ? <text x={36 + WMAX * c.weight * e + 14} y={y + 34} fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={36} fill={ink}>{c.weightText}</text> : null}
+            {c.weightText ? <text x={36 + WMAX * c.weight * e + 14} y={y + 34} fontWeight={800} fontSize={36} fill={ink}>{c.weightText}</text> : null}
           </g>
         );
       })}
@@ -196,10 +198,10 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
                 <g key={`s${i}`}>
                   {/* not graded yet: a dashed track with "?" — an empty solid track would read as a zero */}
                   <rect x={x0} y={y} width={trackW} height={44} rx={11} fill="none" stroke={ink} strokeWidth={4} opacity={0.5} strokeDasharray={cell.unknown ? "10 9" : undefined} />
-                  {cell.unknown ? <text x={x0 + trackW / 2} y={y + 34} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={34} fill={ink} opacity={0.55}>?</text> : null}
+                  {cell.unknown ? <text x={x0 + trackW / 2} y={y + 34} textAnchor="middle" fontWeight={800} fontSize={34} fill={ink} opacity={0.55}>?</text> : null}
                   {w > 0.5 ? <rect x={x0} y={y} width={w} height={44} rx={11} fill={accent} /> : null}
                   {st.showScores && cell.text ? (
-                    <text x={x0 + trackW + 12} y={y + 36} fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={40} fill={accent}>{cell.text}</text>
+                    <text x={x0 + trackW + 12} y={y + 36} fontWeight={800} fontSize={40} fill={accent}>{cell.text}</text>
                   ) : null}
                 </g>
               );
@@ -208,7 +210,7 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
               // a total that depends on an ungraded criterion is not known yet: no bar, no comparison
               <g opacity={totalGrow}>
                 <rect x={colX(j) - trackW / 2} y={totalY} width={trackW} height={56} rx={14} fill="none" stroke={ink} strokeWidth={4} strokeDasharray="12 10" opacity={0.55} />
-                <text x={colX(j)} y={totalY + 42} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={40} fill={ink} opacity={0.6}>?</text>
+                <text x={colX(j)} y={totalY + 42} textAnchor="middle" fontWeight={800} fontSize={40} fill={ink} opacity={0.6}>?</text>
               </g>
             ) : null}
             {st.showTotals && o.totalKnown ? (
@@ -439,10 +441,10 @@ const Matrix: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
       <path d={`M${midX - 8},${y0 + 12} L${midX},${y0 - 6} L${midX + 8},${y0 + 12}`} fill={ink} opacity={0.7} />
 
       {/* Axis Labels */}
-      <text x={x1 + 18} y={midY + 8} textAnchor="start" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
+      <text x={x1 + 18} y={midY + 8} textAnchor="start" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
         {xAxis.toUpperCase()} →
       </text>
-      <text x={midX} y={y0 - 18} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
+      <text x={midX} y={y0 - 18} textAnchor="middle" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
         ↑ {yAxis.toUpperCase()}
       </text>
     </g>
@@ -608,7 +610,7 @@ const Funnel: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
             {val !== undefined && (
               <g transform={`translate(${cx + w.top / 2 + 30} ${y + stageH / 2})`} opacity={carry && carry.labels[i] && !carry.values[i] ? spring({ frame, fps, config: { damping: 16 } }) : undefined}>
                 <rect x={-36} y={-18} width={72} height={36} rx={18} fill={accent} opacity={0.9} />
-                <text y={7} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={18} fill="#FFFFFF">
+                <text y={7} textAnchor="middle" fontWeight={800} fontSize={18} fill="#FFFFFF">
                   {val}%
                 </text>
               </g>
@@ -657,7 +659,7 @@ const Refute: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       <path d="M210,470 L180,530 L270,470 Z" fill="#FFFFFF" fillOpacity={0.55} stroke={cInk} strokeWidth={5} />
       <FitText fit={fitLabel(r.owner.toUpperCase(), { maxW: 560, baseSize: 34, minSize: 20, maxLines: 1 })} x={170} y={44} anchor="start" fill={cAccent} letterSpacing={2} />
       <rect x={860} y={18} width={190} height={50} rx={25} fill={st.chip === "REJECTED" ? REJ : st.chip === "?" ? "#E0A33A" : cInk} />
-      <text x={955} y={53} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={st.chip === "REJECTED" ? 26 : 30} fill="#FFFFFF">{st.chip}</text>
+      <text x={955} y={53} textAnchor="middle" fontWeight={800} fontSize={st.chip === "REJECTED" ? 26 : 30} fill="#FFFFFF">{st.chip}</text>
       {r.inputs.map((lab, i) => (
         <g key={`ci${i}`}>
           <rect x={180} y={inY(i) - 34} width={200} height={68} rx={16} fill={cAccent} opacity={0.92} />
@@ -668,7 +670,7 @@ const Refute: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       ))}
       <circle cx={600} cy={290} r={78} fill={cInk} />
       <FitText fit={fitLabel(r.hub.toUpperCase(), { maxW: 130, baseSize: 30, minSize: 16, maxLines: 1 })} x={600} y={290} fill="#FFFFFF" />
-      {P.doubt > 0 && st.grey === 0 ? <text x={600} y={190} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={900} fontSize={84 * P.doubt} fill="#E0A33A">?</text> : null}
+      {P.doubt > 0 && st.grey === 0 ? <text x={600} y={190} textAnchor="middle" fontWeight={900} fontSize={84 * P.doubt} fill="#E0A33A">?</text> : null}
       <line x1={678} y1={290} x2={840} y2={290} stroke={cInk} strokeWidth={8} opacity={P.links} />
       {/* the claimed output: a bar that rises; after the rejection it empties to a dashed outline */}
       <rect x={850} y={180} width={150} height={230} rx={14} fill="none" stroke={cInk} strokeWidth={5} strokeDasharray={st.grey > 0 ? "14 10" : undefined} opacity={P.result} />
@@ -723,10 +725,10 @@ const Refute: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       {P.ring > 0 ? (
         <g>
           <circle cx={665} cy={tIn(0)} r={74} fill="none" stroke={accent} strokeWidth={8} strokeDasharray={`${465 * P.ring} 465`} transform={`rotate(-90 665 ${tIn(0)})`} />
-          <text x={790} y={tIn(0) - 44} fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={26} fill={accent}>2 SEC</text>
+          <text x={790} y={tIn(0) - 44} fontWeight={800} fontSize={26} fill={accent}>2 SEC</text>
         </g>
       ) : null}
-      {P.off > 0 ? <text x={665} y={tIn(0) + 70} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={800} fontSize={26} fill="#77746D" opacity={P.off}>DISENGAGE</text> : null}
+      {P.off > 0 ? <text x={665} y={tIn(0) + 70} textAnchor="middle" fontWeight={800} fontSize={26} fill="#77746D" opacity={P.off}>DISENGAGE</text> : null}
     </g>
   ) : null;
   return <g>{claim}{truth}</g>;
@@ -801,7 +803,7 @@ const Mechanism: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       {empty ? (
         <g>
           <rect x={cx - W / 2} y={G - 300} width={W} height={300} rx={14} fill="none" stroke={ink} strokeWidth={4} strokeDasharray="16 12" opacity={0.6} />
-          <text x={cx} y={G - 120} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={900} fontSize={110} fill={ink} opacity={0.75}>?</text>
+          <text x={cx} y={G - 120} textAnchor="middle" fontWeight={900} fontSize={110} fill={ink} opacity={0.75}>?</text>
         </g>
       ) : null}
       <line x1={cx - W / 2 - 24} y1={G} x2={cx + W / 2 + 24} y2={G} stroke={ink} strokeWidth={6} strokeLinecap="round" />
@@ -828,8 +830,8 @@ const Mechanism: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
     return (
       <g key={`c${b.k}`}>
         {block({ ...b2, y }, x, 1, `cb${b.k}`, q >= 1 ? "in" : "in")}
-        {q >= 1 ? <text x={C2 + W / 2 + 16} y={b2.y + b2.h / 2 + 12} fontFamily="Poppins, Arial, sans-serif" fontWeight={900} fontSize={30} fill={ink}>SAME</text> : null}
-        {q >= 1 ? <text x={(C1 + C2) / 2} y={b2.y + b2.h / 2 + 22} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={900} fontSize={64} fill={ink}>=</text> : null}
+        {q >= 1 ? <text x={C2 + W / 2 + 16} y={b2.y + b2.h / 2 + 12} fontWeight={900} fontSize={30} fill={ink}>SAME</text> : null}
+        {q >= 1 ? <text x={(C1 + C2) / 2} y={b2.y + b2.h / 2 + 22} textAnchor="middle" fontWeight={900} fontSize={64} fill={ink}>=</text> : null}
       </g>
     );
   }) : null;
@@ -841,7 +843,7 @@ const Mechanism: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
     return (
       <g key={`${key}${i}`}>
         <circle cx={cx - W / 2} cy={y} r={17} fill="#FFFFFF" stroke={ink} strokeWidth={4} />
-        <text x={cx - W / 2} y={y + 11} textAnchor="middle" fontFamily="Poppins, Arial, sans-serif" fontWeight={900} fontSize={32} fill={ink}>+</text>
+        <text x={cx - W / 2} y={y + 11} textAnchor="middle" fontWeight={900} fontSize={32} fill={ink}>+</text>
       </g>
     );
   });
@@ -924,16 +926,33 @@ export const Diagram: React.FC<{
   carry?: DiagramCarry | null;
   /** clock of the endless loops when carried (defaults to `frame`) */
   loopFrame?: number;
-}> = ({ spec, accent, ink, paper, frame, fps, durationFrames, carry, loopFrame }) => {
+}> = ({ spec, accent: accent0, ink: ink0, paper: paper0, frame, fps, durationFrames, carry, loopFrame }) => {
+  // Phase 6C: a DNA book draws its diagrams in its own hand — the book's palette and body face, its surface texture on
+  // the diagram's card, and (spec.image) the book's own picture of the thing the diagram explains. No DNA = as before.
+  const ad = useArtDirection();
+  const dna = !!(ad as { dnaMedium?: string } | null)?.dnaMedium;
+  const pal = dna ? resolveArtPalette(ad) : null;
+  const accent = pal ? pal.accent : accent0, ink = pal ? pal.ink : ink0, paper = pal ? pal.bg : paper0;
+  const font = dna ? resolveArtFonts(ad).body : "Poppins, Arial, sans-serif";
+  const image = (spec as { image?: string | { path?: string } }).image;
+  const imagePath = typeof image === "string" ? image : image && image.path;
   const Arch = ARCH[spec.type] ?? Sorter;
   const scale = spec.scale ?? 1;
   const cx = spec.x ?? 960;
   const cy = spec.y ?? 486; // biased up, clear of the caption band
   const w = VW * scale;
   const h = VH * scale;
+  const imgIn = interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: cx, top: cy, transform: "translate(-50%, -50%)", filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.12))" }}>
-      <svg width={w} height={h} viewBox={`0 0 ${VW} ${VH}`} style={{ overflow: "visible" }}>
+    <div data-diagram-dna={dna ? "1" : undefined} style={{ position: "absolute", left: cx, top: cy, transform: "translate(-50%, -50%)", filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.12))", fontFamily: font }}>
+      {imagePath ? (
+        <div data-diagram-image style={{ position: "absolute", left: -Math.round(w * 0.06), top: Math.round(h * 0.04), width: Math.round(w * 0.3), height: Math.round(h * 0.42), transform: "translateX(-100%)", opacity: imgIn,
+          borderRadius: 6, overflow: "hidden", border: `3px solid ${accent}`, boxShadow: "0 14px 26px rgba(0,0,0,0.28)", background: paper }}>
+          <Img src={staticFile(imagePath)} style={{ width: "100%", height: "100%", objectFit: "cover", mixBlendMode: dna ? "multiply" : undefined }} />
+        </div>
+      ) : null}
+      {dna ? <div style={{ position: "absolute", inset: -24, borderRadius: 10, overflow: "hidden", pointerEvents: "none", opacity: 0.9 }}><SurfaceTexture /></div> : null}
+      <svg width={w} height={h} viewBox={`0 0 ${VW} ${VH}`} style={{ overflow: "visible", position: "relative", fontFamily: font }}>
         <Arch spec={spec} accent={accent} ink={ink} paper={paper} frame={frame} fps={fps} durationFrames={durationFrames} carry={carry} loop={loopFrame ?? frame} />
       </svg>
     </div>

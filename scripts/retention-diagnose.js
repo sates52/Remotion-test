@@ -62,6 +62,38 @@ function pool(perFilm, minSeconds = 120) {
   return out;
 }
 
+// ── Phase 6D: the HOOK (t = 0..60 s) and the film's DNA ─────────────────────────────────────────────────────────────
+/** retention (audience watch ratio) at `sec` from a curve of [elapsed ratio, watch ratio] points (linear between) */
+function retentionAt(curve, sec, durationSec) {
+  if (!curve || !curve.length || !(durationSec > 0)) return null;
+  const x = sec / durationSec, pts = curve.slice().sort((a, b) => a[0] - b[0]);
+  if (x <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + ((y1 - y0) * (x - x0)) / Math.max(1e-9, x1 - x0); }
+  return pts[pts.length - 1][1];
+}
+/** the first minute of one film: retention at 30 / 60 s, the share lost by 60 s, what kinds of picture filled it */
+function hookOf(curve, durationSec, scenes = [], fps = 30) {
+  const r0 = retentionAt(curve, 0, durationSec), r30 = retentionAt(curve, 30, durationSec), r60 = retentionAt(curve, 60, durationSec);
+  const kinds = {};
+  for (const s of scenes) {
+    const a = s.fromFrame / fps, b = (s.fromFrame + s.durationFrames) / fps, sec = Math.max(0, Math.min(60, b) - Math.max(0, a));
+    if (sec > 0) { const k = CM.sceneKind(s); kinds[k] = Math.round(((kinds[k] || 0) + sec) * 10) / 10; }
+  }
+  const r = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
+  return { ret0: r(r0), ret30: r(r30), ret60: r(r60), lost60: r0 && r60 != null ? r(1 - r60 / r0) : null, kinds };
+}
+/** the book's identity labels (BookVisualDNA telemetry) */
+function dnaOf(book) {
+  const d = book && book.visualDna;
+  return { dna: d ? "dna" : "no-dna", medium: (d && d.medium) || "none", caption: d ? (d.captionRecipe ? "recipe" : "arch") : "channel", frame: (d && d.frame) || "none" };
+}
+/** hook rows grouped by a DNA label: mean retention at 30 / 60 s per group (pure, for tests) */
+function hookTable(films, key = "dna") {
+  const g = new Map();
+  for (const f of films) { if (!f.hook || f.hook.ret60 == null) continue; const k = f.dna[key]; const a = g.get(k) || { label: k, films: 0, r30: 0, r60: 0, lost: 0 }; a.films++; a.r30 += f.hook.ret30; a.r60 += f.hook.ret60; a.lost += f.hook.lost60 || 0; g.set(k, a); }
+  return [...g.values()].map((a) => ({ label: a.label, films: a.films, ret30: Number((a.r30 / a.films).toFixed(3)), ret60: Number((a.r60 / a.films).toFixed(3)), lost60: Number((a.lost / a.films).toFixed(3)) })).sort((x, y) => y.ret60 - x.ret60);
+}
+
 function main() {
   const auth = require("./lib/yt-auth");
   const ch = require("./lib/yt-channel");
@@ -85,18 +117,27 @@ function main() {
       const res = ch.retentionByScene(curve, scenes.map(({ s, l }) => ({ id: s.id, startSec: s.fromFrame / fps, endSec: (s.fromFrame + s.durationFrames) / fps, kind: l[dim] })), video.durationSec);
       byDim[dim] = res.byKind;
     }
-    perFilm.push({ slug: m.slug, byDim });
+    let book = readJSON(path.join(ROOT, "books", m.slug, "book.json"));
+    if (!book) book = readJSON(path.join(path.dirname(ROOT), `wt-book-${m.slug}`, "books", m.slug, "book.json"));
+    perFilm.push({ slug: m.slug, byDim, hook: hookOf(curve, video.durationSec, scenes.map(({ s }) => s), fps), dna: dnaOf(book) });
   }
   const table = pool(perFilm, Number(args["min-seconds"]) || 120);
-  if (args.json) { console.log(JSON.stringify({ films: perFilm.map((f) => f.slug), table }, null, 2)); return; }
+  const hooks = { byDna: hookTable(perFilm, "dna"), byMedium: hookTable(perFilm, "medium"), byCaption: hookTable(perFilm, "caption") };
+  if (args.json) { console.log(JSON.stringify({ films: perFilm.map((f) => ({ slug: f.slug, hook: f.hook, dna: f.dna })), table, hooks }, null, 2)); return; }
   console.log(`── retention diagnose · ${perFilm.length} Antidote film(s) with a curve and a config`);
   console.log("   index = drop per minute on screen ÷ the film's own average (1.00 = average; higher loses viewers faster)\n");
   for (const dim of DIMENSIONS) {
     console.log(`  ${dim}`);
     for (const r of table[dim]) console.log(`    ${String(r.label).padEnd(22)} ${r.index.toFixed(2).padStart(5)}  ${String(r.films).padStart(3)} film(s)  ${String(Math.round(r.seconds / 60)).padStart(4)} min`);
   }
+  console.log("\n  HOOK (t = 0..60 s) — retention at 30 / 60 s; lost60 = share of the starting audience gone by 1:00");
+  for (const f of perFilm.slice().sort((a, b) => (b.hook.ret60 || 0) - (a.hook.ret60 || 0))) {
+    const top = Object.entries(f.hook.kinds).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => `${k} ${Math.round(v)} s`).join(", ");
+    console.log(`    ${f.slug.padEnd(40)} 30 s ${f.hook.ret30 == null ? "—" : f.hook.ret30.toFixed(2)} · 60 s ${f.hook.ret60 == null ? "—" : f.hook.ret60.toFixed(2)} · lost ${f.hook.lost60 == null ? "—" : Math.round(f.hook.lost60 * 100) + " %"} · ${f.dna.medium} · ${top}`);
+  }
+  for (const [name, rows] of Object.entries(hooks)) { if (!rows.length) continue; console.log(`  hook ${name}: ${rows.map((r) => `${r.label} 60 s ${r.ret60.toFixed(2)} (${r.films})`).join(" · ")}`); }
   console.log("\n   Direction, not verdict: one retention point spans ~20–25 s; a label seen in few films is noise.");
 }
 
 if (require.main === module) { try { main(); } catch (e) { console.error(`retention-diagnose: ${e.message}`); process.exit(1); } }
-module.exports = { labelsOf, pool, DIMENSIONS };
+module.exports = { labelsOf, pool, DIMENSIONS, retentionAt, hookOf, dnaOf, hookTable };

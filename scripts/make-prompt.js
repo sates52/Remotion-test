@@ -149,9 +149,12 @@ function lengthTier(pages) {
   // operator's floor is 25 minutes (30 until 2026-11-23) for every book and an hour or more for a long one; the prompt
   // keeps asking for MORE than the floor (10 parts ≈ 33 minutes), which is what keeps a recording above it, and each
   // part runs on two scenes (lib/narrative-form.js). The floor itself is checked by narration-form-check.js.
-  if (n > 500) return { name: "epic", pages: n, target: "75-90", min: 70, beats: 14, perBeat: "6-7" };
-  if (n > 300) return { name: "long", pages: n, target: "60-75", min: 55, beats: 12, perBeat: "5-7" };
-  return { name: "standard", pages: n || null, target: "45-60", min: 45, beats: 10, perBeat: "4-6" };
+  // Phase 6D (operator, 2026-12-02): ONE band for every book — 28-40 minutes, floor 25; no 45-65 minute bloat. The
+  // length is moved by the number of parts (measured 3.3 real minutes per part), so a longer book gets a part or two
+  // more, never an hour: 10 parts ≈ 33 min, 12 ≈ 40.
+  if (n > 500) return { name: "epic", pages: n, target: "35-40", min: 25, beats: 12, perBeat: "3-4" };
+  if (n > 300) return { name: "long", pages: n, target: "32-40", min: 25, beats: 11, perBeat: "3-4" };
+  return { name: "standard", pages: n || null, target: "28-40", min: 25, beats: 10, perBeat: "3-4" };
 }
 /** The openings of the books made before this one, newest first — from every place a book record lives. */
 function recentOpenings(slug) {
@@ -237,7 +240,7 @@ async function llmAngle() {
 - "thesis": one sharp, arguable thesis about the book (a claim, not a summary) — the spine of the whole discussion.
 - "hook": the exact opening line the hosts should start on (provocative, mid-thought, under 25 words).
 - "lens": the analytical lens (e.g. "structural craft", "power dynamics", "trauma and control", "genre subversion", "economics of the world") — pick one that fits THIS book and is not the obvious take.
-- "beats": 8 SHORT beat descriptions (one tight sentence each — keep the whole prompt compact enough to fit NotebookLM's character limit), each a distinct specific claim to argue (not plot events), grounded in a real, concrete case/number from the book (never invented). 8 beats is required so the discussion reliably runs 45+ minutes without padding.
+- "beats": 8 SHORT beat descriptions (one tight sentence each — keep the whole prompt compact enough to fit NotebookLM's character limit), each a distinct specific claim to argue (not plot events), grounded in a real, concrete case/number from the book (never invented). 8 beats is required so the discussion reliably runs 28-40 minutes (never under 25) without padding.
 - "counterpoint": one honest criticism or tension worth raising.
 - "closer": a reframing final line concept.
 Make the angle SPECIFIC to this book and non-generic — it should be impossible to reuse for a different book.`;
@@ -424,7 +427,7 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
   if (manifest.form.by !== "agent") console.log(`   Kitaba bak ve uygun olanı SEN seç (--form=<key> --form-why="…"):\n   ${formMenu(kind).join("\n   ")}`);
   console.log(`🎨 GÖRÜNÜM → ${SKIN.caption}/${SKIN.plate}/${SKIN.font} (${describeSkin(SKIN)}) — son 8 kitaptan en uzak; değiştir: --skin=caption/plate/font veya --reskin`);
   console.log(manifest.take && manifest.take.by === "operator" ? `🗣  YAPIMCI NOTU kayıtlı: "${manifest.take.note}"` : `🗣  Yapımcı notu yok — operatöre NotebookLM sohbet sorusunu ver: node scripts/producer-note.js --slug=${SLUG} --question  (notebooklm-prompt skill, "Yapımcının notu")`);
-  console.log(`⏱  UZUNLUK → ${TIER.target} dk, ${TIER.beats} beat${TIER.pages ? ` (${TIER.pages} sayfa)` : " (sayfa sayısı verilmedi: --pages=<n>; 300+ sayfa 60-75, 500+ sayfa 75-90 dk)"}
+  console.log(`⏱  UZUNLUK → ${TIER.target} dk, ${TIER.beats} beat${TIER.pages ? ` (${TIER.pages} sayfa)` : " (sayfa sayısı verilmedi: --pages=<n>; 300+ sayfa 32-40, 500+ sayfa 35-40 dk — her kitap 28-40 bandında)"}
 `);
 
   // Claude-first: the bespoke angle is authored by Claude directly (sharper &
@@ -465,7 +468,7 @@ ${spineFor(ENGINE, OPENING, TIER, FORM)}`;
 
 **Slug:** \`${SLUG}\` · **Genre:** ${GENRE} · **Engine:** ${ENGINE} · **Target:** ${TIER.target} min · **Opening:** ${OPENING.hook}/${OPENING.naming}/${OPENING.promise} · **Form:** ${FORM} · **Market:** US (English)
 
-**Nasıl kullanılır:** NotebookLM → kitabın kaynaklarını yükle → **Audio Overview → Customize** → uzunluğu **"Longer"** seç → SADECE aşağıdaki bloğu yapıştır → Generate. (Blok kompakt tutuldu ki karakter limitinde kesilmesin. Ses **30 dakikayı geçiyorsa yeterlidir** (operatör kararı, 2026-11-18: 30 dk üstü her kayıt kabul; daha uzunu için uğraşılmaz); **30 dk'nın altına düşerse** tekrar üret — prompt ${TIER.beats} ${FORMS[FORM].part.toLowerCase()} + beş adımlı geliştirme ile ${TIER.target} dk hedefler. Süreyi zorla doldurtmaz: tekrar/dolgu yasak, derinleşerek uzar, gerçek insan sohbeti gibi.)
+**Nasıl kullanılır:** NotebookLM → kitabın kaynaklarını yükle → **Audio Overview → Customize** → uzunluğu **"Longer"** seç → SADECE aşağıdaki bloğu yapıştır → Generate. (Blok kompakt tutuldu ki karakter limitinde kesilmesin. Ses **25 dakikayı geçiyorsa yeterlidir** (operatör kararı, 2026-11-23: 25 dk üstü her kayıt kabul; 2026-12-02: bant 28-40 dk, 45-65 dk şişirme yok); **25 dk'nın altına düşerse** tekrar üret — prompt ${TIER.beats} ${FORMS[FORM].part.toLowerCase()} + beş adımlı geliştirme ile ${TIER.target} dk hedefler. Süreyi zorla doldurtmaz: tekrar/dolgu yasak, derinleşerek uzar, gerçek insan sohbeti gibi.)
 
 \`\`\`
 ${prompt}

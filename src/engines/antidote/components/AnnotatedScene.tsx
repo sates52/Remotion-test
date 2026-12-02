@@ -385,6 +385,37 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
             </g>
           );
         })}
+
+        {/* Phase 6C: connectors — the mechanism drawn ON the picture: spotlight A → spotlight B, the verb on the line */}
+        {((spec as { connectors?: { from: number; to: number; verb?: string; tone?: "neutral" | "accent" | "danger" | "positive"; at?: number }[] }).connectors ?? []).map((cn, ci) => {
+          const sps = spec.spotlights ?? [];
+          const A = sps[cn.from], B = sps[cn.to];
+          if (!A || !B || cn.from === cn.to) return null;
+          const dt = frame - (cn.at ?? Math.max(A.at ?? 0, B.at ?? 0) + 10);
+          if (dt < 0) return null;
+          const cp = interpolate(dt, [0, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
+          const col = toneColor(cn.tone ?? "accent", palette);
+          const ang = Math.atan2(B.cy - A.cy, B.cx - A.cx);
+          const edge = (sp: typeof A, a: number) => { const rx = sp.rx ?? 140, ry = sp.ry ?? rx; return { x: sp.cx + Math.cos(a) * rx * 1.04, y: sp.cy + Math.sin(a) * ry * 1.04 }; };
+          const p0 = edge(A, ang), p1 = edge(B, ang + Math.PI);
+          const len = Math.max(1, Math.hypot(p1.x - p0.x, p1.y - p0.y));
+          // bow the line away from the straight path so it never runs through a third subject
+          const mx = (p0.x + p1.x) / 2 - Math.sin(ang) * len * 0.16, my = Math.min(780, (p0.y + p1.y) / 2 + Math.cos(ang) * len * 0.16 * -1);
+          const ha = Math.atan2(p1.y - my, p1.x - mx), hs = 18;
+          const vw = cn.verb ? Math.max(70, cn.verb.length * 15 + 28) : 0;
+          return (
+            <g key={`cn-${ci}`} data-connector={`${cn.from}-${cn.to}`}>
+              <path d={`M ${p0.x} ${p0.y} Q ${mx} ${my} ${p1.x} ${p1.y}`} fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" strokeDasharray={len * 1.3} strokeDashoffset={(1 - cp) * len * 1.3} />
+              {cp > 0.9 ? <polygon points={`${p1.x},${p1.y} ${p1.x - hs * Math.cos(ha - 0.45)},${p1.y - hs * Math.sin(ha - 0.45)} ${p1.x - hs * Math.cos(ha + 0.45)},${p1.y - hs * Math.sin(ha + 0.45)}`} fill={col} /> : null}
+              {cn.verb && cp > 0.5 ? (
+                <g opacity={interpolate(cp, [0.5, 1], [0, 1])}>
+                  <rect x={mx - vw / 2} y={my - 22} width={vw} height={40} rx={20} fill={palette.surface} stroke={col} strokeWidth={2.5} />
+                  <text x={mx} y={my + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={22} fill={palette.ink}>{cn.verb}</text>
+                </g>
+              ) : null}
+            </g>
+          );
+        })}
       </svg>
 
       {/* 4. Spotlight Label Chips + Handwritten Notes */}

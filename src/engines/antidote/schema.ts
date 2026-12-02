@@ -666,6 +666,8 @@ export const diagramSchema = z.object({
   refute: refuteSchema.optional(), // type "refute" only (10x P2)
   mechanism: mechanismSchema.optional(), // type "mechanism" only (10x P1)
   causal: causalSchema.optional(), // type "causal" only (Mechanism 2.0)
+  /** Phase 6C: the book's own picture of what the diagram explains (path under public/, or {path}) */
+  image: z.union([z.string(), z.object({ path: z.string() }).passthrough()]).optional(),
 });
 export type DiagramSpec = z.infer<typeof diagramSchema>;
 
@@ -1135,6 +1137,15 @@ export const shotIntentSchema = z.object({
   action: z.string().min(1),
   payoff: z.string().min(1),
   revealFrame: z.number().optional(),
+  /** Phase 6C: HOW it works, authored — the cause, the moving part(s), the effect. A mechanism / framework / decision beat
+   *  carries it; scripts/explains-lint.js checks the device on screen draws each part (the EXPLAINS target) */
+  mechanismSpec: z.object({
+    cause: z.string().min(1),
+    mechanism: z.array(z.string().min(1)).min(1).max(5),
+    effect: z.string().min(1),
+    /** the picture that proves it (a Flux image path), when there is one */
+    evidence: z.string().optional(),
+  }).optional(),
 });
 export type ShotIntentSpec = z.infer<typeof shotIntentSchema>;
 
@@ -1167,6 +1178,14 @@ export const annotatedSceneSchema = z.object({
     tone: v2Tone.optional(),
     at: z.number().default(0),
     dur: z.number().default(24),
+  })).default([]),
+  /** Phase 6C: a drawn cause → effect between two spotlights (indices), the verb on the line ("feeds", "hides") */
+  connectors: z.array(z.object({
+    from: z.number().int().min(0),
+    to: z.number().int().min(0),
+    verb: z.string().optional(),
+    tone: v2Tone.optional(),
+    at: z.number().default(0),
   })).default([]),
   stickers: z.array(z.object({
     title: z.string(),
@@ -1500,6 +1519,9 @@ export const chapterInterstitialSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().optional(),
   at: z.number().optional(),
+  /** Phase 6D: the part's name over the book's own picture for <= 1.8 s (in-world bridge); false = the old full card */
+  bridge: z.boolean().optional(),
+  image: z.string().optional(),
 });
 export type ChapterInterstitialSpec = z.infer<typeof chapterInterstitialSchema>;
 
@@ -1696,7 +1718,9 @@ export const sceneSchema = z.object({
       badge: z.string().optional(),
       tone: v2Tone.optional(),
       at: z.number().optional(),
+      image: z.union([z.string(), z.object({ path: z.string() }).passthrough()]).optional(),
     })).min(3).max(5),
+    progressiveStep: z.boolean().optional(),
     breakAt: z.number().optional(),
     breakLabel: z.string().optional(),
     escapeOutcome: z.string().optional(),

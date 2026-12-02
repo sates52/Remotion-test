@@ -1,5 +1,5 @@
 import React from "react";
-import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
@@ -14,7 +14,11 @@ export type MechanismChainSpec = {
     badge?: string;
     tone?: "neutral" | "accent" | "danger" | "positive";
     at?: number;
+    /** Phase 6C: the book's own picture of this step (path under public/, or {path}) — the step SHOWN, not only named */
+    image?: string | { path?: string };
   }>;
+  /** Phase 6C: only the step the narration is on is lit; the ones before it recede (the eye follows the cause) */
+  progressiveStep?: boolean;
   breakAt?: number;
   breakLabel?: string;
   escapeOutcome?: string;
@@ -43,6 +47,10 @@ export const MechanismChain: React.FC<{
   const fonts = resolveArtFonts(ad);
 
   const steps = spec.steps.slice(0, 5);
+  const stepAt = (st: (typeof steps)[number], i: number) => st.at ?? i * 10;
+  // the step the narration is on: the last one that has appeared
+  const current = steps.reduce((c, st, i) => (frame >= stepAt(st, i) ? i : c), 0);
+  const imgOf = (st: (typeof steps)[number]) => (typeof st.image === "string" ? st.image : st.image && st.image.path) || null;
   const isBreakMode = spec.variant === "dominoBreak" || spec.variant === "feedbackLoop";
   const breakAt = spec.breakAt ?? 75;
   const broken = isBreakMode && frame >= breakAt;
@@ -52,7 +60,10 @@ export const MechanismChain: React.FC<{
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame} chapterLabel={chapterLabel}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, width: "100%", maxWidth: 1260 }}>
         {steps.map((st, i) => {
-          const ep = spring({ frame: Math.max(0, frame - (st.at ?? i * 10)), fps, config: { damping: 16, stiffness: 150 } });
+          const ep = spring({ frame: Math.max(0, frame - stepAt(st, i)), fps, config: { damping: 16, stiffness: 150 } });
+          const recede = spec.progressiveStep && i < current && !broken
+            ? interpolate(frame - stepAt(steps[current], current), [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+          const pic = imgOf(st);
           const col = toneColor(st.tone ?? (i === steps.length - 1 ? "danger" : "accent"), palette);
           const isBreakConnector = isBreakMode && i === steps.length - 2;
 
@@ -66,12 +77,17 @@ export const MechanismChain: React.FC<{
                   borderRadius: 14,
                   background: palette.surface,
                   border: `3px solid ${col}`,
-                  opacity: ep,
-                  transform: `translateY(${(1 - ep) * 16}px)`,
+                  opacity: ep * (1 - 0.45 * recede),
+                  transform: `translateY(${(1 - ep) * 16}px) scale(${1 - 0.04 * recede})`,
                   boxShadow: light ? "0 10px 24px rgba(0,0,0,0.08)" : "0 12px 28px rgba(0,0,0,0.42)",
                   textAlign: "center",
                 }}
               >
+                {pic ? (
+                  <div data-step-image style={{ height: 150, margin: "-8px -4px 12px", borderRadius: 8, overflow: "hidden", background: palette.bg }}>
+                    <Img src={staticFile(pic)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                ) : null}
                 <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 13, letterSpacing: "0.12em", color: col, marginBottom: 6 }}>
                   {st.badge ?? `STEP 0${i + 1}`}
                 </div>

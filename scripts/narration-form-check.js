@@ -90,3 +90,8 @@ for (const h of hits.slice(0, 20)) console.log(`  ${mmss(h.t).padStart(6)}  "${h
 const tail = cues.slice(-4).map((c) => c.text).join(" ");
 console.log(`\nLAST WORDS: ${tail.slice(-260)}`);
 console.log(`FIRST WORDS: ${cues.slice(0, 6).map((c) => c.text).join(" ").slice(0, 260)}`);
+{ // Phase 6D: the first 30 seconds — banter vs a hook that names the book (lib/first-30s.js; report only)
+  let book = {}; try { if (typeof args.slug === "string") book = JSON.parse(fs.readFileSync(path.join(ROOT, "books", args.slug, "book.json"), "utf8").replace(/^﻿/, "")); } catch {}
+  const F = require("./lib/first-30s").lintFirst30(cues, { title: book.title, author: book.author, names: (book.cast || []).map((c) => (c && (c.name || c.id)) || c).filter((x) => typeof x === "string") });
+  console.log(`FIRST 30 S: ${F.status}${F.hookAt == null ? "" : ` · the book is named at ${F.hookAt.toFixed(1)} s ("${F.hookBy}")`}${F.reasons.length ? " — " + F.reasons.join("; ") : ""}`);
+}

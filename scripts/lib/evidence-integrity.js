@@ -67,6 +67,21 @@ function topShare(values) {
 // a field that says nothing: missing, empty, or a placeholder a script leaves behind
 const BOILERPLATE = /^(n ?a|none|null|undefined|nil|todo|tbd|tbc|placeholder|unknown|same|same as above|ditto|x+|lorem ipsum.*|description|message|sees|text)$/;
 const isBoilerplate = (s) => { const p = plainOf(s); return !p || BOILERPLATE.test(p); };
+/**
+ * Phase 6C WHY_BOILERPLATE: a judge's "whyC" for an EXPLAINS = YES item that names nothing the picture shows — "the
+ * image explains the concept", "visual supports the narration". Such a reason backs no EXPLAINS claim. A SIGNAL only
+ * (checkExplainsWhy): it never changes a total, a bar, or a PASS (EXPLAINS is measured only, quality-policy.json).
+ */
+const WHY_BOILERPLATE = /^(the )?(image|picture|visual|frame|scene|graphic|illustration|drawing)s? (clearly |well |effectively |nicely )?(explains?|shows?|illustrates?|depicts?|supports?|conveys?|captures?|reflects?|matches|reinforces?|represents?) (the )?(concept|idea|narration|message|point|meaning|topic|theme|story|content|mechanism|how it works)( well| clearly| visually)?$|^(it )?(explains?|shows?) (how|why) (it|this) works$|^(adds|explains|yes|good|clear|helpful|relevant|makes sense)$/;
+const isWhyBoilerplate = (s) => { const p = plainOf(s); return !p || BOILERPLATE.test(p) || WHY_BOILERPLATE.test(p); };
+/** EXPLAINS = YES items whose whyC is boilerplate: { n, boiler, share, signal } (signal when >= 50 % of n >= 5) */
+function checkExplainsWhy(items) {
+  const parts = (Array.isArray(items) ? items : []).flatMap((it) => (it && (it.V || it.X || it.Y) ? [it.V, it.X, it.Y].filter(Boolean) : [it])).filter(Boolean);
+  const yes = parts.filter((p) => p.contribution === "ADDS" && String(p.explains).toUpperCase() === "YES");
+  const boiler = yes.filter((p) => isWhyBoilerplate(p.whyC)).length;
+  const share = yes.length ? boiler / yes.length : 0;
+  return { n: yes.length, boiler, share, signal: yes.length >= 5 && share >= 0.5 ? `judge: ${boiler}/${yes.length} (${Math.round(share * 100)}%) EXPLAINS = YES items give a boilerplate "whyC" that names nothing on the picture` : null };
+}
 const pct = (x) => `${Math.round(x * 100)}%`;
 const clip = (s) => (String(s).length > 70 ? String(s).slice(0, 67) + "..." : String(s));
 
@@ -150,7 +165,7 @@ function verdictOf(reasons, signals = []) {
 function checkMuteRun({ blind, judgeItems, judgeInputFile = null, judgeResultFile = null }) {
   const j = checkReasons(judgeItems);
   const n = Array.isArray(judgeItems) ? judgeItems.length : 0;
-  return verdictOf([...checkBlind(blind), ...j.reasons], [...j.signals, judgeInputFile && judgeResultFile ? timingSignal(judgeInputFile, judgeResultFile, n) : null]);
+  return verdictOf([...checkBlind(blind), ...j.reasons], [...j.signals, checkExplainsWhy(judgeItems).signal, judgeInputFile && judgeResultFile ? timingSignal(judgeInputFile, judgeResultFile, n) : null]);
 }
 
 /** mute run folder audit/mute/<slug>/<label>/ as written by prep / the describer / judge / the judge agent */
@@ -224,5 +239,5 @@ function readcheckEvidence(bookDir, record = null) {
   return bad.length ? { ok: false, status: STATUS_INVALID, reasons, signals } : { ok: true, status: "OK", reasons: [], signals };
 }
 
-module.exports = { readcheckEvidence, STATUS_INVALID, checkMuteRun, checkMuteDir, runEvidence, checkReadcheckDir, isBoilerplate, checkBlind, checkReasons, checkGuesses, timingSignal, verdictOf, templateOf, topShare,
+module.exports = { WHY_BOILERPLATE, isWhyBoilerplate, checkExplainsWhy, readcheckEvidence, STATUS_INVALID, checkMuteRun, checkMuteDir, runEvidence, checkReadcheckDir, isBoilerplate, checkBlind, checkReasons, checkGuesses, timingSignal, verdictOf, templateOf, topShare,
   THRESHOLDS: { MIN_N, SHARE_MESSAGE, SHARE_SEES, SHARE_EMPTY, SHARE_WHY, SHARE_SAME_REASON, TIME_FLOOR_S, TIME_PER_ITEM_S, TIME_COPY_S } };
