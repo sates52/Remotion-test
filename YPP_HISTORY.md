@@ -82,3 +82,20 @@ Only a face-intro clip exists. For a faceless channel, brand identity is the mai
   a Vox text-card time cap, `catalogue-triage.js` for the post-appeal remake order.
 
 ---
+
+## 2026-12-02 — ❌ APPEAL REJECTED (2026-11-23 appeal on 2026-11-17 re-review)
+
+| Field | Value |
+| :--- | :--- |
+| Outcome | **YPP APPEAL REJECTED** (operator confirmed 2026-12-02) |
+| Appealed decision | 2026-11-17 re-review rejection ("generic or repetitive content" / *inauthentic content*) |
+| Appeal freeze | **LIFTED** — post-appeal catalogue triage (`kanal-benzerlik-listesi.csv` / `catalogue-triage.js`) is now eligible when explicitly ordered by the operator |
+| Next eligibility | Re-apply once YouTube Studio's cooldown window opens (typically 90 days after appeal rejection), with newest uploads and cleaned catalogue proving unmistakable per-video originality |
+
+### Operator strategy decisions (2026-12-02)
+- **No face-cam / `humanIntro` at this stage** (and **no silent/semi-transparent photo watermark** — acts as a repetitive visual watermark rather than real human commentary). Differentiation and originality will be carried by `< 10%` per-book visual uniqueness (Phase 6A), per-book bespoke captions + optional zero-hiss harmonic soundscape (Phase 6B), `EXPLAINS >= 50%` dual-coding visual comprehension with unlimited Flux + `flux.1-kontext-dev` continuity (Phase 6C), strong openings & world-live chapter bridges (Phase 6D), and per-book `ProducerNote` + YPP dossier evidence.
+- **Narration stays NotebookLM** (`narrative-form.js` + strict first-30s anti-banter opening lint) for now.
+- **Length policy unchanged** (`>= 25 min` floor retained per 2026-11-11 / 2026-11-23 rules; focus on the channel's `28–40 min` retention peak, avoiding `45–65 min` bloat).
+- **`the-remains-of-the-day`** proceeds as-is; a new book starts next (recommend shipping Phase 6A P0 fixes before merging any new Phase 5a/6 book).
+
+---
