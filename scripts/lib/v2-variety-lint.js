@@ -43,6 +43,8 @@ function isTextHeavy10x(scene) {
   if (!scene || typeof scene !== "object") return false;
   if (PURE_TEXT_HEAVY_10X.some((k) => {
     if (!scene[k]) return false;
+    // Phase 6A: a mechanism chain whose steps carry Flux images is a picture, not a text slide
+    if (k === "mechanismChain" && Array.isArray(scene.mechanismChain.steps) && scene.mechanismChain.steps.some(hasVisualSlot)) return false;
     if (k === "timelineScrub") {
       const ts = scene.timelineScrub;
       if (hasVisualSlot(ts) || (Array.isArray(ts.events) && ts.events.some(hasVisualSlot))) return false;

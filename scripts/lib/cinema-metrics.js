@@ -20,6 +20,12 @@ const ILLUSTRATED_IMAGE_FIELDS = {
   evidenceBoard: (d) => [d.image],
   comicStrip: (d) => (Array.isArray(d.panels) ? d.panels.map((p) => p && p.image) : []),
   beforeAfterWipe: (d) => [d.before && d.before.image, d.after && d.after.image],
+  // Phase 6A: a diagram that carries Flux pictures is an illustrated scene, not a text card
+  comparisonGrid: (d) => (Array.isArray(d.columns) ? d.columns.map((c) => c && c.image) : []),
+  visualEquation: (d) => (Array.isArray(d.nodes) ? d.nodes.map((n) => n && n.image) : []),
+  mechanismChain: (d) => (Array.isArray(d.steps) ? d.steps.map((s) => s && s.image) : []),
+  cohortGrid: (d) => [d.insetImage && d.insetImage.path],
+  realAnchor: (d) => [d.image],
 };
 
 // Devices that are mostly words (mirrors v2-variety-lint PURE_TEXT_HEAVY_10X; kept in sync by test-antidote-phase4-cinema)
@@ -59,6 +65,10 @@ function illustratedImagesOf(scene) {
     if (!scene[k] || typeof scene[k] !== "object") continue;
     for (const p of f(scene[k]) || []) if (str(p)) out.push(str(p));
   }
+  // a cutout stage's posed actors and a full-bleed bg picture are the book's painted world too
+  if (scene.cutoutStage && Array.isArray(scene.cutoutStage.actors)) for (const a of scene.cutoutStage.actors) for (const p of (a && Array.isArray(a.poses) ? a.poses : [])) { const v = typeof p === "string" ? p : p && (p.image || p.path); if (str(v)) out.push(str(v)); }
+  const bgi = scene.bg && scene.bg.image;
+  if (bgi && (str(bgi) || (typeof bgi === "object" && str(bgi.path)))) out.push(str(bgi) || str(bgi.path));
   return [...new Set(out)];
 }
 

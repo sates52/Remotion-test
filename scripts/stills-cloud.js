@@ -18,7 +18,9 @@
  *       copies raw/ and strips/ into <out>. Exit 1 when a shard failed, is missing, or a file does not match.
  *   node scripts/stills-cloud.js status --tag=<name>
  * Manifest: see scripts/render-stills.js (schema stills/1). Optional "extra": [repo paths] for assets a composition
- * reads from public/ (Vox images …). Antidote stills need none.
+ * reads from public/ (Vox images …). Optional "extraFiles": {"<published path>": "<absolute source>"} for files that
+ * live OUTSIDE this checkout (a book in its own worktree, e.g. its Flux images): copied into the bundle at the
+ * published path, byte-exact (visual-sameness.js plan writes both, Phase 6a 2026-12-02).
  */
 "use strict";
 const fs = require("fs");
@@ -91,20 +93,29 @@ if (cmd === "push") {
   }
   const extra = (man.extra || []).map((p) => p.split(path.sep).join("/"));
   for (const p of extra) if (!fs.existsSync(path.join(ROOT, p))) { console.error(`✗ extra ${p} not found`); process.exit(1); }
+  // extraFiles: published path → absolute source outside the checkout (only plain relative published paths)
+  const extraFiles = {};
+  for (const [dst0, src0] of Object.entries(man.extraFiles || {})) {
+    const dst = String(dst0).split(path.sep).join("/").replace(/^\/+/, "");
+    if (!dst || dst.split("/").includes("..") || /^stills\//.test(dst)) { console.error(`✗ extraFiles: bad published path ${dst0}`); process.exit(1); }
+    const src = path.resolve(String(src0));
+    if (!fs.existsSync(src) || !fs.statSync(src).isFile()) { console.error(`✗ extraFiles ${dst}: ${src} not found`); process.exit(1); }
+    extraFiles[dst] = src;
+  }
   const git = (a, env, opts = {}) => execFileSync("git", a, { cwd: ROOT, env, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, ...opts });
   const tracked = git(["ls-files", "-z", "--", ...CODE_PATHS]).split("\0").filter(Boolean);
   const untracked = git(["ls-files", "-z", "--others", "--exclude-standard", "--", ...CODE_PATHS]).split("\0").filter(Boolean);
   if (tracked.length < 100) { console.error(`✗ only ${tracked.length} tracked code files — refusing an incomplete bundle`); process.exit(1); }
-  const code = [...new Set([...tracked, ...untracked, ...extra])].filter((f) => fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile());
+  const code = [...new Set([...tracked, ...untracked, ...extra])].filter((f) => !extraFiles[f] && fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile());
   if (!code.includes(WORKFLOW)) { console.error(`✗ ${WORKFLOW} is not in this checkout`); process.exit(1); }
-  for (const f of [...code, ...Object.values(inputs)]) {
+  for (const f of [...code, ...Object.values(inputs), ...Object.values(extraFiles)]) {
     const p = path.isAbsolute(f) ? f : path.join(ROOT, f);
     if (fs.statSync(p).size > GITHUB_FILE_LIMIT) { console.error(`✗ ${f} is over GitHub's file limit`); process.exit(1); }
   }
   const files = Object.fromEntries(Object.entries(inputs).map(([dst, src]) => [dst, sha(fs.readFileSync(src))]));
   const inputHash = sha(JSON.stringify({ files, jobs: man.jobs, composition: man.composition, entry: man.entry, silent: man.silent })).slice(0, 16);
   const bundled = { ...man, shards, inputHash, files, builtAt: new Date().toISOString() };
-  console.log(`${man.name || "stills"}: ${man.jobs.length} jobs · ${stills} stills · ${shards} runner(s) · ${code.length} code files · inputHash ${inputHash}`);
+  console.log(`${man.name || "stills"}: ${man.jobs.length} jobs · ${stills} stills · ${shards} runner(s) · ${code.length} code files${Object.keys(extraFiles).length ? ` · ${Object.keys(extraFiles).length} files from outside the checkout` : ""} · inputHash ${inputHash}`);
   if (args.dry) process.exit(0);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "stills-"));
   const env = { ...process.env, GIT_INDEX_FILE: path.join(tmp, "index") };
@@ -121,11 +132,13 @@ if (cmd === "push") {
     if (ids.length !== paths.length || ids.some((h) => !/^[0-9a-f]{40,64}$/.test(h))) { console.error(`✗ hash-object returned ${ids.length} ids for ${paths.length} files`); process.exit(1); }
     return ids;
   };
-  lap(`hashing ${code.length + Object.keys(inputs).length + 1} files`);
+  lap(`hashing ${code.length + Object.keys(inputs).length + Object.keys(extraFiles).length + 1} files`);
   const codeIds = hashAll(code, false);
   const inputIds = hashAll([...Object.values(inputs), manPath], true);
+  const extraIds = hashAll(Object.values(extraFiles), true);
   const entries = [
     ...code.map((f, i) => [f, codeIds[i]]),
+    ...Object.keys(extraFiles).map((dst, i) => [dst, extraIds[i]]),
     ...Object.keys(inputs).map((dst, i) => [dst, inputIds[i]]),
     ["stills/manifest.json", inputIds[inputIds.length - 1]],
   ];

@@ -54,6 +54,17 @@ const GRAIN = `url("data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="ht
  * The light overlay. `soft` = vignette + grade + grain only (for stages that cannot separate their words from their
  * picture: the light must not wash the text). Renders nothing without a lighting value.
  */
+/**
+ * Phase 6A: a BookVisualDNA book's own film stock — a soft-light wash of its palette (accent at the key side, ground at
+ * the far side) at 0.08–0.12. Only books with a DNA (artDirection.dnaMedium) get it; every older config is unchanged.
+ */
+export const DNA_GRADE = { opacity: 0.11, softOpacity: 0.08 } as const;
+export function dnaGradeOf(ad: unknown, palette: { bg: string; accent: string }, soft = false): { background: string; opacity: number } | null {
+  const a = ad as { dnaMedium?: string; paletteGrade?: boolean } | null;
+  if (!a || !a.dnaMedium || a.paletteGrade === false) return null;
+  return { background: `linear-gradient(115deg, ${palette.accent} 0%, ${palette.bg} 78%)`, opacity: soft ? DNA_GRADE.softOpacity : DNA_GRADE.opacity };
+}
+
 export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?: StageMoodName; soft?: boolean }> = ({ lighting, stageMood, soft = false }) => {
   const ctx = useSceneLight();
   const ad = useArtDirection();
@@ -67,6 +78,7 @@ export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?:
     <div data-cinema-light={name} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {/* one film stock: the book palette's ground colour laid over everything at low strength */}
       {grade && <div style={{ position: "absolute", inset: 0, background: palette.bg, mixBlendMode: "color", opacity: soft ? 0.08 : 0.14 }} />}
+      {(() => { const g = dnaGradeOf(ad, palette, soft); return g ? <div data-dna-grade="" style={{ position: "absolute", inset: 0, background: g.background, mixBlendMode: "soft-light", opacity: g.opacity }} /> : null; })()}
       {preset && preset.tint && !soft && <div style={{ position: "absolute", inset: 0, background: preset.tint, mixBlendMode: "multiply" }} />}
       {preset && !soft && preset.keys.map((k, i) => (
         <div key={i} style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse ${k.size} at ${k.at}, ${k.color} 0%, rgba(0,0,0,0) 72%)`, mixBlendMode: "screen" }} />
@@ -135,6 +147,12 @@ export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: st
         </filter>
       </defs>
       {grade && <rect x={0} y={0} width={1920} height={1080} fill={palette.bg} opacity={0.14} style={{ mixBlendMode: "color" }} />}
+      {dnaGradeOf(ad, palette) && (
+        <>
+          <linearGradient id={`${idPrefix}-dna`} x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stopColor={palette.accent} /><stop offset="0.78" stopColor={palette.bg} /></linearGradient>
+          <rect data-dna-grade="" x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-dna)`} opacity={DNA_GRADE.opacity} style={{ mixBlendMode: "soft-light" }} />
+        </>
+      )}
       {preset && preset.tint && <rect x={0} y={0} width={1920} height={1080} fill={preset.tint} style={{ mixBlendMode: "multiply" }} />}
       {preset && preset.keys.map((_, i) => <rect key={i} x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-key${i})`} style={{ mixBlendMode: "screen" }} />)}
       <rect x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-vig)`} />

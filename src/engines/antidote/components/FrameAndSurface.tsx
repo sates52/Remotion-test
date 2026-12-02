@@ -66,11 +66,12 @@ export const FramedPicture: React.FC<{ ad: ArtDirectionConfig | null; children: 
   );
 };
 
-/** the medium's surface over the picture (static; under the captions) */
-export const SurfaceTexture: React.FC = () => {
+/** the medium's surface over the picture (static; under the captions). zIndex: optional stacking order (the thumbnail
+ *  lays it over its own z-indexed layers, Phase 6a); omitted = exactly the old element. */
+export const SurfaceTexture: React.FC<{ zIndex?: number }> = ({ zIndex }) => {
   const ad = useArtDirection();
   const id = (ad as { dnaTexture?: string } | null)?.dnaTexture;
   const tex = id ? TEXTURES[id] : null;
   if (!tex) return null;
-  return <div data-dna-texture={id} style={{ position: "absolute", inset: 0, backgroundImage: tex.svg, backgroundSize: `${tex.size}px ${tex.size}px`, opacity: tex.opacity, mixBlendMode: tex.blend, pointerEvents: "none" }} />;
+  return <div data-dna-texture={id} style={{ position: "absolute", inset: 0, backgroundImage: tex.svg, backgroundSize: `${tex.size}px ${tex.size}px`, opacity: tex.opacity, mixBlendMode: tex.blend, pointerEvents: "none", ...(zIndex != null ? { zIndex } : {}) }} />;
 };

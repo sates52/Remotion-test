@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
 const VS = require("./lib/visual-sameness");
+const { collectStillAssets } = require("./lib/stills-assets");
 const TRUE_TARGET = 0.10; // Phase 5a calibrated target (report only)
 
 const args = Object.fromEntries(process.argv.slice(3).map((a) => { const m = a.match(/^--([^=]+)=(.*)$/); return m ? [m[1], m[2]] : [a.replace(/^--/, ""), true]; }));
@@ -35,7 +36,7 @@ function configOf(spec) {
   const root = at ? path.resolve(ROOT, at) : ROOT;
   for (const [engine, f] of [["antidote", "config.antidote.json"], ["vox", "config.vox.json"]]) {
     const c = read(path.join(root, "books", slug, f));
-    if (c) return { engine, config: c, slug };
+    if (c) return { engine, config: c, slug, root };
   }
   return null;
 }
@@ -46,6 +47,9 @@ function totalFramesOf(engine, c) {
 
 function plan(slugs) {
   const byEngine = { antidote: [], vox: [] };
+  // Phase 6a (2026-12-02): the stills bundle carries code, not public/ — the Flux images the sampled frames read travel
+  // with the manifest (lib/stills-assets.js): in this checkout as `extra`, from a book's own worktree as `extraFiles`
+  const assets = { antidote: { extra: new Set(), extraFiles: {} }, vox: { extra: new Set(), extraFiles: {} } };
   for (const spec of slugs) {
     const got = configOf(spec);
     if (!got) { console.error(`✗ ${spec}: no planned config (books/<slug>/config.*.json; a book in its own worktree: <slug>@../wt-book-<slug>)`); process.exit(2); }
@@ -58,12 +62,18 @@ function plan(slugs) {
     const dir = path.join(DIR, got.engine, "configs"); fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, `${slug}.json`), JSON.stringify(cfg));
     byEngine[got.engine].push({ id: slug, config: `configs/${slug}.json`, frames });
+    const a = collectStillAssets({ engine: got.engine, config: got.config, frames, publicRoot: path.join(got.root, "public"), codeRoot: CODE });
+    for (const p of a.extra) assets[got.engine].extra.add(p);
+    Object.assign(assets[got.engine].extraFiles, a.extraFiles);
+    console.log(`  ${slug}: ${a.images.length} image(s) for the sampled frames (${a.extra.length} from this checkout, ${Object.keys(a.extraFiles).length} from ${path.relative(CODE, got.root) || "."})${a.missing.length ? ` · ${a.missing.length} referenced but not on disk` : ""}`);
   }
   const manifests = [];
   for (const engine of ["antidote", "vox"]) {
     if (!byEngine[engine].length) continue;
     const m = path.join(DIR, engine, "manifest.json");
-    fs.writeFileSync(m, JSON.stringify({ schema: "stills/1", name: `visual sameness ${TAG} ${engine}`, composition: engine === "antidote" ? "Antidote-lab" : "Vox-lab", entry: "src/index.ts", silent: true, gl: "default", shards: Math.min(8, Math.max(1, Math.ceil((byEngine[engine].length * FRAMES) / 30))), jobs: byEngine[engine] }, null, 2));
+    fs.writeFileSync(m, JSON.stringify({ schema: "stills/1", name: `visual sameness ${TAG} ${engine}`, composition: engine === "antidote" ? "Antidote-lab" : "Vox-lab", entry: "src/index.ts", silent: true, gl: "default", shards: Math.min(8, Math.max(1, Math.ceil((byEngine[engine].length * FRAMES) / 30))), jobs: byEngine[engine],
+      ...(assets[engine].extra.size ? { extra: [...assets[engine].extra].sort() } : {}),
+      ...(Object.keys(assets[engine].extraFiles).length ? { extraFiles: assets[engine].extraFiles } : {}) }, null, 2));
     manifests.push({ engine, manifest: m, tag: `${TAG}-${engine}`.slice(0, 60), out: path.join(DIR, engine, "stills") });
   }
   fs.writeFileSync(path.join(DIR, "plan.json"), JSON.stringify({ tag: TAG, at: new Date().toISOString(), frames: FRAMES, slugs, manifests: manifests.map((m) => ({ ...m, manifest: path.relative(ROOT, m.manifest), out: path.relative(ROOT, m.out) })) }, null, 2));
@@ -98,10 +108,11 @@ function report(films, where) {
   console.log(`── visual sameness · ${ids.length} films · ${Object.values(out.frames).reduce((a, b) => a + b, 0)} frames · layout = pHash nearest frame, palette = colour histogram, alike = mean${review != null ? ` · REVIEW ≥ ${pct(review)}` : ""}`);
   for (const id of ids) console.log(`   ${review != null ? (r.nearest[id].alike >= review ? "✗" : "·") : " "} ${id.padEnd(44).slice(0, 44)} nearest ${String(r.nearest[id].to).padEnd(30).slice(0, 30)} alike ${pct(r.nearest[id].alike)} · dark ${pct(r.dark[id])} · ${films[id].length} frames`);
   console.log(`   pairs:`);
-  for (const p of r.pairs) console.log(`     ${p.a.slice(0, 28).padEnd(28)} ↔ ${p.b.slice(0, 28).padEnd(28)} layout ${pct(p.layout)} palette ${pct(p.palette)} alike ${pct(p.alike)}${p.trueSameness != null ? ` │ calibrated: structure ${pct(p.excessLayout)} edge ${p.excessEdge != null ? pct(p.excessEdge) : "  – "} trueSameness ${pct(p.trueSameness)}${p.trueSameness > TRUE_TARGET ? " !" : ""}` : ""}`);
+  for (const p of r.pairs) console.log(`     ${p.a.slice(0, 28).padEnd(28)} ↔ ${p.b.slice(0, 28).padEnd(28)} layout ${pct(p.layout)} palette ${pct(p.palette)} alike ${pct(p.alike)}${p.trueSameness != null ? ` │ calibrated: structure ${pct(p.excessLayout)} edge ${p.excessEdge != null ? pct(p.excessEdge) : "  – "} trueSameness ${pct(p.trueSameness)}${p.trueSameness > TRUE_TARGET ? " !" : ""}${p.trueSamenessV2 != null ? ` │ v2: palette ${pct(p.excessPalette)} trueSamenessV2 ${pct(p.trueSamenessV2)}${p.trueSamenessV2 > VS.TRUE_TARGET_V2 ? " !" : ""}` : ""}` : ""}`);
   // Phase 5a (2026-12-01): the CALIBRATED measure (chance subtracted per pair — lib/visual-sameness.js calibrated()); a
   // report next to the old bar, never a stop. Measured: the channel's flat-rig films 25–52 % to each other, the painted
   // american-psycho 7–16 % to them. Target for a new book: <= 10 % to every film it is compared with.
+  { const w2 = r.pairs.filter((p) => p.trueSamenessV2 != null).sort((x, y) => y.trueSamenessV2 - x.trueSamenessV2)[0]; if (w2) console.log(`   trueSamenessV2 (Lab, chance-corrected): highest pair ${w2.a} ↔ ${w2.b} ${pct(w2.trueSamenessV2)} (target ≤ ${pct(VS.TRUE_TARGET_V2)}; report only)`); }
   { const worst = r.pairs.filter((p) => p.trueSameness != null).sort((x, y) => y.trueSameness - x.trueSameness)[0]; if (worst) console.log(`   calibrated trueSameness: highest pair ${worst.a} ↔ ${worst.b} ${pct(worst.trueSameness)} (target ≤ ${pct(TRUE_TARGET)}; report only — the operator decides whether it becomes a bar)`); }
   console.log(`   → ${path.relative(ROOT, path.join(DIR, "visual-sameness.json")).replace(/\\/g, "/")} (report; the bar is quality-policy visualSameness.reviewAlike — no stage stops on it yet)`);
 }

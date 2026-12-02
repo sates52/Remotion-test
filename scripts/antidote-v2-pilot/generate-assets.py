@@ -104,13 +104,25 @@ def with_no_text(P, s):
     if len(base) + len(NO_TEXT) <= PROMPT_LIMIT:
         return base + NO_TEXT, NO_TEXT_VERSION, None
     subject = subject_of(P, s, quiet=True)
-    clauses = str(P["artLock"]).split(",")
+    # Phase 6A (P0): drop only MIDDLE clauses -- clause 0 (the medium) and the trailing "... color palette" phrase
+    # (BookVisualDNA; it holds commas) are never removed. It used to pop() from the end, so the palette went first.
+    clauses, palette = split_art_lock(P["artLock"])
+    tail = [palette] if palette else []
     while len(clauses) > 1:
-        clauses.pop()
-        trimmed = assemble(subject, ",".join(clauses).strip(), s) + NO_TEXT
+        clauses.pop(-2 if len(clauses) > 2 else -1)  # never index 0
+        trimmed = assemble(subject, ", ".join(clauses + tail).strip(), s) + NO_TEXT
         if len(trimmed) <= PROMPT_LIMIT:
-            return trimmed, NO_TEXT_VERSION, f"artLock trimmed to {len(clauses)} clause(s) for the no-text suffix"
+            return trimmed, NO_TEXT_VERSION, f"artLock trimmed to {len(clauses)} clause(s) + palette for the no-text suffix"
     return base, 0, "no room for the no-text suffix within 800 chars"
+
+
+def split_art_lock(raw):
+    """(clauses, palette): the trailing "X, Y and Z color palette" phrase stays one unit; clause 0 = the medium."""
+    s = str(raw or "").strip()
+    m = re.search(r",\s*([^,]+,\s*[^,]+?\s+and\s+[^,]+?\s+colou?r palette)\s*$", s, re.I) or re.search(r",\s*([^,]+?\s+colou?r palette)\s*$", s, re.I)
+    palette = m.group(1).strip() if m else ""
+    body = s[: m.start()] if m else s
+    return [c.strip() for c in body.split(",") if c.strip()], palette
 
 
 def filter_chain(base, sent, size_used):

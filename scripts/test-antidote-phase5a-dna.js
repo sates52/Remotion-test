@@ -39,7 +39,7 @@ test("1. planDna: deterministic, valid, readable, away from the registry", () =>
   assert.deepStrictEqual(a, b, "same book + same registry = same DNA");
   assert.ok(DNA.MEDIA[a.medium] && DNA.FRAMES[a.frame] && DNA.CAPTIONS.includes(a.caption));
   assert.ok(DNA.contrast(a.palette.ink, a.palette.bg) >= 7, "ink on ground >= 7:1");
-  assert.ok(a.nearest.cosine <= DNA.PALETTE_TARGET, `nearest ${a.nearest.cosine} <= ${DNA.PALETTE_TARGET}`);
+  assert.ok(a.meetsTarget && a.windowMin >= DNA.TRIAD_TARGET, `Phase 6A: window min ΔE2000 ${a.windowMin} >= ${DNA.TRIAD_TARGET}`);
   assert.deepStrictEqual(DNA.dnaProblems(a, REG, "the-great-gatsby"), []);
   // sequential books stay apart from each other too
   let reg = REG; const seen = [];

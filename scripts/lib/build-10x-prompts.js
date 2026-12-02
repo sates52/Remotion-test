@@ -69,11 +69,38 @@ function validateMinorHarmSafePrompt(prompt, req = {}) {
   return { ok: reasons.length === 0, reasons };
 }
 
-function conciseArtLock(artLock, { minorHarm = false } = {}) {
+/**
+ * Split an art lock into { clauses, palette }: the trailing "... color palette" phrase (BookVisualDNA, it holds commas:
+ * "deep teal, pale amber and ivory color palette") stays ONE unit; the rest is comma clauses, clause 0 = the medium.
+ */
+function splitArtLock(raw) {
+  const s = String(raw || "").trim();
+  const m = s.match(/,\s*([^,]+,\s*[^,]+?\s+and\s+[^,]+?\s+colou?r palette)\s*$/i) || s.match(/,\s*([^,]+?\s+colou?r palette)\s*$/i);
+  const palette = m ? m[1].trim() : "";
+  const body = m ? s.slice(0, m.index) : s;
+  return { clauses: body.split(",").map((c) => c.trim()).filter(Boolean), palette };
+}
+
+/**
+ * Phase 6A (P0): the concise Flux style lock. It used to keep ONLY the text before the first comma — the medium's name —
+ * so the medium's texture clauses AND the BookVisualDNA palette words never reached Flux (every book's images came back
+ * in Flux's own colours). Now: the medium clause and the trailing "... color palette" phrase are ALWAYS kept; the middle
+ * texture clauses are added in order while the lock stays within maxLen.
+ */
+function fitArtLock(raw, maxLen = 220) {
+  const { clauses, palette } = splitArtLock(raw);
+  if (!clauses.length) return palette;
+  const join = (cs) => [...cs, ...(palette ? [palette] : [])].join(", ");
+  const keep = [clauses[0]];
+  for (const c of clauses.slice(1)) if (join([...keep, c]).length <= maxLen) keep.push(c);
+  let out = join(keep);
+  if (out.length > maxLen && keep[0].length > 140) out = join([keep[0].slice(0, 140).trim()]);
+  return out;
+}
+
+function conciseArtLock(artLock, { minorHarm = false, maxLen = 220 } = {}) {
   const raw = String(artLock || "").trim();
-  const base = raw
-    ? (raw.split(",")[0].trim().length <= 140 ? raw.split(",")[0].trim() : raw.slice(0, 140).trim())
-    : "editorial gouache and fine-line ink architectural illustration";
+  const base = raw ? fitArtLock(raw, maxLen) : "editorial gouache and fine-line ink architectural illustration";
   if (minorHarm) {
     const safeBase = validateMinorHarmSafePrompt(base, { mode: "scene" }).ok
       ? base
@@ -319,6 +346,8 @@ module.exports = {
   computeFluxBudget,
   validateMinorHarmSafePrompt,
   conciseArtLock,
+  fitArtLock,
+  splitArtLock,
   collectReferencedImages,
   promptPreflight,
   textProneWarning,

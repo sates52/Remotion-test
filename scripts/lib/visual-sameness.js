@@ -12,6 +12,7 @@
  * Pure given decoded frames; the stills come from scripts/visual-sameness.js (render-stills on GitHub Actions).
  */
 const PNG = require("./png-lite");
+const CS = require("./color-science");
 
 const N = 32;
 const COS = (() => { const t = []; for (let u = 0; u < N; u++) { t[u] = []; for (let x = 0; x < N; x++) t[u][x] = Math.cos(((2 * x + 1) * u * Math.PI) / (2 * N)); } return t; })();
@@ -38,6 +39,29 @@ function features(img) {
   for (let k = 0; k < 64; k++) hist[k] /= px;
   return { gray, hist, dark: dark / px };
 }
+
+/**
+ * Phase 6A: an 8×8×8 CIELAB histogram (512 bins, L1) of a decoded image — sampled every 3rd pixel, sRGB→Lab cached per
+ * 6-bit colour. The 64-bin RGB histogram puts every dark film in the same few bins; Lab separates hue at equal lightness.
+ */
+const LAB_BIN_CACHE = new Map();
+function histLab512(img) {
+  const { width, height, channels, data } = img;
+  const h = new Float64Array(512); let n = 0;
+  for (let y = 1; y < height; y += 3) for (let x = 1; x < width; x += 3) {
+    const i = (y * width + x) * channels;
+    const r = data[i], g = channels >= 3 ? data[i + 1] : r, b = channels >= 3 ? data[i + 2] : r;
+    const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+    let k = LAB_BIN_CACHE.get(key);
+    if (k === undefined) { k = CS.labBin(CS.labOfRgb((r >> 2) * 4 + 2, (g >> 2) * 4 + 2, (b >> 2) * 4 + 2)); LAB_BIN_CACHE.set(key, k); }
+    h[k] += 1; n++;
+  }
+  for (let k = 0; k < 512; k++) h[k] /= n || 1;
+  return h;
+}
+/** the same histogram with its a/b plane turned 180° (same lightness structure, opposite hues) — the palette's chance floor */
+function rotateLab(h) { const o = new Float64Array(512); for (let k = 0; k < 512; k++) { const L = Math.floor(k / 64), a = Math.floor(k / 8) % 8, b = k % 8; o[L * 64 + (7 - a) * 8 + (7 - b)] = h[k]; } return o; }
+const meanOf = (hs) => { const m = new Float64Array(hs[0].length); for (const h of hs) for (let k = 0; k < m.length; k++) m[k] += h[k] / hs.length; return m; };
 
 /** 64-bit pHash as an array of 64 bits (0/1) */
 function phash(gray) {
@@ -71,7 +95,18 @@ function edgeSig(gray) {
 }
 
 /** PNG buffer → one frame record */
-function frameOf(buf) { const f = features(PNG.decode(buf)); return { hash: phash(f.gray), hist: f.hist, dark: f.dark, edge: edgeSig(f.gray) }; }
+function frameOf(buf) { const img = PNG.decode(buf); const f = features(img); return { hash: phash(f.gray), hist: f.hist, dark: f.dark, edge: edgeSig(f.gray), lab: histLab512(img) }; }
+
+/**
+ * Phase 6A: chance-corrected palette likeness of two films from their mean Lab histograms: the cosine above what any film
+ * with the same lightness structure and opposite hues would score (every dark film shares its darkest bins).
+ */
+function excessPaletteOf(A, B) {
+  if (!A.length || !B.length || !A[0].lab || !B[0].lab) return null;
+  const ma = meanOf(A.map((f) => f.lab)), mb = meanOf(B.map((f) => f.lab));
+  const pal = cosine(ma, mb), nul = (cosine(ma, rotateLab(mb)) + cosine(rotateLab(ma), mb)) / 2;
+  return { paletteLab: pal, paletteLabChance: nul, excessPalette: clamp01((pal - nul) / Math.max(1e-6, 1 - nul)) };
+}
 
 // ── Phase 5a CALIBRATED sameness (report only; the old layout / palette / alike and their bar are unchanged) ──────────
 // The old `layout` is a nearest-of-N Hamming similarity: two films with nothing in common still score ~0.55–0.65 on it
@@ -117,6 +152,12 @@ function compareFilms(A, B) {
     ...(c.excessEdge != null ? { edge: r3(c.edge), edgeChance: r3(c.edgeNull), excessEdge: r3(c.excessEdge) } : {}),
     trueSameness: r3(c.excessEdge != null ? TRUE_WEIGHTS.layout * c.excessLayout + TRUE_WEIGHTS.palette * palette + TRUE_WEIGHTS.edge * c.excessEdge : (c.excessLayout + palette) / 2),
   } : {};
+  // Phase 6A: trueSamenessV2 = (excessLayout + excessPalette + excessEdge) / 3 — every axis chance-corrected (target <= 0.10)
+  const xp = c ? excessPaletteOf(A, B) : null;
+  if (xp) {
+    Object.assign(extra, { paletteLab: r3(xp.paletteLab), paletteLabChance: r3(xp.paletteLabChance), excessPalette: r3(xp.excessPalette) });
+    if (c.excessEdge != null) extra.trueSamenessV2 = r3((c.excessLayout + xp.excessPalette + c.excessEdge) / 3);
+  }
   return { layout: r3(layout), palette: r3(palette), alike: r3((layout + palette) / 2), ...extra };
 }
 
@@ -133,4 +174,5 @@ function compareAll(films) {
   return { pairs: pairs.sort((x, y) => y.alike - x.alike), nearest, dark };
 }
 
-module.exports = { features, phash, hamming, cosine, frameOf, compareFilms, compareAll, edgeSig, calibrated, TRUE_WEIGHTS, N };
+const TRUE_TARGET_V2 = 0.1;
+module.exports = { features, phash, hamming, cosine, frameOf, compareFilms, compareAll, edgeSig, calibrated, TRUE_WEIGHTS, N, histLab512, rotateLab, excessPaletteOf, TRUE_TARGET_V2 };

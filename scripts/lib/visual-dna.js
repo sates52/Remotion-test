@@ -15,8 +15,9 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const CS = require("./color-science");
 
-/** 16 physical media. artLock = the Flux style phrase (concise: long locks drew false CONTENT_FILTERED). */
+/** 20 physical media (Phase 6A: +4). artLock = the Flux style phrase (concise: long locks drew false CONTENT_FILTERED). */
 const MEDIA = {
   ukiyoeWoodblock: { label: "ukiyo-e woodblock print", artLock: "ukiyo-e woodblock print, flat bold color areas, carved outlines, washi paper grain", texture: "paperFiber", fonts: ["Cormorant Garamond", "Work Sans"], light: "warmDaylight", sat: 0.55 },
   charcoalSanguine: { label: "charcoal and red chalk drawing", artLock: "charcoal and red sanguine chalk drawing on toned paper, expressive smudged strokes", texture: "charcoalTooth", fonts: ["EB Garamond", "Lora"], light: "candlelight", sat: 0.35 },
@@ -34,6 +35,10 @@ const MEDIA = {
   graphiteAccent: { label: "graphite with one accent color", artLock: "monochrome graphite drawing with a single bright accent color, precise shading", texture: "graphiteSheen", fonts: ["Space Grotesk", "Inter"], light: "starkContrast", sat: 0.2 },
   silkscreenPop: { label: "silkscreen pop art", artLock: "silkscreen pop art print, halftone dots, bold flat color blocks, offset registration", texture: "silkscreenDots", fonts: ["Archivo Black", "Inter"], light: "auto", sat: 0.95 },
   pencilStoryboard: { label: "pencil storyboard sketch", artLock: "pencil storyboard sketch, gestural lines, grey marker tones, film framing marks", texture: "pencilTooth", fonts: ["Special Elite", "IBM Plex Mono"], light: "auto", sat: 0.15 },
+  sumiInkWash: { label: "sumi-e ink wash", artLock: "sumi-e ink wash painting, expressive single brush strokes, rice paper, generous empty space", texture: "paperFiber", fonts: ["Cormorant Garamond", "Work Sans"], light: "auto", sat: 0.25 },
+  artDecoLithograph: { label: "art deco lithograph", artLock: "art deco lithograph poster, streamlined geometric forms, fine metallic gold lines, airbrushed gradients", texture: "gouacheMatte", fonts: ["DM Serif Display", "Josefin Sans"], light: "warmDaylight", sat: 0.65 },
+  pointillistDots: { label: "pointillist painting", artLock: "pointillist painting, tiny dabs of pure color, luminous optical mixing, soft outdoor light", texture: "canvasWeave", fonts: ["Libre Baskerville", "Work Sans"], light: "warmDaylight", sat: 0.75 },
+  scratchboardEtching: { label: "scratchboard etching", artLock: "scratchboard illustration, fine white lines on black, dense hatching, dramatic light", texture: "copperEngraving", fonts: ["Bebas Neue", "IBM Plex Mono"], light: "starkContrast", sat: 0.2 },
 };
 const MEDIUM_IDS = Object.keys(MEDIA);
 
@@ -101,7 +106,7 @@ function paletteFrom({ hue, accentHue, polarity, sat, inkL = null }) {
 
 // ── the registry: every film already on the channel, as a colour fingerprint ─────────────────────────────────────────
 const REGISTRY_FILE = (root) => path.join(root, "data", "visual-dna-registry.json");
-function readRegistry(root) { try { return JSON.parse(fs.readFileSync(REGISTRY_FILE(root), "utf8")); } catch { return { note: "", films: {} }; } }
+function readRegistry(root) { try { return JSON.parse(fs.readFileSync(REGISTRY_FILE(root), "utf8").replace(/^\uFEFF/, "")); } catch { return { note: "", films: {} }; } }
 
 /** the nearest registered film by fingerprint cosine → { slug, cosine } */
 function nearestFilm(fp, registry, exclude = null) {
@@ -117,29 +122,147 @@ function nearestFilm(fp, registry, exclude = null) {
 /** small deterministic hash of a string (book slug) → 0..1 */
 function seedOf(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 100000) / 100000; }
 
-const PALETTE_TARGET = 0.08; // predicted fingerprint cosine to every registered film
+const PALETTE_TARGET = 0.08; // (Phase 5a, legacy) predicted 64-bin fingerprint cosine — v1 DNAs only
+
+// ── Phase 6A (2026-12-02): OKLCH layers + CIEDE2000 allocation ────────────────────────────────────────────────────────
+// The 64-bin RGB allocator collapsed by the 4th book: with bg weighted 0.46 and 4 levels per channel, every dark ground
+// fell in the same few bins and "farthest" stopped meaning anything. Palettes are now built from 4 OKLCH lightness
+// layers whose dark/light pairs are each >= 7:1 WCAG (a mutedMid layer at L 0.5–0.6 gave 0 WCAG candidates and is not
+// used), and allocated by CIEDE2000 on the colours that carry a frame's identity.
+const LAYERS = { deepDark: 0.2, midDark: 0.3, tintedLight: 0.81, brightLight: 0.9 };
+/** the minimum role-matched triad ΔE2000 to every book in the recent window, and the window length */
+const TRIAD_TARGET = 13.5;
+const WINDOW = 24;
+
+/** a full ArtPalette from OKLCH layers: hue / accent hue / polarity / chroma (every ink pairing >= 7:1) */
+function paletteOklch({ hue, accentHue, polarity, chroma = 0.08, accentChroma = 0.14, accentL = 0 }) {
+  const dark = polarity === "dark", c = Math.max(0.012, Math.min(0.2, chroma)), ac = Math.max(0.05, Math.min(0.24, accentChroma));
+  const L = LAYERS;
+  const bg = dark ? CS.oklch(L.deepDark, c * 0.75, hue) : CS.oklch(L.brightLight, c * 0.4, hue);
+  const bgAlt = dark ? CS.oklch(0.25, c * 0.7, hue) : CS.oklch(L.tintedLight + 0.04, c * 0.45, hue);
+  const surface = dark ? CS.oklch(L.midDark, c * 0.65, hue) : CS.oklch(0.95, c * 0.25, hue);
+  const surfaceBorder = dark ? CS.oklch(0.4, c * 0.5, hue) : CS.oklch(0.72, c * 0.4, hue);
+  const ink = dark ? CS.oklch(L.brightLight + 0.04, c * 0.25, hue) : CS.oklch(L.deepDark, c * 0.55, hue);
+  const muted = dark ? CS.oklch(L.tintedLight, c * 0.35, hue) : CS.oklch(L.midDark + 0.04, c * 0.5, hue);
+  const accent = dark ? CS.oklch(0.74 + 0.07 * accentL, ac, accentHue) : CS.oklch(0.47 + 0.07 * accentL, ac, accentHue);
+  const accent2 = dark ? CS.oklch(0.8, ac * 0.7, accentHue + 40) : CS.oklch(0.42, ac * 0.75, accentHue + 40);
+  const danger = CS.oklch(dark ? 0.68 : 0.5, 0.17, Math.abs(((accentHue + 180) % 360) - 25) < 40 ? 250 : 25);
+  const positive = CS.oklch(dark ? 0.72 : 0.48, 0.13, 150);
+  return { bg, bgAlt, surface, surfaceBorder, ink, muted, accent, accent2, danger, positive };
+}
+const readable = (p) => CS.contrast(p.ink, p.bg) >= 7 && CS.contrast(p.ink, p.surface) >= 4.5 && CS.contrast(p.muted, p.bg) >= 4.5 && CS.contrast(p.accent, p.bg) >= 3;
+
+/** the colours that carry a frame's identity: ground, surface, accent */
+const triadOf = (palette) => [palette.bg, palette.surface, palette.accent];
+/** a measured film without a palette: its dominant bins (ground, second, most chromatic with >= 2 %) as a triad */
+function triadFromHist(hist) {
+  const centre = (k) => CS.hexOf([((k >> 4) & 3) * 64 + 32, ((k >> 2) & 3) * 64 + 32, (k & 3) * 64 + 32]);
+  const order = hist.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]);
+  const chromatic = order.filter(([v]) => v >= 0.02).map(([, k]) => [k, CS.oklchOf(centre(k)).C]).sort((a, b) => b[1] - a[1]);
+  return [centre(order[0][1]), centre(order[1] ? order[1][1] : order[0][1]), centre(chromatic.length ? chromatic[0][0] : order[2] ? order[2][1] : order[0][1])];
+}
+function filmTriad(f) {
+  if (!f) return null;
+  if (Array.isArray(f.triad) && f.triad.length === 3) return f.triad;
+  if (f.palette && f.palette.bg && f.palette.accent) return triadOf(f.palette);
+  if (Array.isArray(f.hist) && f.hist.length === 64) return triadFromHist(f.hist);
+  return null;
+}
+const labCache = new Map();
+const labC = (hex) => { let v = labCache.get(hex); if (!v) { v = CS.labOf(hex); labCache.set(hex, v); } return v; };
+/** role-matched triad distance: the mean CIEDE2000 of ground↔ground, surface↔surface, accent↔accent */
+function triadDistance(A, B) { let s = 0; for (let i = 0; i < 3; i++) s += CS.deltaE2000(labC(A[i]), labC(B[i])); return s / 3; }
+
+/** the registry's films in order (oldest first; `at` date, then insertion), each with its triad */
+function orderedFilms(registry, exclude = null) {
+  return Object.entries((registry && registry.films) || {}).map(([slug, f], i) => ({ slug, f, i, triad: filmTriad(f) }))
+    .filter((x) => x.slug !== exclude && x.triad).sort((a, b) => String(a.f.at || "").localeCompare(String(b.f.at || "")) || a.i - b.i);
+}
 
 /**
- * Allocate a palette for a book: search hue × accent × polarity, keep readable candidates, take the one whose
- * predicted fingerprint is FARTHEST from every registered film (min of max cosine); ties broken by the book's seed.
- * -> { palette, polarity, hue, accentHue, fingerprint, nearest: {slug, cosine}, meetsTarget }
+ * Allocate a palette (dual horizon): among readable OKLCH candidates, those whose triad is >= TRIAD_TARGET ΔE2000 from
+ * every book in the last WINDOW are kept; of those the one FARTHEST from the whole channel (min ΔE to any film) wins;
+ * ties by the book's seed. No candidate passing → the one with the largest window minimum (meetsTarget false).
+ * -> { palette, polarity, hue, accentHue, triad, nearest {slug, deltaE}, windowMin, windowSize, meetsTarget, fingerprint }
  */
+const CAND_CACHE = new Map();
 function allocateUniquePalette({ slug, medium, registry, polarity = null }) {
   const m = MEDIA[medium] || MEDIA.inkWatercolor;
   const seed = seedOf(slug);
-  const hues = m.hue != null ? [m.hue - 8, m.hue, m.hue + 8] : Array.from({ length: 36 }, (_, i) => i * 10);
+  const films = orderedFilms(registry, slug), win = films.slice(-WINDOW);
+  const hues = m.hue != null ? [m.hue - 16, m.hue - 8, m.hue, m.hue + 8, m.hue + 16] : Array.from({ length: 36 }, (_, i) => i * 10);
   const pols = polarity ? [polarity] : ["dark", "light"];
-  let best = null;
-  for (const pol of pols) for (const hue of hues) for (const off of [150, 180, 210, 120, 240]) for (const inkL of (pol === "dark" ? [0.94, 0.86, 0.8, 0.76] : [0.1, 0.16])) {
-    const pal = paletteFrom({ hue, accentHue: hue + off, polarity: pol, sat: m.sat, inkL });
-    if (contrast(pal.ink, pal.bg) < 7 || contrast(pal.ink, pal.surface) < 4.5) continue;
-    const fp = fingerprintOf(pal);
-    const near = nearestFilm(fp, registry, slug);
-    const tie = Math.abs(((hue / 360 + off / 1000) % 1) - seed); // the book's own seed decides among equals
-    const score = near.cosine + tie * 1e-3;
-    if (!best || score < best.score) best = { score, palette: pal, polarity: pol, hue, accentHue: (hue + off) % 360, fingerprint: fp, nearest: near };
+  const chroma = 0.03 + m.sat * 0.11, accentChroma = 0.08 + m.sat * 0.1;
+  // candidates: hue × accent offset × accent lightness × chroma scale (the readable palettes are built once per medium +
+  // polarity set and cached; only the seed tie-break is per book)
+  const key = `${medium}|${pols.join(",")}`;
+  if (!CAND_CACHE.has(key)) {
+    const list = [];
+    for (const pol of pols) for (const h0 of hues) for (const off of [180, 150, 210, 120, 240, 90, 270]) for (const accL of [0, -1, 1]) for (const cs of [1, 0.6, 1.5]) {
+      const hue = (h0 + 360) % 360;
+      const pal = paletteOklch({ hue, accentHue: (hue + off) % 360, polarity: pol, chroma: chroma * cs, accentChroma, accentL: accL });
+      if (!readable(pal)) continue;
+      list.push({ pal, pol, hue, accentHue: (hue + off) % 360, tri: triadOf(pal), t0: (hue / 360 + off / 1000 + accL * 0.0003 + cs * 0.0001 + (pol === "dark" ? 0 : 0.5)) % 1 });
+    }
+    CAND_CACHE.set(key, list);
   }
-  return { ...best, meetsTarget: best.nearest.cosine <= PALETTE_TARGET };
+  const cands = CAND_CACHE.get(key).map((c) => ({ ...c, tie: Math.abs(c.t0 - seed) }));
+  cands.sort((a, b) => a.tie - b.tie); // the book's own seed decides among equals: the first found wins a tie
+  // pass 1: candidates clear of the whole window (early exit at the first violation); the farthest from the channel wins
+  let best = null;
+  for (const c of cands) {
+    let ok = true, winMin = Infinity;
+    for (const x of win) { const d = triadDistance(c.tri, x.triad); if (d < TRIAD_TARGET) { ok = false; break; } if (d < winMin) winMin = d; }
+    if (!ok) continue;
+    let allMin = Math.min(winMin, 60), near = null;
+    const bound = best ? best.allMin : -1;
+    for (const x of films) { const d = triadDistance(c.tri, x.triad); if (d < allMin) { allMin = d; near = x.slug; } if (allMin <= bound) break; }
+    if (!films.length) allMin = 60;
+    if (!best || allMin > best.allMin) best = { ...c, allMin, winMin, near };
+  }
+  // pass 2 (no candidate clears the window): the largest window minimum
+  if (!best) for (const c of cands) {
+    let winMin = Infinity; for (const x of win) { const d = triadDistance(c.tri, x.triad); if (d < winMin) winMin = d; if (best && winMin <= best.winMin) break; }
+    if (!best || winMin > best.winMin) best = { ...c, winMin, allMin: winMin, near: null };
+  }
+  let nearest = { slug: null, deltaE: null };
+  for (const x of films) { const d = triadDistance(best.tri, x.triad); if (nearest.deltaE === null || d < nearest.deltaE) nearest = { slug: x.slug, deltaE: d }; }
+  const r1 = (x) => (Number.isFinite(x) ? Math.round(x * 10) / 10 : null);
+  return { palette: best.pal, polarity: best.pol, hue: best.hue, accentHue: best.accentHue, triad: best.tri, nearest: { slug: nearest.slug, deltaE: r1(nearest.deltaE) }, windowMin: win.length ? r1(best.winMin) : null, windowSize: win.length, meetsTarget: !win.length || best.winMin >= TRIAD_TARGET, fingerprint: fingerprintOf(best.pal) };
+}
+
+/** composite DNA likeness 0..1 (report): palette closeness + same medium / frame / light / caption */
+function dnaSimilarity(a, b) {
+  if (!a || !b) return 0;
+  const ta = filmTriad(a), tb = filmTriad(b);
+  const pal = ta && tb ? Math.max(0, 1 - triadDistance(ta, tb) / 40) : 0;
+  return Math.round((0.4 * pal + 0.25 * (a.medium && a.medium === b.medium ? 1 : 0) + 0.1 * (a.frame && a.frame === b.frame ? 1 : 0) + 0.1 * (a.light && a.light === b.light ? 1 : 0) + 0.15 * (a.caption && a.caption === b.caption ? 1 : 0)) * 1000) / 1000;
+}
+
+/**
+ * The registry PLUS every BookVisualDNA already planned in this checkout and in sibling book worktrees
+ * (../wt-book-<slug>/books/<slug>/book.json): a book started in its own worktree is not in this checkout's registry
+ * yet, and two books planned the same day must still get different palettes.
+ */
+function readRegistryWithWorktrees(root) {
+  const reg = readRegistry(root);
+  const films = { ...(reg.films || {}) };
+  const dirs = [path.join(root, "books")];
+  try { for (const d of fs.readdirSync(path.dirname(root))) if (/^wt-book-/.test(d)) dirs.push(path.join(path.dirname(root), d, "books")); } catch { /* no siblings */ }
+  for (const dir of dirs) {
+    let slugs = []; try { slugs = fs.readdirSync(dir); } catch { continue; }
+    for (const slug of slugs) {
+      const p = path.join(dir, slug, "book.json");
+      let book = null; try { book = JSON.parse(fs.readFileSync(p, "utf8").replace(/^﻿/, "")); } catch { continue; }
+      const dna = book && book.visualDna;
+      if (!dna || !dna.palette) continue;
+      let at = dna.plannedAt || null; if (!at) { try { at = fs.statSync(p).mtime.toISOString().slice(0, 10); } catch { at = ""; } }
+      const prev = films[slug];
+      if (prev && prev.palette && prev.at && (!at || prev.at >= at)) continue;
+      films[slug] = { ...(prev || {}), source: (prev && prev.source) || "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: triadOf(dna.palette), at: at || (prev && prev.at) || "" };
+    }
+  }
+  return { ...reg, films };
 }
 
 /** the medium for a book: the one farthest (in the registry's recent media) from what the channel used last */
@@ -180,13 +303,15 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   // ONE SOURCE, colours too (Phase 5a proof r2: the three DNA films still shared 46–56 % of their colour histogram —
   // the Flux images carry most of a frame's colour, and they were drawn in Flux's own greys and marble whites): the
   // palette is named in every Flux prompt, so the images are painted in the book's colours
-  const paletteWords = `${colorName(pal.palette.bg)}, ${colorName(pal.palette.accent)} and ${colorName(pal.palette.ink)} color palette`;
+  // Phase 6A: painter pigments (nearest by CIEDE2000) — "Prussian blue, ochre gold and bone white color palette"
+  const paletteWords = `${CS.pigmentName(pal.palette.bg)}, ${CS.pigmentName(pal.palette.accent)} and ${CS.pigmentName(pal.palette.ink)} color palette`;
   // Phase 5c: the book's room tone (scripts/gen-ambient-beds.js), chosen from the medium's light
   const bed = { noirSpotlight: "noirLow", neonNight: "nightRain", candlelight: "warmPad", warmDaylight: "warmPad", coldFluorescent: "coldAir", starkContrast: "noirLow" }[m.light] || "warmPad";
   return {
-    version: 1, bed, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
+    version: 2, bed, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
     palette: pal.palette, polarity: pal.polarity, hue: pal.hue, accentHue: pal.accentHue, frame, frameScale: FRAMES[frame].scale, caption,
-    fingerprint: pal.fingerprint.map((v) => Math.round(v * 1000) / 1000), nearest: { slug: pal.nearest.slug, cosine: Math.round(pal.nearest.cosine * 1000) / 1000 }, meetsTarget: pal.meetsTarget,
+    triad: pal.triad, fingerprint: pal.fingerprint.map((v) => Math.round(v * 1000) / 1000), nearest: pal.nearest, windowMin: pal.windowMin, windowSize: pal.windowSize, meetsTarget: pal.meetsTarget,
+    ...(opts.at ? { plannedAt: opts.at } : {}),
   };
 }
 
@@ -197,8 +322,14 @@ function dnaProblems(dna, registry, slug = null) {
   if (dna && !FRAMES[dna.frame]) out.push(`visualDna.frame "${dna.frame}" — ${Object.keys(FRAMES).join(" | ")}`);
   if (dna && !CAPTIONS.includes(dna.caption)) out.push(`visualDna.caption "${dna.caption}" — ${CAPTIONS.join(" | ")}`);
   if (dna && dna.palette) {
-    const near = nearestFilm(fingerprintOf(dna.palette), registry, slug);
-    if (near.cosine > PALETTE_TARGET) out.push(`visualDna palette is ${Math.round(near.cosine * 100)} % like ${near.slug}'s colours (target <= ${PALETTE_TARGET * 100} %)`);
+    // Phase 6A: role-matched triad CIEDE2000 against the recent window (v1 DNAs keep their old fingerprint check)
+    if (dna.version >= 2) {
+      const tri = triadOf(dna.palette);
+      for (const x of orderedFilms(registry, slug).slice(-WINDOW)) { const d = triadDistance(tri, x.triad); if (d < TRIAD_TARGET) out.push(`visualDna palette is ΔE2000 ${d.toFixed(1)} from ${x.slug} (target >= ${TRIAD_TARGET} within the last ${WINDOW} books)`); }
+    } else {
+      const near = nearestFilm(fingerprintOf(dna.palette), registry, slug);
+      if (near.cosine > PALETTE_TARGET) out.push(`visualDna palette is ${Math.round(near.cosine * 100)} % like ${near.slug}'s colours (target <= ${PALETTE_TARGET * 100} %)`);
+    }
     if (contrast(dna.palette.ink, dna.palette.bg) < 7) out.push("visualDna palette: ink on bg contrast < 7:1");
   }
   return out;
@@ -227,4 +358,5 @@ function registerFilm(registry, slug, entry) {
   return { ...(registry || {}), films };
 }
 
-module.exports = { colorName, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };
+const pigmentName = CS.pigmentName;
+module.exports = { colorName, pigmentName, LAYERS, TRIAD_TARGET, WINDOW, paletteOklch, triadOf, triadFromHist, filmTriad, triadDistance, orderedFilms, dnaSimilarity, readRegistryWithWorktrees, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };

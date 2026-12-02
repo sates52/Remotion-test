@@ -399,6 +399,13 @@ const usedStyles = new Set(); // no two concepts of the same book share a style
 const bookPack10x = bookJson?.engine === "antidote" && bookJson?.stylePack && STYLE_PACKS[bookJson.stylePack]
   ? STYLE_PACKS[bookJson.stylePack]
   : null;
+// Phase 6a (2026-12-02): a book with a BookVisualDNA (plan-visual-dna.js → book.json visualDna) locks its thumbnail Flux
+// prompts to the DNA's medium (visualDna.artLock) ahead of the style pack's artLock and the generic channel styles, so
+// the cover is painted in the same medium as the film.
+const dnaArtLock = typeof bookJson?.visualDna?.artLock === "string" && bookJson.visualDna.artLock.trim()
+  ? bookJson.visualDna.artLock.trim()
+  : null;
+const bookArtLock = dnaArtLock || (bookPack10x && bookPack10x.artLock) || null;
 const isMinorHarmBook = Boolean(
   bookJson?.minorHarm === true ||
   bookJson?.engineProfile?.minorHarm === true ||
@@ -441,10 +448,10 @@ function buildConcept(angle, hook, visualSubject, layout, arch, idx) {
       effectiveSubject = "Empty atmospheric stone doorway at twilight, solitary weathered compass resting on aged oak table, moody chiaroscuro lighting";
     }
   }
-  const safeArtLock = bookPack10x && bookPack10x.artLock && (!isMinorHarmBook || validateMinorHarmSafePrompt(bookPack10x.artLock, { mode: "scene" }).ok)
-    ? bookPack10x.artLock
+  const safeArtLock = bookArtLock && (!isMinorHarmBook || validateMinorHarmSafePrompt(bookArtLock, { mode: "scene" }).ok)
+    ? bookArtLock
     : "editorial gouache and fine-line ink architectural illustration, atmospheric chiaroscuro lighting";
-  const stylePrompt = bookPack10x && bookPack10x.artLock
+  const stylePrompt = bookArtLock
     ? safeArtLock
     : (isMinorHarmBook ? safeArtLock : style.prompt);
   let fluxPrompt = isMinorHarmBook
@@ -479,7 +486,7 @@ function buildConcept(angle, hook, visualSubject, layout, arch, idx) {
     layout,
     camera: arch.defaultCamera,
     lighting: arch.defaultLighting,
-    style: bookPack10x ? `pack:${bookPack10x.id}` : style.key,
+    style: dnaArtLock ? `dna:${bookJson.visualDna.medium || "artLock"}` : bookPack10x ? `pack:${bookPack10x.id}` : style.key,
     negativeSpace: LAYOUT_RULES[layout]?.textSide === "left" ? "left" : "center",
     fluxPrompt,
     imagePath: `scenes/${SLUG}/thumbnail-concept-${angle}.png`,

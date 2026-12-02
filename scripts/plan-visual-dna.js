@@ -10,6 +10,10 @@
  *   node scripts/plan-visual-dna.js measure --dir=<stills raw dir> [--dir=…]   register films' MEASURED colour
  *        fingerprints from visual-sameness stills (<film>-f<frame>.png): the mean 64-bin histogram per film
  *   node scripts/plan-visual-dna.js list                          the registry
+ *   node scripts/plan-visual-dna.js simulate [--books=100]        Phase 6A acceptance: plan N books in a row, count
+ *        role-matched triad collisions (ΔE2000 < 13.5) inside the 24-book window (exit 1 on any)
+ * Phase 6A (2026-12-02): palettes are OKLCH layers allocated by CIEDE2000 against the registry PLUS every DNA planned in
+ * this checkout and in sibling ../wt-book-* worktrees (lib/visual-dna.js readRegistryWithWorktrees).
  * storyboard.js prep calls `plan --write` for a new cinema book that has no DNA yet.
  */
 "use strict";
@@ -35,18 +39,20 @@ function plan(slug, { write = false } = {}) {
   const bookPath = path.join(ROOT, "books", slug, "book.json");
   const book = readJSON(bookPath, null);
   if (!book) { console.error(`✗ books/${slug}/book.json missing`); process.exit(1); }
-  const reg = DNA.readRegistry(ROOT);
-  const dna = DNA.planDna({ slug, book, registry: reg, opts: { medium: args.medium, frame: args.frame, caption: args.caption, polarity: args.polarity } });
+  // Phase 6A: the registry + every DNA already planned here and in sibling book worktrees
+  const reg = DNA.readRegistryWithWorktrees(ROOT);
+  const today = new Date().toISOString().slice(0, 10);
+  const dna = DNA.planDna({ slug, book, registry: reg, opts: { medium: args.medium, frame: args.frame, caption: args.caption, polarity: args.polarity, at: write ? today : undefined } });
   console.log(`── visual DNA · ${slug}`);
   console.log(`   medium   ${dna.medium} — ${dna.label}`);
   console.log(`   Flux     "${dna.artLock}"`);
   console.log(`   palette  ${dna.polarity} · bg ${dna.palette.bg} · surface ${dna.palette.surface} · ink ${dna.palette.ink} · accent ${dna.palette.accent}`);
-  console.log(`   nearest  ${dna.nearest.slug || "-"} ${pct(dna.nearest.cosine)} colour fingerprint (target <= ${pct(DNA.PALETTE_TARGET)})${dna.meetsTarget ? "" : "  ⚠ over target"}`);
+  console.log(`   nearest  ${dna.nearest.slug || "-"} ΔE2000 ${dna.nearest.deltaE ?? "-"} · window min ${dna.windowMin ?? "-"} over the last ${dna.windowSize} book(s) (target >= ${DNA.TRIAD_TARGET})${dna.meetsTarget ? "" : "  ⚠ under target"}`);
   console.log(`   frame    ${dna.frame} · caption ${dna.caption} · texture ${dna.texture} · fonts ${dna.fonts.display} / ${dna.fonts.body} · light ${dna.light}`);
   if (write) {
     book.visualDna = dna;
     fs.writeFileSync(bookPath, JSON.stringify(book, null, 2) + "\n");
-    writeRegistry(DNA.registerFilm(reg, slug, { source: "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, hist: dna.fingerprint, at: new Date().toISOString().slice(0, 10) }));
+    writeRegistry(DNA.registerFilm(DNA.readRegistry(ROOT), slug, { source: "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: dna.triad, hist: dna.fingerprint, at: today }));
     console.log(`✓ books/${slug}/book.json visualDna · data/visual-dna-registry.json`);
   }
   return dna;
@@ -57,7 +63,7 @@ if (cmd === "plan") {
   plan(String(args.slug), { write: !!args.write });
 } else if (cmd === "check") {
   const book = readJSON(path.join(ROOT, "books", String(args.slug), "book.json"), {}) || {};
-  const probs = DNA.dnaProblems(book.visualDna, DNA.readRegistry(ROOT), String(args.slug));
+  const probs = DNA.dnaProblems(book.visualDna, DNA.readRegistryWithWorktrees(ROOT), String(args.slug));
   if (!book.visualDna) { console.log(`· ${args.slug}: no visualDna (a book before Phase 5a)`); process.exit(0); }
   probs.forEach((p) => console.error(`  ✗ ${p}`));
   console.log(probs.length ? `✗ ${probs.length} DNA problem(s)` : "✓ DNA ok");
@@ -81,11 +87,21 @@ if (cmd === "plan") {
   }
   writeRegistry(reg);
   console.log(`✓ data/visual-dna-registry.json — ${Object.keys(reg.films).length} film(s)`);
+} else if (cmd === "simulate") {
+  // Phase 6A acceptance: plan N books in a row on top of the registry; count role-matched triad collisions in the window
+  const n = Number(args.books) || 100;
+  let reg = DNA.readRegistry(ROOT); const books = []; const t0 = Date.now();
+  for (let i = 0; i < n; i++) { const slug = `sim-${i}`, at = `2099-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`; const d = DNA.planDna({ slug, registry: reg, opts: { at } }); books.push(d); reg = DNA.registerFilm(reg, slug, { source: "planned", medium: d.medium, caption: d.caption, frame: d.frame, light: d.light, palette: d.palette, triad: d.triad, at }); }
+  let coll = 0, minD = Infinity, comp = 0;
+  for (let i = 0; i < n; i++) for (let j = Math.max(0, i - DNA.WINDOW); j < i; j++) { const x = DNA.triadDistance(books[i].triad, books[j].triad); minD = Math.min(minD, x); if (x < DNA.TRIAD_TARGET) coll++; comp = Math.max(comp, DNA.dnaSimilarity(books[i], books[j])); }
+  console.log(`── DNA simulation · ${n} books · window ${DNA.WINDOW} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  console.log(`   collisions (triad ΔE2000 < ${DNA.TRIAD_TARGET}): ${coll} · window min ΔE ${minD.toFixed(1)} · media used ${new Set(books.map((b) => b.medium)).size}/${DNA.MEDIUM_IDS.length} · max composite likeness ${comp}`);
+  process.exit(coll ? 1 : 0);
 } else if (cmd === "list") {
   const reg = DNA.readRegistry(ROOT);
   for (const [slug, f] of Object.entries(reg.films || {})) console.log(`  ${slug.padEnd(40)} ${String(f.source).padEnd(9)} ${f.medium || ""} ${f.caption || ""}`);
 } else {
-  console.error("usage: node scripts/plan-visual-dna.js plan|check|measure|list …"); process.exit(2);
+  console.error("usage: node scripts/plan-visual-dna.js plan|check|measure|simulate|list …"); process.exit(2);
 }
 
 module.exports = { plan };

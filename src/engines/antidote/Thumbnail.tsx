@@ -14,6 +14,8 @@ import {
   type CastBible,
 } from "./schema";
 import { Scene } from "./components/Scene";
+import { ensureDnaFonts } from "./components/dnaFonts";
+import { SurfaceTexture } from "./components/FrameAndSurface";
 import { heroFreezeFrame, focalPointOf, tenxDeviceOf } from "./thumbHero";
 import {
   thumbLayoutSchema,
@@ -1031,11 +1033,24 @@ const CutoutHero10x: React.FC<AntidoteThumbProps & { g: ThumbGrammar }> = (props
 export const AntidoteThumbnail: React.FC<AntidoteThumbProps> = (props) => {
   const { paper, ink, slug, layout: layoutOverride, heroImg } = props;
   const g = resolveGrammar(slug ?? "default", "antidote", props.grammar, layoutOverride);
-  if (g.layout === "poster-drama-10x") return <PosterDrama10x {...props} g={g} />;
-  if (g.layout === "editorial-cover-10x") return <EditorialCover10x {...props} g={g} />;
-  if (g.layout === "split-poster-10x") return <SplitPoster10x {...props} g={g} />;
-  if (g.layout === "cutout-hero-10x") return <CutoutHero10x {...props} g={g} />;
-  if (g.layout === "diagram-hook-10x") return <DiagramHook10x {...props} g={g} />;
+  // Phase 6a (2026-12-02): the thumbnail carries the book's BookVisualDNA — its type families, its art direction (in
+  // context for every drawn layer) and its medium's surface over the whole image. A config without DNA: no font load,
+  // a null provider, no texture (SurfaceTexture renders nothing) — exactly the old thumbnail.
+  const ad = (props.artDirection ?? null) as ArtDirectionConfig | null;
+  ensureDnaFonts(ad?.fontDisplay, ad?.fontBody);
+  const withDna = (node: React.ReactNode) => (
+    <ArtDirectionProvider value={ad}>
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        {node}
+        <SurfaceTexture zIndex={88} />
+      </AbsoluteFill>
+    </ArtDirectionProvider>
+  );
+  if (g.layout === "poster-drama-10x") return withDna(<PosterDrama10x {...props} g={g} />);
+  if (g.layout === "editorial-cover-10x") return withDna(<EditorialCover10x {...props} g={g} />);
+  if (g.layout === "split-poster-10x") return withDna(<SplitPoster10x {...props} g={g} />);
+  if (g.layout === "cutout-hero-10x") return withDna(<CutoutHero10x {...props} g={g} />);
+  if (g.layout === "diagram-hook-10x") return withDna(<DiagramHook10x {...props} g={g} />);
   // scene-still needs a scene; a config-less preview falls back to the poster.
   const layout = g.layout === "scene-still" && !heroOf(props, g) ? "text-poster" : g.layout;
 
@@ -1063,7 +1078,7 @@ export const AntidoteThumbnail: React.FC<AntidoteThumbProps> = (props) => {
     );
   }
 
-  return (
+  const still = (
     <AbsoluteFill style={{ backgroundColor: paper, overflow: "hidden" }}>
       {layout === "portrait-right" && <PortraitRight {...props} />}
       {layout === "split-face" && <SplitFace {...props} />}
@@ -1079,6 +1094,7 @@ export const AntidoteThumbnail: React.FC<AntidoteThumbProps> = (props) => {
       <Grain ink={ink} />
     </AbsoluteFill>
   );
+  return layout === "scene-still" ? withDna(still) : still;
 };
 
 export const AntidoteThumbLab: React.FC<{ config?: AntidoteThumbProps }> = ({ config }) => {

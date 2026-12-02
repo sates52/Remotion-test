@@ -845,7 +845,7 @@ function prep() {
       fs.mkdirSync(path.dirname(DNA.REGISTRY_FILE(ROOT)), { recursive: true });
       fs.writeFileSync(DNA.REGISTRY_FILE(ROOT), JSON.stringify({ ...reg, films: DNA.registerFilm(reg, SLUG, { source: "planned", medium: book.visualDna.medium, caption: book.visualDna.caption, frame: book.visualDna.frame, hist: book.visualDna.fingerprint, at: new Date().toISOString().slice(0, 10) }).films }, null, 1) + "\n");
     } catch (e) { console.warn(`⚠ visual DNA registry not written: ${e.message}`); }
-    console.log(`✓ visual DNA: ${book.visualDna.medium} (${book.visualDna.label}) · ${book.visualDna.polarity} palette ${book.visualDna.palette.bg}/${book.visualDna.palette.accent} · ${book.visualDna.frame} · caption ${book.visualDna.caption} — nearest film ${book.visualDna.nearest.slug || "-"} ${Math.round(book.visualDna.nearest.cosine * 100)} %`);
+    console.log(`✓ visual DNA: ${book.visualDna.medium} (${book.visualDna.label}) · ${book.visualDna.polarity} palette ${book.visualDna.palette.bg}/${book.visualDna.palette.accent} · ${book.visualDna.frame} · caption ${book.visualDna.caption} — nearest film ${book.visualDna.nearest.slug || "-"} ${book.visualDna.nearest.deltaE != null ? `ΔE2000 ${book.visualDna.nearest.deltaE}` : `${Math.round((book.visualDna.nearest.cosine || 0) * 100)} %`}`);
   }
   const NO_RIG = IS_10X_ILLUSTRATED && CINEMA4; // a painted book draws no flat rig: no entities heads / cast sheet to impose
   if (ENGINE === "antidote" && book.skin && typeof book.skin === "object" && !IS_10X_ILLUSTRATED) {
