@@ -1,0 +1,113 @@
+{
+ "schema": "stills/1",
+ "name": "visual sameness p6a-v2 antidote",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 3,
+ "jobs": [
+  {
+   "id": "american-psycho",
+   "config": "configs/american-psycho.json",
+   "frames": [
+    2277,
+    4554,
+    6831,
+    9108,
+    11385,
+    13662,
+    15939,
+    18216,
+    20493,
+    22770,
+    25047,
+    27324,
+    29602,
+    31879,
+    34156,
+    36433,
+    38710,
+    40987,
+    43264,
+    45541,
+    47818,
+    50095,
+    52372,
+    54649
+   ]
+  },
+  {
+   "id": "then-she-was-gone",
+   "config": "configs/then-she-was-gone.json",
+   "frames": [
+    3187,
+    6373,
+    9560,
+    12747,
+    15933,
+    19120,
+    22306,
+    25493,
+    28680,
+    31866,
+    35053,
+    38240,
+    41426,
+    44613,
+    47800,
+    50986,
+    54173,
+    57360,
+    60546,
+    63733,
+    66919,
+    70106,
+    73293,
+    76479
+   ]
+  },
+  {
+   "id": "trust-fall",
+   "config": "configs/trust-fall.json",
+   "frames": [
+    2651,
+    5302,
+    7953,
+    10604,
+    13255,
+    15906,
+    18558,
+    21209,
+    23860,
+    26511,
+    29162,
+    31813,
+    34464,
+    37115,
+    39766,
+    42417,
+    45068,
+    47719,
+    50371,
+    53022,
+    55673,
+    58324,
+    60975,
+    63626
+   ]
+  }
+ ],
+ "extraFiles": {
+  "public/scenes/american-psycho/ap-clones-booth.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho\\public\\scenes\\american-psycho\\ap-clones-booth.png",
+  "public/scenes/american-psycho/ap-owen-apartment-white.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho\\public\\scenes\\american-psycho\\ap-owen-apartment-white.png",
+  "public/scenes/american-psycho/ap5-empty-street-void.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-american-psycho\\public\\scenes\\american-psycho\\ap5-empty-street-void.png"
+ },
+ "inputHash": "4f5390b7d9389ca2",
+ "files": {
+  "stills/configs/american-psycho.json": "8fc91ac3c71f0bd6bc59df179787ec5dee663072bc31ed63d028ac2a9eea8c30",
+  "stills/configs/then-she-was-gone.json": "18b46e17e6352121993be5c58f89e0ace8cee17a0e4e6e1256c3e8aaeadb1fb4",
+  "stills/configs/trust-fall.json": "bb7ed01db0de297dd9c0a83e4665fde44774c5a2bb81f2ebf04f9ed07dd36692"
+ },
+ "builtAt": "2026-12-02T07:03:17.625Z"
+}
