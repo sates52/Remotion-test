@@ -132,6 +132,11 @@ function collectReferencedImages(beats) {
     for (const c of b.comparisonGrid?.columns ?? []) add(c.image);
     for (const pn of b.comicStrip?.panels ?? []) add(pn.image);
     for (const nd of b.visualEquation?.nodes ?? []) add(nd.image);
+    // Phase 6C: explain-device pictures (a string or {path})
+    const ip = (x) => (x && typeof x === "object" ? x.path : x);
+    for (const st of b.mechanismChain?.steps ?? []) add(ip(st.image));
+    if (b.diagram && typeof b.diagram === "object") add(ip(b.diagram.image));
+    add(b.chapterInterstitial?.image);
   }
   return [...refs];
 }
@@ -239,7 +244,8 @@ const GORE_RE = /\b(blood\w*|bloody|gore|gory|corpses?|dead bod(y|ies)|bod(y|ies
 const IMPLIED_TAIL = ", quiet cinematic psychological tension, clean blank unlabelled surfaces, wordless editorial art";
 function impliedViolence(violence, cinema) { return (violence === "central" || violence === "some") && Number(cinema) >= 4; }
 
-function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null, durationMin = 40, publicRoot = null, violence = null, cinema = 0 } = {}) {
+function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null, durationMin = 40, publicRoot = null, violence = null, cinema = 0, bible = null } = {}) {
+  const EA = require("./explain-assets");
   const IMPLIED = impliedViolence(violence, cinema);
   const isMinorHarm = Boolean(minorHarm || (pack && pack.minorHarmSafe === true));
   const budget = computeFluxBudget({ durationMin, minorHarm: isMinorHarm, maxCalls });
@@ -277,10 +283,15 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
         warnings.push(msg);
         continue;
       }
+      // Phase 6C (#6): the Character / Place Bible lock — a prompt naming a story-bible place / person / signature object
+      // carries that entity's fixed look (same words every time); `continuity: false` on the request opts out
+      const cont = req.continuity === false ? { tail: "", refs: [] } : EA.continuityOf(req.prompt, b, bible, { minorHarm: isMinorHarm });
+      const basePrompt = String(req.prompt).trim() + cont.tail;
       byId.set(id, {
         id,
         path: req.path ? String(req.path).trim() : `scenes/${slug}/${id}.png`,
-        prompt: IMPLIED && !String(req.prompt).includes(IMPLIED_TAIL.slice(2)) ? String(req.prompt).trim() + IMPLIED_TAIL : String(req.prompt).trim(),
+        prompt: IMPLIED && !basePrompt.includes(IMPLIED_TAIL.slice(2)) ? basePrompt + IMPLIED_TAIL : basePrompt,
+        ...(cont.refs.length ? { continuity: cont.refs } : {}),
         ...(req.mode ? { mode: req.mode } : {}),
         ...(req.cutout != null ? { cutout: !!req.cutout } : {}),
         ...(req.grid ? { grid: req.grid } : {}),
@@ -289,6 +300,34 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
       for (const w of promptPreflight(req)) {
         const msg = `10x prompt "${id}" (beat ${b.i ?? b.id ?? "?"}): ${w}`;
         advisories.push({ kind: /^Flux pre-flight/.test(w) ? "flux-trigger" : "text-prone", id, beat: b.i ?? b.id ?? null, message: msg });
+        warnings.push(msg);
+      }
+    }
+  }
+  // Phase 6C (#2): a picture an explain device REFERENCES (step / diagram / wipe side / comic panel / chapter bridge)
+  // that no assetRequest declares and that is not on disk gets a DRAFTED prompt from the device's own words — the
+  // same guards apply; the beat itself is never changed (authorship), and the record says it was drafted.
+  {
+    const declared = new Set([...byId.values()].map((x) => x.path));
+    for (const b of beats || []) {
+      if (!b || typeof b !== "object") continue;
+      for (const slot of EA.explainSlots(b)) {
+        const ref = slot.ref;
+        if (!ref || !ref.startsWith(`scenes/${slug}/`) || declared.has(ref)) continue;
+        if (publicRoot && fs.existsSync(path.join(publicRoot, ref))) continue;
+        const id = path.basename(ref).replace(/\.[a-z0-9]+$/i, "");
+        if (byId.has(id)) continue;
+        const draft = EA.draftAssetPrompt(b, slot);
+        if (isMinorHarm) {
+          const ok = beatAllowedForMinorHarmFlux(b, { id }) && validateMinorHarmSafePrompt(draft, {}).ok;
+          if (!ok) { const msg = `minorHarm guard: no drafted picture for "${ref}" (beat ${b.i ?? b.id ?? "?"}) — draw it as an own icon`; rejected.push({ id, reason: msg }); warnings.push(msg); continue; }
+        }
+        if (IMPLIED && GORE_RE.test(draft)) { const msg = `implied-violence guard: no drafted picture for "${ref}" (beat ${b.i ?? b.id ?? "?"}) — author its prompt as aftermath / object / place`; rejected.push({ id, reason: msg }); warnings.push(msg); continue; }
+        const cont = EA.continuityOf(draft, b, bible, { minorHarm: isMinorHarm });
+        byId.set(id, { id, path: ref, prompt: draft + cont.tail + (IMPLIED ? IMPLIED_TAIL : ""), drafted: `${slot.device}.${slot.where}`, ...(cont.refs.length ? { continuity: cont.refs } : {}), ...(isMinorHarm ? { minorHarmSafe: true } : {}) });
+        declared.add(ref);
+        const msg = `10x drafted prompt "${id}" for ${slot.device}.${slot.where} (beat ${b.i ?? b.id ?? "?"}) — no assetRequest declared it; rewrite it in an assetRequest to override`;
+        advisories.push({ kind: "drafted", id, beat: b.i ?? b.id ?? null, message: msg });
         warnings.push(msg);
       }
     }

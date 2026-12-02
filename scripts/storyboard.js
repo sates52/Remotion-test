@@ -1600,6 +1600,18 @@ function merge() {
       storyboard: { method: "authored storyboard (STORYBOARD_RUNBOOK.md)", authoredBy: "claude", date: new Date().toISOString().slice(0, 10) },
       beats: out,
     }, null, 2) + "\n");
+    // Phase 6C: the explain beats that draw no HOW come back to the author as a worklist (drafted mechanismSpec +
+    // the pictures to add with drafted prompts). Report only — nothing in art.json is changed.
+    {
+      const EA = require("./lib/explain-assets");
+      const isMH = Boolean(book.minorHarm === true || (book.engineProfile && book.engineProfile.minorHarm === true));
+      const wl = EA.explainWorklist(out, { slug: SLUG, bible, minorHarm: isMH });
+      if (wl.explainBeats) {
+        fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.md"), EA.worklistMd(wl, SLUG) + "\n");
+        fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.json"), JSON.stringify(wl, null, 2) + "\n");
+        console.log(`${wl.items.length ? "⚠" : "✓"} explain beats ready ${wl.ready}/${wl.explainBeats}${wl.items.length ? ` — worklist: books/${SLUG}/storyboard/explains-worklist.md (report only)` : ""}`);
+      }
+    }
     const { hasAny10xDevice } = require("./lib/antidote-10x-keys");
     if (out.some(hasAny10xDevice)) {
       const { STYLE_PACKS, toArtDirection } = require("./lib/style-packs");
@@ -1626,6 +1638,8 @@ function merge() {
         // Phase 4: a violent cinema book gets the implied-violence guard + tail (lib/build-10x-prompts.js)
         violence: book.engineProfile && book.engineProfile.violence,
         cinema: Number(book.cinema) || 0,
+        // Phase 6C (#6): the Character / Place Bible lock (prompt-level continuity)
+        bible,
       });
       if (built.warnings.length) built.warnings.forEach((w) => console.warn(`⚠ ${w}`));
       if (!built.skipped && built.scenes.length > 0) {

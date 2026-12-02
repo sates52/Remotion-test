@@ -136,6 +136,19 @@ if (fs.existsSync(guidePath)) {
   console.log(`  ✅ Guide: youtube.md`);
 }
 
+// Phase 6D (2026-12-02): this film's YPP dossier (what it made for itself) rides with the upload — read-only, never a block
+try {
+  const D = require('./export-ypp-dossier');
+  const rec = D.record(slug);
+  if (!rec.missing) {
+    fs.writeFileSync(path.join(outDir, 'ypp-dossier.md'), D.md([rec], D.channel([rec])), 'utf8');
+    fs.writeFileSync(path.join(outDir, 'ypp-dossier.json'), JSON.stringify(rec, null, 2) + '\n', 'utf8');
+    console.log(`  ✅ YPP dossier: ypp-dossier.md / .json`);
+  }
+} catch (e) {
+  console.warn(`  ⚠ YPP dossier not written (${String(e.message || e).slice(0, 120)}) — node scripts/export-ypp-dossier.js --slugs=${slug}`);
+}
+
 console.log(`\n🎉 BUNDLE READY IN: ${path.relative(ROOT, outDir)}/`);
 console.log(`   on upload: tick "Altered content: Yes" (synthetic narration), then record it: node scripts/upload-pace.js --record --slug=${slug}\n`);
 fs.readdirSync(outDir).forEach((f) => {

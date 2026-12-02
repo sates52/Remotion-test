@@ -242,6 +242,7 @@ the NOT READY preview, nothing else). A changed config or a new finding is never
 Önizleme: http://localhost:3001/<Antidote|Vox>-<slug>   (çalışma alanı: <worktree yolu> — Studio orada açılır: npx remotion studio)
 Sessiz izleme testi (30 sahne): <doğru>/<nötr>/<yanlış>, ölü kare <n>/30, görsel katkı <n>/30 (%<p>, hedef %60), açıklayan <n>/30 → PASS/FAIL
 Gate'ler: authorship ✓ · firewall ✓ (<n> REVIEW) · screen-text ✓ · dead-air <en uzun boşluk>
+Açıklayan sahne / ilk 30 sn: explain-ready <n>/<m> (%<p>) · ilk 30 sn <OK|REVIEW: neden>   (preview-ready rapor satırları; engel değil)
 Özgünlük: <originality-report.js'in son satırı, aynen>
 Gözden geçirilecekler: <for-review maddeleri, yoksa "yok">
 Durma nedeni: <yalnızca HAZIR DEĞİL ise: preview-state kodu + kanıt>

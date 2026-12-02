@@ -50,4 +50,18 @@ function lintFirst30(cues, book = {}) {
   return { window: WINDOW_S, words, banter, affirm, hookAt, hookBy, status: reasons.length ? "REVIEW" : "OK", reasons };
 }
 
-module.exports = { WINDOW_S, HOOK_TARGET_S, BANTER, lintFirst30 };
+/** VTT text -> cues [{ t, end, text }] (word-timing tags and rolling auto-caption duplicates removed) */
+function cuesFromVtt(vttText) {
+  const sec = (s) => { const p = s.split(":").map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+  const cues = [];
+  for (const block of String(vttText || "").replace(/^\uFEFF/, "").split(/\r?\n\r?\n/)) {
+    const m = block.match(/(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3})\s*-->\s*(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3})[^\n]*\n([\s\S]*)/);
+    if (!m) continue;
+    const lines = m[3].split(/\r?\n/).map((l) => l.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+    const last = lines[lines.length - 1];
+    if (last && (!cues.length || cues[cues.length - 1].text !== last)) cues.push({ t: sec(m[1].replace(",", ".")), end: sec(m[2].replace(",", ".")), text: last });
+  }
+  return cues;
+}
+
+module.exports = { WINDOW_S, HOOK_TARGET_S, BANTER, lintFirst30, cuesFromVtt };

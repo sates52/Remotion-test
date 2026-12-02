@@ -86,6 +86,30 @@ Conventions:
 - **Operator decisions locked for Phase 6A–6D:** (1) No `humanIntro` at this stage (and no silent photo watermark); (2) NotebookLM narration stays for now (with `narrative-form` + first-30s anti-banter lint); (3) Existing `>= 25 min` length policy unchanged (keep upper focus in `28–40 min`); (4) Unlimited Flux + `flux.1-kontext-dev`, per-book bespoke parametric captions, and ultra-soft zero-hiss M4A soundscape (opt-in/ear-tested); (5) `the-remains-of-the-day` proceeds as-is.
 - **Next dev priority before new book merge:** Ship Phase 6A P0 fixes (`conciseArtLock` truncating `visualDna.artLock`, OKLCH 4-tier triad allocator replacing the 64-bin 4-book-collapse allocator, `visual-sameness.js` missing `extraFiles`, `Thumbnail.tsx` `ensureDnaFonts` + `SurfaceTexture`, worktree DNA registry scan, `cinema-metrics` parity).
 
+### 🧪 2026-12-02 — Phase 6E: tsc on Actions, explain pictures DRAFTED at merge, Character / Place Bible prompt lock, report rows
+- **CI typecheck:** `.github/workflows/typecheck.yml` + `scripts/ci-tsc.js` — `tsc --noEmit` on a runner (8 GB heap; it OOMs on the PC),
+  judged as NEW error signatures (file + code + message, line-agnostic) against a base commit in a temp worktree. Push to
+  `ci/typecheck/<name>/base-<sha>` (base from the branch name) or dispatch with `base`. `npm ci --legacy-peer-deps` (expo / react-native peer
+  conflict in the lockfile tree). **First run (46886937663): HEAD 52 errors = base 885156aa 52 → Phase 6A–6D added 0 new type errors.**
+- **#2 explain pictures:** `scripts/lib/explain-assets.js`. `build-10x-prompts` now collects `mechanismChain.steps[].image`, `diagram.image`
+  (string or `{path}`), `chapterInterstitial.image`; a picture an explain device REFERENCES that no assetRequest declares and that is not on
+  disk gets a **drafted** prompt from the device's own words + the beat's claim (`drafted: "<device>.<slot>"`, advisory `drafted`; same
+  minorHarm / implied-violence guards). An author's assetRequest always wins; the beat is never changed (authorship invariant).
+  `storyboard.js merge` writes `storyboard/explains-worklist.{md,json}`: per explain beat that is not ready — the explains-lint problems, a
+  drafted `mechanismSpec` (from the steps / panels / labels, else the narration's causal connective) and the pictures to add with drafted
+  prompts. Report only.
+- **#6 continuity (prompt level; hosted Kontext rejects our references):** every 10x prompt naming a story-bible place (or standing in it via
+  `beat.place`), cast member (not on minorHarm) or signature object gets that entity's fixed `look` + the world's era — the same words every
+  time (`continuity: ["place:<key>", …]` on the record); `continuity: false` on a request opts out. Merge passes the bible.
+- **#3 reports:** `preview-ready.js` advisory rows "explain beats draw HOW" (explains-lint ready / share / worklist) and "first 30 s"
+  (`lib/first-30s.js` + new shared `cuesFromVtt`); preview-hazirla hand-off template line "Açıklayan sahne / ilk 30 sn". `package-youtube.js`
+  writes `ypp-dossier.{md,json}` into the upload bundle (read-only, never a block).
+- **Tests:** `test-antidote-phase6e-explain-fill.js` (6); 10x-asset-guards, phase3-fixes, phase6a–d, agent-entrypoints, step0 pass.
+- **For the next Vox book (open):** `src/engines/vox/cinema.tsx` (CinemaAnnotatedSplit, CINEMA_CAPTION) is in the engine but
+  `scripts/plan-vox.js` does not plan `visualDna` / `cinemaAnnotatedSplit` yet — wire it before the next Vox book.
+- **Pilot:** the Sprint 3 gate (WRONG <= 1, DEAD <= 5, ADDS >= 85 %, EXPLAINS >= 50 %, V2 <= 10 %) runs on the operator's NEXT new Antidote
+  book (not the-remains-of-the-day: that book is Vox).
+
 ### 🧩 2026-12-02 — Phase 6C + 6D (Sprints 3–4): explain beats that DRAW how, in-world chapter bridges, 28–40 min band, YPP dossier, hook telemetry
 - **6C explain beats:** `shotIntent.mechanismSpec {cause, mechanism[1..5], effect, evidence?}` (schema); `mechanismChain.steps[].image` +
   `progressiveStep` (the step the narration is on is lit, earlier ones recede to 55 %); `diagram.image` and, on a BookVisualDNA book, the

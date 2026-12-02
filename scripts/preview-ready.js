@@ -128,6 +128,27 @@ if (engine) {
     if (fr.attempts) rows.push({ name: "fix rounds (advisory; preview-state stops at the budget)", advisory: true, ok: fr.used <= fr.max,
       detail: `fix rounds used ${fr.used}/${fr.max} since ${fr.from.at ? fr.from.at.slice(0, 16) : "the book's first run"} (${fr.from.source})${fr.approval ? `, operator approval ${fr.approval}` : ""}${fr.used > fr.max ? " — OVER the budget: the operator was not asked for these rounds" : ""}` });
   } catch (e) { rows.push({ name: "fix rounds (advisory; preview-state stops at the budget)", advisory: true, ok: false, detail: `could not count: ${String(e.message || e).slice(0, 120)}` }); }
+  // Phase 6C/6D report rows (2026-12-02, advisory, never a block): how many explain beats DRAW how (explains-lint) and
+  // what a viewer hears in the first 30 s (first-30s). Both are read by the hand-off report; no bar is changed.
+  if (engine === "antidote") {
+    try {
+      const cfgE = readJSON(path.join(BOOK, "config.antidote.json"));
+      const ex = require("./lib/explains-lint").lintConfig(cfgE);
+      const wl = fs.existsSync(path.join(BOOK, "storyboard", "explains-worklist.md")) ? ` — worklist: books/${slug}/storyboard/explains-worklist.md` : "";
+      rows.push({ name: "explain beats draw HOW (explains-lint, report-only)", advisory: true, ok: true,
+        detail: ex.explainBeats ? `explain-ready ${ex.ready}/${ex.explainBeats} (${Math.round((ex.share || 0) * 100)} %), ${Math.round(ex.readyOfAll * 100)} % of all beats${wl}` : "no explain beat" });
+    } catch (e) { rows.push({ name: "explain beats draw HOW (explains-lint, report-only)", advisory: true, ok: true, detail: `could not run: ${String(e.message || e).slice(0, 120)}` }); }
+  }
+  try {
+    const vttP = [path.join(ROOT, "public", "captions", `${slug}.vtt`), path.join(ROOT, "public", "captions", `${slug}.clean.vtt`)].find((x) => fs.existsSync(x));
+    if (vttP) {
+      const F30 = require("./lib/first-30s");
+      const bk = readJSON(path.join(BOOK, "book.json")) || {};
+      const f = F30.lintFirst30(F30.cuesFromVtt(fs.readFileSync(vttP, "utf8")), { title: bk.title, author: bk.author });
+      rows.push({ name: "first 30 s (first-30s, report-only)", advisory: true, ok: true,
+        detail: `${f.status}${f.hookAt == null ? "" : ` · book named at ${f.hookAt.toFixed(1)} s`}${f.reasons.length ? " — " + f.reasons.join("; ") : ""}` });
+    }
+  } catch (e) { rows.push({ name: "first 30 s (first-30s, report-only)", advisory: true, ok: true, detail: `could not run: ${String(e.message || e).slice(0, 120)}` }); }
   // Machine record (advisory, never a block): which code each step ran on, and whether the report-only
   // instruments ran. production-guard.js writes pipeline-record.json; framecheck.js writes framecheck.json.
   // Scoped to THIS production (runs at/after the production-base.json pin): heads from before the pin are not "MIXED".
