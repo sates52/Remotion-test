@@ -16,6 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const CS = require("./color-science");
+const CR = require("./caption-recipe");
 
 /** 20 physical media (Phase 6A: +4). artLock = the Flux style phrase (concise: long locks drew false CONTENT_FILTERED). */
 const MEDIA = {
@@ -236,7 +237,7 @@ function dnaSimilarity(a, b) {
   if (!a || !b) return 0;
   const ta = filmTriad(a), tb = filmTriad(b);
   const pal = ta && tb ? Math.max(0, 1 - triadDistance(ta, tb) / 40) : 0;
-  return Math.round((0.4 * pal + 0.25 * (a.medium && a.medium === b.medium ? 1 : 0) + 0.1 * (a.frame && a.frame === b.frame ? 1 : 0) + 0.1 * (a.light && a.light === b.light ? 1 : 0) + 0.15 * (a.caption && a.caption === b.caption ? 1 : 0)) * 1000) / 1000;
+  return Math.round((0.4 * pal + 0.25 * (a.medium && a.medium === b.medium ? 1 : 0) + 0.1 * (a.frame && a.frame === b.frame ? 1 : 0) + 0.1 * (a.light && a.light === b.light ? 1 : 0) + 0.15 * (a.captionRecipe && b.captionRecipe ? 1 - CR.recipeDistance(a.captionRecipe, b.captionRecipe) / 6 : a.caption && a.caption === b.caption ? 1 : 0)) * 1000) / 1000;
 }
 
 /**
@@ -259,7 +260,7 @@ function readRegistryWithWorktrees(root) {
       let at = dna.plannedAt || null; if (!at) { try { at = fs.statSync(p).mtime.toISOString().slice(0, 10); } catch { at = ""; } }
       const prev = films[slug];
       if (prev && prev.palette && prev.at && (!at || prev.at >= at)) continue;
-      films[slug] = { ...(prev || {}), source: (prev && prev.source) || "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: triadOf(dna.palette), at: at || (prev && prev.at) || "" };
+      films[slug] = { ...(prev || {}), source: (prev && prev.source) || "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: triadOf(dna.palette), ...(dna.captionRecipe ? { captionRecipe: dna.captionRecipe } : {}), at: at || (prev && prev.at) || "" };
     }
   }
   return { ...reg, films };
@@ -300,6 +301,11 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
     : (["copperEngraving", "gildedMiniature", "ukiyoeWoodblock", "inkWatercolor", "charcoalSanguine"].includes(medium) || seed > 0.6 ? "matBoard" : "fullBleed16x9");
   const usedCaps = Object.values(registry.films || {}).map((f) => f.caption).filter(Boolean).slice(-5);
   const caption = opts.caption && CAPTIONS.includes(opts.caption) ? opts.caption : CAPTIONS.slice().sort((a, b) => usedCaps.filter((u) => u === a).length - usedCaps.filter((u) => u === b).length || (CAPTIONS.indexOf(a) + Math.floor(seedOf(slug + ":cap") * 6)) % 6 - (CAPTIONS.indexOf(b) + Math.floor(seedOf(slug + ":cap") * 6)) % 6)[0];
+  // Phase 6B: the book's own six-axis caption recipe, away from the recent window (>= 3 of 6 axes differ)
+  const fontsCss = { display: `"${m.fonts[0]}"`, body: `"${m.fonts[1]}"` };
+  const cap6 = opts.captionRecipe && typeof opts.captionRecipe === "object"
+    ? { recipe: opts.captionRecipe, windowMin: null, nearest: { slug: null, axes: null }, meetsTarget: true }
+    : CR.allocateCaptionRecipe({ slug, fonts: fontsCss, films: orderedFilms(registry, slug).map((x) => ({ slug: x.slug, captionRecipe: x.f.captionRecipe })) });
   // ONE SOURCE, colours too (Phase 5a proof r2: the three DNA films still shared 46–56 % of their colour histogram —
   // the Flux images carry most of a frame's colour, and they were drawn in Flux's own greys and marble whites): the
   // palette is named in every Flux prompt, so the images are painted in the book's colours
@@ -309,7 +315,7 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   const bed = { noirSpotlight: "noirLow", neonNight: "nightRain", candlelight: "warmPad", warmDaylight: "warmPad", coldFluorescent: "coldAir", starkContrast: "noirLow" }[m.light] || "warmPad";
   return {
     version: 2, bed, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
-    palette: pal.palette, polarity: pal.polarity, hue: pal.hue, accentHue: pal.accentHue, frame, frameScale: FRAMES[frame].scale, caption,
+    palette: pal.palette, polarity: pal.polarity, hue: pal.hue, accentHue: pal.accentHue, frame, frameScale: FRAMES[frame].scale, caption, captionRecipe: cap6.recipe, captionNearest: cap6.nearest,
     triad: pal.triad, fingerprint: pal.fingerprint.map((v) => Math.round(v * 1000) / 1000), nearest: pal.nearest, windowMin: pal.windowMin, windowSize: pal.windowSize, meetsTarget: pal.meetsTarget,
     ...(opts.at ? { plannedAt: opts.at } : {}),
   };
@@ -321,6 +327,10 @@ function dnaProblems(dna, registry, slug = null) {
   if (!dna || !MEDIA[dna.medium]) out.push(`visualDna.medium "${dna && dna.medium}" is not one of ${MEDIUM_IDS.join(", ")}`);
   if (dna && !FRAMES[dna.frame]) out.push(`visualDna.frame "${dna.frame}" — ${Object.keys(FRAMES).join(" | ")}`);
   if (dna && !CAPTIONS.includes(dna.caption)) out.push(`visualDna.caption "${dna.caption}" — ${CAPTIONS.join(" | ")}`);
+  if (dna && dna.captionRecipe) {
+    for (const k of CR.AXIS_IDS) if (!CR.AXES[k].includes(dna.captionRecipe[k])) out.push(`visualDna.captionRecipe.${k} "${dna.captionRecipe[k]}" — ${CR.AXES[k].join(" | ")}`);
+    if (dna.fonts && !CR.faceOk(dna.captionRecipe.face, { display: dna.fonts.display, body: dna.fonts.body })) out.push(`visualDna.captionRecipe.face "${dna.captionRecipe.face}": the font has no italic cut`);
+  }
   if (dna && dna.palette) {
     // Phase 6A: role-matched triad CIEDE2000 against the recent window (v1 DNAs keep their old fingerprint check)
     if (dna.version >= 2) {
@@ -341,6 +351,7 @@ function artDirectionOf(dna) {
   return {
     style: dna.artLock, palette: dna.palette, polarity: dna.polarity, fontDisplay: `"${dna.fonts.display}"`, fontBody: `"${dna.fonts.body}"`,
     dnaMedium: dna.medium, dnaTexture: dna.texture, frame: dna.frame, captionArch: dna.caption,
+    ...(dna.captionRecipe ? { captionRecipe: dna.captionRecipe } : {}),
   };
 }
 

@@ -48,11 +48,11 @@ function plan(slug, { write = false } = {}) {
   console.log(`   Flux     "${dna.artLock}"`);
   console.log(`   palette  ${dna.polarity} · bg ${dna.palette.bg} · surface ${dna.palette.surface} · ink ${dna.palette.ink} · accent ${dna.palette.accent}`);
   console.log(`   nearest  ${dna.nearest.slug || "-"} ΔE2000 ${dna.nearest.deltaE ?? "-"} · window min ${dna.windowMin ?? "-"} over the last ${dna.windowSize} book(s) (target >= ${DNA.TRIAD_TARGET})${dna.meetsTarget ? "" : "  ⚠ under target"}`);
-  console.log(`   frame    ${dna.frame} · caption ${dna.caption} · texture ${dna.texture} · fonts ${dna.fonts.display} / ${dna.fonts.body} · light ${dna.light}`);
+  console.log(`   frame    ${dna.frame} · caption ${dna.caption} · recipe ${dna.captionRecipe ? Object.values(dna.captionRecipe).join(".") : "-"} · texture ${dna.texture} · fonts ${dna.fonts.display} / ${dna.fonts.body} · light ${dna.light}`);
   if (write) {
     book.visualDna = dna;
     fs.writeFileSync(bookPath, JSON.stringify(book, null, 2) + "\n");
-    writeRegistry(DNA.registerFilm(DNA.readRegistry(ROOT), slug, { source: "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: dna.triad, hist: dna.fingerprint, at: today }));
+    writeRegistry(DNA.registerFilm(DNA.readRegistry(ROOT), slug, { source: "planned", medium: dna.medium, caption: dna.caption, captionRecipe: dna.captionRecipe, frame: dna.frame, light: dna.light, palette: dna.palette, triad: dna.triad, hist: dna.fingerprint, at: today }));
     console.log(`✓ books/${slug}/book.json visualDna · data/visual-dna-registry.json`);
   }
   return dna;
@@ -91,12 +91,14 @@ if (cmd === "plan") {
   // Phase 6A acceptance: plan N books in a row on top of the registry; count role-matched triad collisions in the window
   const n = Number(args.books) || 100;
   let reg = DNA.readRegistry(ROOT); const books = []; const t0 = Date.now();
-  for (let i = 0; i < n; i++) { const slug = `sim-${i}`, at = `2099-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`; const d = DNA.planDna({ slug, registry: reg, opts: { at } }); books.push(d); reg = DNA.registerFilm(reg, slug, { source: "planned", medium: d.medium, caption: d.caption, frame: d.frame, light: d.light, palette: d.palette, triad: d.triad, at }); }
-  let coll = 0, minD = Infinity, comp = 0;
-  for (let i = 0; i < n; i++) for (let j = Math.max(0, i - DNA.WINDOW); j < i; j++) { const x = DNA.triadDistance(books[i].triad, books[j].triad); minD = Math.min(minD, x); if (x < DNA.TRIAD_TARGET) coll++; comp = Math.max(comp, DNA.dnaSimilarity(books[i], books[j])); }
+  for (let i = 0; i < n; i++) { const slug = `sim-${i}`, at = `2099-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`; const d = DNA.planDna({ slug, registry: reg, opts: { at } }); books.push(d); reg = DNA.registerFilm(reg, slug, { source: "planned", medium: d.medium, caption: d.caption, captionRecipe: d.captionRecipe, frame: d.frame, light: d.light, palette: d.palette, triad: d.triad, at }); }
+  const CR = require("./lib/caption-recipe");
+  let coll = 0, minD = Infinity, comp = 0, capColl = 0;
+  for (let i = 0; i < n; i++) for (let j = Math.max(0, i - DNA.WINDOW); j < i; j++) { const x = DNA.triadDistance(books[i].triad, books[j].triad); minD = Math.min(minD, x); if (x < DNA.TRIAD_TARGET) coll++; if (CR.recipeDistance(books[i].captionRecipe, books[j].captionRecipe) < CR.MIN_AXES) capColl++; comp = Math.max(comp, DNA.dnaSimilarity(books[i], books[j])); }
   console.log(`── DNA simulation · ${n} books · window ${DNA.WINDOW} · ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   console.log(`   collisions (triad ΔE2000 < ${DNA.TRIAD_TARGET}): ${coll} · window min ΔE ${minD.toFixed(1)} · media used ${new Set(books.map((b) => b.medium)).size}/${DNA.MEDIUM_IDS.length} · max composite likeness ${comp}`);
-  process.exit(coll ? 1 : 0);
+  console.log(`   captions: ${new Set(books.map((b) => CR.keyOf(b.captionRecipe))).size}/${n} distinct recipes · window pairs closer than ${CR.MIN_AXES} axes: ${capColl} · recipe space ${CR.allRecipes({ display: '"Inter"', body: '"Inter"' }).length}`);
+  process.exit(coll || capColl ? 1 : 0);
 } else if (cmd === "list") {
   const reg = DNA.readRegistry(ROOT);
   for (const [slug, f] of Object.entries(reg.films || {})) console.log(`  ${slug.padEnd(40)} ${String(f.source).padEnd(9)} ${f.medium || ""} ${f.caption || ""}`);

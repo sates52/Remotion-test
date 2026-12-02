@@ -4,6 +4,7 @@ import { ANTIDOTE_FONT } from "./KineticText";
 import type { CaptionSpec } from "../schema";
 import { useSkin, SKIN_FONT, isLight } from "./skin";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, useArtDirection } from "./artDirection";
+import { CAPTION_LINE_HEIGHT, CAPTION_MAX_LINES, ensureContrast, fitSize, normalizeRecipe, resolveRecipe, type CaptionRecipe } from "./captionRecipe";
 
 /**
  * CaptionLayer — non-intrusive word-timed subtitles.
@@ -41,8 +42,40 @@ const DnaCaption: React.FC<{ arch: string; words: { w: string; s: number; e: num
       <div style={{ maxWidth: 1560, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `0 ${Math.round(S.size * 0.28)}px`, fontFamily: S.font, fontSize: S.size, fontWeight: S.weight, fontStyle: S.italic ? "italic" : "normal", lineHeight: 1.22, letterSpacing: S.upper ? "0.04em" : undefined, textTransform: S.upper ? "uppercase" : undefined, color: S.color, textShadow: S.shadow, textAlign: "center", ...(S.box || {}) }}>
         {words.map((w, i) => {
           const on = w.s >= 0 && frame >= w.s && frame <= w.e;
-          const mark: React.CSSProperties = !on ? {} : S.mark === "underline" ? { boxShadow: `inset 0 -4px 0 ${pal.accent}` } : S.mark === "background" ? { background: `${pal.accent}44` } : { color: S.color === onDark ? (light ? pal.accent : pal.accent) : pal.accent };
+          // Phase 6B: the spoken-word colour is WCAG-adaptive on what the words sit on (the old ternary returned the raw
+          // accent on every branch — a dark accent on a shadow-only caption read as a hole in the line)
+          const ground = S.box && S.box.background && !String(S.box.background).includes("gradient") ? String(S.box.background).slice(0, 7) : "#141414";
+          const mark: React.CSSProperties = !on ? {} : S.mark === "underline" ? { boxShadow: `inset 0 -4px 0 ${ensureContrast(pal.accent, ground, 3)}` } : S.mark === "background" ? { background: `${pal.accent}44` } : { color: ensureContrast(pal.accent, ground, 4.5) };
           return <span key={i} style={{ ...mark }}>{w.w}</span>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** Phase 6B: the book's own six-axis caption recipe (captionRecipe.ts) — bottom band, WCAG-adaptive, <= 3 lines */
+const RecipeCaption: React.FC<{ recipe: CaptionRecipe; words: { w: string; s: number; e: number }[]; frame: number }> = ({ recipe, words, frame }) => {
+  const ad = useArtDirection();
+  const pal = resolveArtPalette(ad);
+  const fonts = resolveArtFonts(ad);
+  const R = resolveRecipe(recipe, pal, fonts, isLightPalette(pal));
+  const g = R.geometry;
+  const size = fitSize(recipe, words.map((w) => w.w).join(" ").length);
+  const justify = recipe.align === "center" ? "center" : "flex-start";
+  const edge: React.CSSProperties = recipe.edge === "leftBar" ? { borderLeft: `6px solid ${R.edgeColor}`, paddingLeft: 20 }
+    : recipe.edge === "topRule" ? { borderTop: `4px solid ${R.edgeColor}`, marginTop: 8 }
+    : recipe.edge === "bottomRule" ? { borderBottom: `4px solid ${R.edgeColor}`, marginBottom: 8 }
+    : {};
+  const tick = (pos: React.CSSProperties) => <span style={{ position: "absolute", width: 18, height: 18, ...pos }} />;
+  return (
+    <div data-dna-caption="recipe" data-caption-recipe={`${recipe.face}.${recipe.size}.${recipe.block}.${recipe.align}.${recipe.mark}.${recipe.edge}`}
+      style={{ position: "absolute", left: recipe.align === "center" ? 0 : recipe.align === "lowerThird" ? 140 : 96, right: recipe.align === "center" ? 0 : undefined, bottom: g.bottom, display: "flex", justifyContent: justify, pointerEvents: "none", zIndex: 20, ...(recipe.block === "gradient" ? { left: 0, right: 0, paddingLeft: recipe.align === "center" ? 0 : recipe.align === "lowerThird" ? 140 : 96, background: `linear-gradient(180deg, rgba(0,0,0,0) 0%, ${R.blockBg}D9 55%)` } : {}) }}>
+      <div style={{ position: "relative", maxWidth: g.maxWidth, maxHeight: CAPTION_MAX_LINES * size * CAPTION_LINE_HEIGHT + g.padTop + g.padBottom + g.border, overflow: "hidden", display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: justify, gap: `0 ${Math.round(size * 0.28)}px`, fontFamily: R.font, fontSize: size, fontWeight: R.weight, fontStyle: R.italic ? "italic" : "normal", lineHeight: CAPTION_LINE_HEIGHT, letterSpacing: R.upper ? "0.04em" : undefined, textTransform: R.upper ? "uppercase" : undefined, color: R.text, textShadow: R.shadow, textAlign: recipe.align === "center" ? "center" : "left", ...R.box, ...edge }}>
+        {recipe.edge === "accentDot" ? <span style={{ width: Math.round(size * 0.32), height: Math.round(size * 0.32), background: R.edgeColor, alignSelf: "center", marginRight: Math.round(size * 0.1) }} /> : null}
+        {recipe.edge === "cornerTicks" ? <>{tick({ left: 0, top: 0, borderLeft: `3px solid ${R.edgeColor}`, borderTop: `3px solid ${R.edgeColor}` })}{tick({ right: 0, bottom: 0, borderRight: `3px solid ${R.edgeColor}`, borderBottom: `3px solid ${R.edgeColor}` })}</> : null}
+        {words.map((w, i) => {
+          const on = w.s >= 0 && frame >= w.s && frame <= w.e;
+          return <span key={i} style={on ? R.markOn : R.markOff}>{w.w}</span>;
         })}
       </div>
     </div>
@@ -59,6 +92,8 @@ export const CaptionLayer: React.FC<{ captions: CaptionSpec[]; accent?: string }
   const words = cap.words && cap.words.length ? cap.words : cap.text.split(/\s+/).map((w) => ({ w, s: -1, e: -1 }));
   // PHASE 5a BookVisualDNA: the book's own caption style — six hands, ALL in the bottom band (the block's top edge stays
   // below y 820, the v1 mute crop: a caption on the picture would put the narration's words into the blind test frame)
+  const recipe = normalizeRecipe((ad as { captionRecipe?: Partial<CaptionRecipe> } | null)?.captionRecipe);
+  if (recipe) return <RecipeCaption recipe={recipe} words={words} frame={frame} />;
   const arch = (ad as { captionArch?: string } | null)?.captionArch;
   if (arch && DNA_CAPTIONS.includes(arch)) return <DnaCaption arch={arch} words={words} frame={frame} />;
   if (ad?.captions === "minimal") {

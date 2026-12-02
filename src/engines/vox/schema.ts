@@ -88,10 +88,13 @@ export type Beat = {
 export type Caption = { text: string; startFrame: number; endFrame: number; words: { w: string; s: number; e: number }[] };
 export type Chapter = { index: number; fromFrame: number; label: string; teaser?: string };
 /** The book's graphic hand (scripts/lib/book-skin.js; drawn by the Antidote engine too): absent = the channel's look. */
+/** 2026-11-24 cinema pilot: the book's art direction (paper / ink / accent of its own illustrations). Set = the film is drawn
+ *  in cinema modes: no shared paper, desk, specks or rail; subtitles in a soft ink band. Absent = exactly as before. */
+export type VoxArtDirection = { paper: string; ink: string; accent: string };
 export type VoxSkin = { caption?: string; plate?: string; font?: string };
 /** The narrative form and the parts the hosts announced (scripts/lib/narrative-form.js filmForm): the chapter cards follow them. */
 export type VoxForm = { key: string; part: string; name: string; parts: { n: number; from: number; title?: string }[] };
 export type VoxConfig = { meta: { audio: string; slug?: string; progress?: boolean; /** Opt-in transition sound layer — see sfx.tsx for why it is not on by default. */ sfx?: boolean; skin?: VoxSkin; form?: VoxForm; /** the producer's note (src/components/ProducerNote.tsx) */ take?: { note: string };
   /** 2026-11-23, the book's OWN places (one image each, scenes/<slug>/place-<id>.png) drawn behind the beats instead of
    *  the shared paper every Vox film stood on; `home` is where the film starts. Absent = the shared paper, as before. */
-  places?: Record<string, string>; home?: string }; captions: Caption[]; beats: Beat[]; chapters?: Chapter[] };
+  places?: Record<string, string>; home?: string; artDirection?: VoxArtDirection }; captions: Caption[]; beats: Beat[]; chapters?: Chapter[] };

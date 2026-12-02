@@ -86,6 +86,27 @@ Conventions:
 - **Operator decisions locked for Phase 6A–6D:** (1) No `humanIntro` at this stage (and no silent photo watermark); (2) NotebookLM narration stays for now (with `narrative-form` + first-30s anti-banter lint); (3) Existing `>= 25 min` length policy unchanged (keep upper focus in `28–40 min`); (4) Unlimited Flux + `flux.1-kontext-dev`, per-book bespoke parametric captions, and ultra-soft zero-hiss M4A soundscape (opt-in/ear-tested); (5) `the-remains-of-the-day` proceeds as-is.
 - **Next dev priority before new book merge:** Ship Phase 6A P0 fixes (`conciseArtLock` truncating `visualDna.artLock`, OKLCH 4-tier triad allocator replacing the 64-bin 4-book-collapse allocator, `visual-sameness.js` missing `extraFiles`, `Thumbnail.tsx` `ensureDnaFonts` + `SurfaceTexture`, worktree DNA registry scan, `cinema-metrics` parity).
 
+### 🔤 2026-12-02 — Phase 6B (Sprint 2): the book's own caption hand (6-axis CaptionRecipe), FONT_CAPS, softFoley, Vox Cinema merged — NO new sound bed
+- **Operator: the bed is OUT of this sprint** ("ses yatağı hariç"). No `gen-book-soundscape.js`, no MusicBed change; the bed stays opt-in (5d866f1c).
+- **Captions:** `src/engines/antidote/components/captionRecipe.ts` + `scripts/lib/caption-recipe.js` — face × size × block × align × mark × edge
+  (6×4×7×3×6×6 = 18 144 recipes; >= 3 024 for a book whose fonts have no italic). `planDna` allocates `visualDna.captionRecipe` >= 3 of 6 axes
+  away from every book in the last 24 (100-book simulation: 100/100 distinct, 0 window pairs closer than 3 axes; palettes still 0 collisions).
+  `artDirectionOf` hands it to `CaptionLayer` (`RecipeCaption`); the 6 old `captionArch` styles and the no-DNA paths are unchanged.
+  Invariants tested: block top >= 832 at 3 lines for EVERY recipe (size shrinks to fit, clipped at 3 lines); text >= 7:1 on its ground,
+  spoken-word mark >= 4.5:1 (colour / highlight / dim) or >= 3:1 (rule / outline) on 40 allocated palettes. The old `DnaCaption` dead ternary
+  (`light ? pal.accent : pal.accent`) is replaced by a WCAG-adaptive mark.
+- **Fonts:** `dnaFonts.ts FONT_CAPS` (weights / italic cut / caps-native, measured from @remotion/google-fonts getInfo); the italic cut is loaded
+  beside the roman (no faked oblique), `weightFor` never asks for a weight that was not loaded.
+- **softFoley** (`meta.sfxPack: "softFoley"`, still behind `meta.sfx: true`): only transition swishes / page turns / chapter book-place at 0.6 gain;
+  pops, ticks, dings, thuds dropped (they land on words). **Bug fixed:** the 17 `public/sfx/foley/*.wav` (AudioEngine's default pack) were not in
+  `render-bundle.js SHARED_ASSETS` — a meta.sfx film rendered on the pool named files its bundle did not carry.
+- **Vox Cinema** from `dev/cinematic-pilot` 4b097071 (engine files only: `src/engines/vox/{cinema.tsx,index.tsx,schema.ts}`; the pilot's book
+  prompts stay on its branch): `cinemaPanel / cinemaSplit / cinemaStatement` + new **`cinemaAnnotatedSplit`** (up to 3 notes per half: point,
+  drawn connector, words; points kept above y 800). `CinemaCaptions` band 330 → 220 px, words never above y 860 (3 lines × 44 px, clipped),
+  colours WCAG-adaptive on the book ink. Everything only when `meta.artDirection` is set — every other Vox config renders as before.
+- **Tests:** `scripts/test-antidote-phase6b-captions.js` (7). All 21 suites + agent entrypoints pass. **Not done:** operator ear check of softFoley
+  (sfx stays off by default, so nothing ships with it until asked); tsc not run locally.
+
 ### 🎨 2026-12-02 — Phase 6A (Sprint 1): P0 prompt-lock fix + multi-axis visual identity (OKLCH / CIEDE2000)
 
 - **P0 Flux lock** (`lib/build-10x-prompts.js` `conciseArtLock` → `fitArtLock` / `splitArtLock`; `antidote-v2-pilot/generate-assets.py` `with_no_text` / `split_art_lock`): the lock kept only the text before the first comma, so the medium's texture clauses AND the BookVisualDNA palette words never reached Flux. Now the medium clause and the trailing `… color palette` phrase are always kept (max 220 chars JS; the 800-char Python guard drops MIDDLE clauses only).

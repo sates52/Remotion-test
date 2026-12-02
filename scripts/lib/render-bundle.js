@@ -74,6 +74,10 @@ const SHARED_ASSETS = [
   "public/sfx/ding.wav",
   "public/sfx/thud.wav",
   "public/sfx/pop.wav",
+  // Phase 6B: the foley pack (AudioEngine's default when meta.sfx is on; softFoley too) — 18 small wavs, ~0.6 MB. Before
+  // this a meta.sfx film rendered on the pool named files the bundle did not carry.
+  ...["book_close", "book_flip_1", "book_flip_2", "book_flip_3", "book_open", "book_place_1", "book_place_2", "cloth_accent", "leather_drop",
+    "paper_shift_1", "paper_shift_2", "paper_shift_3", "paper_shift_4", "soft_swish_1", "soft_swish_2", "soft_swish_3", "soft_swish_4"].map((f) => `public/sfx/foley/${f}.wav`),
 ];
 
 const ASSET_RE = /\.(png|jpe?g|webp|gif|svg|mp4|webm|mov|m4a|mp3|wav)$/i;

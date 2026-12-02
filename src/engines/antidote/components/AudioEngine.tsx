@@ -51,13 +51,19 @@ export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) =>
   // (vox/sfx.tsx), this one renders only when the config asks for it: `meta.sfx: true`. A film without it has one
   // continuous narration track and nothing else.
   if (!(config.meta as { sfx?: boolean }).sfx) return null;
-  const useFoley = (config.meta as { sfxPack?: string }).sfxPack !== "synthetic";
+  const pack = (config.meta as { sfxPack?: string }).sfxPack;
+  const useFoley = pack !== "synthetic";
+  // Phase 6B softFoley: paper / cloth only, at 0.6 gain, and never on a word (no pops / ticks / dings — the events the
+  // viewers heard as beeps): transitions and chapter cards only
+  const soft = pack === "softFoley";
+  const SOFT_SKIP = new Set(["pop", "tick", "ding", "thud", "paperShift"]);
+  const gainOf = (v: number) => Math.min(0.16, v) * (soft ? 0.6 : 1);
 
   return (
     <>
       {/* 1. Explicit Top-Level Audio Events (authored by Audio Director) */}
       {globalEvents.map((evt, idx) => {
-        if (evt.type === "silence") return null;
+        if (evt.type === "silence" || (soft && SOFT_SKIP.has(evt.type))) return null;
         const sfxFile = resolveSfxFile(evt.type, idx, useFoley);
         const duration = evt.durationFrames ?? (evt.type === "ding" ? 36 : evt.type === "thud" ? 24 : 15);
 
@@ -68,7 +74,7 @@ export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) =>
             durationInFrames={duration}
             name={`sfx-${evt.type}-${idx}`}
           >
-            <Audio src={staticFile(sfxFile)} volume={Math.min(0.16, evt.volume)} />
+            <Audio src={staticFile(sfxFile)} volume={gainOf(evt.volume)} />
           </Sequence>
         );
       })}
@@ -80,7 +86,7 @@ export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) =>
           return (
             <React.Fragment key={`sfx-scene-${scene.id}`}>
               {scene.audioEvents.map((evt, evtIdx) => {
-                if (evt.type === "silence") return null;
+                if (evt.type === "silence" || (soft && SOFT_SKIP.has(evt.type))) return null;
                 const sfxFile = resolveSfxFile(evt.type, i + evtIdx, useFoley);
                 const duration = evt.durationFrames ?? (evt.type === "ding" ? 36 : evt.type === "thud" ? 24 : 15);
 
@@ -91,7 +97,7 @@ export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) =>
                     durationInFrames={duration}
                     name={`sfx-${evt.type}-${scene.id}`}
                   >
-                    <Audio src={staticFile(sfxFile)} volume={Math.min(0.16, evt.volume)} />
+                    <Audio src={staticFile(sfxFile)} volume={gainOf(evt.volume)} />
                   </Sequence>
                 );
               })}

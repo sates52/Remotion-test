@@ -20,6 +20,16 @@
 const { ensureSfxAssets } = require("./generate-sfx");
 
 /**
+ * Phase 6B softFoley: the quiet pack — only the events that sit BETWEEN shots (a transition's paper swish, a chapter
+ * card's book set down), at 0.6 of their gain; every event that lands on a word (pop, tick, ding, paper shift) is
+ * dropped: viewers heard those as beeps (2026-11-23). The narration's silences stay silent.
+ */
+const SOFT_KEEP = new Set(["softSwish", "pageTurn", "bookPlace", "clothAccent", "silence"]);
+function softFoley(events) {
+  return (events || []).filter((e) => SOFT_KEEP.has(e.type)).map((e) => (e.type === "silence" ? e : { ...e, volume: Math.round(e.volume * 0.6 * 1000) / 1000 }));
+}
+
+/**
  * Plans and maps frame-accurate sound design events for all scenes.
  *
  * @param {Array<object>} scenes
@@ -49,7 +59,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
     const isPayoff = n.function === "PAYOFF" || s.visualJob === "reveal" || n.promiseRole === "payoff";
     const isContradiction = n.function === "CONTRADICTION" || s.visualJob === "contrast";
     const isTension = n.function === "TENSION";
-    const isFoley = pack === "foley";
+    const isFoley = pack === "foley" || pack === "softFoley";
 
     const sceneAudio = [];
 
@@ -193,8 +203,9 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
       popCount++;
     }
 
-    s.audioEvents = sceneAudio;
+    s.audioEvents = pack === "softFoley" ? softFoley(sceneAudio) : sceneAudio;
   }
+  if (pack === "softFoley") { const kept = softFoley(globalAudioEvents); globalAudioEvents.length = 0; globalAudioEvents.push(...kept); }
 
   return {
     scenes,
@@ -311,6 +322,8 @@ function auditAudioDirector(scenes, fps = 30) {
 }
 
 module.exports = {
+  softFoley,
+  SOFT_KEEP,
   directAudioEvents,
   auditAudioDirector,
 };

@@ -86,6 +86,8 @@ export type ArtDirectionConfig = {
   dnaTexture?: string;
   frame?: "fullBleed16x9" | "matBoard" | "anamorphic239";
   captionArch?: string;
+  /** Phase 6B: the six-axis caption recipe (captionRecipe.ts; scripts/lib/caption-recipe.js allocates it) */
+  captionRecipe?: { face: string; size: number; block: string; align: string; mark: string; edge: string };
   paletteGrade?: boolean;
 };
 
