@@ -39,7 +39,7 @@ jobs:
           node-version: 24
 
       - name: Dependencies (lockfile, no install scripts - types only)
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund --legacy-peer-deps
 
       - name: Resolve base
         id: base
