@@ -1,0 +1,41 @@
+{
+ "schema": "stills/1",
+ "name": "cast sheet foundation",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "cast",
+   "config": "configs/cast.json",
+   "frames": [
+    45,
+    105,
+    165,
+    225,
+    285,
+    345,
+    405,
+    465,
+    525,
+    585,
+    645,
+    705,
+    765,
+    825,
+    885,
+    945,
+    1005,
+    1065,
+    1125
+   ]
+  }
+ ],
+ "inputHash": "a6100bb06db6a888",
+ "files": {
+  "stills/configs/cast.json": "61225af08f6e09c58f690d1b96421a0c80400b94f07bd1778fa4b8e07debf847"
+ },
+ "builtAt": "2026-12-03T12:36:12.753Z"
+}
