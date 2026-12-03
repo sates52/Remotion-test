@@ -86,6 +86,19 @@ Conventions:
 - **Operator decisions locked for Phase 6A–6D:** (1) No `humanIntro` at this stage (and no silent photo watermark); (2) NotebookLM narration stays for now (with `narrative-form` + first-30s anti-banter lint); (3) Existing `>= 25 min` length policy unchanged (keep upper focus in `28–40 min`); (4) Unlimited Flux + `flux.1-kontext-dev`, per-book bespoke parametric captions, and ultra-soft zero-hiss M4A soundscape (opt-in/ear-tested); (5) `the-remains-of-the-day` proceeds as-is.
 - **Next dev priority before new book merge:** Ship Phase 6A P0 fixes (`conciseArtLock` truncating `visualDna.artLock`, OKLCH 4-tier triad allocator replacing the 64-bin 4-book-collapse allocator, `visual-sameness.js` missing `extraFiles`, `Thumbnail.tsx` `ensureDnaFonts` + `SurfaceTexture`, worktree DNA registry scan, `cinema-metrics` parity).
 
+### 🛠️ 2026-12-03 — Engine check: an invented world's "empire / king / army" no longer scores Vox (false ENGINE_CONTRADICTION)
+- **Cause (Foundation prep, 2026-12-03):** `lib/engine-fit.js` counted history vocabulary (empire, king, war, army, treaty, government…)
+  as the REAL world, so "Galactic Empire" narration scored 9.7 history terms/1k = strong Vox (23.3 vs 4.6) with 0 real years and 0 real
+  people, and `storyboard.js prep` / `preview-state` stopped on ENGINE_CONTRADICTION for a speculative Antidote book.
+- **Fix:** `analyzeEngineFit(text, {world, realPeople})` — when the Step 0 profile says `realPeople: false` and `world` is
+  speculative / contemporary / ideas, history words are the book's own world: they add 0 to the Vox score (reason line says so,
+  `signals.historyInWorld`). Real years (1500–2029) still count; period / real-historical worlds and realPeople books are unchanged.
+  `storyboard.js prep` and `make-book.js` pass the profile's world / realPeople / periodLook. No bar changed; the stop itself still
+  fires on a real contradiction (operator keep via `preview-state.js approve --scope=engineKeep`).
+- **Tests:** `test-engine-fit.js` +5 (47); test-operator-approvals, test-preview-state pass.
+- **Books pinned before this commit** (e.g. foundation @ 77158343) still run the old counter: there the operator's "keep" is recorded once
+  with `preview-state.js approve --scope=engineKeep` and is not asked again.
+
 ### 🧪 2026-12-02 — Phase 6E: tsc on Actions, explain pictures DRAFTED at merge, Character / Place Bible prompt lock, report rows
 - **CI typecheck:** `.github/workflows/typecheck.yml` + `scripts/ci-tsc.js` — `tsc --noEmit` on a runner (8 GB heap; it OOMs on the PC),
   judged as NEW error signatures (file + code + message, line-agnostic) against a base commit in a temp worktree. Push to

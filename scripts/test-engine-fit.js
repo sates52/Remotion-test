@@ -74,5 +74,15 @@ assert("strict (new Step 0): a 1946-1975 world without periodLook is refused", v
 assert("strict: animal violence without animalHarm is refused", validateProfile({ ...yeller, animalHarm: undefined }, { strict: true }).some((e) => /animalHarm is required/.test(e)));
 assert("strict: a contemporary / speculative profile needs none of the new fields", !validateProfile(wwl, { strict: true }).length && !validateProfile(portal, { strict: true }).length);
 
+// ── 2026-12-03 Foundation: an invented world's "empire / king / army" is NOT the real world ──
+const galactic = Array(40).fill("The Galactic Empire is dying. The emperor's army and the king of Anacreon sign a treaty, and the war between the kingdoms ends as the Foundation's traders sell their machines to a government that fears them. Hardin smiles at the regent and the battle never comes.").join(" ");
+const fRaw = analyzeEngineFit(galactic);
+const fIn = analyzeEngineFit(galactic, { world: "speculative", realPeople: false });
+assert("raw counter: invented-empire vocabulary alone scores strong Vox (the false signal)", fRaw.pick === "vox" && fRaw.confidence === "strong", `${fRaw.pick} ${fRaw.confidence} ${fRaw.voxScore}`);
+assert("speculative world + no real people: history words are in-world → no Vox score, no strong contradiction", fIn.voxScore === 0 && !(fIn.pick === "vox" && fIn.confidence === "strong") && fIn.signals.historyInWorld === true && fIn.reasons.some((r) => /own speculative world/.test(r)), JSON.stringify([fIn.pick, fIn.confidence, fIn.voxScore]));
+assert("a REAL history book keeps its Vox signal (realPeople true / real-historical)", analyzeEngineFit(history, { world: "real-historical", realPeople: true }).voxScore === analyzeEngineFit(history).voxScore && analyzeEngineFit(galactic, { world: "period", realPeople: false }).voxScore === fRaw.voxScore);
+assert("real years still count on an invented world", analyzeEngineFit(galactic + " In 1942 the war began. In 1944 it ended.".repeat(30), { world: "speculative", realPeople: false }).signals.year > 0 && analyzeEngineFit(galactic + " In 1942 the war began. In 1944 it ended.".repeat(30), { world: "speculative", realPeople: false }).voxScore > 0);
+assert("prep + make-book pass the profile's world / realPeople to the narration check", /world: \(book\.engineProfile \|\| \{\}\)\.world, realPeople/.test(require("fs").readFileSync(require("path").join(__dirname, "storyboard.js"), "utf8")) && /realPeople: \(MANIFEST\?\.engineProfile/.test(require("fs").readFileSync(require("path").join(__dirname, "make-book.js"), "utf8")));
+
 console.log(`\n═══ RESULTS: ${passed} passed, ${failed} failed ═══`);
 if (failed) process.exit(1);

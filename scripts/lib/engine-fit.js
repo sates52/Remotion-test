@@ -34,7 +34,11 @@ const PERIOD_YEAR = 1950; // before this, period realism is worth photoreal
 
 /**
  * @param {string} text  the narration
- * @param {{era?: number}} ctx  era = story-bible world.approxYear when known
+ * @param {{era?: number, periodLook?: string, world?: string, realPeople?: boolean}} ctx  era = story-bible world.approxYear
+ *   when known; world / realPeople = the Step 0 profile. On an INVENTED world (realPeople false and world speculative /
+ *   contemporary / ideas) the history vocabulary (empire, king, army, war, treaty...) is the book's own world, not the
+ *   real one, so it does not score Vox (2026-12-03 Foundation: "Galactic Empire" scored 9.7 history terms/1k = strong Vox
+ *   with 0 real years and 0 real people, and stopped prep on a false ENGINE_CONTRADICTION). Real years still count.
  */
 function analyzeEngineFit(text, ctx = {}) {
   const n = Math.max(1, String(text).split(/\s+/).filter(Boolean).length);
@@ -45,7 +49,8 @@ function analyzeEngineFit(text, ctx = {}) {
   };
   const era = Number.isFinite(ctx.era) ? ctx.era : null;
 
-  const realWorld = s.year * 2 + s.history * 1.2;
+  const inWorld = ctx.realPeople === false && ["speculative", "contemporary", "ideas"].includes(ctx.world);
+  const realWorld = s.year * 2 + (inWorld ? 0 : s.history * 1.2);
   // Period realism matters for a STORY, not for an advice book whose bible year is
   // just the oldest anecdote (Slow Productivity: 1913).
   const narrative = s.second < 20;
@@ -63,7 +68,8 @@ function analyzeEngineFit(text, ctx = {}) {
   const confidence = rel > 0.5 && top >= 15 ? "strong" : rel > 0.25 && top >= 8 ? "moderate" : "weak";
 
   const reasons = [];
-  if (s.year >= 1.5 || s.history >= 2.5) reasons.push(`real-world / dated references (${s.year} years, ${s.history} history terms per 1k words) → photoreal shows the actual world (Vox)`);
+  if (inWorld && s.history >= 2.5) reasons.push(`history-like words (${s.history}/1k: empire, king, war...) belong to the book's own ${ctx.world} world (no real people) → not counted as the real world`);
+  if (s.year >= 1.5 || (!inWorld && s.history >= 2.5)) reasons.push(`real-world / dated references (${s.year} years, ${s.history} history terms per 1k words) → photoreal shows the actual world (Vox)`);
   if (periodBonus) reasons.push(`set around ${era} → period realism favours Vox`);
   if (s.second >= 20) reasons.push(`the narration addresses the viewer ("you" ${s.second}/1k) → an idea/advice film, drawn as icons, diagrams and an everyman (Antidote)`);
   if (s.abstract >= 10) reasons.push(`idea vocabulary ${s.abstract}/1k (habits, decisions, attention, money…) → concepts need icons/diagrams, not photographs (Antidote)`);
@@ -74,7 +80,7 @@ function analyzeEngineFit(text, ctx = {}) {
   return {
     pick, confidence,
     voxScore: +vox.toFixed(1), antidoteScore: +antidote.toFixed(1),
-    signals: { ...s, era, words: n },
+    signals: { ...s, era, words: n, ...(inWorld ? { historyInWorld: true } : {}) },
     reasons, risks,
   };
 }

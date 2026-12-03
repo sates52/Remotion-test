@@ -112,7 +112,7 @@ if (!["vox", "antidote"].includes(ENGINE)) {
 
 // VTT-based engine cross-check: warn if book.json engine contradicts actual content
 const vttForCheck = VTT && fs.existsSync(path.join(ROOT, VTT)) ? path.join(ROOT, VTT) : null;
-const vttSignal = vttForCheck ? analyzeEngineFromVtt(fs.readFileSync(vttForCheck, "utf8")) : null;
+const vttSignal = vttForCheck ? analyzeEngineFromVtt(fs.readFileSync(vttForCheck, "utf8"), { world: (MANIFEST?.engineProfile || {}).world, realPeople: (MANIFEST?.engineProfile || {}).realPeople, periodLook: (MANIFEST?.engineProfile || {}).periodLook }) : null;
 
 console.log(`\n══ MAKE BOOK: ${TITLE}${AUTHOR ? " — " + AUTHOR : ""} (${GENRE}) ══`);
 console.log(`   slug   : ${SLUG}`);
