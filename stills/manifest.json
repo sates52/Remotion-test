@@ -1,0 +1,73 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev foundation",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/foundation/ld-kitchen-lit.png",
+  "public/scenes/foundation/ld-kitchen-dark.png",
+  "public/scenes/foundation/ld-courtroom.png",
+  "public/scenes/foundation/ld-seldon.png",
+  "public/scenes/foundation/ld-terminus-hall.png",
+  "public/scenes/foundation/ld-dorwin.png",
+  "public/scenes/foundation/ld-step-gadget.png",
+  "public/scenes/foundation/ld-step-broken.png",
+  "public/scenes/foundation/ld-step-factory.png",
+  "public/scenes/foundation/ld-step-city.png",
+  "public/scenes/foundation/ld-vault-room.png",
+  "public/scenes/foundation/ld-cruiser-dark.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1395
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1439,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "930bf17ab4a77bc2",
+ "files": {
+  "stills/configs/config.json": "b20fa64d0dcc5a536964f8904fec8203c8512b30b51f9c76801a12e3a4ec1994"
+ },
+ "builtAt": "2026-12-03T17:09:02.797Z"
+}
