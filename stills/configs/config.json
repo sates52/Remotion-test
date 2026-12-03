@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "slug": "foundation",
+    "title": "Foundation",
+    "author": "Isaac Asimov",
+    "genre": "science fiction",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "denimMonograph",
+      "style": "monochrome graphite drawing with a single bright accent color, precise shading, deep crimson, chartreuse and shell pink color palette",
+      "mood": "slateDenim",
+      "polarity": "dark",
+      "typography": "poppins",
+      "annotationStyle": "circle",
+      "nodeShape": "hex",
+      "layoutGrammar": "swissPoster",
+      "transitionFamily": "editorial",
+      "captionAlign": "left",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#2A0815",
+        "bgAlt": "#361520",
+        "surface": "#42222D",
+        "surfaceBorder": "#5A3F47",
+        "ink": "#F7E6EA",
+        "muted": "#D1BAC0",
+        "accent": "#B8CB80",
+        "accent2": "#97CCAE",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"Space Grotesk\"",
+      "fontBody": "\"Inter\"",
+      "dnaMedium": "graphiteAccent",
+      "dnaTexture": "graphiteSheen",
+      "frame": "fullBleed16x9",
+      "captionArch": "typewriterStrip",
+      "captionRecipe": {
+        "face": "bodyCaps",
+        "size": 38,
+        "block": "shadow",
+        "align": "left",
+        "mark": "outline",
+        "edge": "bottomRule"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a Korellian kitchen",
+        "action": "its gadgets go dark one by one",
+        "payoff": "a war won without a shot"
+      },
+      "hookPoster": {
+        "kicker": "KORELL, YEAR THREE",
+        "setup": "A war is declared.",
+        "payoff": "No one fires a shot.",
+        "beforeImage": "scenes/foundation/ld-kitchen-lit.png",
+        "afterImage": "scenes/foundation/ld-kitchen-dark.png",
+        "beforeLabel": "Year one",
+        "afterLabel": "Year three",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "establish",
+        "subject": "Seldon on trial",
+        "action": "a lone mathematician faces the ruler of an empire",
+        "payoff": "math against power"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/foundation/ld-courtroom.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "chen",
+            "image": "scenes/foundation/ld-chen.png",
+            "x": 1320,
+            "y": 430,
+            "height": 520,
+            "enter": "fade"
+          },
+          {
+            "id": "seldon",
+            "image": "scenes/foundation/ld-seldon.png",
+            "x": 620,
+            "y": 640,
+            "height": 620,
+            "enter": "left",
+            "at": 20,
+            "action": "stepIn",
+            "actionAt": 70
+          }
+        ],
+        "banner": {
+          "text": "Trantor. The fall, on trial.",
+          "at": 30
+        }
+      },
+      "id": "lookdev-ld-trial",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "detail",
+        "subject": "Hardin's steel coin in Pirenne's library",
+        "action": "a coin flashes over endless shelves",
+        "payoff": "on Terminus, metal is wealth"
+      },
+      "annotatedScene": {
+        "image": "scenes/foundation/ld-terminus-hall.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 1180,
+            "cy": 330,
+            "rx": 90,
+            "label": "steel = wealth",
+            "note": "a planet with no metal",
+            "at": 30
+          },
+          {
+            "cx": 300,
+            "cy": 520,
+            "rx": 220,
+            "label": "50 years of shelves",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-terminus",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the glowing throne of Anacreon",
+        "action": "a hidden motor lifts the throne and lights the king",
+        "payoff": "technology worn as holiness",
+        "mechanismSpec": {
+          "cause": "the Foundation's priests install a hidden atomic motor",
+          "mechanism": [
+            "the motor lifts the throne",
+            "the aura makes the king glow"
+          ],
+          "effect": "the people worship machines as the Galactic Spirit"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/foundation/ld-palace.png",
+        "kenBurns": "panRight",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 930,
+            "rx": 170,
+            "label": "hidden atomic motor",
+            "at": 20
+          },
+          {
+            "cx": 975,
+            "cy": 270,
+            "rx": 150,
+            "label": "a 'holy' glow",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "verb": "powers",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-throne",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "Dorwin's treaty",
+        "action": "logic strips five pages to nothing",
+        "payoff": "the Empire promises nothing"
+      },
+      "editorialSpread": {
+        "image": "scenes/foundation/ld-dorwin.png",
+        "mediaSide": "left",
+        "kicker": "SYMBOLIC LOGIC",
+        "headline": "Five pages. Zero obligations.",
+        "points": [
+          {
+            "label": "Protection of Terminus",
+            "detail": "cancelled two pages later",
+            "at": 40
+          },
+          {
+            "label": "Power over Anacreon",
+            "detail": "none",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-treaty",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "how trade wins the war",
+        "action": "one broken part spreads from kitchen to city",
+        "payoff": "Korell surrenders without a battle",
+        "mechanismSpec": {
+          "cause": "Korell runs on Foundation gadgets",
+          "mechanism": [
+            "a tiny part wears out",
+            "no trade, no spare",
+            "factories stop",
+            "the lights go out"
+          ],
+          "effect": "Korell surrenders unconditionally"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "Foundation gadget",
+            "image": "scenes/foundation/ld-step-gadget.png",
+            "at": 10
+          },
+          {
+            "label": "one part wears out",
+            "image": "scenes/foundation/ld-step-broken.png",
+            "at": 60
+          },
+          {
+            "label": "factories stop",
+            "image": "scenes/foundation/ld-step-factory.png",
+            "at": 110
+          },
+          {
+            "label": "the city goes dark",
+            "image": "scenes/foundation/ld-step-city.png",
+            "at": 160
+          }
+        ],
+        "callout": "Three years. No battle.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-tradewar",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "noirSpotlight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Seldon's recording in the Time Vault",
+        "action": "a dead man appears in an empty chair",
+        "payoff": "the Encyclopedia was a decoy"
+      },
+      "annotatedScene": {
+        "image": "scenes/foundation/ld-vault-room.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 470,
+            "rx": 200,
+            "label": "recorded 50 years ago",
+            "at": 60
+          }
+        ]
+      },
+      "id": "lookdev-ld-vault",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 150,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "cast": [],
+      "concept": null,
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the Imperial cruiser",
+        "action": "a priest's curse kills a warship",
+        "payoff": "faith as a weapon"
+      },
+      "annotatedScene": {
+        "image": "scenes/foundation/ld-cruiser-dark.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1380,
+            "cy": 420,
+            "rx": 80,
+            "label": "one curse",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
