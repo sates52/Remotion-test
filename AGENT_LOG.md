@@ -96,6 +96,24 @@ Conventions:
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
 
+### 🔊 2026-12-04 — join repair: a split film whose LAST chunk arrives short is repaired (remains-of-the-day −2240, foundation −1600)
+- **Symptom (2 books in a row):** `lib/join-repair.js` refused with "last chunk leaves −N samples" → the film shipped as concatenated:
+  off the composition clock (+5.1 / +6.4 s), ~120–148 micro-dropouts (≤ 46 ms, every ~13 s), clean.vtt drifting; a sync VTT was hand-made.
+- **Measured (read-only, `the-remains-of-the-day.mp4` unrepaired, per chunk vs the source narration):** 120/120 chunks lag exactly 2048
+  samples behind their video (corr 1.000, heads silent); holds 2048 × 110, 2176 × 9. Nothing is displaced mid-film — the audio ENDS early:
+  3072 samples (remains) / 2048 (foundation) = 3 / 2 whole AAC frames missing from the last chunk, the audio ending within one AAC frame
+  of the video's end. An independent review proposed "one head missing mid-film" from the totals; the per-chunk table refutes it.
+- **Fix:** `plan()` accepts a negative leftover only for a whole film, only up to H + one AAC frame (3072), and only when the new
+  `checkEnd()` finds the audio's last 100 ms quiet (≤ 0.1 × the speech of the 10 s before); the joins are repaired as before and
+  `audioFilter` pads the end with silence (`apad=pad_len`) so the audio is exactly n × spf. Anything else is refused as before.
+  `repair-joins.js --check` on the real remains film: plan OK, 119 joins, heads quiet, end peak 496 vs speech 19557 → repairable.
+- **Tests:** `test-join-repair.js` 40 (+9: geometry −1600 / −2240, bound, excerpt, checkEnd, and a real ffmpeg film with a 40 ms short
+  last chunk — quiet end repaired to exactly frames × 1600, loud end refused); test-cloud-assemble passes.
+- **for-review (root cause, open):** where the final chunk's last 2–3 AAC frames go (not -shortest / -t in render.js, cloud-assemble,
+  local_chunk_renderer). The next split render's cloud assembly runs the repair + verify on Actions; render-deliver's sync report shows it.
+- **Not done (operator's call):** `wt-book-the-remains-of-the-day/out/the-remains-of-the-day.mp4` is still on disk unrepaired — a repair
+  would remove its join dropouts and make clean.vtt valid again instead of the sync VTT.
+
 ### 🛠️ 2026-12-04 — Foundation pilot for-review fixed in the engine (hard-gate auto-repair, Flux words, network timeouts, bible keys, look-dev cutout)
 Closes the foundation for-review items (main checkout AGENT_LOG, "2026-12-03 — foundation (WIP …)"), operator order "motor düzeltmelerini sen yap":
 - **hard-gate (BLOCKED foundation make-book):** `--auto-fix` now also starts when any gate diagnostic fails (`audit.diagnostics.*Passed === false`,

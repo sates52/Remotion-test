@@ -90,10 +90,23 @@ function plan({ videoPts, fps, sampleRate = 48000, audioSamples, maxHead = 4096,
     const remaining = audioSamples - last.filmStartSample - H - last.contentSamples;
     // a whole film ends inside its last AAC frame; an EXCERPT (A/B tests only) may carry the next chunk's start after it
     // (the extra-frame rule: the last chunk may carry its flush frame too → up to 2 AAC frames after its content)
-    if (remaining < -2 || (!excerpt && remaining >= lastFrames * AAC + 2)) return { ok: false, reason: `the audio length does not match the chunk geometry (last chunk leaves ${remaining} samples) — not repaired` };
+    // 2026-12-04 (remains-of-the-day -2240, foundation -1600 — both refused here). MEASURED on remains (per chunk, film
+    // vs source narration): all 120 chunks sit exactly H = 2048 behind their video (corr 1.0, silent heads) — nothing is
+    // displaced mid-film; the audio just ENDS early: 3072 samples (remains) / 2048 (foundation) = 3 / 2 whole AAC frames
+    // missing from the last chunk, the audio ending within one AAC frame of the video's end (−192 / +448 samples). Where
+    // those frames go is not located yet (no -shortest / -t in the assembly scripts). The missing samples are the film's
+    // final instant. Accepted only for a whole film, only up to H + one AAC frame (what "ends within one AAC frame of the
+    // video" allows), and only when checkEnd() finds the audio's end quiet; the joins are repaired as before and the gap
+    // padded with silence so the audio is exactly n × spf on the composition clock. Anything else is refused as before.
+    let endPadSamples = 0;
+    if (remaining < -2) {
+      if (excerpt || -remaining > H + AAC) return { ok: false, reason: `the audio length does not match the chunk geometry (last chunk leaves ${remaining} samples${!excerpt ? `; a short last chunk is repaired only up to ${H + AAC} samples` : ""}) — not repaired` };
+      endPadSamples = -remaining;
+      last.contentSamples += remaining;
+    } else if (!excerpt && remaining >= lastFrames * AAC + 2) return { ok: false, reason: `the audio length does not match the chunk geometry (last chunk leaves ${remaining} samples) — not repaired` };
     last.tailSamples = Math.max(0, remaining);
     const inserted = chunks.reduce((s, c) => s + c.headSamples + c.tailSamples, 0);
-    return { ok: true, H, headRange: cands.length ? [cands[0], cands[cands.length - 1]] : [H, H], chunks, joins: starts.length - 1, insertedSamples: inserted, insertedSec: +(inserted / sampleRate).toFixed(3), contentSamples: n * spf, sampleRate, fps };
+    return { ok: true, H, headRange: cands.length ? [cands[0], cands[cands.length - 1]] : [H, H], chunks, joins: starts.length - 1, insertedSamples: inserted, insertedSec: +(inserted / sampleRate).toFixed(3), contentSamples: n * spf, sampleRate, fps, ...(endPadSamples ? { endPadSamples, endPadSec: +(endPadSamples / sampleRate).toFixed(4) } : {}) };
   }
 }
 
@@ -140,6 +153,22 @@ function checkTails(sample, p, { midRatio = 0.2, floor = 64 } = {}) {
   return { ok: rows.every((r) => r.ok), rows, bad: rows.filter((r) => !r.ok) };
 }
 
+/**
+ * A short last chunk (plan endPadSamples > 0) is padded with silence: the samples that never arrived must be the film's
+ * quiet end, not speech cut off. The last 100 ms of the audio that exists must sit far below the speech of the 10 s
+ * before it (narration over → room tone / digital silence). sample(i) → int16 of the mono mix.
+ */
+function checkEnd(sample, p, { ratio = 0.1, floor = 256 } = {}) {
+  if (!p.endPadSamples) return { ok: true, skipped: true };
+  const last = p.chunks[p.chunks.length - 1];
+  const end = last.filmStartSample + last.headSamples + last.contentSamples;
+  const W = Math.round(p.sampleRate * 0.1), REF = Math.round(p.sampleRate * 10);
+  let endPeak = 0, refPeak = 0;
+  for (let i = Math.max(0, end - W); i < end; i++) endPeak = Math.max(endPeak, Math.abs(sample(i)));
+  for (let i = Math.max(0, end - W - REF); i < end - W; i++) refPeak = Math.max(refPeak, Math.abs(sample(i)));
+  return { ok: endPeak <= Math.max(floor, ratio * refPeak), endPeak, refPeak, padSamples: p.endPadSamples };
+}
+
 /** the ffmpeg audio filter that keeps exactly the content of every chunk (sample-exact atrim + concat) */
 function audioFilter(p, input = "0:a:0") {
   const k = p.chunks.length;
@@ -148,7 +177,8 @@ function audioFilter(p, input = "0:a:0") {
     const a = c.filmStartSample + c.headSamples;
     parts.push(`[s${i}]atrim=start_sample=${a}:end_sample=${a + c.contentSamples},asetpts=N/SR/TB[c${i}]`);
   });
-  parts.push(`${p.chunks.map((_, i) => `[c${i}]`).join("")}concat=n=${k}:v=0:a=1[aout]`);
+  // a short last chunk: silence up to exactly n × spf, so the audio ends on the composition clock
+  parts.push(`${p.chunks.map((_, i) => `[c${i}]`).join("")}concat=n=${k}:v=0:a=1${p.endPadSamples ? `,apad=pad_len=${p.endPadSamples}` : ""}[aout]`);
   return parts.join(";");
 }
 
@@ -157,4 +187,4 @@ function videoSetts({ ticksPerFrame, firstDts }) {
   return `setts=dts=N*${ticksPerFrame}${firstDts >= 0 ? "+" : ""}${firstDts}:pts=N*${ticksPerFrame}${firstDts >= 0 ? "+" : ""}${firstDts}+PTS-DTS`;
 }
 
-module.exports = { plan, checkHeads, checkTails, audioFilter, videoSetts, AAC };
+module.exports = { plan, checkHeads, checkTails, checkEnd, audioFilter, videoSetts, AAC };

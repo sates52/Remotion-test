@@ -72,6 +72,28 @@ function film({ segFrames, chunk = 400, H = 2048 }) {
   t("setts: decode index × frame ticks, composition offset kept", JR.videoSetts({ ticksPerFrame: 3000, firstDts: -6000 }) === "setts=dts=N*3000-6000:pts=N*3000-6000+PTS-DTS");
 }
 
+// ── a short LAST chunk (2026-12-04: remains-of-the-day -2240, foundation -1600 refused every split film) ──
+{
+  const f = film({ segFrames: [1259, 1259, 1260] });
+  const n = f.pts.length;
+  // the last chunk's audio as the pool delivered it: its own head + content, but `short` samples missing at the end
+  const lastLen = Math.ceil((2048 + f.chunks[f.chunks.length - 1] * SPF) / AAC) * AAC;
+  const shortFilm = (short) => f.samples - lastLen + 2048 + f.chunks[f.chunks.length - 1] * SPF - short;
+  for (const short of [1600, 2240]) {
+    const p = JR.plan({ videoPts: f.pts, fps: FPS, audioSamples: shortFilm(short), encoderDelay: 2048 });
+    const kept = p.ok ? p.chunks.reduce((a, c) => a + c.contentSamples, 0) : 0;
+    t(`short last chunk (−${short}): planned, joins repaired, ${short} samples padded → audio exactly n × spf`, p.ok && p.endPadSamples === short && kept + p.endPadSamples === n * SPF && p.chunks[p.chunks.length - 1].tailSamples === 0, p.reason || p);
+    t(`short last chunk (−${short}): the filter pads the end with silence`, p.ok && new RegExp(`apad=pad_len=${short}\\[aout\\]`).test(JR.audioFilter(p)));
+  }
+  t("short last chunk beyond H + one AAC frame (−3075) → refused, nothing guessed", !JR.plan({ videoPts: f.pts, fps: FPS, audioSamples: shortFilm(3075), encoderDelay: 2048 }).ok);
+  t("short last chunk on an EXCERPT → refused as before", !JR.plan({ videoPts: f.pts, fps: FPS, audioSamples: shortFilm(1600), encoderDelay: 2048, excerpt: true }).ok);
+  const p = JR.plan({ videoPts: f.pts, fps: FPS, audioSamples: shortFilm(1600), encoderDelay: 2048 });
+  const last = p.chunks[p.chunks.length - 1], end = last.filmStartSample + last.headSamples + last.contentSamples;
+  t("checkEnd: speech then a quiet last 100 ms → padding accepted", JR.checkEnd((i) => (i < end - 4800 ? 20000 : 30), p).ok);
+  t("checkEnd: speech running to the very end (cut off) → refused", !JR.checkEnd(() => 20000, p).ok);
+  t("checkEnd: a full-length film needs no end check", JR.checkEnd(() => 20000, JR.plan({ videoPts: f.pts, fps: FPS, audioSamples: f.samples, encoderDelay: 2048 })).skipped === true);
+}
+
 // ── the head guard ──────────────────────────────────────────────────────────
 {
   const f = film({ segFrames: [800] });
@@ -125,6 +147,26 @@ function film({ segFrames, chunk = 400, H = 2048 }) {
       t("fixture: after — lag 0 at every point, correlation > 0.85 (content kept)", lagsFixed.every(([L, c]) => L === 0 && c > 0.85), lagsFixed);
       r = spawnSync(process.execPath, [path.join(__dirname, "repair-joins.js"), `--in=${path.join(D, "film.mp4")}`, `--out=${path.join(D, "film.mp4")}`], { encoding: "utf8" });
       t("the input is never edited (--out = --in refused)", r.status === 2);
+      // 2026-12-04: the film's LAST chunk arrives short (remains-of-the-day: every one of 120 chunks sits exactly 2048
+      // behind its video, the audio just ends ~47 ms early). Reproduced: the last chunk's audio is cut 40 ms short.
+      const shortEnd = (name, quietTail) => {
+        const srcN = path.join(D, `${name}-src.wav`);
+        ff(["-f", "lavfi", "-i", "anoisesrc=d=4:c=pink:r=48000:a=0.3:seed=7", ...(quietTail ? ["-af", "volume=enable='gte(t,3.6)':volume=0"] : []), "-ac", "2", srcN]);
+        const L = [];
+        for (let k = 0; k < 4; k++) {
+          ff(["-ss", String(k), "-t", k === 3 ? "0.96" : "1", "-i", srcN, "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-f", "adts", path.join(D, `${name}-a${k}.aac`)]);
+          ff(["-f", "lavfi", "-i", "testsrc2=size=160x90:rate=30:duration=1", "-i", path.join(D, `${name}-a${k}.aac`), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-bf", "2", "-g", "15", "-pix_fmt", "yuv420p", "-c:a", "copy", path.join(D, `${name}-c${k}.mp4`)]);
+          L.push(`file '${name}-c${k}.mp4'`);
+        }
+        fs.writeFileSync(path.join(D, `${name}.txt`), L.join("\n"));
+        ff(["-f", "concat", "-safe", "0", "-i", path.join(D, `${name}.txt`), "-c", "copy", path.join(D, `${name}.mp4`)]);
+        return spawnSync(process.execPath, [path.join(__dirname, "repair-joins.js"), `--in=${path.join(D, `${name}.mp4`)}`, `--out=${path.join(D, `${name}-fixed.mp4`)}`, "--encoder-delay=1024", "--json"], { encoding: "utf8" });
+      };
+      let rq = shortEnd("quiet", true);
+      const jq = (() => { try { return JSON.parse(rq.stdout.slice(rq.stdout.indexOf("{"))); } catch { return {}; } })();
+      t("fixture: short last chunk, quiet end → repaired, padded, audio = frames × 1600 exactly", rq.status === 0 && jq.ok && jq.audioDiffSamples === 0 && /short last chunk/.test(rq.stdout), rq.stdout.slice(-400) + rq.stderr);
+      rq = shortEnd("loud", false);
+      t("fixture: short last chunk while the sound is still going (cut off) → refused, nothing written", rq.status === 3 && !fs.existsSync(path.join(D, "loud-fixed.mp4")) && /does not end quiet/.test(rq.stderr), rq.stderr);
     } finally { fs.rmSync(D, { recursive: true, force: true }); }
   }
 }

@@ -44,7 +44,7 @@ function heads(file, p) {
   const b = run(["-v", "error", "-i", file, "-map", "0:a:0", "-af", "pan=mono|c0=c0", "-ar", String(p.sampleRate), "-f", "s16le", "-"]).stdout;
   const sample = (i) => (i >= 0 && i * 2 + 1 < b.length ? b.readInt16LE(i * 2) : 0);
   // + the extra flush frames a hold-read plan cuts (2026-11-09): quiet too, or nothing is repaired
-  return { ...JR.checkHeads(sample, p), tails: JR.checkTails(sample, p) };
+  return { ...JR.checkHeads(sample, p), tails: JR.checkTails(sample, p), end: JR.checkEnd(sample, p) };
 }
 
 const P = probe(IN);
@@ -58,6 +58,8 @@ if (!hc.ok) { const b = hc.bad[0]; console.error(`❌ not repaired: ${hc.bad.len
 if (!hc.tails.ok) { const b = hc.tails.bad[0]; console.error(`❌ not repaired: ${hc.tails.bad.length} extra tail frame(s) carry signal (chunk ${b.chunk}: middle ${b.midPeak} vs speech ${b.neighbourPeak}) — not a flush frame`); json({ ok: false, ...summary, badTails: hc.tails.bad }); process.exit(3); }
 summary.extraTailFrames = pl.extraTailFrames || 0; summary.tailMidPeakMax = hc.tails.rows.length ? Math.max(...hc.tails.rows.map((r) => r.midPeak)) : null;
 if (pl.extraTailFrames) console.log(`tails: ${pl.extraTailFrames} chunk(s) carry one extra AAC flush frame (${pl.tailRule}); middle peak ≤ ${summary.tailMidPeakMax}`);
+if (!hc.end.ok) { console.error(`❌ not repaired: the last chunk is ${pl.endPadSamples} samples short and the audio does not end quiet (last 100 ms peak ${hc.end.endPeak} vs speech ${hc.end.refPeak}) — padding would hide cut-off speech`); json({ ok: false, ...summary, end: hc.end }); process.exit(3); }
+if (pl.endPadSamples) console.log(`  short last chunk: ${pl.endPadSamples} samples (${pl.endPadSec} s) missing at the film's quiet end — padded with silence (end peak ${hc.end.endPeak} vs speech ${hc.end.refPeak})`);
 if (args.check) { json({ ok: true, check: true, ...summary }); process.exit(0); }
 
 // video: same packets, N/fps clock (time base of the input track), composition offsets kept
