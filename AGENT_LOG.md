@@ -86,6 +86,27 @@ Conventions:
 - **Operator decisions locked for Phase 6A–6D:** (1) No `humanIntro` at this stage (and no silent photo watermark); (2) NotebookLM narration stays for now (with `narrative-form` + first-30s anti-banter lint); (3) Existing `>= 25 min` length policy unchanged (keep upper focus in `28–40 min`); (4) Unlimited Flux + `flux.1-kontext-dev`, per-book bespoke parametric captions, and ultra-soft zero-hiss M4A soundscape (opt-in/ear-tested); (5) `the-remains-of-the-day` proceeds as-is.
 - **Next dev priority before new book merge:** Ship Phase 6A P0 fixes (`conciseArtLock` truncating `visualDna.artLock`, OKLCH 4-tier triad allocator replacing the 64-bin 4-book-collapse allocator, `visual-sameness.js` missing `extraFiles`, `Thumbnail.tsx` `ensureDnaFonts` + `SurfaceTexture`, worktree DNA registry scan, `cinema-metrics` parity).
 
+### 🛠️ 2026-12-04 — Foundation pilot for-review fixed in the engine (hard-gate auto-repair, Flux words, network timeouts, bible keys, look-dev cutout)
+Closes the foundation for-review items (main checkout AGENT_LOG, "2026-12-03 — foundation (WIP …)"), operator order "motor düzeltmelerini sen yap":
+- **hard-gate (BLOCKED foundation make-book):** `--auto-fix` now also starts when any gate diagnostic fails (`audit.diagnostics.*Passed === false`,
+  e.g. a lone Gate 5 chapter MACRO_QUESTION at score 99), not only on `!audit.passed || score < 95`. Same repair loop, no bar changed.
+  `QUESTION_RE` (narrative-rules) / `QUESTION_OR_HOOK_RE` (promise-engine) match a `?` mid-beat ("…decide? We return to…"), not only at the end.
+- **Flux words:** palette lexicon `garnet crimson` → `maroon`, `cobalt violet` → `cobalt lilac`, `manganese violet` → `manganese purple`
+  (measured hard refusals 4/4, 3/3); pre-flight TRIGGERS flag `violet` / `garnet`.
+- **generate-assets.py:** a network error (ReadTimeout, connection, HTTP 502/503/504) is per image: 2 same-request retries, then outcome
+  `network` and the run goes on (was: one timeout killed make-book step 1.45). 4 network failures in a row = "NVIDIA outage suspected", clean
+  stop, exit 3 (report `lastRun.outage` / `lastRun.network`). `mode: "cutout"` is cut out like `cutout: true`.
+- **explain-assets bibleRefs:** a cast member's first-name key skips articles / titles ("the", "King", "Envoy", "Mr"…) — "the King of
+  Anacreon" no longer matches every "the" (its look had reached ~200/228 prompts).
+- **operator-approvals describe():** a lookdev (or any files/beats-less) approval prints instead of crashing `preview-state status`.
+- **lookdev-preview:** an image a frame's cutoutStage uses as an actor / pose (or `mode: "cutout"`) goes through cutout.py; exit 3 = outage.
+- **Still open (for-review, not changed):** cinema medium decided after the entities step (heads/backdrops for an illustrated book);
+  rules.md cinema block asks for `lighting` / `shotScale` / `atmosphere` / `heroMoment` that merge rejects; explains-lint does not count
+  `upClose` images.
+- **Tests:** `test-foundation-engine-fixes.js` (12, incl. a FLUX_MOCK timeout run); neighbouring suites pass.
+- **foundation:** pinned at 77158343 — it gets these fixes only after a repin (`book-start.js --repin`, operator-approved) or the book keeps
+  its book-level workarounds.
+
 ### 🛠️ 2026-12-03 — Engine check: an invented world's "empire / king / army" no longer scores Vox (false ENGINE_CONTRADICTION)
 - **Cause (Foundation prep, 2026-12-03):** `lib/engine-fit.js` counted history vocabulary (empire, king, war, army, treaty, government…)
   as the REAL world, so "Galactic Empire" narration scored 9.7 history terms/1k = strong Vox (23.3 vs 4.6) with 0 real years and 0 real

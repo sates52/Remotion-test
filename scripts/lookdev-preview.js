@@ -120,10 +120,16 @@ function main() {
     const { STYLE_PACKS } = require("./lib/style-packs");
     const pack = book.stylePack && STYLE_PACKS[book.stylePack];
     const promptsFile = path.join(P.dir, "prompts.lookdev.json");
-    fs.writeFileSync(promptsFile, JSON.stringify({ slug, outDir: `scenes/${slug}`, artLock: (book.visualDna && book.visualDna.artLock) || (pack && pack.artLock) || "editorial illustration", scenes: built.scenes.map((s) => ({ id: s.id, prompt: s.prompt, ...(s.mode ? { mode: s.mode } : {}), ...(s.cutout ? { cutout: true } : {}) })) }, null, 2) + "\n");
+    // 2026-12-04 foundation: actors showed as boxed JPEG rectangles — the look-dev never ran cutout.py. An image a frame's
+    // cutoutStage uses as an actor (or pose), or one asked for with mode "cutout", is cut out like make-book step 3 does.
+    const actorImgs = new Set();
+    for (const f of frames) for (const a of (f.scene && f.scene.cutoutStage && f.scene.cutoutStage.actors) || []) { if (a.image) actorImgs.add(String(a.image)); for (const p of a.poses || []) if (p.image) actorImgs.add(String(p.image)); }
+    const isCut = (s) => !!s.cutout || s.mode === "cutout" || actorImgs.has(s.path) || [...actorImgs].some((x) => path.basename(x, path.extname(x)) === s.id);
+    fs.writeFileSync(promptsFile, JSON.stringify({ slug, outDir: `scenes/${slug}`, artLock: (book.visualDna && book.visualDna.artLock) || (pack && pack.artLock) || "editorial illustration", scenes: built.scenes.map((s) => ({ id: s.id, prompt: s.prompt, ...(s.mode ? { mode: s.mode } : {}), ...(isCut(s) ? { cutout: true } : {}) })) }, null, 2) + "\n");
     if (!args["skip-flux"] && !args.dry) {
       console.log(`  Flux: ${built.scenes.length} look-dev image(s) (cached ones are skipped)`);
       const r = spawnSync("python", [path.join(ROOT, "scripts", "antidote-v2-pilot", "generate-assets.py"), `--prompts=${promptsFile}`], { cwd: ROOT, stdio: "inherit" });
+      if (r.status === 3) { console.error("✗ NVIDIA outage suspected (generate-assets.py exit 3) — re-run later; cached images are kept"); process.exit(1); }
       if (r.status === 2) console.warn("  ⚠ a look-dev image is still missing (generate-assets.py exit 2) — the frame renders without it; re-author its prompt");
       else if (r.status) { console.error(`✗ generate-assets.py exit ${r.status}`); process.exit(1); }
     }

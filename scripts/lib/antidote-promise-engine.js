@@ -15,7 +15,7 @@
  *   - No unearned payoffs (every payoff traces to an active promise).
  */
 
-const QUESTION_OR_HOOK_RE = /\?\s*$|\b(why|how come|what if|ask yourself|the question is|why do we|how do we|can you really|the real puzzle|the paradox|the trap)\b/i;
+const QUESTION_OR_HOOK_RE = /\?(?=["'”’)\]]?(\s|$))|\b(why|how come|what if|ask yourself|the question is|why do we|how do we|can you really|the real puzzle|the paradox|the trap)\b/i;
 const TENSION_OR_ESCALATE_RE = /\b(fail|failed|failure|trap|crisis|danger|fear|pressure|struggle|panic|breakdown|stuck|lose|cost|threat|enemy|worse|risk)\b/i;
 const REVEAL_OR_PAYOFF_RE = /\b(turns out|secret|discovery|breakthrough|unseen|unmask|real reason|key is|shift|unlocked|solution|result|outcome|payoff|reward|finally|the answer is)\b/i;
 

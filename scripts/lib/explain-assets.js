@@ -67,6 +67,8 @@ function draftAssetPrompt(beat, slot) {
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const named = (text, n) => !!n && n.length > 2 && new RegExp(`\\b${esc(n.toLowerCase())}\\b`).test(text);
 /** the bible entities a prompt (or its beat) names -> [{ kind, key, name, look }] (stable order: place, cast, object) */
+// first-name keys that are not names (2026-12-04 foundation: "the King of Anacreon" put its look on ~200 of 228 prompts)
+const NAME_STOP = new Set(["the", "a", "an", "of", "and", "mr", "mrs", "ms", "miss", "dr", "sir", "lady", "lord", "king", "queen", "prince", "princess", "emperor", "envoy", "father", "mother", "old", "young", "captain", "general", "master"]);
 function bibleRefs(prompt, beat, bible, { minorHarm = false } = {}) {
   if (!bible || typeof bible !== "object") return [];
   const text = String(prompt || "").toLowerCase();
@@ -79,7 +81,7 @@ function bibleRefs(prompt, beat, bible, { minorHarm = false } = {}) {
   if (!minorHarm) {
     for (const [key, c] of Object.entries(bible.cast || {})) {
       if (!c || !c.look) continue;
-      const first = String(c.name || "").split(/\s+/)[0];
+      const first = String(c.name || "").split(/\s+/).find((w) => !NAME_STOP.has(w.toLowerCase().replace(/[^a-z]/g, ""))) || "";
       if (named(text, key) || named(text, c.name) || named(text, first)) refs.push({ kind: "cast", key, name: c.name || key, look: clip(c.look, 90) });
     }
   }

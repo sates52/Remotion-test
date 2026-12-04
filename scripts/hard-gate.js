@@ -93,7 +93,11 @@ function evaluateGates(slug, autoFix = false) {
   const compressionPassed = (config.scenes || []).every((s) => !s.diagram || s.characters?.length === 0 || s.characters?.[0]?.scale <= 0.65);
 
   // Self-heal if autoFix requested and not yet perfect or any gate fails
-  if ((!audit.passed || audit.score < 95 || !compressionPassed) && autoFix) {
+  // 2026-12-04 foundation: audit.passed is score + hotspots only, so a lone Gate 5 FAIL (chapter MACRO_QUESTION) at score 99
+  // was never repaired and still BLOCKED the decision. Any failing gate diagnostic now starts the same repair loop.
+  const diagFailed = Object.entries(audit.diagnostics || {}).filter(([, v]) => v === false).map(([k]) => k);
+  if ((!audit.passed || audit.score < 95 || !compressionPassed || diagFailed.length) && autoFix) {
+    if (diagFailed.length) console.log(`  [AUTO-FIX] failing gate diagnostics: ${diagFailed.join(", ")}`);
     console.log(`  [AUTO-FIX] Initiating Autonomous Auto-Repair Loop for ${slug}...`);
     // E1 ledger: the whole auto-repair loop is announced per mutated scene
     // (record-only; per-engine attribution inside autoRepairAntidote is a later E task).

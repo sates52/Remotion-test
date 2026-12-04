@@ -84,7 +84,8 @@ function labBinCentre(k) { const L = Math.floor(k / 64), a = Math.floor(k / 8) %
 
 /**
  * Painter pigments (60). Names only: Flux reads them as colour words. No name carries a word that has drawn a false
- * CONTENT_FILTERED (e.g. "blood": the oxblood family is named "garnet / oxblood-free" as "garnet crimson").
+ * CONTENT_FILTERED (e.g. "blood"). 2026-12-04 measured on NVIDIA Flux: every prompt with "garnet" (4/4) or "violet" (3/3) was
+ * refused, so the oxblood family is "maroon" and the violets are "cobalt lilac" / "manganese purple".
  */
 const PIGMENTS = [
   ["Prussian blue", "#003153"], ["ultramarine", "#2A3A9C"], ["cobalt blue", "#0047AB"], ["cerulean", "#2A7AB8"], ["smalt", "#1F3F99"], ["indigo", "#2E2A6B"],
@@ -94,8 +95,8 @@ const PIGMENTS = [
   ["olive ochre", "#8F8436"], ["chartreuse", "#B5D334"], ["lemon yellow", "#FFF44F"], ["cadmium yellow", "#FFE135"], ["Naples yellow", "#FADA5E"], ["saffron", "#F4C430"],
   ["Indian yellow", "#E3A857"], ["yellow ochre", "#CB9D06"], ["ochre gold", "#CC7722"], ["gold leaf", "#D4AF37"], ["raw sienna", "#C67C45"], ["burnt sienna", "#8A3324"],
   ["cadmium orange", "#ED872D"], ["terracotta", "#E2725B"], ["coral", "#F88379"], ["vermilion", "#E34234"], ["cadmium red", "#D10A1E"], ["Venetian red", "#A8211A"],
-  ["alizarin crimson", "#B0263A"], ["carmine", "#960018"], ["garnet crimson", "#5A0A14"], ["rose madder", "#D4507A"], ["shell pink", "#F2C9C2"], ["quinacridone magenta", "#8E3A59"],
-  ["cobalt violet", "#9C4DCC"], ["manganese violet", "#7A3F9E"], ["dioxazine purple", "#4B2C5E"], ["mauve", "#D8B4F0"], ["raw umber", "#826644"], ["burnt umber", "#6E260E"],
+  ["alizarin crimson", "#B0263A"], ["carmine", "#960018"], ["maroon", "#5A0A14"], ["rose madder", "#D4507A"], ["shell pink", "#F2C9C2"], ["quinacridone magenta", "#8E3A59"],
+  ["cobalt lilac", "#9C4DCC"], ["manganese purple", "#7A3F9E"], ["dioxazine purple", "#4B2C5E"], ["mauve", "#D8B4F0"], ["raw umber", "#826644"], ["burnt umber", "#6E260E"],
   ["sepia", "#704214"], ["Van Dyke brown", "#4E3524"], ["copper", "#B87333"], ["bronze", "#9C6B30"], ["parchment", "#F1E9D2"], ["bone white", "#F9F6EE"],
   ["lead white", "#EDEAE0"], ["pewter", "#8E9196"], ["graphite", "#41424C"], ["charcoal", "#36454F"], ["lamp black", "#242424"],
 ];

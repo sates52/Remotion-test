@@ -189,9 +189,9 @@ const latest = (root, slug, scope) => { const m = matching(root, slug, scope).ma
 function describe(a, { fixRoundsUsed = null } = {}) {
   const L = a.limits || {};
   const lim = a.scope === "fixRounds" ? `rounds ${fixRoundsUsed == null ? "?" : fixRoundsUsed}/${L.max}`
-    : a.scope === "images" ? `beats ${L.beats.join(",")}; calls used ${usedCount(a)}/${L.maxCalls}, left ${Math.max(0, L.maxCalls - usedCount(a))}`
+    : a.scope === "images" ? `beats ${(L.beats || []).join(",")}; calls used ${usedCount(a)}/${L.maxCalls}, left ${Math.max(0, L.maxCalls - usedCount(a))}`
     : a.scope === "engineKeep" ? `conditions: ${L.conditions}`
-    : `${L.files ? `files ${L.files.join(",")}` : `beats ${L.beats.join(",")}`}${(a.used || []).length ? `; used ${(a.used || []).length}×` : ""}`;
+    : `${Array.isArray(L.files) ? `files ${L.files.join(",")}` : Array.isArray(L.beats) ? `beats ${L.beats.join(",")}` : Object.keys(L).length ? JSON.stringify(L).slice(0, 80) : "no limits"}${(a.used || []).length ? `; used ${(a.used || []).length}×` : ""}`;
   const w = a.words.length > 80 ? `${a.words.slice(0, 80)}…` : a.words;
   return `${a.id} ${a.scope} · ${lim} · "${w}"`;
 }

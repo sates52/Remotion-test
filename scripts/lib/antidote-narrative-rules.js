@@ -8,7 +8,7 @@
  *   3. Enforces the 6 Golden Story Rules to eliminate narrative fatigue.
  */
 
-const QUESTION_RE = /\?\s*$|\b(why|how come|what if|ask yourself|the question is|why do we|how do we|can you really)\b/i;
+const QUESTION_RE = /\?(?=["'”’)\]]?(\s|$))|\b(why|how come|what if|ask yourself|the question is|why do we|how do we|can you really)\b/i;
 const CONTRADICTION_RE = /\b(however|instead|the opposite|paradox|not because|counter-?intuitive|wrong assumption|myth|actually|truth is|misconception|versus|vs\.?)\b/i;
 const TENSION_RE = /\b(fail|failed|failure|trap|crisis|danger|fear|pressure|struggle|panic|breakdown|stuck|lose|cost|threat|enemy)\b/i;
 const REVEAL_RE = /\b(turns out|secret|discovery|breakthrough|unseen|unmask|real reason|key is|shift|unlocked|solution)\b/i;

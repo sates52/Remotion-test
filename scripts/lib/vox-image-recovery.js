@@ -33,6 +33,7 @@ const TRIGGERS = [
   /\b(naked|nude|nudity|undress\w*|topless|lingerie|sex\w*|erotic|seduct\w*|bed with)\b/i,
   /\b(drug\w*|syringe|needle|overdose|heroin|cocaine)\b/i,
   /\b(dying|death|dead|die[sd]?)\b/i,
+  /\b(violet|garnet)\b/i, // colour words measured as hard refusals (foundation 2026-12-04): use plum / purple / maroon
 ];
 
 const sha = (s) => crypto.createHash("sha256").update(String(s || "")).digest("hex").slice(0, 16);

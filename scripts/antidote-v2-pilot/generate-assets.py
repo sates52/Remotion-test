@@ -155,16 +155,24 @@ def call(prompt, w, h):
     if MOCK:
         if "MOCKFILTER" in prompt or ("MOCKSUFFIXFILTER" in prompt and NO_TEXT in prompt):
             return None, 0.0, "CONTENT_FILTERED"
+        if "MOCKTIMEOUT" in prompt:
+            return None, 0.0, "NETWORK: ReadTimeout"
         return _mock_png(), 0.0, "ok"
     import requests
     t0 = time.time()
-    r = requests.post(
-        URL,
-        headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json"},
-        json={"prompt": prompt, "width": w, "height": h, "steps": 4},
-        timeout=180,
-    )
+    try:
+        r = requests.post(
+            URL,
+            headers={"Authorization": f"Bearer {KEY}", "Accept": "application/json"},
+            json={"prompt": prompt, "width": w, "height": h, "steps": 4},
+            timeout=180,
+        )
+    except requests.exceptions.RequestException as e:
+        # 2026-12-04 foundation: one ReadTimeout killed make-book step 1.45 twice (141 and 173 of 228). Per image now.
+        return None, time.time() - t0, f"NETWORK: {type(e).__name__}"
     dt = time.time() - t0
+    if r.status_code in (502, 503, 504):
+        return None, dt, f"NETWORK: HTTP {r.status_code}"
     if r.status_code == 200:
         a = (r.json().get("artifacts") or [{}])[0]
         if a.get("base64"):
@@ -222,6 +230,19 @@ def generate_one(OUT, jid, base, sent, is_cutout, rec, counter):
     data, why = attempt(sent, SIZES[0], "no-text-suffix" if sent != base else "base")
     if data:
         return True
+    # a network failure says nothing about the prompt: retry the SAME request (not the filter chain), then give up as "network"
+    net = 0
+    while str(why).startswith("NETWORK") and net < 2:
+        net += 1
+        pause(10 * net)
+        tried.discard((sent, SIZES[0]))
+        data, why = attempt(sent, SIZES[0], f"network-retry-{net}")
+        if data:
+            return True
+    if str(why).startswith("NETWORK"):
+        rec["outcome"] = "network"
+        rec["lastError"] = why
+        return False
     if why == "CONTENT_FILTERED":
         rec["filtered"] = True
         chain = filter_chain(base, sent, SIZES[0])
@@ -273,10 +294,12 @@ def main():
         with open(REP, "w", encoding="utf-8") as f:
             json.dump(rep, f, indent=2)
 
-    jobs = [(s["id"], full_prompt(P, s), s, bool(s.get("cutout"))) for s in P["scenes"]]
+    jobs = [(s["id"], full_prompt(P, s), s, bool(s.get("cutout") or s.get("mode") == "cutout")) for s in P["scenes"]]
     t_all = time.time()
     counter = {"calls": 0}
     skipped_filtered = []
+    net_streak = 0
+    outage = None
 
     for jid, base, s, is_cutout in jobs:
         if ONLY and jid not in ONLY:
@@ -303,11 +326,17 @@ def main():
         generate_one(OUT, jid, base, sent, is_cutout, rec, counter)
         rep["images"][jid] = rec
         save()
+        net_streak = net_streak + 1 if rec.get("outcome") == "network" else 0
+        if net_streak >= 4:
+            outage = f"NVIDIA outage suspected: {net_streak} images in a row failed on the network ({rec.get('lastError')}), not on their prompts"
+            print(f"STOP: {outage} -- re-run later; cached images are kept", flush=True)
+            break
         pause(1.5)
 
     missing = [s["id"] for s in P["scenes"] if not os.path.exists(os.path.join(OUT, f"{s['id']}.png"))]
     run = {"calls": counter["calls"], "seconds": round(time.time() - t_all, 1), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "missing": missing, "filteredUnchanged": skipped_filtered}
+           "missing": missing, "filteredUnchanged": skipped_filtered,
+           "network": [k for k, v in rep["images"].items() if v.get("outcome") == "network" and k in missing], **({"outage": outage} if outage else {})}
     rep["lastRun"] = run
     rep["runs"] = (list(rep.get("runs") or []) + [run])[-50:]
     rep["missing"] = missing
@@ -343,6 +372,10 @@ def main():
         print("sheet:", args["sheet"])
 
     print("calls:", counter["calls"], "seconds:", run["seconds"])
+    if run["network"]:
+        print(f"NETWORK {len(run['network'])} asset(s) failed on the network, not the prompt (re-run resumes): {', '.join(run['network'])}")
+    if outage:
+        sys.exit(3)
     if missing:
         print(f"MISSING {len(missing)} asset(s): {', '.join(missing)}")
         sys.exit(2)
