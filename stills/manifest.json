@@ -1,0 +1,277 @@
+{
+ "schema": "stills/1",
+ "name": "mute foundation final",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/foundation/c1-cell-empty.png",
+  "public/scenes/foundation/c1-gaal-afraid.png",
+  "public/scenes/foundation/c1-gaal-resolved.png",
+  "public/scenes/foundation/c1-gaal.png",
+  "public/scenes/foundation/c1-galaxy-worlds.png",
+  "public/scenes/foundation/c1-pad-insert.png",
+  "public/scenes/foundation/c1-trantor-concourse.png",
+  "public/scenes/foundation/c2-conference-room.png",
+  "public/scenes/foundation/c2-dorwin-arrival.png",
+  "public/scenes/foundation/c2-dorwin.png",
+  "public/scenes/foundation/c2-hardin.png",
+  "public/scenes/foundation/c2-panel-blank.png",
+  "public/scenes/foundation/c2-pirenne.png",
+  "public/scenes/foundation/c2-vault-chair-empty.png",
+  "public/scenes/foundation/c3-hardin.png",
+  "public/scenes/foundation/c3-masses-devout.png",
+  "public/scenes/foundation/c3-mayor-office.png",
+  "public/scenes/foundation/c3-palace-hall.png",
+  "public/scenes/foundation/c3-reactor-temple-gift.png",
+  "public/scenes/foundation/c3-step-priest-plant.png",
+  "public/scenes/foundation/c3-step-recruits.png",
+  "public/scenes/foundation/c3-step-seminary.png",
+  "public/scenes/foundation/c4-airlock-open.png",
+  "public/scenes/foundation/c4-airlock-shut.png",
+  "public/scenes/foundation/c4-askone-room.png",
+  "public/scenes/foundation/c4-buckle-in.png",
+  "public/scenes/foundation/c4-cruiser-lit.png",
+  "public/scenes/foundation/c4-ponyets.png",
+  "public/scenes/foundation/c4-priest-blessing.png",
+  "public/scenes/foundation/c4-trader-ship.png",
+  "public/scenes/foundation/c5-galactic-street.png",
+  "public/scenes/foundation/c5-huge-and-pocket.png",
+  "public/scenes/foundation/c5-korell-factory.png",
+  "public/scenes/foundation/c5-mallow-offer.png",
+  "public/scenes/foundation/c5-mallow-seated.png",
+  "public/scenes/foundation/c5-mayor-office.png",
+  "public/scenes/foundation/c5-men-room.png",
+  "public/scenes/foundation/c5-plan-held.png",
+  "public/scenes/foundation/c5-techman-furious.png",
+  "public/scenes/foundation/c5-techman-office.png",
+  "public/scenes/foundation/c5-techman.png",
+  "public/scenes/foundation/c5-walnut-desk.png",
+  "public/scenes/foundation/c5-walnut-prop.png",
+  "public/scenes/foundation/ld-chen.png",
+  "public/scenes/foundation/ld-courtroom.png",
+  "public/scenes/foundation/ld-cruiser-dark.png",
+  "public/scenes/foundation/ld-kitchen-dark.png",
+  "public/scenes/foundation/ld-kitchen-lit.png",
+  "public/scenes/foundation/ld-seldon.png",
+  "public/scenes/foundation/ld-vault-room.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-01",
+   "config": "configs/config.json",
+   "frames": [
+    303
+   ]
+  },
+  {
+   "id": "scene-14",
+   "config": "configs/config.json",
+   "frames": [
+    3658
+   ]
+  },
+  {
+   "id": "scene-17",
+   "config": "configs/config.json",
+   "frames": [
+    4547
+   ]
+  },
+  {
+   "id": "scene-21",
+   "config": "configs/config.json",
+   "frames": [
+    5878
+   ]
+  },
+  {
+   "id": "scene-22",
+   "config": "configs/config.json",
+   "frames": [
+    6212
+   ]
+  },
+  {
+   "id": "scene-27",
+   "config": "configs/config.json",
+   "frames": [
+    7465
+   ]
+  },
+  {
+   "id": "scene-54",
+   "config": "configs/config.json",
+   "frames": [
+    14841
+   ]
+  },
+  {
+   "id": "scene-56",
+   "config": "configs/config.json",
+   "frames": [
+    15481
+   ]
+  },
+  {
+   "id": "scene-73",
+   "config": "configs/config.json",
+   "frames": [
+    20125
+   ]
+  },
+  {
+   "id": "scene-74",
+   "config": "configs/config.json",
+   "frames": [
+    20319
+   ]
+  },
+  {
+   "id": "scene-79",
+   "config": "configs/config.json",
+   "frames": [
+    21329
+   ]
+  },
+  {
+   "id": "scene-88",
+   "config": "configs/config.json",
+   "frames": [
+    23877
+   ]
+  },
+  {
+   "id": "scene-105",
+   "config": "configs/config.json",
+   "frames": [
+    28304
+   ]
+  },
+  {
+   "id": "scene-109",
+   "config": "configs/config.json",
+   "frames": [
+    29229
+   ]
+  },
+  {
+   "id": "scene-111",
+   "config": "configs/config.json",
+   "frames": [
+    29672
+   ]
+  },
+  {
+   "id": "scene-120",
+   "config": "configs/config.json",
+   "frames": [
+    32443
+   ]
+  },
+  {
+   "id": "scene-129",
+   "config": "configs/config.json",
+   "frames": [
+    35245
+   ]
+  },
+  {
+   "id": "scene-140",
+   "config": "configs/config.json",
+   "frames": [
+    38396
+   ]
+  },
+  {
+   "id": "scene-144",
+   "config": "configs/config.json",
+   "frames": [
+    39611
+   ]
+  },
+  {
+   "id": "scene-151",
+   "config": "configs/config.json",
+   "frames": [
+    41314
+   ]
+  },
+  {
+   "id": "scene-163",
+   "config": "configs/config.json",
+   "frames": [
+    44660
+   ]
+  },
+  {
+   "id": "scene-183",
+   "config": "configs/config.json",
+   "frames": [
+    50579
+   ]
+  },
+  {
+   "id": "scene-184",
+   "config": "configs/config.json",
+   "frames": [
+    50898
+   ]
+  },
+  {
+   "id": "scene-192",
+   "config": "configs/config.json",
+   "frames": [
+    53254
+   ]
+  },
+  {
+   "id": "scene-196",
+   "config": "configs/config.json",
+   "frames": [
+    54406
+   ]
+  },
+  {
+   "id": "scene-197",
+   "config": "configs/config.json",
+   "frames": [
+    54715
+   ]
+  },
+  {
+   "id": "scene-198",
+   "config": "configs/config.json",
+   "frames": [
+    54981
+   ]
+  },
+  {
+   "id": "scene-203",
+   "config": "configs/config.json",
+   "frames": [
+    56232
+   ]
+  },
+  {
+   "id": "scene-205",
+   "config": "configs/config.json",
+   "frames": [
+    56913
+   ]
+  },
+  {
+   "id": "scene-208",
+   "config": "configs/config.json",
+   "frames": [
+    57895
+   ]
+  }
+ ],
+ "inputHash": "1f37c2f2cd69f72d",
+ "files": {
+  "stills/configs/config.json": "b7d7730a298ef82410188fb87a6c6df29111e6e79dc5f64acac1aa5f5e30015d"
+ },
+ "builtAt": "2026-12-04T13:22:53.592Z"
+}
