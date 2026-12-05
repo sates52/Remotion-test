@@ -18,6 +18,7 @@ Conventions:
 ## Active WIP (who is touching what right now)
 | agent | area / files | status | notes |
 |---|---|---|---|
+| engine/antidote-mobile-legibility (`dev/antidote-v2`, `wt-antidote-v2`) — on-screen text + pictures readable on a phone (tiered type floor + source lint) | `src/engines/antidote/components/{InlineVisualSlot (CARD_TYPE),AnnotatedScene,CutoutStage,MechanismChain,UpClose,EditorialSpread,ChapterInterstitial,ComicStrip,ComparisonGrid,BeforeAfterWipe}.tsx`, new `src/engines/antidote/legibility.ts`, new test, `scripts/lib/cinema-rules.js` | _(done)_ 2026-12-05 | role: development · harness: claude-code. ToldStage / told.ts NOT touched (told-scene row). Thumbnail.tsx out of scope. No gate / bar change. |
 | engine/antidote-p5c-sound (`dev/antidote-v2`, `wt-antidote-v2`) — Phase 5c room tone, look-dev clips, retention-diagnose | `src/engines/antidote/{index.tsx,components/MusicBed.tsx (new)}`, `scripts/{gen-ambient-beds (new),retention-diagnose (new),lookdev-preview,render-stills,plan-antidote,lib/{render-bundle,visual-dna}}.js`, `public/sfx/beds/ (new)` | _(done)_ 2026-12-01 | role: development · harness: claude-code · worktree: ../wt-antidote-v2 · base: 06bfb62a. audit/p5c-proof local only. |
 | engine/antidote-p5b-motion (`dev/antidote-v2`, `wt-antidote-v2`) — Phase 5b motion | `src/engines/antidote/{schema.ts,index.tsx,components/{Transition,Scene,AnnotatedScene,CutoutStage,AtmosphereOverlay (new),FrameAndSurface,layoutGrammar,InlineVisualSlot,UpClose,DecisionTree,GravityPile,SpatialJourney,artDirection}.tsx}`, `scripts/{cinema-audit,lib/{qa-motion-pacing (new),cinema-rules,visual-dna}}.js` | _(done)_ 2026-12-01 | role: development · harness: claude-code · worktree: ../wt-antidote-v2 · base: 389502bd. audit/p5b-proof local only. |
 | engine/antidote-p5a-dna (`dev/antidote-v2`, `wt-antidote-v2`) — Phase 5a BookVisualDNA, calibrated sameness, no Flux cap | `scripts/lib/{visual-dna (new),visual-sameness,build-10x-prompts,cinema-rules}.js`, `scripts/{plan-visual-dna (new),visual-sameness,storyboard,plan-antidote,lookdev-preview,make-book,antidote-10x-assets}.js`, `src/engines/antidote/{index.tsx,components/{FrameAndSurface (new),dnaFonts (new),CaptionLayer,Backdrop,artDirection}.tsx}`, `data/visual-dna-registry.json (new)` | _(done)_ 2026-12-01 | role: development · harness: claude-code · worktree: ../wt-antidote-v2 · base: bfb593a2. audit/p5a-proof local only. |
@@ -95,6 +96,29 @@ Conventions:
 - **for-review: `lib/join-repair.js` refuses a split film whose last chunk leaves a NEGATIVE sample count (remains-of-the-day −2240, foundation −1600) — the 2nd book in a row.** Both films ship off the composition clock: foundation +6.393 s, 149 holds, 148 audible-threshold audio dropouts. The sync VTT needed a hand-written script (sorted video packet pts + audio xcorr; scratch only, no tool). Wanted: a join-repair fix for negative leftovers and a real `scripts/` tool (`youtube-sync-vtt.js`) that maps clean.vtt and chapter times and validates against the film audio.
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
+
+### 📱 2026-12-05 — Antidote on a phone: type floor, palette polarity, bigger device pictures
+- Operator: "cep telefonunda izlersen bazı resimler ve yazılar ufak kalıyor, okunmuyor". Measured: foundation's 10 devices
+  (19 frames, cloud stills `mobile-before-1205`) scaled to 390 px (upright phone, × 0.2): mechanism-step / callout / chip
+  text 13–24 px unreadable, 150 px step pictures, and **dark ink on dark cards** (editorialSpread, mechanismChain).
+- **Palette bug** (`resolveArtPalette`): polarity was taken from the scene MOOD's bg, but the book's override bg is what is
+  drawn — a light mood (monoclePrint) under foundation's dark palette stripped the light ink and kept the dark bg. Now the
+  drawn bg decides; ink / muted of the wrong polarity fall back to readable ink on that bg.
+- **`src/engines/antidote/legibility.ts` `fs()`**: tiered floor (≤16→26, ≤22→32, ≤27→36, ≤34→40, ≤45→44; ≥46 unchanged —
+  hierarchy kept). Every small literal in 14 devices (AnnotatedScene, CutoutStage, MechanismChain, UpClose, EditorialSpread,
+  ChapterInterstitial, ComicStrip, ComparisonGrid, layoutGrammar, HookPoster, VisualEquation, TimelineScrub,
+  KineticManifesto, BeforeAfterWipe) goes through it; `FitText` floors base/min and clips one extra line instead of
+  shrinking; `CARD_TYPE` heading 56 / body 40 / bodyMin 36 / secondary 34 / chip 28. ToldStage / told.ts NOT touched
+  (told-scene WIP); Thumbnail.tsx, CastSheet and the rarer devices unchanged.
+- Pictures: mechanismChain row 1260 → 1760 px, step pictures 150 → 250–320 px; comicStrip never more columns than panels and
+  one caption reserve (170 → 40 px, GrammarStage already reserves the caption band); cutoutStage prop default 210 → 280.
+- Authored sizes stay the author's (invariant 1): `scripts/lib/phone-legibility.js` — merge reports a person < 400 px, an
+  object < 260 px, a chain / strip > 4 (report only). rules.md (cinema-rules): phone sizes + the causal-device hint deferred
+  from P1-5, in ONE rules change (in-progress books re-prep once).
+- Proof: `mobile-after-1205` at 390 px — editorial text readable, step labels / callouts readable, step pictures ~2× area.
+  `test-mobile-legibility.js` (17: SSR of foundation's 10 device specs, no font < 26 px; palette; source lint; merge report);
+  card-legibility 9, phase3 18, phase4 11, p1-devices 4, phase6c 10, preview-ready-checks pass; CI typecheck + regression on Actions.
+  Published books are frozen (their next render would look different; none is re-rendered).
 
 ### 🎞️ 2026-12-05 — `youtube-sync-vtt.js` (captions for a film off the clock) + causal-connective worklist (P1-5)
 - **`scripts/youtube-sync-vtt.js --slug [--book-root] [--check]`** — the hand method of three books (11-09 five films,
