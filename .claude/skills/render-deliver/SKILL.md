@@ -109,6 +109,11 @@ The cloud assembly also REPAIRS the chunk joins (2026-11-04, `scripts/repair-joi
 AAC encoder delay as ~43 ms of inserted silence + a held frame. The film comes back on the composition clock (same
 frames, every content sample, narration no longer 43 ms late); `report.joinRepair` says REPAIRED / NOT_REPAIRED (then
 the film is delivered exactly as before). Never run it on a delivered film by hand.
+**NOT_REPAIRED / composition clock OFF → captions (2026-12-05):** `node scripts/youtube-sync-vtt.js --slug=<slug>
+[--book-root=<book worktree>]` (verify-render-output prints it). It maps clean.vtt and the description's chapter times onto
+the film from its own video timestamps + an audio offset MEASURED against the source narration (12 join-free windows,
+refuses unless all agree within ±30 ms) → upload `public/captions/<slug>.youtube-sync.vtt` instead of clean.vtt and use
+`books/<slug>/youtube-sync.chapters.txt` in the description. A film on the clock needs nothing (the tool says so).
 Then the YouTube pack:
 ```bash
 node scripts/lint-titles.js --slug=<slug> --pack      # YouTube READY (titles, description, chapters, hook, clean.vtt)

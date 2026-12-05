@@ -98,6 +98,8 @@ else {
     console.log(`  join repair (cloud assembly): ${m.joinRepair ? `${m.joinRepair.status}${m.joinRepair.reason ? ` — ${m.joinRepair.reason}` : ""}` : "no record"}`);
     console.log(`  video holds ${m.video.holds} (chunk ${m.video.chunkHolds}, segment ${m.video.segmentHolds}, off-grid ${m.video.offGridHolds}); film stretched ${m.video.stretchSec}s (${m.video.stretchPct}%)`);
     console.log(`  join dropouts ${m.joinDropouts.status}: ${m.joinDropouts.count} zero-level gaps at joins (${m.joinDropouts.totalSec}s, max ${m.joinDropouts.maxSec}s); the source narration has ${m.joinDropouts.sourceZeroRuns == null ? "?" : m.joinDropouts.sourceZeroRuns} of its own`);
+    // 2026-12-05: a film off the composition clock keeps source-timed captions drifting — the measured fallback
+    if (m.sync.clock === "OFF") console.log(`  captions: clean.vtt drifts on this film (up to ${m.video.stretchSec}s) — node scripts/youtube-sync-vtt.js --slug=${args.slug}${BOOK !== ROOT ? ` --book-root=${BOOK}` : ""} (writes public/captions/${args.slug}.youtube-sync.vtt + mapped chapter times, refuses when the film audio does not follow one mapping)`);
     if (m.loudness) console.log(`  loudness (report only): ${m.loudness.integratedLufs} LUFS integrated, LRA ${m.loudness.lraLu} LU, sample peak ${m.loudness.samplePeakDbfs} dBFS`);
   }
 }
