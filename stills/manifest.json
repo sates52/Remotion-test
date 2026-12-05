@@ -1,0 +1,263 @@
+{
+ "schema": "stills/1",
+ "name": "mute north-woods final",
+ "composition": "Vox-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/north-woods/beat-001-cut.png",
+  "public/scenes/north-woods/beat-001.png",
+  "public/scenes/north-woods/beat-031-cut.png",
+  "public/scenes/north-woods/beat-031.png",
+  "public/scenes/north-woods/beat-032-cut.png",
+  "public/scenes/north-woods/beat-032.png",
+  "public/scenes/north-woods/beat-040-cut.png",
+  "public/scenes/north-woods/beat-040.png",
+  "public/scenes/north-woods/beat-064-cut.png",
+  "public/scenes/north-woods/beat-064.png",
+  "public/scenes/north-woods/beat-065-cut.png",
+  "public/scenes/north-woods/beat-065.png",
+  "public/scenes/north-woods/beat-077.png",
+  "public/scenes/north-woods/beat-078.png",
+  "public/scenes/north-woods/beat-082.png",
+  "public/scenes/north-woods/beat-088.png",
+  "public/scenes/north-woods/beat-108.png",
+  "public/scenes/north-woods/beat-110.png",
+  "public/scenes/north-woods/beat-125-cut.png",
+  "public/scenes/north-woods/beat-125.png",
+  "public/scenes/north-woods/beat-126.png",
+  "public/scenes/north-woods/beat-140.png",
+  "public/scenes/north-woods/beat-159-cut.png",
+  "public/scenes/north-woods/beat-159.png",
+  "public/scenes/north-woods/beat-164.png",
+  "public/scenes/north-woods/beat-173-cut.png",
+  "public/scenes/north-woods/beat-173.png",
+  "public/scenes/north-woods/beat-189-cut.png",
+  "public/scenes/north-woods/beat-189.png",
+  "public/scenes/north-woods/beat-215-cut.png",
+  "public/scenes/north-woods/beat-215.png",
+  "public/scenes/north-woods/beat-241.png",
+  "public/scenes/north-woods/beat-242.png",
+  "public/scenes/north-woods/beat-257.png",
+  "public/scenes/north-woods/beat-260.png",
+  "public/scenes/north-woods/beat-266.png"
+ ],
+ "jobs": [
+  {
+   "id": "beat-001",
+   "config": "configs/config.json",
+   "frames": [
+    243
+   ]
+  },
+  {
+   "id": "beat-021",
+   "config": "configs/config.json",
+   "frames": [
+    4315
+   ]
+  },
+  {
+   "id": "beat-025",
+   "config": "configs/config.json",
+   "frames": [
+    5354
+   ]
+  },
+  {
+   "id": "beat-031",
+   "config": "configs/config.json",
+   "frames": [
+    6856
+   ]
+  },
+  {
+   "id": "beat-032",
+   "config": "configs/config.json",
+   "frames": [
+    7105
+   ]
+  },
+  {
+   "id": "beat-040",
+   "config": "configs/config.json",
+   "frames": [
+    8878
+   ]
+  },
+  {
+   "id": "beat-064",
+   "config": "configs/config.json",
+   "frames": [
+    14527
+   ]
+  },
+  {
+   "id": "beat-065",
+   "config": "configs/config.json",
+   "frames": [
+    14792
+   ]
+  },
+  {
+   "id": "beat-077",
+   "config": "configs/config.json",
+   "frames": [
+    17738
+   ]
+  },
+  {
+   "id": "beat-078",
+   "config": "configs/config.json",
+   "frames": [
+    18008
+   ]
+  },
+  {
+   "id": "beat-082",
+   "config": "configs/config.json",
+   "frames": [
+    18757
+   ]
+  },
+  {
+   "id": "beat-088",
+   "config": "configs/config.json",
+   "frames": [
+    20018
+   ]
+  },
+  {
+   "id": "beat-108",
+   "config": "configs/config.json",
+   "frames": [
+    25040
+   ]
+  },
+  {
+   "id": "beat-110",
+   "config": "configs/config.json",
+   "frames": [
+    25467
+   ]
+  },
+  {
+   "id": "beat-125",
+   "config": "configs/config.json",
+   "frames": [
+    28849
+   ]
+  },
+  {
+   "id": "beat-126",
+   "config": "configs/config.json",
+   "frames": [
+    29116
+   ]
+  },
+  {
+   "id": "beat-140",
+   "config": "configs/config.json",
+   "frames": [
+    31804
+   ]
+  },
+  {
+   "id": "beat-159",
+   "config": "configs/config.json",
+   "frames": [
+    36114
+   ]
+  },
+  {
+   "id": "beat-161",
+   "config": "configs/config.json",
+   "frames": [
+    36427
+   ]
+  },
+  {
+   "id": "beat-164",
+   "config": "configs/config.json",
+   "frames": [
+    36922
+   ]
+  },
+  {
+   "id": "beat-173",
+   "config": "configs/config.json",
+   "frames": [
+    38942
+   ]
+  },
+  {
+   "id": "beat-189",
+   "config": "configs/config.json",
+   "frames": [
+    42576
+   ]
+  },
+  {
+   "id": "beat-215",
+   "config": "configs/config.json",
+   "frames": [
+    48750
+   ]
+  },
+  {
+   "id": "beat-226",
+   "config": "configs/config.json",
+   "frames": [
+    51044
+   ]
+  },
+  {
+   "id": "beat-236",
+   "config": "configs/config.json",
+   "frames": [
+    53550
+   ]
+  },
+  {
+   "id": "beat-241",
+   "config": "configs/config.json",
+   "frames": [
+    54738
+   ]
+  },
+  {
+   "id": "beat-242",
+   "config": "configs/config.json",
+   "frames": [
+    54870
+   ]
+  },
+  {
+   "id": "beat-257",
+   "config": "configs/config.json",
+   "frames": [
+    58690
+   ]
+  },
+  {
+   "id": "beat-260",
+   "config": "configs/config.json",
+   "frames": [
+    59501
+   ]
+  },
+  {
+   "id": "beat-266",
+   "config": "configs/config.json",
+   "frames": [
+    60789
+   ]
+  }
+ ],
+ "inputHash": "e76d9ee28f667d85",
+ "files": {
+  "stills/configs/config.json": "a952330aa64b9d95c0ad9c313399c9f8ddbf5de5c506d104b41c06646dcd104b"
+ },
+ "builtAt": "2026-12-05T18:15:13.564Z"
+}
