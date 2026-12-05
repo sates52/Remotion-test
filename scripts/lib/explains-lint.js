@@ -89,6 +89,25 @@ function lintScene(scene, i = 0) {
   return { id: scene.id || `scene-${i}`, job, ready: problems.length === 0, problems };
 }
 
+/**
+ * P1-5 (2026-12-05) — a beat whose NARRATION says why or how something changed, staged as a place / person scene.
+ * Measured on foundation's sealed mute sample: cutoutStage 0/10 EXPLAINS, annotatedScene 1/7, beforeAfterWipe 5/5,
+ * mechanismChain 1/1. The narration's own connective decides what to suggest; nothing is restaged (invariant 1).
+ * → { kind: "change"|"sequence"|"cause", cue, suggest } or null.
+ */
+const CAUSAL_CUES = [
+  ["change", /\b(until|turns? into|turned into|became|becomes|no longer|used to|instead of)\b/i, "beforeAfterWipe with BOTH pictures (the state before, the state after)"],
+  ["sequence", /\b(and then|after that|then (?:he|she|they|it|we)|first\b.{0,80}\bthen)\b/i, "comicStrip of 3–4 picture panels (each deed one panel)"],
+  ["cause", /\b(because|therefore|so that|which is why|the reason|which (?:made|makes|meant|means|forced|forces|led|leads)|led to|leads to|lead to|causes?|caused|as a result|that'?s why|that is why|thanks to|forcing|results? in)\b|,\s*so\b|\bso (?:he|she|they|the|it|we)\b/i, "mechanismChain (cause → moving part → effect, a picture on a step) or annotatedScene with connectors"],
+];
+const PLACE_ONLY = (b) => !!(b && (b.cutoutStage || (b.annotatedScene && !hasConnectors(b)))) && !["mechanismChain", "beforeAfterWipe", "comicStrip", "diagram", "decisionTree", "visualEquation", "comparisonGrid"].some((k) => b[k]);
+function causalOpportunity(beat) {
+  if (!PLACE_ONLY(beat)) return null;
+  const nar = String(beat.narration || beat._narration || "");
+  for (const [kind, re, suggest] of CAUSAL_CUES) { const m = re.exec(nar); if (m) return { kind, cue: m[0].replace(/^,\s*/, "").trim(), suggest }; }
+  return null;
+}
+
 /** a config → { explainBeats, ready, share, readyOfAll, findings[] } (report) */
 function lintConfig(config) {
   const scenes = (config && config.scenes) || [];
@@ -105,4 +124,4 @@ function lintConfig(config) {
   };
 }
 
-module.exports = { EXPLAIN_JOBS, SPEC_JOBS, DEVICES, words, deviceText, shows, hasPicture, hasConnectors, isExplain, lintScene, lintConfig };
+module.exports = { EXPLAIN_JOBS, SPEC_JOBS, DEVICES, words, deviceText, shows, hasPicture, hasConnectors, isExplain, lintScene, lintConfig, causalOpportunity, CAUSAL_CUES };

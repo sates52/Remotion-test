@@ -127,6 +127,35 @@ test("7. schema: mechanismSpec / connectors / diagram image / progressiveStep pa
   assert.ok(/frame - actAt < 40/.test(cs), "a nod ends");
 });
 
+// P1-5 (2026-12-05): the narration explains, the stage shows a place → a worklist suggestion, never a restage
+test("causal cue on a cutoutStage beat → suggestion by the narration's own connective", () => {
+  const cs = { cutoutStage: { actors: [] } };
+  const o1 = L.causalOpportunity({ ...cs, narration: "He does not use armies because he has none." });
+  assert.ok(o1 && o1.kind === "cause" && o1.cue === "because" && /mechanismChain/.test(o1.suggest));
+  const o2 = L.causalOpportunity({ ...cs, narration: "The page is crossed out until blank." });
+  assert.ok(o2 && o2.kind === "change" && /beforeAfterWipe/.test(o2.suggest));
+  const o3 = L.causalOpportunity({ ...cs, narration: "He seizes the station and then he locks the door." });
+  assert.ok(o3 && o3.kind === "sequence" && /comicStrip/.test(o3.suggest));
+  assert.ok(L.causalOpportunity({ ...cs, narration: "The fleet is cut off, so the king gives in." }).kind === "cause");
+});
+test("no suggestion: no connective, an explain device already, or an annotated scene with connectors", () => {
+  assert.strictEqual(L.causalOpportunity({ cutoutStage: {}, narration: "Hardin walks into the council hall." }), null);
+  assert.strictEqual(L.causalOpportunity({ cutoutStage: {}, mechanismChain: { steps: [] }, narration: "because of this the city falls" }), null);
+  assert.strictEqual(L.causalOpportunity({ beforeAfterWipe: {}, narration: "until it is gone" }), null);
+  assert.strictEqual(L.causalOpportunity({ annotatedScene: { image: "x.png", connectors: [{}] }, narration: "because the trade stops" }), null);
+  assert.ok(L.causalOpportunity({ annotatedScene: { image: "x.png" }, narration: "because the trade stops" }));
+  assert.strictEqual(L.causalOpportunity({ cutoutStage: {}, narration: "It is also so quiet here." }), null, "'so quiet' is not a cause");
+});
+test("explainWorklist lists the opportunities and the worklist md names them (report only)", () => {
+  const EA = require("./lib/explain-assets");
+  const beats = [{ i: 0, narration: "Hardin wins because he waits.", cutoutStage: { actors: [] } }, { i: 1, narration: "A quiet room.", cutoutStage: { actors: [] } }];
+  const w = EA.explainWorklist(beats, { slug: "t" });
+  assert.strictEqual(w.opportunities.length, 1);
+  assert.strictEqual(w.opportunities[0].beat, 0);
+  assert.ok(/narration explains, the stage shows a place \(1\)/.test(EA.worklistMd(w, "t")));
+  assert.ok(beats[0].cutoutStage && !beats[0].mechanismChain, "the beat is never changed");
+});
+
 (async () => {
   for (const [n, f] of tests) {
     try { await f(); passed++; console.log(`  ✓ ${n}`); } catch (e) { failed++; console.log(`  ✗ ${n}\n    ${e && e.stack ? e.stack.split("\n").slice(0, 3).join("\n    ") : e}`); }

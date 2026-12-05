@@ -96,6 +96,23 @@ Conventions:
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
 
+### 🎞️ 2026-12-05 — `youtube-sync-vtt.js` (captions for a film off the clock) + causal-connective worklist (P1-5)
+- **`scripts/youtube-sync-vtt.js --slug [--book-root] [--check]`** — the hand method of three books (11-09 five films,
+  remains-of-the-day, foundation) as a tool: source time → film time from the film's SORTED video pts, plus an audio offset
+  MEASURED by xcorr against the source narration in 12 join-free windows (1 s past a join, 4 s); refuses (exit 3, nothing
+  written) unless every window has r ≥ 0.5 and sits within ±30 ms. Writes `public/captions/<slug>.youtube-sync.vtt`,
+  `books/<slug>/youtube-sync.chapters.txt` (youtube-meta chapters mapped) and `youtube-sync.json`. A film ON the clock →
+  "not needed". `verify-render-output --media` prints the command when the clock is OFF; render-deliver §3 documents it.
+  Real film, read-only `--check` (`the-remains-of-the-day.mp4`, unrepaired, +5.10 s): offset 42.6 ms (= 2048 samples),
+  12 windows, residual ≤ 0.2 ms, r ≥ 0.98; the book's OLD recording as source → refused (r ≤ 0.07). `test-youtube-sync-vtt.js` (7, real ffmpeg).
+- **P1-5 — the narration explains, the stage shows a place.** Foundation's sealed mute sample by device: cutoutStage 0/10
+  EXPLAINS, annotatedScene 1/7, beforeAfterWipe 5/5, mechanismChain 1/1. `explains-lint.causalOpportunity()`: a
+  cutoutStage / connector-less annotatedScene beat whose narration has a cause / change / sequence connective (because,
+  forcing, until, becomes, and then, ", so" …) gets a suggestion by that connective (mechanismChain / beforeAfterWipe /
+  comicStrip) in `storyboard/explains-worklist.md` + one merge line. Report only — nothing restaged (invariant 1), no bar.
+  Foundation: 6 of 210 beats (21, 47, 53, 73, 76, 184). Tests: `test-antidote-phase6c-explains.js` +3.
+- Not done: the same hint in rules.md for authors up front (a rules text change re-preps in-progress books; left for a plan item).
+
 ### 🛠️ 2026-12-05 — Foundation follow-ups: uncut cutout actors re-cut from cache + two preview-ready technical checks
 - **Opaque actors (measured on the shipped foundation config):** 15 of 33 `cutoutStage` actor PNGs had no alpha and stood on the
   set as rectangles. Cause: they were generated before `generate-assets.py` honoured `mode: "cutout"` (fixed in bebd1424); their

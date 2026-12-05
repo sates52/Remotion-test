@@ -1620,10 +1620,11 @@ function merge() {
       const EA = require("./lib/explain-assets");
       const isMH = Boolean(book.minorHarm === true || (book.engineProfile && book.engineProfile.minorHarm === true));
       const wl = EA.explainWorklist(out, { slug: SLUG, bible, minorHarm: isMH });
-      if (wl.explainBeats) {
+      if (wl.explainBeats || (wl.opportunities || []).length) {
         fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.md"), EA.worklistMd(wl, SLUG) + "\n");
         fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.json"), JSON.stringify(wl, null, 2) + "\n");
         console.log(`${wl.items.length ? "⚠" : "✓"} explain beats ready ${wl.ready}/${wl.explainBeats}${wl.items.length ? ` — worklist: books/${SLUG}/storyboard/explains-worklist.md (report only)` : ""}`);
+        if (wl.opportunities.length) console.log(`⚠ ${wl.opportunities.length} beat(s) narrate a cause / change but are staged as a place (beats ${wl.opportunities.slice(0, 8).map((o) => o.beat).join(", ")}${wl.opportunities.length > 8 ? " …" : ""}) — explains-worklist.md suggests the device (report only)`);
       }
     }
     const { hasAny10xDevice } = require("./lib/antidote-10x-keys");

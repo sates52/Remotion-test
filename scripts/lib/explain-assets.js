@@ -143,7 +143,13 @@ function explainWorklist(beats, { slug = "book", bible = null, minorHarm = false
     });
     items.push({ beat: id, job: row.job, problems: row.problems, ...(spec ? { draftSpec: spec } : {}), pictures });
   });
-  return { explainBeats: explain, ready, share: explain ? Math.round((ready / explain) * 1000) / 1000 : null, items };
+  // P1-5: the narration explains, the stage only shows a place / person — the author may restage it (never automatic)
+  const opportunities = [];
+  (beats || []).forEach((beat, idx) => {
+    const o = beat && typeof beat === "object" ? EL.causalOpportunity(beat) : null;
+    if (o) opportunities.push({ beat: beat.i != null ? beat.i : beat.id != null ? beat.id : idx, staged: beat.cutoutStage ? "cutoutStage" : "annotatedScene", ...o, narration: String(beat.narration || "").slice(0, 160) });
+  });
+  return { explainBeats: explain, ready, share: explain ? Math.round((ready / explain) * 1000) / 1000 : null, items, opportunities };
 }
 
 function worklistMd(w, slug) {
@@ -154,6 +160,13 @@ function worklistMd(w, slug) {
     for (const p of it.problems) L.push(`- ${p}`);
     if (it.draftSpec) L.push(`- draft mechanismSpec (${it.draftSpec.from}): \`${JSON.stringify({ cause: it.draftSpec.cause, mechanism: it.draftSpec.mechanism, effect: it.draftSpec.effect })}\``);
     for (const pic of it.pictures) L.push(`- picture for \`${pic.device}.${pic.where}\` → \`${pic.path}\`: ${pic.prompt}`);
+    L.push("");
+  }
+  if ((w.opportunities || []).length) {
+    L.push(`## The narration explains, the stage shows a place (${w.opportunities.length})`, "",
+      "Foundation's blind test: cutoutStage beats 0/10 EXPLAINS, beforeAfterWipe 5/5. Each beat below SAYS why or how something changed;",
+      "restage it if the picture can show that change (your call — the merge never restages):", "");
+    for (const o of w.opportunities) L.push(`- beat ${o.beat} · ${o.staged} · "${o.cue}" (${o.kind}) → ${o.suggest} — "${o.narration}"`);
     L.push("");
   }
   return L.join("\n");
