@@ -1,4 +1,5 @@
 import React from "react";
+import { fs, MIN_FIT_PX } from "../legibility";
 
 /**
  * textFit.ts — Zero-dependency deterministic text auto-fit for 1920x1080 Antidote 10x.
@@ -178,11 +179,12 @@ export const FitText: React.FC<FitTextProps> = ({
   style,
   as = "div",
 }) => {
+  // 2026-12-05 phone floor (legibility.ts): sizes go through fs(); one extra line is allowed, then the text is clipped
   const size = fitFontSize(text, {
     maxWidth,
-    maxLines,
-    baseSize,
-    minSize,
+    maxLines: maxLines + 1,
+    baseSize: fs(baseSize),
+    minSize: Math.max(MIN_FIT_PX, fs(minSize ?? Math.round(baseSize * 0.55))),
     fontFamily,
     fontWeight,
   });
@@ -198,6 +200,10 @@ export const FitText: React.FC<FitTextProps> = ({
         maxWidth,
         overflowWrap: "break-word",
         wordBreak: "break-word",
+        display: "-webkit-box",
+        WebkitLineClamp: maxLines + 1,
+        WebkitBoxOrient: "vertical",
+        overflow: "hidden",
         ...style,
       },
     },

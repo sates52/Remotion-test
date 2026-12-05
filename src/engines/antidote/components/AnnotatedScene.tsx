@@ -4,6 +4,7 @@ import type { AnnotatedSceneSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { SAFE_READ_BOTTOM_Y, frameTopInset, safeReadTop } from "./layoutGrammar";
 import { CinemaLight, lightingWorldFilter, useSceneLight } from "./CinemaLight";
+import { fs } from "../legibility";
 
 const HAND_FONT = "Georgia, 'Brush Script MT', cursive";
 
@@ -231,7 +232,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
               border: `1.5px solid ${palette.accent}`,
               fontFamily: displayFont,
               fontWeight: 900,
-              fontSize: 24,
+              fontSize: fs(24),
               letterSpacing: "0.08em",
               color: palette.accent,
               whiteSpace: "nowrap",
@@ -410,7 +411,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
               {cn.verb && cp > 0.5 ? (
                 <g opacity={interpolate(cp, [0.5, 1], [0, 1])}>
                   <rect x={mx - vw / 2} y={my - 22} width={vw} height={40} rx={20} fill={palette.surface} stroke={col} strokeWidth={2.5} />
-                  <text x={mx} y={my + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={22} fill={palette.ink}>{cn.verb}</text>
+                  <text x={mx} y={my + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{cn.verb}</text>
                 </g>
               ) : null}
             </g>
@@ -446,12 +447,12 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
             }}
           >
             {sp.label && (
-              <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: 20, letterSpacing: "0.06em", color: "#1E1914", lineHeight: 1.15 }}>
+              <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: fs(20), letterSpacing: "0.06em", color: "#1E1914", lineHeight: 1.15 }}>
                 {sp.label}
               </div>
             )}
             {sp.note && (
-              <div style={{ fontFamily: HAND_FONT, fontStyle: "italic", fontWeight: 700, fontSize: 22, color: "#4A3C2C", marginTop: 3, lineHeight: 1.2 }}>
+              <div style={{ fontFamily: HAND_FONT, fontStyle: "italic", fontWeight: 700, fontSize: fs(22), color: "#4A3C2C", marginTop: 3, lineHeight: 1.2 }}>
                 {sp.note}
               </div>
             )}
@@ -493,11 +494,11 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
               <StickerIcon kind={st.icon} color={col} />
             </div>
             <div>
-              <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: 21, letterSpacing: "0.05em", color: "#1E1914", lineHeight: 1.15 }}>
+              <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: fs(21), letterSpacing: "0.05em", color: "#1E1914", lineHeight: 1.15 }}>
                 {st.title}
               </div>
               {st.subtitle && (
-                <div style={{ fontFamily: bodyFont, fontWeight: 600, fontSize: 17, color: "#4A3C2C", marginTop: 4, lineHeight: 1.25 }}>
+                <div style={{ fontFamily: bodyFont, fontWeight: 600, fontSize: fs(17), color: "#4A3C2C", marginTop: 4, lineHeight: 1.25 }}>
                   {st.subtitle}
                 </div>
               )}

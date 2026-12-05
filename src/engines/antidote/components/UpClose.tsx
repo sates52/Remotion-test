@@ -4,6 +4,7 @@ import type { UpCloseSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
 import { resolveStageLayout, safeCardBottom, safeReadTop, StageGrammarOverlay } from "./layoutGrammar";
 import { FitText } from "./textFit";
+import { fs } from "../legibility";
 
 /**
  * UpClose — Pure CSS/SVG optical macro-zoom lens over an editorial image.
@@ -82,7 +83,7 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
             color: light ? "#FFFFFF" : palette.bg,
             fontFamily: fonts.display,
             fontWeight: 900,
-            fontSize: 18,
+            fontSize: fs(18),
             letterSpacing: "0.1em",
           }}
         >
@@ -117,7 +118,7 @@ export const UpClose: React.FC<{ spec: UpCloseSpec; localFrame?: number; stageMo
             color={palette.ink}
           />
           {spec.annotation.detail && (
-            <div style={{ fontFamily: fonts.body, fontSize: 21, fontWeight: 500, color: palette.muted, marginTop: 8 }}>
+            <div style={{ fontFamily: fonts.body, fontSize: fs(21), fontWeight: 500, color: palette.muted, marginTop: 8 }}>
               {spec.annotation.detail}
             </div>
           )}

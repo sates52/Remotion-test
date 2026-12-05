@@ -3,6 +3,7 @@ import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { KineticManifestoSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 /**
  * KineticManifesto — Full-Screen Typographic Pattern Interrupt.
@@ -98,7 +99,7 @@ export const KineticManifesto: React.FC<{ spec: KineticManifestoSpec; localFrame
             maxWidth: 1020,
             fontFamily: fonts.body,
             fontWeight: 500,
-            fontSize: 30,
+            fontSize: fs(30),
             lineHeight: 1.38,
             color: palette.muted,
             opacity: interpolate(frame - (spec.footnoteAt ?? 24), [0, 16], [0, 1], {

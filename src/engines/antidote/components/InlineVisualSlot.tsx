@@ -9,7 +9,8 @@ import { resolveStageLayout, safeReadTop, SAFE_READ_BOTTOM_Y } from "./layoutGra
  * dark void (1.4–10 % active pixels) — on a phone they read as empty slides. Minimum type at 1920×1080:
  * body ≥ 28, secondary ≥ 24, headings ≥ 46; 1–3-word chips (tags, badges, kickers) ≥ 20.
  */
-export const CARD_TYPE = { heading: 46, body: 30, bodyMin: 28, secondary: 26, chip: 22 } as const;
+// 2026-12-05 phone floor (legibility.ts) — was { heading: 46, body: 30, bodyMin: 28, secondary: 26, chip: 22 }
+export const CARD_TYPE = { heading: 56, body: 40, bodyMin: 36, secondary: 34, chip: 28 } as const;
 
 /** The readable band of a full-frame 10x device: under the cinemaWide top band, above the v1 mute-test crop. */
 export function fullFrameSafeBand(ad?: ArtDirectionConfig | null): { top: number; bottom: number } {

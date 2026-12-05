@@ -658,15 +658,23 @@ export function resolveArtPalette(ad?: ArtDirectionConfig | null, moodOverride?:
   const mood = moodOverride ?? ad?.mood ?? "obsidianGrid";
   const base = STAGE_MOODS[mood]?.palette ?? STAGE_MOODS.obsidianGrid.palette;
   const ov = ad?.palette ?? {};
-  const isLightBg = hexLuminance(base.bg) > 0.5;
-  if (!isLightBg) return { ...base, ...ov };
+  // 2026-12-05: the polarity is the bg that is DRAWN. A light scene mood under a dark book palette (foundation:
+  // monoclePrint + bg #2A0815) used to strip the book's light ink and keep its dark bg → dark text on a dark card.
+  const drawnBg = ov.bg ?? base.bg;
+  const isLightBg = hexLuminance(drawnBg) > 0.5;
   const safeOv: Partial<ArtPalette> = { ...ov };
   for (const k of ["accent", "ink", "muted", "positive", "danger"] as const) {
-    if (safeOv[k] && hexLuminance(safeOv[k]) > 0.45) {
-      delete safeOv[k];
-    }
+    if (!safeOv[k]) continue;
+    const l = hexLuminance(safeOv[k]);
+    if (isLightBg ? l > 0.45 : l < 0.3) delete safeOv[k];
   }
-  return { ...base, ...safeOv };
+  const out = { ...base, ...safeOv };
+  // the base mood's own ink may be the wrong polarity for the drawn bg — then readable ink on that bg
+  for (const k of ["ink", "muted"] as const) {
+    const l = hexLuminance(out[k]);
+    if (isLightBg ? l > 0.45 : l < 0.3) out[k] = k === "ink" ? contrastInkOn(drawnBg) : (isLightBg ? "#3F3F46" : "#D4D4D8");
+  }
+  return out;
 }
 
 export function toneColor(

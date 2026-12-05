@@ -5,6 +5,7 @@ import { contrastInkOn, resolveArtFonts, resolveArtPalette, toneColor, useArtDir
 import { InlineVisualSlot } from "./InlineVisualSlot";
 import { StageGrammarOverlay } from "./layoutGrammar";
 import { RoughMarks } from "./RoughMarks";
+import { fs } from "../legibility";
 
 /**
  * HookPoster — 0:00-0:05 Cold-Open Half-Shadow Scrim + 2-Block Semantic Hook
@@ -116,10 +117,10 @@ export const HookPoster: React.FC<{
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 15, letterSpacing: "0.14em", color: palette.muted, marginBottom: 8 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(15), letterSpacing: "0.14em", color: palette.muted, marginBottom: 8 }}>
                   {spec.beforeLabel ?? "ASSUMPTION"}
                 </div>
-                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 34, color: palette.ink, lineHeight: 1.15 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(34), color: palette.ink, lineHeight: 1.15 }}>
                   {spec.beforeDetail ?? "What seems obvious at first glance"}
                 </div>
               </div>
@@ -145,10 +146,10 @@ export const HookPoster: React.FC<{
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
               <div style={{ flex: 1 }}>
-                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 16, letterSpacing: "0.14em", color: accentCol, marginBottom: 10 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(16), letterSpacing: "0.14em", color: accentCol, marginBottom: 10 }}>
                   {spec.afterLabel ?? "REALITY"}
                 </div>
-                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 38, color: palette.ink, lineHeight: 1.14 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(38), color: palette.ink, lineHeight: 1.14 }}>
                   {spec.afterDetail ?? spec.payoff}
                 </div>
               </div>
@@ -172,7 +173,7 @@ export const HookPoster: React.FC<{
             color: contrastInkOn(accentCol),
             fontFamily: fonts.display,
             fontWeight: 900,
-            fontSize: 20,
+            fontSize: fs(20),
             letterSpacing: "0.1em",
             boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
             opacity: badgeP,
@@ -205,7 +206,7 @@ export const HookPoster: React.FC<{
               color: accentCol,
               fontFamily: fonts.display,
               fontWeight: 900,
-              fontSize: 18,
+              fontSize: fs(18),
               letterSpacing: "0.14em",
               marginBottom: 20,
               opacity: setupP,
@@ -255,7 +256,7 @@ export const HookPoster: React.FC<{
               marginTop: 22,
               fontFamily: fonts.body,
               fontWeight: 600,
-              fontSize: 26,
+              fontSize: fs(26),
               lineHeight: 1.35,
               color: palette.muted,
               opacity: promiseP,

@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
+import { fs } from "../legibility";
 
 export type MechanismChainSpec = {
   title?: string;
@@ -58,7 +59,7 @@ export const MechanismChain: React.FC<{
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame} chapterLabel={chapterLabel}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, width: "100%", maxWidth: 1260 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, width: "100%", maxWidth: 1760 }}>
         {steps.map((st, i) => {
           const ep = spring({ frame: Math.max(0, frame - stepAt(st, i)), fps, config: { damping: 16, stiffness: 150 } });
           const recede = spec.progressiveStep && i < current && !broken
@@ -84,16 +85,16 @@ export const MechanismChain: React.FC<{
                 }}
               >
                 {pic ? (
-                  <div data-step-image style={{ height: 150, margin: "-8px -4px 12px", borderRadius: 8, overflow: "hidden", background: palette.bg }}>
+                  <div data-step-image style={{ height: steps.length <= 3 ? 320 : 250, margin: "-8px -4px 12px", borderRadius: 8, overflow: "hidden", background: palette.bg }}>
                     <Img src={staticFile(pic)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 ) : null}
-                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 13, letterSpacing: "0.12em", color: col, marginBottom: 6 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(13), letterSpacing: "0.12em", color: col, marginBottom: 6 }}>
                   {st.badge ?? `STEP 0${i + 1}`}
                 </div>
-                <FitText text={st.label} maxWidth={260} maxLines={2} baseSize={24} minSize={17} fontFamily={fonts.display} fontWeight={900} color={palette.ink} />
+                <FitText text={st.label} maxWidth={steps.length <= 3 ? 480 : 320} maxLines={2} baseSize={44} minSize={32} fontFamily={fonts.display} fontWeight={900} color={palette.ink} />
                 {st.detail && (
-                  <div style={{ fontFamily: fonts.body, fontSize: 17, fontWeight: 500, color: palette.muted, marginTop: 6, lineHeight: 1.3 }}>
+                  <div style={{ fontFamily: fonts.body, fontSize: fs(17), fontWeight: 500, color: palette.muted, marginTop: 6, lineHeight: 1.3 }}>
                     {st.detail}
                   </div>
                 )}
@@ -125,7 +126,7 @@ export const MechanismChain: React.FC<{
             border: `2.5px solid ${palette.positive}`,
             fontFamily: fonts.display,
             fontWeight: 800,
-            fontSize: 23,
+            fontSize: fs(23),
             color: palette.ink,
             opacity: breakP,
             transform: `translateY(${(1 - breakP) * 12}px)`,
@@ -146,7 +147,7 @@ export const MechanismChain: React.FC<{
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 22,
+            fontSize: fs(22),
             color: palette.ink,
           }}
         >
