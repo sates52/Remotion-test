@@ -9,6 +9,7 @@ import {
   type StageMoodName,
 } from "./artDirection";
 import { FitText } from "./textFit";
+import { fs } from "../legibility";
 
 export type LayoutGrammarName =
   | "centered"
@@ -261,7 +262,7 @@ export const GrammarStage: React.FC<{
                 whiteSpace: "nowrap",
                 fontFamily: fonts.display,
                 fontWeight: 900,
-                fontSize: 16,
+                fontSize: fs(16),
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
                 color: light ? "#FAF8F5" : palette.accent,
@@ -331,7 +332,7 @@ export const GrammarStage: React.FC<{
             top: g === "cinemaWide" ? 34 : g === "filmFrame" ? 52 : 44,
             fontFamily: fonts.display,
             fontWeight: 800,
-            fontSize: 15,
+            fontSize: fs(15),
             letterSpacing: "0.14em",
             textTransform: "uppercase",
             color: g === "cinemaWide" || mastheadDark ? "#F7C948" : palette.accent,
@@ -363,7 +364,7 @@ export const GrammarStage: React.FC<{
               style={{
                 fontFamily: fonts.display,
                 fontWeight: 800,
-                fontSize: 16,
+                fontSize: fs(16),
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
                 color: palette.accent,

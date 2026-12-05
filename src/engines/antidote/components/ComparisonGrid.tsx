@@ -4,6 +4,7 @@ import type { ComparisonGridSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 import { FitText } from "./textFit";
+import { fs } from "../legibility";
 
 /** rough line count of a heading/bullet at a size in a width (condensed display ≈ 0.5 em per char) */
 const lineCount = (text: string | undefined, size: number, width: number, em = 0.52) =>
@@ -177,7 +178,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                   border: `2px solid ${colAccent}`,
                   fontFamily: displayFont,
                   fontWeight: 800,
-                  fontSize: 28,
+                  fontSize: fs(28),
                   color: colAccent,
                 }}
               >
@@ -309,7 +310,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
               style={{
                 fontFamily: bodyFont,
                 fontWeight: 500,
-                fontSize: 28,
+                fontSize: fs(28),
                 color: palette.muted,
                 marginTop: 10,
               }}
@@ -459,7 +460,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                             color: accent,
                             fontFamily: displayFont,
                             fontWeight: 900,
-                            fontSize: 20,
+                            fontSize: fs(20),
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",

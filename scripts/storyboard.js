@@ -1627,6 +1627,13 @@ function merge() {
         if (wl.opportunities.length) console.log(`⚠ ${wl.opportunities.length} beat(s) narrate a cause / change but are staged as a place (beats ${wl.opportunities.slice(0, 8).map((o) => o.beat).join(", ")}${wl.opportunities.length > 8 ? " …" : ""}) — explains-worklist.md suggests the device (report only)`);
       }
     }
+    // 2026-12-05 phone legibility: authored picture sizes a phone cannot read (the engine floors the TEXT; a picture's size
+    // is the author's — invariant 1). Report only.
+    {
+      const PL = require("./lib/phone-legibility");
+      const small = PL.phoneReport(out);
+      if (small.length) console.log(`⚠ ${small.length} picture(s) too small for a phone (report only): ${small.slice(0, 6).map((f) => `beat ${f.beat} ${f.where} — ${f.msg}`).join("; ")}${small.length > 6 ? " …" : ""}`);
+    }
     const { hasAny10xDevice } = require("./lib/antidote-10x-keys");
     if (out.some(hasAny10xDevice)) {
       const { STYLE_PACKS, toArtDirection } = require("./lib/style-packs");

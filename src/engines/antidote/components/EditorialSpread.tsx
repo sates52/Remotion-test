@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion"
 import type { EditorialSpreadSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { StageGrammarOverlay } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 /**
  * EditorialSpread — Full-Bleed Asymmetric 2-Column Magazine Spread.
@@ -118,7 +119,7 @@ export const EditorialSpread: React.FC<{ spec: EditorialSpreadSpec; localFrame?:
             style={{
               fontFamily: fonts.display,
               fontWeight: 800,
-              fontSize: 19,
+              fontSize: fs(19),
               letterSpacing: "0.14em",
               textTransform: "uppercase",
               color: palette.accent,
@@ -152,7 +153,7 @@ export const EditorialSpread: React.FC<{ spec: EditorialSpreadSpec; localFrame?:
             fontFamily: fonts.body,
             fontStyle: "italic",
             fontWeight: 500,
-            fontSize: 31,
+            fontSize: fs(31),
             lineHeight: 1.42,
             color: light ? palette.ink : palette.muted,
             opacity: interpolate(frame, [10, 26], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
@@ -184,11 +185,11 @@ export const EditorialSpread: React.FC<{ spec: EditorialSpreadSpec; localFrame?:
               >
                 <div style={{ width: 6, height: 34, marginTop: 4, background: col, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: 27, color: palette.ink, lineHeight: 1.2 }}>
+                  <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: fs(27), color: palette.ink, lineHeight: 1.2 }}>
                     {pt.label}
                   </div>
                   {pt.detail && (
-                    <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 21, color: palette.muted, marginTop: 4, lineHeight: 1.3 }}>
+                    <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(21), color: palette.muted, marginTop: 4, lineHeight: 1.3 }}>
                       {pt.detail}
                     </div>
                   )}
@@ -205,7 +206,7 @@ export const EditorialSpread: React.FC<{ spec: EditorialSpreadSpec; localFrame?:
             marginTop: 30,
             fontFamily: fonts.display,
             fontWeight: 700,
-            fontSize: 19,
+            fontSize: fs(19),
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: palette.muted,

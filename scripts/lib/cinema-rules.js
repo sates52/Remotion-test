@@ -75,8 +75,13 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
     "  said is an echo — the subtitle already says it): 2–5 words of what the image does NOT say, or no headline at all. A person's name",
     "  plate appears on their first appearance (and after a long absence) only. Never put the narration's STRUCTURE on screen",
     "  (\"STATION ONE\", \"ACT I\", \"CHAPTER 1\" — only a `chapterInterstitial` names a part).",
-    "- **Cards are read on a phone.** A card's picture fills at least a third of it; body text ≥ 28 px, headings ≥ 46 px; no tiny icons in a",
-    "  dark void.");
+    "- **The film is watched on a phone** (1920 px → ~390 px: everything is × 0.2). A card's picture fills at least a third of it; no",
+    "  tiny icons in a dark void. The engine sets every word at phone size (labels ≥ 32 px, body ≥ 36–40, headings ≥ 56) — so keep words",
+    "  SHORT (a label 1–4 words, a step 2–5), never more words in a smaller face. A person on a cutoutStage ≥ 400 px tall, an object ≥ 260",
+    "  px wide; a mechanismChain / comicStrip ≥ 4 steps or panels is the most (split it over two beats). Merge reports what is smaller.",
+    "- **When the narration says WHY or HOW something changed** (because, so, until, becomes, and then …), show the change, not the place:",
+    "  `mechanismChain` (cause → effect, a picture on each step), `beforeAfterWipe` (both states), `comicStrip` (each deed a panel). In",
+    "  foundation's blind test cutoutStage beats explained 0/10, beforeAfterWipe 5/5. The merge's explains-worklist names such beats.");
   if (violent(book)) {
     L.push("- **Violence is implied, never shown (this book's violence is " + book.engineProfile.violence + ").** No blood, weapon, wound or body, in a",
       "  Flux prompt or a drawing. Carry the act with cinematic psychological tension: the aftermath object in focus, a cut-away on the",

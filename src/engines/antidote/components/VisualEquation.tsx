@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { VisualEquationSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
+import { fs } from "../legibility";
 
 /**
  * VisualEquation — Antidote 2.0 explanatory mental-model flow.
@@ -111,7 +112,7 @@ export const VisualEquation: React.FC<{ spec: VisualEquationSpec; localFrame?: n
               style={{
                 fontFamily: bodyFont,
                 fontWeight: 500,
-                fontSize: 28,
+                fontSize: fs(28),
                 color: palette.muted,
                 marginTop: 10,
               }}

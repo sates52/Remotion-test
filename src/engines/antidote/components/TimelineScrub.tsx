@@ -4,6 +4,7 @@ import type { TimelineScrubSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CARD_TYPE, grammarSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 /**
  * TimelineScrub — Cinecode-inspired "When, in what order" horizontal scrubbing timeline.
@@ -156,7 +157,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
                     <InlineVisualSlot customSvg={ev.customSvg} icon={ev.icon} accent={col} ink={palette.ink} size={iconSize} />
                   </div>
                 )}
-                <div style={{ fontFamily: displayFont, fontWeight: 800, fontSize: 32, lineHeight: 1.15, color: palette.ink }}>
+                <div style={{ fontFamily: displayFont, fontWeight: 800, fontSize: fs(32), lineHeight: 1.15, color: palette.ink }}>
                   {ev.title}
                 </div>
                 {ev.detail && (
@@ -182,7 +183,7 @@ export const TimelineScrub: React.FC<{ spec: TimelineScrubSpec; localFrame?: num
             />
             <polygon points="100,10 118,2 114,22" fill={palette.danger} opacity={loopP} />
             <rect x={560} y={44} width={440} height={44} rx={22} fill={palette.bg} stroke={palette.danger} strokeWidth={2} opacity={loopP} />
-            <text x={780} y={74} textAnchor="middle" fill={palette.danger} fontFamily={displayFont} fontWeight={900} fontSize={24} letterSpacing={2} opacity={loopP}>
+            <text x={780} y={74} textAnchor="middle" fill={palette.danger} fontFamily={displayFont} fontWeight={900} fontSize={fs(24)} letterSpacing={2} opacity={loopP}>
               {spec.loopLabel}
             </text>
           </svg>

@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } f
 import type { ChapterInterstitialSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 /**
  * ChapterInterstitial — Style-Pack-Native Part / Chapter Divider.
@@ -38,7 +39,7 @@ export const ChapterInterstitial: React.FC<{ spec: ChapterInterstitialSpec; loca
         {frame < BRIDGE_MAX_FRAMES ? (
           <div style={{ position: "absolute", left: 96, top: 120, maxWidth: 1100, opacity: inP * outP, transform: `translateX(${(1 - inP) * -24}px)`,
             background: `${palette.bg}E6`, borderLeft: `8px solid ${palette.accent}`, padding: "18px 30px 20px", boxShadow: "0 14px 30px rgba(0,0,0,0.3)" }}>
-            {spec.kicker ? <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 20, letterSpacing: "0.16em", color: palette.accent, marginBottom: 8 }}>{spec.kicker}</div> : null}
+            {spec.kicker ? <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(20), letterSpacing: "0.16em", color: palette.accent, marginBottom: 8 }}>{spec.kicker}</div> : null}
             <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 56, lineHeight: 1.05, color: palette.ink }}>{spec.title}</div>
           </div>
         ) : null}
@@ -68,7 +69,7 @@ export const ChapterInterstitial: React.FC<{ spec: ChapterInterstitialSpec; loca
         }}
       >
         {spec.kicker && (
-          <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 22, letterSpacing: "0.16em", color: palette.accent, marginBottom: 14 }}>
+          <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(22), letterSpacing: "0.16em", color: palette.accent, marginBottom: 14 }}>
             {spec.kicker}
           </div>
         )}
@@ -76,7 +77,7 @@ export const ChapterInterstitial: React.FC<{ spec: ChapterInterstitialSpec; loca
           {spec.title}
         </div>
         {spec.subtitle && (
-          <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 30, color: palette.muted, marginTop: 16 }}>
+          <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(30), color: palette.muted, marginTop: 16 }}>
             {spec.subtitle}
           </div>
         )}

@@ -4,6 +4,7 @@ import type { ComicStripSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { InlineVisualSlot } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 const PanelGlyph: React.FC<{ kind: string; color: string; muted: string }> = ({ kind, color, muted }) => {
   if (kind === "focusBeam") {
@@ -63,11 +64,12 @@ export const ComicStrip: React.FC<{ spec: ComicStripSpec; localFrame?: number; s
   });
 
   const panels = spec.panels.slice(0, 4);
-  const cols = spec.layout === "triptych" ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
+  // 2026-12-05 phone: never more columns than panels (2 panels in a 3-col triptych left a third of the frame empty)
+  const cols = `repeat(${Math.max(1, Math.min(panels.length, spec.layout === "triptych" ? 3 : panels.length === 3 ? 3 : 2))}, 1fr)`;
 
   return (
     <GrammarStage title={spec.title} subtitle={spec.subtitle} stageMood={stageMood} localFrame={frame}>
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", gap: 14, paddingBottom: 170, boxSizing: "border-box" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", gap: 14, paddingBottom: 40, boxSizing: "border-box" }}>
 
       <div
         style={{
@@ -109,7 +111,7 @@ export const ComicStrip: React.FC<{ spec: ComicStripSpec; localFrame?: number; s
                     style={{
                       fontFamily: fonts.display,
                       fontWeight: 800,
-                      fontSize: 16,
+                      fontSize: fs(16),
                       letterSpacing: "0.1em",
                       color: col,
                       background: `${col}1A`,
@@ -126,7 +128,7 @@ export const ComicStrip: React.FC<{ spec: ComicStripSpec; localFrame?: number; s
                 {pn.image ? (
                   <Img src={staticFile(pn.image)} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 6 }} />
                 ) : (pn.customSvg || pn.icon) ? (
-                  <InlineVisualSlot customSvg={pn.customSvg} icon={pn.icon} accent={col} ink={palette.ink} size={136} />
+                  <InlineVisualSlot customSvg={pn.customSvg} icon={pn.icon} accent={col} ink={palette.ink} size={220} />
                 ) : (
                   <PanelGlyph kind={pn.visual ?? "focusBeam"} color={col} muted={palette.muted} />
                 )}
@@ -137,7 +139,7 @@ export const ComicStrip: React.FC<{ spec: ComicStripSpec; localFrame?: number; s
                   style={{
                     fontFamily: fonts.display,
                     fontWeight: 800,
-                    fontSize: 28,
+                    fontSize: fs(28),
                     color: palette.ink,
                     textDecoration: struck ? "line-through" : "none",
                     lineHeight: 1.15,
@@ -146,7 +148,7 @@ export const ComicStrip: React.FC<{ spec: ComicStripSpec; localFrame?: number; s
                   {pn.title}
                 </div>
                 {pn.caption && (
-                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 20, color: palette.muted, marginTop: 6, lineHeight: 1.3 }}>
+                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(20), color: palette.muted, marginTop: 6, lineHeight: 1.3 }}>
                     {pn.caption}
                   </div>
                 )}

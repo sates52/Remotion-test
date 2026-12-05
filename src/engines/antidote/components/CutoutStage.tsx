@@ -4,6 +4,7 @@ import type { CutoutStageSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CinemaLight, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";
 import { frameTopInset } from "./layoutGrammar";
+import { fs } from "../legibility";
 
 /**
  * CutoutStage — Book-Specific Illustrated Character & Prop Theatre.
@@ -105,7 +106,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               border: `1.5px solid ${palette.accent}`,
               fontFamily: fonts.display,
               fontWeight: 800,
-              fontSize: 22,
+              fontSize: fs(22),
               letterSpacing: "0.08em",
               color: palette.accent,
               whiteSpace: "nowrap",
@@ -157,7 +158,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
         const x = pr.fromX != null ? interpolate(enterP, [0, 1], [pr.fromX, pr.x]) : pr.x;
         const y = pr.fromY != null ? interpolate(enterP, [0, 1], [pr.fromY, pr.y]) : pr.y;
         const col = toneColor(pr.tone ?? "accent", palette);
-        const w = pr.width ?? 210;
+        const w = pr.width ?? 280; // 2026-12-05 phone: was 210
         return (
           <div
             key={`prop-${pi}`}
@@ -192,12 +193,12 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
                 }}
               >
                 {pr.label && (
-                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 19, color: palette.ink, lineHeight: 1.15 }}>
+                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(19), color: palette.ink, lineHeight: 1.15 }}>
                     {pr.label}
                   </div>
                 )}
                 {pr.sublabel && (
-                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 15, color: palette.muted, marginTop: 3 }}>
+                  <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(15), color: palette.muted, marginTop: 3 }}>
                     {pr.sublabel}
                   </div>
                 )}
@@ -308,7 +309,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               border: `2px solid ${col}`,
               fontFamily: fonts.display,
               fontWeight: 800,
-              fontSize: 16,
+              fontSize: fs(16),
               color: col,
               whiteSpace: "nowrap",
               boxShadow: light ? "0 8px 18px rgba(24,24,27,0.12)" : "0 10px 24px rgba(0,0,0,0.45)",
@@ -352,7 +353,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               style={{
                 fontFamily: fonts.body,
                 fontWeight: 700,
-                fontSize: 24,
+                fontSize: fs(24),
                 lineHeight: 1.26,
                 color: palette.ink,
               }}
@@ -398,7 +399,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               border: `2px solid ${palette.accent}`,
               fontFamily: fonts.body,
               fontWeight: 700,
-              fontSize: 24,
+              fontSize: fs(24),
               color: palette.ink,
               boxShadow: light ? "0 12px 28px rgba(24,24,27,0.14)" : "0 14px 36px rgba(0,0,0,0.48)",
               whiteSpace: "nowrap",
