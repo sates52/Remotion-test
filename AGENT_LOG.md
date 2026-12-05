@@ -18,6 +18,7 @@ Conventions:
 ## Active WIP (who is touching what right now)
 | agent | area / files | status | notes |
 |---|---|---|---|
+| engine/vox-cinema-wiring (`dev/antidote-v2`, `wt-antidote-v2`) — authored Vox cinema beats (cinemaPanel / Split / Statement / AnnotatedSplit) reach the screen: rules, merge, plan-vox, meta.artDirection | `scripts/{storyboard,plan-vox}.js`, Vox rules text, tests | _(done)_ 2026-12-05 | role: development · harness: claude-code. wt-book-north-woods NOT touched (owned by another agent). Opt-in: a book with no cinema beat plans byte-identical. |
 | engine/antidote-mobile-legibility (`dev/antidote-v2`, `wt-antidote-v2`) — on-screen text + pictures readable on a phone (tiered type floor + source lint) | `src/engines/antidote/components/{InlineVisualSlot (CARD_TYPE),AnnotatedScene,CutoutStage,MechanismChain,UpClose,EditorialSpread,ChapterInterstitial,ComicStrip,ComparisonGrid,BeforeAfterWipe}.tsx`, new `src/engines/antidote/legibility.ts`, new test, `scripts/lib/cinema-rules.js` | _(done)_ 2026-12-05 | role: development · harness: claude-code. ToldStage / told.ts NOT touched (told-scene row). Thumbnail.tsx out of scope. No gate / bar change. |
 | engine/antidote-p5c-sound (`dev/antidote-v2`, `wt-antidote-v2`) — Phase 5c room tone, look-dev clips, retention-diagnose | `src/engines/antidote/{index.tsx,components/MusicBed.tsx (new)}`, `scripts/{gen-ambient-beds (new),retention-diagnose (new),lookdev-preview,render-stills,plan-antidote,lib/{render-bundle,visual-dna}}.js`, `public/sfx/beds/ (new)` | _(done)_ 2026-12-01 | role: development · harness: claude-code · worktree: ../wt-antidote-v2 · base: 06bfb62a. audit/p5c-proof local only. |
 | engine/antidote-p5b-motion (`dev/antidote-v2`, `wt-antidote-v2`) — Phase 5b motion | `src/engines/antidote/{schema.ts,index.tsx,components/{Transition,Scene,AnnotatedScene,CutoutStage,AtmosphereOverlay (new),FrameAndSurface,layoutGrammar,InlineVisualSlot,UpClose,DecisionTree,GravityPile,SpatialJourney,artDirection}.tsx}`, `scripts/{cinema-audit,lib/{qa-motion-pacing (new),cinema-rules,visual-dna}}.js` | _(done)_ 2026-12-01 | role: development · harness: claude-code · worktree: ../wt-antidote-v2 · base: 389502bd. audit/p5b-proof local only. |
@@ -96,6 +97,25 @@ Conventions:
 - **for-review: `lib/join-repair.js` refuses a split film whose last chunk leaves a NEGATIVE sample count (remains-of-the-day −2240, foundation −1600) — the 2nd book in a row.** Both films ship off the composition clock: foundation +6.393 s, 149 holds, 148 audible-threshold audio dropouts. The sync VTT needed a hand-written script (sorted video packet pts + audio xcorr; scratch only, no tool). Wanted: a join-repair fix for negative leftovers and a real `scripts/` tool (`youtube-sync-vtt.js`) that maps clean.vtt and chapter times and validates against the film audio.
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
+
+### 🎞️ 2026-12-05 — Vox cinema beats reachable by authors (per beat, opt-in) + Vox cloud stills fixed
+- `src/engines/vox/cinema.tsx` (cinemaPanel / cinemaSplit / cinemaStatement / cinemaAnnotatedSplit, pilot 2026-11-24) drew
+  only under the film-wide `meta.artDirection` switch; merge refused the types, plan-vox never planned them (the open item
+  "wire plan-vox before the next Vox book"). Measured first (the-remains-of-the-day copy, cloud stills at 390 px): cinema
+  beats read very well; under the film-wide switch the ORDINARY beats lost contrast (compare labels ink on ink, dark
+  cut-outs on dark grey). So: a cinema beat is per beat — `VoxBook` looks up `CINEMA_SCENES` for any film; the paper look
+  of every other beat is unchanged; `meta.artDirection` stays the separate, untouched full-cinema switch.
+- `scripts/lib/vox-cinema.js`: the types, `cinemaDesignProblems()` (plate subject, split right.subject + labels, card ≤ 12
+  words, notes ≤ 5 words) and the Vox rules block ("at most 1 beat in 4"). Merge accepts + validates; plan-vox keeps an
+  authored cinema type (never demoted), plans the plate (`card`), the second half (`-b`) and an isolated object (`-obj`,
+  cutout) as beat images and carries `props.cinema`.
+- Opt-in proven: plan-vox old vs new on the-remains-of-the-day's designs (no cinema beat) → byte-identical config (minus
+  generatedAt). With 3 authored cinema beats: types, props and image paths as expected. Cloud stills (no artDirection):
+  cinema beats full-frame with the film's own caption bar, regular beats on paper.
+- **Bug fixed:** Vox cloud stills always failed ("null was passed to staticFile()": render-stills sets meta.audio null for
+  a silent still; VoxBook called staticFile on it). VoxBook now skips the Audio without a track (Antidote already did).
+- Tests: `test-vox-cinema.js` (6); phase6b cinema SSR asserts no font < 26 px. **north-woods** (Vox, next) is owned by
+  another agent and was not touched; its worktree gets this only via its owner's maintenance upgrade.
 
 ### 🔎 2026-12-05 — P1-4: explains-lint counts two states or a sequence, not labels on one picture
 - foundation: explains-lint called 117/118 explain beats ready (60/60 annotatedScene) while the sealed mute test found 7

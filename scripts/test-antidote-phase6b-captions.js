@@ -130,6 +130,9 @@ test("6. Vox cinema (merged from the pilot 4b097071): four modes render; caption
     const html = run(name, { beat: beat(type, cinema) }, art);
     assert.ok(html.includes("scenes/x/a.png"), `${name} draws the book's image`);
     assert.ok(C_.CINEMA_SCENES[type] === C_[name], `${type} registered`);
+    // 2026-12-05 phone floor: a 1920 frame is ~390 px on an upright phone — no cinema word under 26 px
+    const sizes = [...html.matchAll(/font-size:(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
+    assert.ok(!sizes.length || Math.min(...sizes) >= 26, `${name}: smallest font ${Math.min(...sizes)} px`);
   }
   const ann = run("CinemaAnnotatedSplit", { beat: beat("cinemaAnnotatedSplit", { right: { path: "scenes/x/b.png" }, rightNotes: [{ x: 60, y: 95, text: "the void" }] }) }, art);
   assert.ok(/<svg/.test(ann) && /<line/.test(ann), "connectors drawn");

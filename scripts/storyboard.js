@@ -758,7 +758,8 @@ Book context: \`books/${SLUG}/story-bible.json\` — world/era: ${era}.
 \`\`\`json
 { "i": 12,
   "design": {
-    "type": "statement|imagefocus|list|quote|stat|compare|checklist|polaroid|chart|timeline|question|punchline|place|document|map|flow",
+    "type": "statement|imagefocus|list|quote|stat|compare|checklist|polaroid|chart|timeline|question|punchline|place|document|map|flow|cinemaPanel|cinemaSplit|cinemaStatement|cinemaAnnotatedSplit",
+    "cinema": null,                                   // cinema types only — see "Cinema beats" below
     "kicker": "2-4 word ALL-CAPS tag or ''",
     "emphasis": ["1-3 SHORT ALL-CAPS specific words from THIS beat: names, places, numbers"],
     "items": [],                                     // list/checklist only: 2-4 SHORT ALL-CAPS items
@@ -783,7 +784,7 @@ be met otherwise: All the Light had images on 44% of its screen time and failed 
 while its images scored 14/15. An idea with no photograph still has a place, a person or an object
 that carries it (the reader at a desk, the ruined street, the radio). \`statement\` with image null
 only for pure banter or when every picture would mislead.
-ONLY \`imagefocus\`, \`polaroid\`, \`compare\` and \`duo\` put a picture on screen. An image on any other
+ONLY \`imagefocus\`, \`polaroid\`, \`compare\`, \`duo\` and the cinema types put a picture on screen. An image on any other
 type (list, question, place, quote, stat, punchline, timeline…) is never shown — the planner turns such
 a beat into imagefocus. Keep 15-30% of beats as those text archetypes WITHOUT an image where the shape
 is the point (a real question, a real list, a real quotation): 40 minutes of one layout loses viewers.
@@ -794,6 +795,7 @@ are drawn behind the beats. Write \`"place": "<id>"\` on a beat whenever the nar
 stays where the film last was. Open every PART of the film somewhere else than the part before, so a viewer jumping
 through the film lands in different places. A text card then stands IN the book's place, not on blank paper.
 
+${require("./lib/vox-cinema").cinemaRulesBlock()}
 ## Output
 Return ONLY a JSON array for your chunk. Validate it parses and matches every \`i\`.
 `;
@@ -1541,9 +1543,9 @@ function merge() {
     console.log(`beats ${out.length} | icon ${out.filter((b) => b.concept).length} | diagram ${out.filter((b) => b.diagram).length} | callout ${out.filter((b) => b.callout).length} | staged ${out.filter((b) => Array.isArray(b.cast) && b.cast.length).length} | empty cast ${out.filter((b) => Array.isArray(b.cast) && !b.cast.length).length} | 10x ${out.filter((b) => hasAny10xDevice(b)).length}`);
     console.log("icons:", JSON.stringify(top));
   } else {
-    const TYPES = new Set(["title", "statement", "imagefocus", "list", "quote", "stat", "compare", "checklist", "polaroid", "chart", "timeline", "question", "punchline", "place", "document", "map", "flow", "trendline", "dataviz", "network", "duo", "reveal"]);
+    const TYPES = new Set(["title", "statement", "imagefocus", "list", "quote", "stat", "compare", "checklist", "polaroid", "chart", "timeline", "question", "punchline", "place", "document", "map", "flow", "trendline", "dataviz", "network", "duo", "reveal", "cinemaPanel", "cinemaSplit", "cinemaStatement", "cinemaAnnotatedSplit"]);
     let withImage = 0, voxPlaced = 0;
-    const VOX_IMAGE_TYPES = new Set(["imagefocus", "polaroid", "compare", "duo"]);
+    const VOX_IMAGE_TYPES = new Set(["imagefocus", "polaroid", "compare", "duo", "cinemaPanel", "cinemaSplit", "cinemaStatement", "cinemaAnnotatedSplit"]);
     const VOX_PLACES = new Set(Object.keys((bible && bible.places) || {}));
     for (const e of emitted.beats) {
       const i = e.i, a = authored.get(i);
@@ -1553,6 +1555,8 @@ function merge() {
         warnings.push(`${i}: image on "${a.design.type}" is never drawn — the planner makes it imagefocus; drop the image to keep the ${a.design.type}`);
       const d = a.design;
       if (!TYPES.has(d.type)) P(i, `type "${d.type}"`);
+      // 2026-12-05: the cinema modes (a full-frame plate) — what each one needs to draw at all
+      for (const m of require("./lib/vox-cinema").cinemaDesignProblems(d)) P(i, m);
       const sb = d.storyboard || a.storyboard || {};
       sbFields.forEach((k) => { if (!sb[k]) P(i, `storyboard.${k} missing`); });
       if (d.image) {

@@ -39,7 +39,8 @@ export const VoxBook: React.FC<{ config: VoxConfig }> = ({ config }) => {
   <CardHandContext.Provider value={cardHandOf(config.meta.skin)}>
   <ArtContext.Provider value={art || { paper: pal.paper, ink: pal.ink, accent: pal.red }}>
   <AbsoluteFill style={{ ...paletteVars, backgroundColor: art ? art.ink : PAPER }}>
-    <Audio src={staticFile(config.meta.audio)} />
+    {/* 2026-12-05: a still / silent study has no narration (render-stills sets meta.audio null) — never staticFile(null) */}
+    {config.meta.audio ? <Audio src={staticFile(config.meta.audio)} /> : null}
     <SfxLayer beats={config.beats} enabled={config.meta.sfx === true} />
     {art ? null : <PaperBackground tint={BOOK_BG_TINT[config.meta.slug ?? ""] ?? false} />}
     {/* the book's own places (meta.places): the film stands where the book is, not on the channel's paper */}
@@ -52,7 +53,10 @@ export const VoxBook: React.FC<{ config: VoxConfig }> = ({ config }) => {
       : null}
     {art ? null : <FloatingSpecks />}
     {config.beats.map((beat) => {
-      const S = (art && CINEMA_SCENES[beat.type]) || SCENES[beat.type] || StatementScene;
+      // 2026-12-05: an authored cinema beat draws as cinema in any film (it fills the frame with its own plate); a film
+      // without meta.artDirection keeps the paper look for every other beat (measured: regular beats on the ink ground
+      // lost contrast — compare labels ink on ink, dark cut-outs on dark grey).
+      const S = CINEMA_SCENES[beat.type] || SCENES[beat.type] || StatementScene;
       return (
         <Sequence key={beat.id} from={beat.fromFrame} durationInFrames={beat.durationFrames} name={`${beat.id} · ${beat.type}`}>
           <S beat={beat} />

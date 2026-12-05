@@ -18,7 +18,9 @@
  */
 const fs = require("fs");
 // Vox scenes that render beat.images — keep in sync with src/engines/vox/scenes*.tsx
-const IMAGE_TYPES = new Set(["title", "imagefocus", "compare", "polaroid", "duo"]);
+// 2026-12-05: the Vox cinema modes (src/engines/vox/cinema.tsx) — authored only (designs.json type), a full-frame plate
+const CINEMA_TYPES = new Set(["cinemaPanel", "cinemaSplit", "cinemaStatement", "cinemaAnnotatedSplit"]);
+const IMAGE_TYPES = new Set(["title", "imagefocus", "compare", "polaroid", "duo", ...CINEMA_TYPES]);
 const { rel, ensureBookDir } = require("./lib/paths");
 const { MODEL, ENDPOINT, USE_NVIDIA, stripThink } = require("./lib/llm");
 const { phraseEmphasis } = require("./lib/beat-text");
@@ -799,6 +801,8 @@ function placePrompt(look) {
     const free = !(designAuthored[i] && d.type);
     if (i === 0) type = "title";
     else if (i === texts.length - 1) type = "punchline";
+    // an authored cinema beat is the author's decision (invariant 1) — it needs its plate subject
+    else if (designAuthored[i] && CINEMA_TYPES.has(d.type) && d.image && d.image.subject) type = d.type;
     // A question owns the frame before anything else claims the beat: it is the
     // one shape that buys retention on its own (QuestionScene).
     else if (d.type === "question" || (free && isQuestion(texts[i]))) type = "question";
@@ -939,6 +943,17 @@ function placePrompt(look) {
     } else if (type === "title") {
       if (d.image && d.image.subject) addImg("", d.image.subject, d.image.style === "cutout" ? "cutout" : "card");
       else addImg("", `evocative ${GENRE} book cover mood for "${TITLE}"`, "card");
+    } else if (CINEMA_TYPES.has(type)) {
+      // the plate (the author's described photograph, full frame) + the second half / the isolated object it names
+      const c = d.cinema && typeof d.cinema === "object" ? d.cinema : {};
+      addImg("", d.image.subject, "card");
+      const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] != null).map((k) => [k, o[k]]));
+      const cinema = pick(c, ["camera", "focus", "card", "by", "side", "leftLabel", "at", "cardTop", "cardWidth", "cardInset", "leftNotes", "rightNotes"]);
+      if ((type === "cinemaSplit" || type === "cinemaAnnotatedSplit") && c.right && c.right.subject) {
+        cinema.right = { ...pick(c.right, ["label", "bg"]), path: addImg("-b", c.right.subject, "card").path };
+      }
+      if (c.cut && c.cut.subject) cinema.cut = { ...pick(c.cut, ["x", "y", "w", "at", "from"]), path: addImg("-obj", c.cut.subject, "cutout").cut };
+      props.cinema = cinema;
     } else if (type === "imagefocus") {
       // A confident brief outranks the design's own subject: the brief was built
       // from the book's story bible, so it names the person by the same `look`
