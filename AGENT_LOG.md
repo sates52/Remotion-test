@@ -97,6 +97,18 @@ Conventions:
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
 
+### 🎥 2026-12-05 — P2-8: scene light / atmosphere / heroMoment / shotScale now reach the screen
+- The rules (cinema-rules) asked authors for `lighting`, `atmosphere`, `heroMoment`, `shotScale` on the scene and the engine
+  draws them (CinemaLight, AtmosphereOverlay, the still frame before a hero moment) — but storyboard merge refused them as
+  "unsupported field" and plan-antidote never carried them: no book ever showed them (foundation: 0 authored, 0 in config;
+  its 51 shotScales were inside cutoutStage, which works).
+- `antidote-10x-keys.js` `CINEMA_SCENE_FIELDS` (values mirror schema.ts; a test reads the enums from schema.ts) +
+  `cinemaFieldProblems()`; merge accepts + validates + copies them into art.json; plan-antidote puts valid values on the
+  scene (before the authorship lock). rules text: they go at the TOP LEVEL of the beat; a hero moment's first beat gets
+  `"heroMoment": true`. Same rules change as the phone sizes + causal hint (one re-prep).
+- Also: `regression.yml` installs esbuild@0.25.0 — 22 SSR / tsx tests failed on every runner without it (base 02e4e5a2 had the
+  same 22 failures; the suite's own rule says a needed package is added there). `test-cinema-scene-fields.js` (5).
+
 ### 📱 2026-12-05 — Antidote on a phone: type floor, palette polarity, bigger device pictures
 - Operator: "cep telefonunda izlersen bazı resimler ve yazılar ufak kalıyor, okunmuyor". Measured: foundation's 10 devices
   (19 frames, cloud stills `mobile-before-1205`) scaled to 390 px (upright phone, × 0.2): mechanism-step / callout / chip

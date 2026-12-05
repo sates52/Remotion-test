@@ -45,6 +45,29 @@ const ALL_10X_KEYS = [...DEVICE_10X_KEYS, ...EXTRA_10X_KEYS];
 
 const PASSTHROUGH_10X_KEYS = [...DEVICE_10X_KEYS, "shotIntent", "depthCarry", "chapterLabel", "thumbnailHero"];
 
+/**
+ * P2-8 (2026-12-05): the scene-level cinema fields the rules ask the author for (cinema-rules.js) and the engine draws
+ * (schema.ts sceneSchema: lighting → CinemaLight, atmosphere → AtmosphereOverlay, heroMoment → the cut before it,
+ * shotScale → the scene light context). The merge refused them as "unsupported field" and the plan never carried them,
+ * so no book ever showed them (foundation: 0 authored). Allowed values mirror schema.ts.
+ */
+const CINEMA_SCENE_FIELDS = {
+  lighting: ["auto", "noirSpotlight", "neonNight", "candlelight", "coldFluorescent", "warmDaylight", "starkContrast"],
+  atmosphere: ["none", "rain", "snow", "dust", "fog", "embers"],
+  shotScale: ["wide", "medium", "closeUp", "twoShot", "overShoulder"],
+  heroMoment: [true, false],
+};
+const CINEMA_SCENE_KEYS = Object.keys(CINEMA_SCENE_FIELDS);
+/** an authored beat → ["<field>: <why>"] for values the engine cannot draw */
+function cinemaFieldProblems(beat) {
+  const out = [];
+  for (const k of CINEMA_SCENE_KEYS) {
+    if (!beat || beat[k] == null) continue;
+    if (!CINEMA_SCENE_FIELDS[k].includes(beat[k])) out.push(`${k} "${beat[k]}" is not one of ${CINEMA_SCENE_FIELDS[k].join(" / ")}`);
+  }
+  return out;
+}
+
 const ALWAYS_FULL_STAGE_10X_KEYS = [
   "annotatedScene",
   "cohortGrid",
@@ -102,6 +125,9 @@ module.exports = {
   EXTRA_10X_KEYS,
   ALL_10X_KEYS,
   PASSTHROUGH_10X_KEYS,
+  CINEMA_SCENE_FIELDS,
+  CINEMA_SCENE_KEYS,
+  cinemaFieldProblems,
   ALWAYS_FULL_STAGE_10X_KEYS,
   hasAny10xDevice,
   active10xDevice,

@@ -68,7 +68,7 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
   L.push("- **Shot scale changes.** `shotScale` on the scene (`wide` establishes a place; `medium`, `closeUp`, `twoShot`, `overShoulder` carry the",
     "  people). The same shot + place at most **2 scenes in a row** (an authored `continue` counts — it is the same frame again);",
     "  one place at most **25 %** of the film. Merge / qa report every run.",
-    "- **Light.** `lighting` on the scene: `noirSpotlight`, `neonNight`, `candlelight`, `coldFluorescent`, `warmDaylight`, `starkContrast`",
+    "- **Light.** `lighting` at the TOP LEVEL of the beat (next to `cutoutStage`, not inside it): `noirSpotlight`, `neonNight`, `candlelight`, `coldFluorescent`, `warmDaylight`, `starkContrast`",
     "  (or `auto`). Choose it from the PLACE and the MOMENT (a night club is `neonNight`, an interrogation `coldFluorescent`, dinner",
     "  `candlelight`), not one light for the whole film.",
     "- **Words on screen are few and new.** A headline / callout never repeats the narration (≥ 70 % of its words in the sentence being",
@@ -102,7 +102,8 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
     L.push("", "### HERO MOMENTS — the scenes a viewer who knows the book waits for", "",
       "Each is staged as **2–3 consecutive beats from different angles** (establishing → detail → reaction), each with its own Flux",
       "image or a rich sequence (`cutoutStage` closeUp/twoShot, `annotatedScene`, `upClose`, multi-panel `comicStrip`). A hero moment",
-      "carried by a text slide or a blank sign is a failure the qa reports.", "");
+      "carried by a text slide or a blank sign is a failure the qa reports. Mark its first beat `\"heroMoment\": true` (top level) — the",
+      "cut into it is held.", "");
     for (const h of heroMoments) L.push(`- **${h.title}**${h.beats ? ` (beats ${h.beats[0]}–${h.beats[1]})` : ""} — ${h.whyIconic || "iconic"}. Treatment: ${h.visualTreatment || "(write one)"}`);
   }
   L.push("");
