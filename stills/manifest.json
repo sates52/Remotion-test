@@ -1,0 +1,56 @@
+{
+ "schema": "stills/1",
+ "name": "vox cinema mix",
+ "composition": "Vox-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "paper-mix",
+   "config": "configs/remains-mix-paper.json",
+   "frames": [
+    224,
+    421,
+    679,
+    1672,
+    1942,
+    2198
+   ]
+  }
+ ],
+ "extra": [
+  "public/sfx/beds/coldAir.wav"
+ ],
+ "extraFiles": {
+  "public/scenes/the-remains-of-the-day/beat-000.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-000.png",
+  "public/scenes/the-remains-of-the-day/beat-001.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-001.png",
+  "public/scenes/the-remains-of-the-day/beat-002-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-002-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-002.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-002.png",
+  "public/scenes/the-remains-of-the-day/beat-003.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-003.png",
+  "public/scenes/the-remains-of-the-day/beat-005.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-005.png",
+  "public/scenes/the-remains-of-the-day/beat-007.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-007.png",
+  "public/scenes/the-remains-of-the-day/beat-008-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-008-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-008.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-008.png",
+  "public/scenes/the-remains-of-the-day/beat-009-a-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-009-a-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-009-a.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-009-a.png",
+  "public/scenes/the-remains-of-the-day/beat-009-b-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-009-b-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-009-b.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-009-b.png",
+  "public/scenes/the-remains-of-the-day/beat-010.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-010.png",
+  "public/scenes/the-remains-of-the-day/beat-037-a-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-037-a-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-037-a.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-037-a.png",
+  "public/scenes/the-remains-of-the-day/beat-037-b-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-037-b-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-037-b.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-037-b.png",
+  "public/scenes/the-remains-of-the-day/beat-042.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-042.png",
+  "public/scenes/the-remains-of-the-day/beat-044-a-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-044-a-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-044-a.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-044-a.png",
+  "public/scenes/the-remains-of-the-day/beat-044-b-cut.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-044-b-cut.png",
+  "public/scenes/the-remains-of-the-day/beat-044-b.png": "C:\\Users\\savas\\Cursor\\Remotion\\wt-book-the-remains-of-the-day\\public\\scenes\\the-remains-of-the-day\\beat-044-b.png"
+ },
+ "inputHash": "430fa7d944c7edf3",
+ "files": {
+  "stills/configs/remains-mix-paper.json": "20923d365d41ba05caea26860c81b9c5ae3832d587840bc306e45ecc11b1b300"
+ },
+ "builtAt": "2026-12-05T11:21:04.948Z"
+}
