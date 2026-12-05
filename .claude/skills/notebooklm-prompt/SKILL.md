@@ -170,6 +170,7 @@ book-specific; `--check` refuses a prompt without them:**
 - **The length follows the book — never shorten (operator, 2026-11-11).** Pass `--pages=<n>` (from the brief):
   up to 300 pages → 28-40 min, 10 parts; 301-500 → 32-40 min, 11 parts; over 500 → 35-40 min, 12 parts — one 28-40 minute band, floor 25, no 45-65 minute bloat (operator, 2026-12-02; measured 2026-11-18: a part runs about 3.3 minutes, so 10 parts ≈ 33 minutes). NotebookLM
   decides the real length; the floor in the prompt and the beat count are what move it.
+- **Every part names ONE person and what only they do (2026-12-05, North Woods).** In a portraits / case / duel prompt, write each part line as "N. <Full Name>, <role> — <the scene only they have>" and add the rule "each part is only its person; say the name often". NotebookLM folds two people together when a line is vague ("Lillian S. — a forged letter, a blizzard" became the nurse Ana's story, and Lillian's own chapters were never told). A person of the source brief with a scene of their own and no part line gets a `--check` warning: give them a part or name them inside one. After the recording, `portrait-grounding.js` checks it (preview-hazirla stop `PORTRAIT_GROUNDING`).
 - Never write "audiobook" in the prompt, titles or tags: people who search for the audiobook leave within seconds.
 
 Shape the beats for the engine:

@@ -151,6 +151,7 @@ gibi"). Books started before Phase 4 never see this step.
 |---|---|
 | `MISSING_INPUT`, `STEP0_ENGINE` | a required input is not on disk, is a placeholder, or Step 0 was not done — never invent it |
 | make-book step 0 (VTT pre-flight) FAILs | the VTT does not cover the audio, is another book's, or does not open with this book's cold open — an input problem, never bypassed |
+| `PORTRAIT_GROUNDING` (2026-12-05) | the recording announces a part for one person and tells another's story (North Woods: "Portrait seven, Lillian S." told the nurse Ana; Lillian's own chapters were never told). `portrait-grounding.js --slug=<s>` scores every announced part against the source brief's people (text only, seconds); a REVIEW is the operator's: record again (name the person and their own scenes in that part's prompt line) or `--accept="<why>"`. n/a without a source brief or part titles |
 | `ENGINE_CONTRADICTION` | prep found the narration strongly contradicts the Step 0 engine: keep (`--confirm-engine`) or switch (new prompt + audio + VTT) is the operator's. After "keep", every later prep carries `--confirm-engine` (`status` prints it) — never ask twice |
 | `OWNERSHIP`, `CODE_MOVED`, `CODE_DIRTY` | the code under this book is not its pinned commit, or someone else's uncommitted code is in the way — never stash, reset or edit it |
 | `FROZEN` | a published book — never re-planned |

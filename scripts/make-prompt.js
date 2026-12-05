@@ -82,7 +82,8 @@ if (args.check) {
   try { md = fs.readFileSync(abs.prompt(slug), "utf8"); } catch {}
   try { book = JSON.parse(fs.readFileSync(abs.manifest(slug), "utf8")); } catch {}
   if (!md) { console.error(`STEP 0 NOT READY ${slug}: no ${rel.prompt(slug)}`); process.exit(1); }
-  const r = checkNotebookPrompt(md, { title: book.title || null, engine: book.engine || null, form: (book.form && book.form.key) || null });
+  let briefText = null; try { briefText = fs.readFileSync(path.join(path.dirname(abs.manifest(slug)), "source-brief.md"), "utf8"); } catch {}
+  const r = checkNotebookPrompt(md, { title: book.title || null, engine: book.engine || null, form: (book.form && book.form.key) || null, brief: briefText });
   if (!book.engine) r.errors.push("book.json has no engine (Step 0 decides it)");
   const ok = r.errors.length === 0;
   console.log(`${ok ? "STEP 0 READY" : "STEP 0 NOT READY"} ${slug}: engine ${book.engine || "?"} (${book.engineDecidedBy || "?"})${book.engineOverride ? ` — override ${book.engineOverride.from}→${book.engineOverride.to}: ${book.engineOverride.why}` : ""} · paste block ${r.chars} chars`);

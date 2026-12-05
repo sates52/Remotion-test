@@ -242,6 +242,27 @@ function bookState(slug, root = ROOT) {
     } else stage("sameness", "done", `${rec.runs && rec.runs.per1000} channel runs / 1000 words (${rec.verdict}${rec.accepted ? `, accepted by the operator ${String(rec.accepted.at).slice(0, 10)}` : ""})`);
   }
 
+  // 2c. portrait grounding (2026-12-05, North Woods): does every announced part tell ITS person's story? Needs the source brief
+  // and the form's part titles; n/a (no stage) without them. Bound to the VTT hash; REVIEW = the operator re-records or --accept.
+  {
+    let PGm = null; try { PGm = require("./lib/portrait-grounding"); } catch {}
+    const bk = readJSON(path.join(root, "books", slug, "book.json")) || {};
+    const hasBrief = fs.existsSync(path.join(root, "books", slug, "source-brief.md"));
+    if (PGm && hasBrief && bk.form && Array.isArray(bk.form.parts) && bk.form.parts.length >= 3) {
+      const rec = PGm.readRecord(root, slug), input = PGm.inputHash(root, slug), cmd = `node scripts/portrait-grounding.js --slug=${slug}`;
+      if (!rec || !rec.input || !input || rec.input.sha256 !== input.sha256) {
+        stage("grounding", "todo", rec ? "record older than the recording (VTT changed)" : "not measured");
+        go("grounding", "Check that every announced part tells its own person's story (text only, seconds) — before any authoring", cmd, "REVIEW = a span fits another person of the book: a new recording, or the operator's --accept; OK / n/a = continue");
+        return finish(st);
+      } else if (rec.verdict === "REVIEW" && !(rec.accepted && rec.accepted.by === "operator")) {
+        stage("grounding", "failed", `REVIEW: part(s) ${(rec.weak || []).join(", ")} fit another person of the book`);
+        stop("PORTRAIT_GROUNDING", `the recording announces part(s) ${(rec.weak || []).join(", ")} for one person and tells another's story (NotebookLM mixed two people; the film would draw the wrong one under that name). The operator decides: record again (name the person and their own scenes in that part's prompt line) or keep it: ${cmd} --accept="<why>"`,
+          (rec.parts || []).filter((x) => x.weak).map((x) => `part ${x.n} "${x.title}": fit ${x.ratio} of the best (${x.bestFit}), rank ${x.rank}/${x.of}`));
+        return finish(st);
+      } else stage("grounding", "done", `${rec.verdict}${rec.accepted ? `, accepted by the operator ${String(rec.accepted.at).slice(0, 10)}` : ""}${rec.reason ? ` — ${rec.reason}` : ""}`);
+    }
+  }
+
   // 3. story bible (+ cast variants for Antidote)
   const bible = readJSON(path.join(B, "story-bible.json"));
   if (!bible || bible.authored !== true) {

@@ -15,7 +15,7 @@ const GENERIC = {
   beats: "BEATS: 8 beats, each ONE specific claim from the book.",
 };
 
-function checkNotebookPrompt(md, { title = null, engine = null, form = null } = {}) {
+function checkNotebookPrompt(md, { title = null, engine = null, form = null, brief = null } = {}) {
   const errors = [], warnings = [];
   const text = String(md || "");
   const m = text.match(/```\r?\n([\s\S]*?)\r?\n```/);
@@ -50,6 +50,14 @@ function checkNotebookPrompt(md, { title = null, engine = null, form = null } = 
   const hdr = text.match(/\*\*Engine:\*\*\s*([a-z]+)/i);
   if (engine && hdr && hdr[1].toLowerCase() !== String(engine).toLowerCase()) errors.push(`the prompt was written for ${hdr[1]} but book.json says ${engine} — rewrite it for the engine that will render (the audio is recorded for it)`);
   if (!hdr) warnings.push("no **Engine:** in the header");
+  // 2026-12-05 (North Woods): a person with their own scene in the source brief who is in NO part line is folded into another
+  // person by the hosts. Warn (never block): the operator's recording is the only copy of the decision.
+  if (formed && brief) {
+    const PG = require("./portrait-grounding");
+    const lines = block.split(String.fromCharCode(10)).filter((l) => /^s*d+./.test(l));
+    const orphans = PG.orphanPeople(brief, lines);
+    if (orphans.length) warnings.push(`people of the source brief with a scene of their own and no part line: ${orphans.map((o) => `${o.name} (${o.scenes} scene${o.scenes > 1 ? "s" : ""})`).join(", ")} — give each a part or name them inside one, so the hosts do not tell their story under another name`);
+  }
   if (block.length < 1500) errors.push(`the paste block is ${block.length} chars — too thin to carry 8 developed beats`);
   if (block.length > 5000) warnings.push(`the paste block is ${block.length} chars — NotebookLM's Customize box may cut it off`);
   return { ok: !errors.length, errors, warnings, chars: block.length };
