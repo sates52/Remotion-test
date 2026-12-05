@@ -156,6 +156,20 @@ test("explainWorklist lists the opportunities and the worklist md names them (re
   assert.ok(beats[0].cutoutStage && !beats[0].mechanismChain, "the beat is never changed");
 });
 
+// P1-4 (2026-12-05): "explains" = two states or a sequence on screen; labels on one picture are WHERE, not HOW
+test("annotatedScene with labels only is NOT explain-ready; with connectors (or another explain device) it can be", () => {
+  const base = { id: "s1", shotIntent: { job: "annotate-place" }, annotatedScene: { image: "x.png", spotlights: [{ label: "Trantor" }] } };
+  const r1 = L.lintScene(base);
+  assert.ok(r1 && !r1.ready && r1.problems.some((p) => /WHERE, not HOW/.test(p)));
+  const r2 = L.lintScene({ ...base, annotatedScene: { ...base.annotatedScene, connectors: [{ from: "a", to: "b", verb: "feeds" }] } });
+  assert.ok(r2.ready, r2.problems.join("; "));
+  const r3 = L.lintScene({ ...base, beforeAfterWipe: { before: { image: "a.png" }, after: { image: "b.png" } } });
+  assert.ok(!r3.problems.some((p) => /WHERE, not HOW/.test(p)), "a two-state device next to it is not flagged");
+  // the unchanged devices: a picture chain and a two-picture wipe stay ready
+  assert.ok(L.lintScene({ id: "m", mechanismChain: { steps: [{ label: "a", image: "1.png" }, { label: "b", image: "2.png" }] } }).ready);
+  assert.ok(L.lintScene({ id: "w", beforeAfterWipe: { before: { image: "1.png" }, after: { image: "2.png" } } }).ready);
+});
+
 (async () => {
   for (const [n, f] of tests) {
     try { await f(); passed++; console.log(`  ✓ ${n}`); } catch (e) { failed++; console.log(`  ✗ ${n}\n    ${e && e.stack ? e.stack.split("\n").slice(0, 3).join("\n    ") : e}`); }

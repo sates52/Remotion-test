@@ -97,6 +97,17 @@ Conventions:
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
 
+### 🔎 2026-12-05 — P1-4: explains-lint counts two states or a sequence, not labels on one picture
+- foundation: explains-lint called 117/118 explain beats ready (60/60 annotatedScene) while the sealed mute test found 7
+  EXPLAINS (annotatedScene 1/7). An annotatedScene that is the only device and has no drawn connectors / traces is no longer
+  explain-ready: "labels on one picture show WHERE, not HOW — draw the relation (connectors) or show two states / a sequence".
+  foundation: 117 → 85 ready (share 0.99 → 0.72); worklist +32 beats with that line. Report row and worklist only — no bar,
+  no gate, no beat changed. `test-antidote-phase6c-explains.js` +1 (11).
+- Note: `test-antidote-phase6e-explain-fill.js` case 4 fails on a Windows CRLF checkout (source regex `
+\s+bible,
+`);
+  passes on CI (LF). Pre-existing.
+
 ### 🎥 2026-12-05 — P2-8: scene light / atmosphere / heroMoment / shotScale now reach the screen
 - The rules (cinema-rules) asked authors for `lighting`, `atmosphere`, `heroMoment`, `shotScale` on the scene and the engine
   draws them (CinemaLight, AtmosphereOverlay, the still frame before a hero moment) — but storyboard merge refused them as

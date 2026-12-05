@@ -14,6 +14,8 @@
  *      not words alone;
  *   4. rule (beforeAfterWipe / comicStrip): a two-state contrast is a beforeAfterWipe with BOTH pictures; a sequence
  *      of >= 3 deeds is a comicStrip of 3–4 panels, every panel a picture.
+ *   5. (P1-4, 2026-12-05) two states or a sequence: an annotatedScene alone needs drawn connectors — labels on one
+ *      picture say WHERE, not HOW (foundation: lint 60/60 ready vs the sealed mute test 1/7 EXPLAINS on that device).
  */
 "use strict";
 
@@ -60,6 +62,7 @@ function hasPicture(scene) {
   return false;
 }
 const hasConnectors = (scene) => !!(scene.annotatedScene && ((scene.annotatedScene.connectors || []).length || (scene.annotatedScene.traces || []).length)) || !!(scene.diagram && (scene.diagram.type === "causal" || scene.diagram.type === "mechanism"));
+const OTHER_EXPLAIN = ["mechanismChain", "diagram", "visualEquation", "decisionTree", "beforeAfterWipe", "comicStrip", "comparisonGrid", "tradeoffScale"];
 const isExplain = (scene) => !!(scene && ((scene.shotIntent && EXPLAIN_JOBS.has(scene.shotIntent.job)) || DEVICES.some((d) => scene[d] && d !== "annotatedScene")));
 
 /** one scene → { id, job, ready, problems[] } (null for a scene that is not an explain beat) */
@@ -76,6 +79,9 @@ function lintScene(scene, i = 0) {
     if (!shows(bag, spec.effect)) problems.push(`the effect "${spec.effect}" is not on screen`);
   }
   if (!hasPicture(scene) && !hasConnectors(scene)) problems.push("words only: no picture on a step / the diagram, no drawn connector");
+  // P1-4 (2026-12-05): "explains" needs TWO STATES or a SEQUENCE on screen. Labels on one picture show WHERE, not HOW —
+  // foundation: this lint called 60/60 annotatedScene beats ready, the sealed mute test found 1/7 explaining.
+  if (scene.annotatedScene && !OTHER_EXPLAIN.some((d) => scene[d]) && !hasConnectors(scene)) problems.push("labels on one picture show WHERE, not HOW: draw the relation (connectors A → verb → B) or show two states / a sequence (beforeAfterWipe, mechanismChain, comicStrip)");
   // rule: beforeAfterWipe / comicStrip
   if (scene.beforeAfterWipe && !(imgOf(scene.beforeAfterWipe.before) && imgOf(scene.beforeAfterWipe.after))) problems.push("beforeAfterWipe needs BOTH pictures (before and after) — a wipe between words shows no change");
   if (scene.comicStrip) {
