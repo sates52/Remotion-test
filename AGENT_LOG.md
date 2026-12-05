@@ -96,6 +96,21 @@ Conventions:
 - **Still open from the pilot:** merge rejects `heroMoment` / `lighting` / `shotScale` / `atmosphere` (UNSUPPORTED_FIELD), so a Phase 6 book gets no hero beats; `diagram.image` was used 0 times in this book.
 - **Process:** an unattended Flux outage (~1 h, every call timed out) and ~9 content-filter refusals ('violet', a cast name in a continuity tail, fear words) stopped make-book 5×; probed with single calls (see the main checkout's 2026-12-03/04 foundation entry before it is pruned).
 
+### 🛠️ 2026-12-05 — Foundation follow-ups: uncut cutout actors re-cut from cache + two preview-ready technical checks
+- **Opaque actors (measured on the shipped foundation config):** 15 of 33 `cutoutStage` actor PNGs had no alpha and stood on the
+  set as rectangles. Cause: they were generated before `generate-assets.py` honoured `mode: "cutout"` (fixed in bebd1424); their
+  prompt sha did not change, so the cache served the uncut image forever (every actor that WAS regenerated is cut; none of the
+  15 has a `history`). Fix: a cutout job whose cached record has no `cutout` mark is cut NOW from the image on disk (`[RECUT]`,
+  raw kept as `<id>.raw.png`, no Flux call, same picture). Guard: `preview-ready` blocks "cutoutStage actors are cut out"
+  (`lib/preview-ready-checks.js` `cutoutActorAlpha`: no alpha / ≥ 98 % opaque / < 1 % visible). On foundation it names exactly the 15.
+- **Events past their scene (scene-73 `actionAt` 252 of 242, scene-28 cameraBeat 330 of 329):** the authored move never played.
+  New `lib/scene-event-timing.js` (numeric `at` / `*At` inside the 10x device fields only). `storyboard.js merge` refuses it per
+  beat against the planned durations (when a config exists); `preview-ready` blocks "authored event timings land inside their
+  scene". Engines never move an authored time (invariant 1) — the author re-times it.
+- Not a quality bar; both are technical defects (something authored does not reach the screen). Published books untouched.
+- Tests: `test-preview-ready-checks.js` (+5), `test-foundation-engine-fixes.js` (+2, FLUX_MOCK + CUTOUT_PY), `test-scene-event-timing.js` (new, 10).
+- Left for later (plan): CUTOUT_TAIL is still added only for `cutout: true`, not `mode: "cutout"` (P2-7 Flux pre-flight, with the length check).
+
 ### 🔊 2026-12-04 — join repair: a split film whose LAST chunk arrives short is repaired (remains-of-the-day −2240, foundation −1600)
 - **Symptom (2 books in a row):** `lib/join-repair.js` refused with "last chunk leaves −N samples" → the film shipped as concatenated:
   off the composition clock (+5.1 / +6.4 s), ~120–148 micro-dropouts (≤ 46 ms, every ~13 s), clean.vtt drifting; a sync VTT was hand-made.

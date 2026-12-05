@@ -61,6 +61,36 @@ t("one timeout does not kill the run: the next image is still made, the failed o
   `status ${r.status} ${(r.stdout || "").slice(-300)} ${(r.stderr || "").slice(-300)}`);
 try { fs.rmSync(pub, { recursive: true, force: true }); fs.rmSync(tmp, { recursive: true, force: true }); } catch {}
 
+// 5b. a cutout job cached from before mode "cutout" was honoured is cut NOW, from the image on disk, without Flux
+{
+  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), "fnd-recut-"));
+  const outDir2 = `scenes/__test-recut-${process.pid}`;
+  const pub2 = path.join(ROOT, "public", outDir2);
+  const p2 = path.join(tmp2, "p.json");
+  const fakeCut = path.join(tmp2, "fakecut.py");
+  fs.writeFileSync(fakeCut, "import sys,shutil\nshutil.copyfile(sys.argv[1], sys.argv[2])\nopen(sys.argv[2]+'.cutmark','w').write('cut')\n");
+  fs.writeFileSync(p2, JSON.stringify({ slug: "x", outDir: outDir2, artLock: "gouache", scenes: [{ id: "actor", mode: "cutout", prompt: "a man in a grey coat, full figure" }, { id: "set", prompt: "an empty hall" }] }));
+  const env = { ...process.env, FLUX_MOCK: "1", NO_SLEEP: "1", CUTOUT_PY: fakeCut };
+  const GA = path.join(ROOT, "scripts/antidote-v2-pilot/generate-assets.py");
+  spawnSync("python", [GA, `--prompts=${p2}`], { cwd: ROOT, encoding: "utf8", env });
+  // simulate the pre-fix record: same sha, image on disk, no cutout mark
+  const repPath = path.join(pub2, "assets.report.json");
+  const rep0 = JSON.parse(fs.readFileSync(repPath, "utf8"));
+  delete rep0.images.actor.cutout;
+  for (const f of ["actor.raw.png", "actor.png.cutmark"]) try { fs.rmSync(path.join(pub2, f)); } catch {}
+  fs.writeFileSync(repPath, JSON.stringify(rep0, null, 2));
+  const before = fs.readFileSync(path.join(pub2, "actor.png"));
+  const r2 = spawnSync("python", [GA, `--prompts=${p2}`], { cwd: ROOT, encoding: "utf8", env });
+  const rep1 = JSON.parse(fs.readFileSync(repPath, "utf8"));
+  t("cached uncut cutout -> [RECUT] from disk: cut, marked, raw kept, no Flux call",
+    /\[RECUT\] actor/.test(r2.stdout) && /\[CACHE\] set/.test(r2.stdout) && rep1.images.actor.cutout === true && fs.existsSync(path.join(pub2, "actor.png.cutmark"))
+      && fs.readFileSync(path.join(pub2, "actor.raw.png")).equals(before) && rep1.images.actor.attempts.length === rep0.images.actor.attempts.length,
+    `${r2.status} ${(r2.stdout || "").slice(-300)} ${(r2.stderr || "").slice(-300)}`);
+  const r3 = spawnSync("python", [GA, `--prompts=${p2}`], { cwd: ROOT, encoding: "utf8", env });
+  t("a cut cutout is cached afterwards (no second recut)", /\[CACHE\] actor/.test(r3.stdout) && !/RECUT/.test(r3.stdout), r3.stdout.slice(-200));
+  try { fs.rmSync(pub2, { recursive: true, force: true }); fs.rmSync(tmp2, { recursive: true, force: true }); } catch {}
+}
+
 // 6. look-dev cutout
 const LP = fs.readFileSync(path.join(ROOT, "scripts/lookdev-preview.js"), "utf8");
 t("look-dev marks cutoutStage actor images for cutout.py", /actorImgs/.test(LP) && /isCut\(s\) \? \{ cutout: true \}/.test(LP));

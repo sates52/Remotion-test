@@ -1570,6 +1570,20 @@ function merge() {
   // REVIEW_REQUIRED (2026-10-29): fields that pass by FORM but may not be authored (lib/authoring-integrity.js) — the
   // strongest is provenance: a field this merge refused as missing, then filled with a copy of another field. The
   // refusal history persists in merge-report.json across runs (a passing dry run must not erase it). Never a problem.
+  // 2026-12-05 (foundation scene-73: actionAt 252 in a 242-frame beat — the move never played): an authored event timed
+  // past its beat's end never reaches the screen. Durations come from the planned config (they follow the narration
+  // timing, not the storyboard); before the first plan there is nothing to check against. Never moved for the author.
+  if (ENGINE === "antidote") {
+    let planned = null;
+    try { planned = JSON.parse(fs.readFileSync(path.join(path.dirname(SB), "config.antidote.json"), "utf8")); } catch { /* not planned yet */ }
+    if (planned && Array.isArray(planned.scenes) && planned.scenes.length === emitted.beats.length) {
+      const SET = require("./lib/scene-event-timing");
+      emitted.beats.forEach((e, k) => {
+        const a = authored.get(e.i), d = planned.scenes[k] && planned.scenes[k].durationFrames;
+        for (const ev of SET.eventsPastEnd(a, d)) P(e.i, SET.fixLine(ev, d));
+      });
+    }
+  }
   const MR = require("./lib/merge-recovery.js");
   const prevReport = readJSON(path.join(SB, "merge-report.json"));
   const refusedHist = { ...((prevReport && prevReport.refused) || {}) };

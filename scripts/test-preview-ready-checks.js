@@ -8,7 +8,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const zlib = require("zlib");
-const { pngOpaqueFraction, voxImageCoverage, pipelineHeads } = require("./lib/preview-ready-checks");
+const { pngOpaqueFraction, voxImageCoverage, pipelineHeads, cutoutActorAlpha } = require("./lib/preview-ready-checks");
 
 let failed = 0;
 const t = (name, ok, info) => { console.log(`${ok ? "PASS" : "FAIL"} ${name}${!ok && info ? `  (${info})` : ""}`); if (!ok) failed++; };
@@ -74,6 +74,25 @@ try {
   r = voxImageCoverage({ designs: designs.slice(0, 3), config: full, publicDir: PUB });
   t("designs / beats count mismatch -> cannot verify = finding (not a silent PASS)", !r.ok && /cannot be verified/.test(r.findings[0].problem));
 
+  // ── cutoutStage actors must be cut out (2026-12-05, foundation: 15/33 opaque) ──
+  {
+    const pub = path.join(tmp, "pubcut"); fs.mkdirSync(path.join(pub, "scenes"), { recursive: true });
+    const rgb = png(40, 40, 1600); rgb[25] = 2; // colour type 2 = RGB, no alpha (the parser reads only IHDR then)
+    fs.writeFileSync(path.join(pub, "scenes", "cut.png"), png(40, 40, 900));
+    fs.writeFileSync(path.join(pub, "scenes", "rgb.png"), rgb);
+    fs.writeFileSync(path.join(pub, "scenes", "full.png"), png(40, 40, 1600));
+    const cfg = (imgs) => ({ scenes: [{ id: "s1", cutoutStage: { actors: imgs.map((im, k) => (k === 1 ? { id: "b", poses: [{ image: im }] } : { id: "a", image: im })) } }, { id: "s2", bg: { image: "scenes/rgb.png" } }] });
+    let c = cutoutActorAlpha({ config: cfg(["scenes/cut.png"]), publicDir: pub });
+    t("cutout: a real cut-out (56% opaque) passes", c.ok && c.checked === 1, JSON.stringify(c.findings));
+    c = cutoutActorAlpha({ config: cfg(["scenes/cut.png", "scenes/rgb.png"]), publicDir: pub });
+    t("cutout: an RGB actor (as a pose) -> finding names image + scene", !c.ok && c.findings.length === 1 && c.findings[0].image === "scenes/rgb.png" && c.findings[0].scenes[0] === "s1" && /never cut out/.test(c.findings[0].problem), JSON.stringify(c.findings));
+    c = cutoutActorAlpha({ config: cfg(["scenes/full.png"]), publicDir: pub });
+    t("cutout: RGBA but 100% opaque -> finding", !c.ok && /never cut out|opaque/.test(c.findings[0].problem));
+    c = cutoutActorAlpha({ config: { scenes: [{ id: "s2", bg: { image: "scenes/rgb.png" } }] }, publicDir: pub });
+    t("cutout: an opaque BACKGROUND image is not an actor -> nothing checked", c.ok && c.checked === 0);
+    c = cutoutActorAlpha({ config: cfg(["scenes/missing.png"]), publicDir: pub });
+    t("cutout: a missing file is left to 'every referenced image exists'", c.ok);
+  }
   // ── pipeline heads scoped to the production pin ────────────────────────────
   const pin = { productionBase: "bbbbbbb000", at: "2026-10-20T10:00:00.000Z" };
   const before = [{ step: "plan", at: "2026-10-01T00:00:00Z", head: "aaaaaaa111" }, { step: "x", at: "2026-10-19T00:00:00Z", head: "ccccccc222" }];

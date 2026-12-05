@@ -308,6 +308,22 @@ def main():
         out = os.path.join(OUT, f"{jid}.png")
         prev = rep["images"].get(jid) or {}
         if os.path.exists(out) and prev.get("sha") == sha:
+            # 2026-12-05 (foundation: 15/33 cutoutStage actors shipped opaque): an image cached from before the job was a
+            # cutout (mode "cutout" was not honoured before bebd1424) keeps its sha, so it was served uncut forever. A
+            # cutout job whose record has no cutout mark is cut NOW from the image on disk -- no Flux call, same picture.
+            if is_cutout and not prev.get("cutout"):
+                raw_out = os.path.join(OUT, f"{jid}.raw.png")
+                if not os.path.exists(raw_out):
+                    with open(out, "rb") as f_in, open(raw_out, "wb") as f_raw:
+                        f_raw.write(f_in.read())
+                cut = os.environ.get("CUTOUT_PY") or os.path.join(HERE, "cutout.py")
+                subprocess.check_call([sys.executable, cut, raw_out, out])
+                prev["cutout"] = True
+                prev["recut"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+                rep["images"][jid] = prev
+                save()
+                print(f"[RECUT] {jid}: cached image cut out (no new Flux call)")
+                continue
             print(f"[CACHE] {jid}")
             continue
         if prev.get("sha") == sha and prev.get("outcome") == "filtered" and not os.path.exists(out) and not RETRY_FAILED:

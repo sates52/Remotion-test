@@ -20,7 +20,7 @@ const slug = (process.argv.find((a) => a.startsWith("--slug=")) || "").slice(7);
 if (!slug) { console.error("Usage: node scripts/preview-ready.js --slug=<slug>"); process.exit(1); }
 require("./lib/production-guard").productionGuard({ slug, step: "preview-ready" });
 const BOOK = path.join(ROOT, "books", slug);
-const { voxImageCoverage, pipelineHeads, narrationFitsBundle } = require("./lib/preview-ready-checks");
+const { voxImageCoverage, pipelineHeads, narrationFitsBundle, cutoutActorAlpha } = require("./lib/preview-ready-checks");
 const readJSON = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
 const engine = fs.existsSync(path.join(BOOK, "config.antidote.json")) ? "antidote" : fs.existsSync(path.join(BOOK, "config.vox.json")) ? "vox" : null;
 
@@ -86,6 +86,12 @@ if (engine) {
       const NL = require("./lib/v2-narrative-lint");
       const miss = NL.missingImages(cfgA, path.join(ROOT, "public"));
       const nRef = (cfgA.scenes || []).reduce((n, s) => n + NL.referencedImages(s).length, 0);
+      // technical (2026-12-05): an authored event timed past its scene's end never plays (foundation scene-73)
+      const late = require("./lib/scene-event-timing").configEventsPastEnd(cfgA);
+      check("authored event timings land inside their scene", late.length === 0, late.length ? `${late.length}: ${late.slice(0, 6).map((e) => `${e.scene} ${e.path}=${e.at} ≥ ${e.durationFrames} frames`).join("; ")}${late.length > 6 ? " …" : ""} — re-time them in the authored chunk (storyboard.js merge names each), merge, make-book` : "every event inside its scene");
+      // technical (2026-12-05): a cutoutStage actor without a cut background stands on the set as an opaque rectangle
+      const cut = cutoutActorAlpha({ config: cfgA, publicDir: path.join(ROOT, "public") });
+      if (cut.checked) check("cutoutStage actors are cut out (transparent background)", cut.ok, cut.ok ? `${cut.checked} actor image(s)` : `${cut.findings.length} of ${cut.checked}: ${cut.findings.slice(0, 6).map((f) => `${f.image} (${f.scenes.slice(0, 3).join(", ")}) ${f.problem}`).join("; ")}${cut.findings.length > 6 ? " …" : ""} — re-run generate-assets.py on the book's prompts (a cached uncut actor is cut out without a new Flux call)`);
       check("every referenced image exists", miss.length === 0, miss.length ? `${miss.length} missing under public/: ${miss.slice(0, 6).map((m) => `${m.scene} ${m.rel}`).join("; ")}${miss.length > 6 ? " …" : ""} — generate them (antidote-10x-assets / generate-assets.py) or re-author the beat` : `${nRef} image reference(s)`);
     }
   }

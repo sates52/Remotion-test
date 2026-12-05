@@ -127,4 +127,39 @@ function narrationFitsBundle({ root, slug }) {
   return { ok: false, rel, bytes, alt, detail: `${rel} is ${mb(bytes)} — every render worker would refuse it` + (alt ? `; ${alt.rel} (${mb(alt.bytes)}) is on disk: if it is the same recording, node scripts/lib/audio-source.js --slug=${slug} --use=${path.extname(alt.rel).slice(1)} (checks the length; render input unchanged)` : "; export a smaller MP3 of the same recording") };
 }
 
-module.exports = { pngOpaqueFraction, voxImageCoverage, pipelineHeads, narrationFitsBundle, MIN_OPAQUE };
+/**
+ * Every cutoutStage actor image must be a real cut-out (2026-12-05, foundation: 15 of 33 actor PNGs had no alpha --
+ * cached from before generate-assets honoured mode "cutout" -- and stood on the backdrop as opaque rectangles; no gate
+ * saw it). A cut-out from cutout.py keeps a transparent margin, so >= MAX_CUT_OPAQUE visible pixels (or no alpha
+ * channel at all) means the background was never removed. Unreadable PNGs are reported, never passed silently.
+ * Returns { ok, checked, findings:[{ image, scenes, problem }] }.
+ */
+const MAX_CUT_OPAQUE = 0.98;
+function cutoutActorAlpha({ config, publicDir }) {
+  const uses = new Map();
+  ((config && config.scenes) || []).forEach((s, i) => {
+    const cs = s && (s.cutoutStage || (s.scene && s.scene.cutoutStage));
+    for (const a of (cs && cs.actors) || []) {
+      for (const im of [a && a.image, ...((a && a.poses) || []).map((p) => (p && typeof p === "object" ? p.image : p))]) {
+        if (typeof im !== "string" || !im.trim()) continue;
+        const k = im.trim();
+        if (!uses.has(k)) uses.set(k, []);
+        uses.get(k).push(s.id || `scene-${i}`);
+      }
+    }
+  });
+  const findings = [];
+  for (const [image, scenes] of uses) {
+    const abs = path.join(publicDir, image.replace(/^\/+/, ""));
+    if (!fs.existsSync(abs)) continue; // a missing file is "every referenced image exists"'s finding
+    const f = pngOpaqueFraction(fs.readFileSync(abs));
+    const problem = f === null ? "cannot read its alpha (not an 8-bit non-interlaced PNG)"
+      : f === 1 ? "no transparency at all (the background was never cut out)"
+      : f >= MAX_CUT_OPAQUE ? `${(f * 100).toFixed(1)}% opaque (the background was not cut out)`
+      : f < MIN_OPAQUE ? `${(f * 100).toFixed(2)}% visible (an empty cut-out)` : null;
+    if (problem) findings.push({ image, scenes: [...new Set(scenes)], problem });
+  }
+  return { ok: findings.length === 0, checked: uses.size, findings };
+}
+
+module.exports = { pngOpaqueFraction, voxImageCoverage, pipelineHeads, narrationFitsBundle, cutoutActorAlpha, MIN_OPAQUE, MAX_CUT_OPAQUE };
