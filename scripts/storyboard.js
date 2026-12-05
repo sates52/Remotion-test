@@ -1128,14 +1128,15 @@ function merge() {
   // Unsupported top-level fields are an error, never silently dropped (burn scene-218: "shot" instead of
   // "shotOverride" — the authored framing never reached the screen). No auto-conversion: the author fixes it.
   {
-    const { ALL_10X_KEYS } = require("./lib/antidote-10x-keys");
+    const { ALL_10X_KEYS, CINEMA_SCENE_KEYS, cinemaFieldProblems } = require("./lib/antidote-10x-keys");
     const KNOWN = new Set(ENGINE === "antidote"
       ? ["i", "concept", "diagram", "callout", "set", "cast", "expression", "action", "holds", "shotOverride", "conceptMotion",
         "conceptMotionCue", "actionCue", "partnerExpression", "partnerAction", "says", "partnerSays", "continue", "stageRelationship", "relationship", "storyboard", "explainedBy", "noVisual",
-        ...ALL_10X_KEYS, "told", "place"]
+        ...ALL_10X_KEYS, ...CINEMA_SCENE_KEYS, "told", "place"]
       : ["i", "design", "storyboard"]);
     const HINT = ENGINE === "antidote" ? { shot: "shotOverride", face: "expression" } : {};
     for (const [i, a] of authored) {
+      if (ENGINE === "antidote") for (const m of cinemaFieldProblems(a)) P(i, m);
       for (const k of Object.keys(a || {})) {
         if (KNOWN.has(k)) continue;
         P(i, HINT[k] ? `unsupported field "${k}" — use "${HINT[k]}" (merge does not convert it)` : `unsupported field "${k}" — merge ignores it; use a field from rules.md or remove it`);
@@ -1474,6 +1475,8 @@ function merge() {
         ...(a.place != null && !a.told ? { place: a.place } : {}),
         ...(a.told ? { told: a.told, ...(a.explainedBy ? { explainedBy: a.explainedBy } : {}) } : {}),
         ...Object.fromEntries(ALL_10X_KEYS.filter((dk) => a[dk] != null).map((dk) => [dk, a[dk]])),
+        // P2-8: the scene-level cinema fields (lighting / atmosphere / shotScale / heroMoment) reach art.json → the scene
+        ...Object.fromEntries(require("./lib/antidote-10x-keys").CINEMA_SCENE_KEYS.filter((ck) => a[ck] != null).map((ck) => [ck, a[ck]])),
         storyboard: sb,
       });
     }

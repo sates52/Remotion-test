@@ -1468,6 +1468,11 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       for (const k of PASSTHROUGH_10X_KEYS) {
         if (hasOwn(A, k) && A[k] != null) out[k] = A[k];
       }
+      // P2-8 (2026-12-05): authored scene light / atmosphere / shot scale / hero moment — the engine draws them
+      const { CINEMA_SCENE_FIELDS } = require("./lib/antidote-10x-keys");
+      for (const [k, allowed] of Object.entries(CINEMA_SCENE_FIELDS)) {
+        if (hasOwn(A, k) && A[k] != null && allowed.includes(A[k])) out[k] = A[k];
+      }
       let coldOpenTransitionApplied = false;
       if (hasAny10xDevice(out)) {
         const beatWords = Array.isArray(s.words) ? s.words : [];
