@@ -3050,6 +3050,12 @@ ender/21-days-of-fear-one-day-one-letter-seg1..10) via purge-render-branches.js.
 
 ## Changelog (newest first)
 
+### 2026-12-07 — Vox: the person is in the picture — merge names image subjects that frame a hand instead of the person
+- **Why (north-woods retrospective):** 9 of 224 image subjects led with hands / gloved hands, often with "no face" / "eyes out of frame" written in (beats 77, 96, 99, 106, 110, 142, 168, 172, 253). Both the blind mute test sampled read NONE ("abstract hand, no man"; "hands painting, braces not shown"): a muted viewer cannot tell whose hand or what the moment is.
+- **Rule (Vox rules.md "The image test"):** the PERSON is in the picture — frame them in their look doing the deed (a face turned away or in shadow keeps them); a close-up only when an OBJECT is the beat. No bar changed.
+- **Merge (report only):** `scripts/lib/vox-subject-lint.js` (`leadingBodyPart`, `bodyPartSubjects`, `bodyPartLine`) — subjects (image and compare halves) that LEAD with hands / fingers / eyes / feet / lips; a possessive before the part ("a man rubs his eyes") keeps the person and is not reported. North-woods replay (dry merge on a temporary copy, removed): exactly the 9 beats; problems stay 0.
+- **Tests:** `scripts/test-vox-subject-lint.js` (4).
+
 ### 2026-12-07 — Vox: text about someone goes over their photograph (cinemaStatement); merge names the text-only beats
 - **Why (north-woods retrospective):** 5 of the 8 weak frames of its blind mute test (NEUTRAL / TEXT_ONLY) were text beats with no picture — a forest + "NATIVE", a cabin + "BROTH", an empty office + a quote mark. Measured over the whole film: 50 text beats without a picture, 19 name a person of the story bible, 24 more say only "he / she", 7 are about nobody. The Vox Coverage rule ASKED for "15-30 % text archetypes WITHOUT an image", so the authors did exactly that; cinemaStatement (a sentence over the book's photograph, reachable since 0523a645) was never used.
 - **Rule (Vox rules.md "Coverage"):** still 15-30 % text treatments; plain text only for a real question / list / quotation or an idea with nobody in it. A line ABOUT someone of the book is set over that person's photograph with `cinemaStatement`. No bar changed.

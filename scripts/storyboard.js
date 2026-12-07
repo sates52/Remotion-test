@@ -773,7 +773,11 @@ Book context: \`books/${SLUG}/story-bible.json\` — world/era: ${era}.
 
 ${MINOR_RULE}## The image test (most important)
 \`image.subject\` is a DESCRIBED PHOTOGRAPH — who, doing what, where, when — never a keyword list
-("heart, manuscript, 1985" is forbidden). A muted viewer must guess the sentence from it. Reuse a
+("heart, manuscript, 1985" is forbidden). A muted viewer must guess the sentence from it. The PERSON is in
+the picture: "a hand in a pink cuff pressed to a chest, no face" or "gloved hands counting coins" tells a muted viewer
+neither whose hand nor what the moment is (North Woods: 9 such close-ups, both the blind test sampled read NONE).
+Frame the person in their look doing the deed — a face turned away or in shadow keeps them; keep a close-up only
+when an OBJECT is the beat (the silver dollar, the letter). The merge names subjects that lead with a body part. Reuse a
 character's look VERBATIM so the same person recurs:
 ${cast || "- (no cast in the story bible)"}
 Keep the era right (no anachronisms). Flux drops gore, children in danger and war violence
@@ -1578,6 +1582,8 @@ function merge() {
     console.log(`beats ${out.length} | with image ${out.filter((d) => d.image).length}${VOX_PLACES.size ? ` | at a place of the book ${voxPlaced} (the rest stay where the film was)` : ""}`);
     // 2026-12-07: a text beat that narrates a person of the book, with no picture (vox-cinema.textOnlyPeople) — report only
     { const VC = require("./lib/vox-cinema"); const line = VC.textOnlyPeopleLine(VC.textOnlyPeople({ beats: emitted.beats.map((e) => ({ i: e.i, narration: e.narration || e.text, design: (authored.get(e.i) || {}).design })), cast: (bible && bible.cast) || {} }), out.length); if (line) warnings.push(line); }
+    // 2026-12-07: an image subject that frames a hand / eyes instead of the person (vox-subject-lint) — report only
+    { const SL = require("./lib/vox-subject-lint"); const line = SL.bodyPartLine(SL.bodyPartSubjects(emitted.beats.map((e) => ({ i: e.i, design: (authored.get(e.i) || {}).design })))); if (line) warnings.push(line); }
     // a cinemaStatement is a TEXT treatment over a plate: it does not make the film "all imagefocus"
     const withImageNotCard = withImage - out.filter((d) => d.type === "cinemaStatement").length;
     if (out.length && withImageNotCard > out.length * 0.9) warnings.push(`${withImage}/${out.length} beats have an image — almost every beat will be imagefocus; keep 15-30% as real questions/lists/quotes (rules.md → Coverage)`);
