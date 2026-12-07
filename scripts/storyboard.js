@@ -934,6 +934,19 @@ function prep() {
   if (!bible.cast || !Object.keys(bible.cast).length) {
     console.warn(`⚠ story bible has no cast — author it first (plan-bible --emit -> Claude -> --bible). WWL shipped a cast without its three mothers.`);
   }
+  // 2026-12-07 (north-woods shipped "Arasmus", "Anna" for Ana, "Norah" for Nora in its captions — plan-bible had
+  // suggested two of them and nobody acted): the ASR name garbles still in the narration, said again before authoring.
+  // Report only — the names are fixed with books/<slug>/names.json + fix-vtt-names.js, which re-times nothing.
+  if (fs.existsSync(vtt)) {
+    try {
+      const VN = require("./lib/vtt-names");
+      const names = Object.values(bible.cast || {}).flatMap((c) => [c && c.name, ...((c && c.aliases) || [])]).filter(Boolean);
+      try { names.push(...require("./lib/portrait-grounding").briefPeople(fs.readFileSync(path.join(BOOK, "source-brief.md"), "utf8")).map((p) => p.name)); } catch {}
+      const text = " " + fs.readFileSync(vtt, "utf8").split(/\r?\n/).filter((l) => !/-->|^\d+$|^WEBVTT/.test(l)).map((l) => l.replace(/<[^>]+>/g, "")).join(" ").replace(/[^A-Za-z' ]/g, " ") + " ";
+      const garbles = VN.suggestNameMismatches(text, names, { maxDistance: 2, minMentions: 2, singleMaxDistance: 1 }).slice(0, 8);
+      if (garbles.length) console.warn(`⚠ ASR names still in the narration: ${garbles.map((m) => `"${m.asrToken}" → "${m.castName}" ×${m.count}`).join(", ")} — they reach the captions and the screen. Add the real ones to books/${SLUG}/names.json and run node scripts/fix-vtt-names.js --slug=${SLUG} before authoring (report only)`);
+    } catch { /* a report: never stops prep */ }
+  }
   if (ENGINE === "antidote") {
     const own = ownMotifs();
     const missing = signatureObjects().filter((o) => !own[o.key]);

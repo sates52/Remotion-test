@@ -411,8 +411,11 @@ function groundingReview(b, nar) {
   if (missing.length) out.push(`often named in the narration, in no cast member: ${missing.map(([w, n]) => `${w} ×${n}`).join(", ")} — add the ones who are characters (with a look); places / terms need nothing`);
   try {
     const { suggestNameMismatches } = require("./lib/vtt-names");
-    const castNames = Object.values(b.cast || {}).map((c) => c && c.name).filter(Boolean);
-    const mismatches = suggestNameMismatches(text, castNames, { maxDistance: 2, minMentions: 2 }).slice(0, 8);
+    const castNames = Object.values(b.cast || {}).flatMap((c) => [c && c.name, ...((c && c.aliases) || [])]).filter(Boolean);
+    // 2026-12-07 (north-woods: "Arasmus" for Erasmus Nash, said once, shipped in the captions): the source brief's people
+    // carry the full names the cast often shortens ("Nash"); a single mention is suggested at one letter off
+    try { const brief = fs.readFileSync(path.join(__dirname, "..", "books", SLUG || "", "source-brief.md"), "utf8"); castNames.push(...require("./lib/portrait-grounding").briefPeople(brief).map((p) => p.name)); } catch {}
+    const mismatches = suggestNameMismatches(text, castNames, { maxDistance: 2, minMentions: 2, singleMaxDistance: 1 }).slice(0, 8);
     if (mismatches.length) {
       out.push(`possible ASR name garbles (add to books/${SLUG || "<slug>"}/names.json): ${mismatches.map((m) => `"${m.asrToken}" -> "${m.castName}" (×${m.count}, d=${m.distance})`).join(", ")}`);
     }

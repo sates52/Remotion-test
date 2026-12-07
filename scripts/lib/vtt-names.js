@@ -140,8 +140,10 @@ const COMMON_CAP_WORDS = new Set([
 /**
  * Scan narration text for capitalized ASR tokens within Levenshtein <= `maxDistance`
  * of any bible cast name token, to suggest entries for `books/<slug>/names.json`.
+ * singleMaxDistance (2026-12-07, north-woods "Arasmus" for Erasmus, said once): a token said fewer than minMentions
+ * times is still suggested when it is ≥ 5 letters and at most this far from a name (default off: 0).
  */
-function suggestNameMismatches(text, castNames, { maxDistance = 2, minMentions = 2 } = {}) {
+function suggestNameMismatches(text, castNames, { maxDistance = 2, minMentions = 2, singleMaxDistance = 0 } = {}) {
   const names = (castNames || [])
     .flatMap((n) => String(n || "").split(/\s+/))
     .map((w) => w.replace(/[^A-Za-z']/g, ""))
@@ -155,18 +157,19 @@ function suggestNameMismatches(text, castNames, { maxDistance = 2, minMentions =
     const tok = m[1];
     if (COMMON_CAP_WORDS.has(tok)) continue;
     const low = tok.toLowerCase();
-    if (exactSet.has(low)) continue;
+    if (exactSet.has(low) || exactSet.has(low.replace(/'s$/, ""))) continue; // "Alice's" is Alice
     counts.set(tok, (counts.get(tok) || 0) + 1);
   }
 
   const suggestions = [];
   for (const [tok, count] of counts.entries()) {
-    if (count < minMentions) continue;
+    const rare = count < minMentions;
+    if (rare && !(singleMaxDistance > 0 && tok.length >= 5)) continue;
     let best = null;
     for (const target of uniqueNames) {
       if (Math.abs(tok.length - target.length) > maxDistance) continue;
       // Avoid noisy short-word collisions (e.g., "Can" vs "Dan" or "May" vs "Ray" at dist 2)
-      const allowedDist = Math.min(tok.length, target.length) <= 4 ? 1 : maxDistance;
+      const allowedDist = rare ? singleMaxDistance : Math.min(tok.length, target.length) <= 4 ? 1 : maxDistance;
       const d = levenshtein(tok, target);
       if (d >= 1 && d <= allowedDist) {
         if (!best || d < best.distance) best = { asrToken: tok, castName: target, distance: d, count };

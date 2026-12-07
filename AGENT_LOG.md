@@ -3050,6 +3050,14 @@ ender/21-days-of-fear-one-day-one-letter-seg1..10) via purge-render-branches.js.
 
 ## Changelog (newest first)
 
+### 2026-12-07 — ASR name garbles: the source brief's full names count, a single mention is caught, prep says it again
+- **Why (north-woods retrospective):** the published film's captions and on-screen text carry "Arasmus" (Erasmus Nash), "Anna" (Ana) and "Norah" (Nora). plan-bible's `suggestNameMismatches` missed Arasmus twice over — it compared only the bible cast names (the cast had "Nash", the full name is in source-brief.md) and only tokens said ≥ 2 times (Arasmus: once). Anna / Norah WERE suggested in plan-bible's review lines and nobody acted.
+- **vtt-names.js:** `singleMaxDistance` (default 0 = unchanged): a token said once is suggested when ≥ 5 letters and at most that far from a name; a possessive ("Alice's") is the name itself, no longer a garble.
+- **plan-bible.js:** names = cast names + aliases + source-brief people (`portrait-grounding.briefPeople`), `singleMaxDistance: 1`.
+- **storyboard.js prep (both engines):** the garbles still in the raw VTT are printed again before authoring with the fix (names.json + fix-vtt-names.js). Report only, never stops prep.
+- **Measured** on north-woods' shipped text: old call → Anna, Norah (+ 2 possessive false hits); new → Anna→Ana, Norah→Nora, Arasmus→Erasmus, no possessives. Out of reach by design: an ASR error that is a real English word ("feudal" for "futile") or not a name ("Alice on F").
+- **Tests:** `scripts/test-asr-names.js` (5); test-antidote-phase3-fixes still passes.
+
 ### 2026-12-07 — Vox: the person is in the picture — merge names image subjects that frame a hand instead of the person
 - **Why (north-woods retrospective):** 9 of 224 image subjects led with hands / gloved hands, often with "no face" / "eyes out of frame" written in (beats 77, 96, 99, 106, 110, 142, 168, 172, 253). Both the blind mute test sampled read NONE ("abstract hand, no man"; "hands painting, braces not shown"): a muted viewer cannot tell whose hand or what the moment is.
 - **Rule (Vox rules.md "The image test"):** the PERSON is in the picture — frame them in their look doing the deed (a face turned away or in shadow keeps them); a close-up only when an OBJECT is the beat. No bar changed.
