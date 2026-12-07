@@ -786,8 +786,13 @@ that carries it (the reader at a desk, the ruined street, the radio). \`statemen
 only for pure banter or when every picture would mislead.
 ONLY \`imagefocus\`, \`polaroid\`, \`compare\`, \`duo\` and the cinema types put a picture on screen. An image on any other
 type (list, question, place, quote, stat, punchline, timeline…) is never shown — the planner turns such
-a beat into imagefocus. Keep 15-30% of beats as those text archetypes WITHOUT an image where the shape
-is the point (a real question, a real list, a real quotation): 40 minutes of one layout loses viewers.
+a beat into imagefocus. Keep 15-30% of beats as text treatments: 40 minutes of one layout loses viewers.
+Plain text (no image) only where the shape is the point — a real question, a real list, a real quotation — or the
+line is an idea with nobody in it. When the line is ABOUT someone of the book (a person, what they did, what they
+hide), set it over that person's photograph: \`cinemaStatement\` (the plate shows who and where, the card says the
+line). Measured on North Woods: 50 text beats without a picture, 43 of them about a person; 5 of the 8 weak frames
+of its blind mute test were such beats (a forest + "NATIVE", a cabin + "BROTH" — the word carried it, the picture
+nothing). The merge names these beats.
 
 ## Where it happens — the book's own places (2026-11-23)
 Every Vox film used to stand on the same paper. Now the book's places (story bible: ${Object.entries(bible.places || {}).map(([k, p]) => `\`${k}\` — ${String((p && p.look) || "").slice(0, 60)}`).join("; ") || "none"})
@@ -1567,11 +1572,15 @@ function merge() {
       // 2026-11-23: the book's own place this beat stands in (a story-bible place id); none = where the film was
       if (d.place != null && !VOX_PLACES.has(String(d.place))) P(i, `place "${d.place}" — one of the story bible's places (${[...VOX_PLACES].join(", ") || "none in the bible"})`);
       if (d.place != null) voxPlaced++;
-      if (d.place == null && VOX_PLACES.size) { const hit = [...VOX_PLACES].find((p) => new RegExp(`\\b${p.replace(/[-_]+/g, "[ -]?")}s?\\b`, "i").test(String(e.narration || ""))); if (hit) warnings.push(`${i}: the narration names "${hit}" but the beat stands at no place — "place": "${hit}"`); }
+      if (d.place == null && VOX_PLACES.size) { const hit = [...VOX_PLACES].find((p) => new RegExp(`\\b${p.replace(/[-_]+/g, "[ -]?")}s?\\b`, "i").test(String(e.narration || e.text || ""))); if (hit) warnings.push(`${i}: the narration names "${hit}" but the beat stands at no place — "place": "${hit}"`); }
       out.push({ ...d, storyboard: sb });
     }
     console.log(`beats ${out.length} | with image ${out.filter((d) => d.image).length}${VOX_PLACES.size ? ` | at a place of the book ${voxPlaced} (the rest stay where the film was)` : ""}`);
-    if (out.length && withImage > out.length * 0.9) warnings.push(`${withImage}/${out.length} beats have an image — almost every beat will be imagefocus; keep 15-30% as real questions/lists/quotes (rules.md → Coverage)`);
+    // 2026-12-07: a text beat that narrates a person of the book, with no picture (vox-cinema.textOnlyPeople) — report only
+    { const VC = require("./lib/vox-cinema"); const line = VC.textOnlyPeopleLine(VC.textOnlyPeople({ beats: emitted.beats.map((e) => ({ i: e.i, narration: e.narration || e.text, design: (authored.get(e.i) || {}).design })), cast: (bible && bible.cast) || {} }), out.length); if (line) warnings.push(line); }
+    // a cinemaStatement is a TEXT treatment over a plate: it does not make the film "all imagefocus"
+    const withImageNotCard = withImage - out.filter((d) => d.type === "cinemaStatement").length;
+    if (out.length && withImageNotCard > out.length * 0.9) warnings.push(`${withImage}/${out.length} beats have an image — almost every beat will be imagefocus; keep 15-30% as real questions/lists/quotes (rules.md → Coverage)`);
     if (out.length && withImage < out.length * 0.7) warnings.push(`only ${withImage}/${out.length} beats have an image (${Math.round((withImage / out.length) * 100)}%) — aim for 70%+: the mute test scores ADDS over ALL frames (rules.md → Coverage)`);
   }
   // REVIEW_REQUIRED (2026-10-29): fields that pass by FORM but may not be authored (lib/authoring-integrity.js) — the

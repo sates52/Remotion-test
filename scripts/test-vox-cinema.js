@@ -70,6 +70,32 @@ test("engine: a cinema beat draws without the film-wide artDirection switch", ()
   assert.ok(/config\.meta\.audio \? <Audio src=\{staticFile\(config\.meta\.audio\)\} \/> : null/.test(ix), "a silent still never calls staticFile(null)");
 });
 
+test("text over no picture (2026-12-07): a text beat that names a person of the book is reported; questions without a name, image beats and pronouns are not", () => {
+  const cast = { mistress: { name: "The mistress" }, charles: { name: "Major Charles Osgood" }, narrator: { name: "Narrator" } };
+  const beats = [
+    { i: 21, narration: "beneath her stoic silence, the mistress hides her love", design: { type: "statement" } },
+    { i: 34, narration: "Osgood turns her sanctuary into a slaughterhouse", design: { type: "quote" } },
+    { i: 40, narration: "the mistress at the window", design: { type: "imagefocus", image: { subject: "a woman at a cabin window" } } },
+    { i: 41, narration: "she hides it from everyone", design: { type: "statement" } },
+    { i: 42, narration: "what does a house remember?", design: { type: "question" } },
+    { i: 43, narration: "the mistress waits", design: { type: "cinemaStatement", image: { subject: "a woman alone in a cabin loft" }, cinema: { card: "She waits" } } },
+  ];
+  const r = VC.textOnlyPeople({ beats, cast });
+  assert.deepStrictEqual(r.map((x) => x.i), [21, 34]);
+  assert.deepStrictEqual(r[1].who, ["Major Charles Osgood"], "a surname alone finds the person; 'major' is not a name");
+  assert.ok(/2 of 274 beats/.test(VC.textOnlyPeopleLine(r, 274)) && /cinemaStatement/.test(VC.textOnlyPeopleLine(r, 274)));
+  assert.strictEqual(VC.textOnlyPeopleLine([], 274), null);
+  assert.deepStrictEqual(VC.textOnlyPeople({ beats, cast: {} }), [], "no cast: nothing to compare");
+});
+
+test("merge wires it (Vox beats.json carries the narration as `text`) and the Coverage rule points text-about-someone to cinemaStatement", () => {
+  const sb = src("scripts/storyboard.js");
+  assert.ok(/VC\.textOnlyPeople\(\{ beats: emitted\.beats\.map\(\(e\) => \(\{ i: e\.i, narration: e\.narration \|\| e\.text,/.test(sb));
+  assert.ok(/When the line is ABOUT someone of the book/.test(sb) && /`cinemaStatement` \(the plate shows who and where/.test(sb.replace(/\\`/g, "`")));
+  assert.ok(/withImageNotCard > out\.length \* 0\.9/.test(sb), "a cinemaStatement does not count toward 'almost every beat is imagefocus'");
+  assert.ok(/test\(String\(e\.narration \|\| e\.text \|\| ""\)\)/.test(sb), "the Vox place hint reads the narration too");
+});
+
 const failed = results.filter((r) => !r).length;
 if (failed) { console.log(`\n${failed} of ${results.length} Vox cinema tests FAILED.`); process.exit(1); }
 console.log(`\nAll ${results.length} Vox cinema tests passed.`);

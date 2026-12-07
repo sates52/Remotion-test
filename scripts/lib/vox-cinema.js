@@ -54,4 +54,39 @@ The merge checks each one has what it needs to draw.
 `;
 }
 
-module.exports = { CINEMA_TYPES, CAMERAS, cinemaDesignProblems, cinemaRulesBlock };
+/**
+ * textOnlyPeople({ beats:[{i, design, narration}], cast }) → [{ i, who }] (2026-12-07, north-woods retrospective)
+ * Text beats with no picture whose narration NAMES a person of the story bible. North Woods: 50 text beats without a
+ * picture, 19 name a cast member and 24 more say only "he / she" — 5 of the 8 weak frames of its blind mute test were
+ * such beats (forest + "NATIVE", cabin + "BROTH": the words carried everything, the picture nothing). The rules ask
+ * for 15-30 % text treatments; this names the ones whose line is someone's story, so the author can set it over that
+ * person's photograph (cinemaStatement). Named only — a pronoun is too unsure to report. Report only.
+ */
+const TEXT_TYPES = new Set(["statement", "quote", "list", "question", "punchline", "reveal", "stat", "checklist", "title"]);
+const NAME_STOP = new Set(["the", "mr", "mrs", "miss", "major", "captain", "doctor", "lady", "lord", "mother", "father", "sister", "brother"]);
+function castTokens(cast) {
+  const out = [];
+  for (const c of Object.values(cast || {})) {
+    const name = String((c && c.name) || "");
+    for (const w of name.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/)) if (w.length >= 4 && !NAME_STOP.has(w)) out.push({ w, name });
+  }
+  return out;
+}
+function textOnlyPeople({ beats = [], cast = {} } = {}) {
+  const toks = castTokens(cast), out = [];
+  if (!toks.length) return out;
+  for (const b of beats) {
+    const d = b.design || {};
+    if (!TEXT_TYPES.has(d.type) || (d.image && String(d.image.subject || "").trim()) || d.compare) continue;
+    const t = String(b.narration || "").toLowerCase();
+    const who = [...new Set(toks.filter((k) => new RegExp(`\\b${k.w}\\b`).test(t)).map((k) => k.name))];
+    if (who.length) out.push({ i: b.i, who });
+  }
+  return out;
+}
+function textOnlyPeopleLine(list, total) {
+  if (!list.length) return null;
+  return `text over no picture: ${list.length} of ${total} beats narrate a person of the book as words alone (beats ${list.slice(0, 10).map((x) => `${x.i} ${x.who[0]}`).join(", ")}${list.length > 10 ? " …" : ""}) — a muted viewer reads the word, not whose story it is: set the line over that person's photograph (cinemaStatement, rules.md "Coverage"); keep plain text for a real question, list or quotation (report only)`;
+}
+
+module.exports = { CINEMA_TYPES, CAMERAS, cinemaDesignProblems, cinemaRulesBlock, textOnlyPeople, textOnlyPeopleLine };
