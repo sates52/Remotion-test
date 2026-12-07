@@ -50,7 +50,7 @@ const PIN = path.join(B, "production-base.json");
 // files whose change cannot alter what renders or what was authored
 const MAINTENANCE_FILES = [
   /^scripts\/(preview-ready|preview-state|render|render-[a-z0-9-]+|mute-test|readcheck|lint-titles|package-youtube|post-render|verify-render-[a-z-]+|maintenance-upgrade|book-start|ci-run-tests)\.js$/,
-  /^scripts\/lib\/(render-[a-z-]+|preview-[a-z-]+|mute-[a-z-]+|next-step|run-lock|book-root|production-guard|code-fingerprint|merge-recovery|cloud-assemble|frozen|title-lint)\.js$/,
+  /^scripts\/lib\/(render-[a-z-]+|preview-[a-z-]+|mute-[a-z-]+|next-step|run-lock|book-root|production-guard|pin-drift|code-fingerprint|merge-recovery|cloud-assemble|frozen|title-lint)\.js$/,
   /^scripts\/test-[a-z0-9-]+\.js$/,
   /^\.claude\//, /^\.agents\//, /^\.cursor\//, /^docs\//, /^[^/]+\.md$/, /^data\/ci-[a-z-]+\.json$/, /^\.github\/workflows\/regression\.yml$/,
 ];

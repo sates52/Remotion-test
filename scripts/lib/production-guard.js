@@ -105,6 +105,13 @@ function bookStartGate({ slug, step, root, st }) {
   return start;
 }
 
+// pin-drift is known only after the record was appended: rewrite that last entry in place
+function rewriteLast(slug, root, write, record) {
+  if (!slug || !write) return;
+  const p = path.join(root, "books", slug, "pipeline-record.json");
+  try { const rec = JSON.parse(fs.readFileSync(p, "utf8")); if (rec.runs && rec.runs.length) { rec.runs[rec.runs.length - 1] = record; fs.writeFileSync(p, JSON.stringify(rec, null, 2) + "\n"); } } catch {}
+}
+
 function productionGuard({ slug, step, argv = process.argv, root = CODE_ROOT, record: write = true } = {}) {
   if (process.env.GITHUB_ACTIONS || process.env.PRODUCTION_GUARD === "off") return null;
   const st = codeState(root);
@@ -132,7 +139,12 @@ function productionGuard({ slug, step, argv = process.argv, root = CODE_ROOT, re
     }
   }
   const short = st.head.slice(0, 7);
-  if (st.behindOrigin > 0) console.warn(`⚠ production-guard: HEAD ${short} is ${st.behindOrigin} commit(s) behind origin/god-mode (as last fetched). New engine fixes are not in this checkout.`);
+  // a pinned book gets the commits that matter for ITS engine + the exact upgrade command (pin-drift.js, 2026-12-07);
+  // anything else keeps the generic line
+  let drift = null;
+  if (st.behindOrigin > 0 && slug) { try { drift = require("./pin-drift").pinDrift({ slug, root }); } catch {} }
+  if (drift) { console.warn(drift.lines.join("\n")); record.pinDrift = { kind: drift.kind, commits: drift.relevant.length }; rewriteLast(slug, root, write, record); }
+  else if (st.behindOrigin > 0) console.warn(`⚠ production-guard: HEAD ${short} is ${st.behindOrigin} commit(s) behind origin/god-mode (as last fetched). New engine fixes are not in this checkout.`);
   if (!st.drift.length) { console.log(`· production-guard: ${step} on ${short} (code = HEAD)`); return record; }
   const lines = st.drift.slice(0, 25).map((d) => {
     const older = d.change === "modified" ? olderCommitOf(d.file, root) : null;
