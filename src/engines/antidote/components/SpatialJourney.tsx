@@ -4,6 +4,7 @@ import type { SpatialJourneySpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { frameTopInset, resolveStageLayout, StageGrammarOverlay } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * SpatialJourney — Animated 3–5 Station Story Route Map.
  */
@@ -35,7 +36,7 @@ export const SpatialJourney: React.FC<{ spec: SpatialJourneySpec; localFrame?: n
       {spec.title && (
         <div style={{ position: "absolute", top: Math.max(48, frameTopInset((ad as { frame?: string } | null)?.frame)), left: 88, borderLeft: `6px solid ${palette.accent}`, paddingLeft: 20 }}>
           <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 46, color: palette.ink }}>{spec.title}</div>
-          {spec.subtitle && <div style={{ fontFamily: fonts.body, fontSize: 22, color: palette.muted, marginTop: 4 }}>{spec.subtitle}</div>}
+          {spec.subtitle && <div style={{ fontFamily: fonts.body, fontSize: fs(22), color: palette.muted, marginTop: 4 }}>{spec.subtitle}</div>}
         </div>
       )}
 
@@ -91,8 +92,8 @@ export const SpatialJourney: React.FC<{ spec: SpatialJourneySpec; localFrame?: n
               textAlign: "center",
             }}
           >
-            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 22, color: palette.ink }}>{st.label}</div>
-            {st.detail && <div style={{ fontFamily: fonts.body, fontSize: 16, color: palette.muted, marginTop: 4 }}>{st.detail}</div>}
+            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(22), color: palette.ink }}>{st.label}</div>
+            {st.detail && <div style={{ fontFamily: fonts.body, fontSize: fs(16), color: palette.muted, marginTop: 4 }}>{st.detail}</div>}
           </div>
         );
       })}

@@ -4,6 +4,7 @@ import type { GravityPileSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage, frameTopInset } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * GravityPile — Deterministic seeded rigid-drop heap (ZERO Math.random()).
  * Items drop with quadratic gravity + single damped bounce into a stage tray.
@@ -89,7 +90,7 @@ export const GravityPile: React.FC<{ spec: GravityPileSpec; localFrame?: number;
                 style={{
                   fontFamily: fonts.display,
                   fontWeight: 800,
-                  fontSize: 24,
+                  fontSize: fs(24),
                   color: palette.ink,
                   whiteSpace: "nowrap",
                   overflow: "hidden",
@@ -103,7 +104,7 @@ export const GravityPile: React.FC<{ spec: GravityPileSpec; localFrame?: number;
                   style={{
                     fontFamily: fonts.display,
                     fontWeight: 800,
-                    fontSize: 13,
+                    fontSize: fs(13),
                     color: col,
                     marginLeft: 8,
                   }}
@@ -123,7 +124,7 @@ export const GravityPile: React.FC<{ spec: GravityPileSpec; localFrame?: number;
               right: 20,
               fontFamily: fonts.display,
               fontWeight: 800,
-              fontSize: 15,
+              fontSize: fs(15),
               letterSpacing: "0.1em",
               color: palette.muted,
               textTransform: "uppercase",
@@ -144,7 +145,7 @@ export const GravityPile: React.FC<{ spec: GravityPileSpec; localFrame?: number;
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 22,
+            fontSize: fs(22),
             color: palette.ink,
             opacity: interpolate(frame - (spec.calloutAt ?? 55), [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}

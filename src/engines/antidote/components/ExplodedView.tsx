@@ -6,6 +6,7 @@ import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
 
+import { fs } from "../legibility";
 /**
  * ExplodedView — Pure SVG/CSS 2.5D isometric stacked layers that expand along
  * a vertical axis with dashed leader lines to numbered callouts.
@@ -138,7 +139,7 @@ export const ExplodedView: React.FC<{ spec: ExplodedViewSpec; localFrame?: numbe
                     color: light ? "#FFFFFF" : palette.bg,
                     fontFamily: fonts.display,
                     fontWeight: 900,
-                    fontSize: 28,
+                    fontSize: fs(28),
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",

@@ -74,6 +74,9 @@ export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?:
   const preset = name === "auto" ? null : LIGHT_PRESETS[name];
   const grade = (ad as { paletteGrade?: boolean } | null)?.paletteGrade !== false;
   const vig = preset ? preset.vignette * (soft ? 0.6 : 1) : 0.28;
+  // a BookVisualDNA film already carries its own texture layer (FrameAndSurface): a second noise layer on top is both
+  // a double grain and an extra turbulence raster per frame on a 2-vCPU runner
+  const ownTexture = !!(ad as { dnaTexture?: string } | null)?.dnaTexture;
   return (
     <div data-cinema-light={name} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {/* one film stock: the book palette's ground colour laid over everything at low strength */}
@@ -84,7 +87,7 @@ export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?:
         <div key={i} style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse ${k.size} at ${k.at}, ${k.color} 0%, rgba(0,0,0,0) 72%)`, mixBlendMode: "screen" }} />
       ))}
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 78% 72% at 50% 46%, rgba(0,0,0,0) 52%, rgba(0,0,0,${vig.toFixed(2)}) 100%)` }} />
-      <div style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "240px 240px", opacity: soft ? 0.05 : 0.09, mixBlendMode: "overlay" }} />
+      {!ownTexture && <div data-cinema-grain="" style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "240px 240px", opacity: soft ? 0.05 : 0.09, mixBlendMode: "overlay" }} />}
     </div>
   );
 };
@@ -123,6 +126,7 @@ export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: st
   const palette = resolveArtPalette(ad, stageMood);
   const preset = name === "auto" ? null : LIGHT_PRESETS[name];
   const grade = (ad as { paletteGrade?: boolean } | null)?.paletteGrade !== false;
+  const ownTexture = !!(ad as { dnaTexture?: string } | null)?.dnaTexture; // the DNA texture is the grain: no second feTurbulence
   const vig = preset ? preset.vignette : 0.28;
   const pct = (s: string) => s.split(" ").map((v) => parseFloat(v) / 100);
   return (
@@ -141,10 +145,12 @@ export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: st
             </radialGradient>
           );
         })}
-        <filter id={`${idPrefix}-grain`} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
-          <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0" />
-        </filter>
+        {!ownTexture && (
+          <filter id={`${idPrefix}-grain`} x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={7} stitchTiles="stitch" />
+            <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0" />
+          </filter>
+        )}
       </defs>
       {grade && <rect x={0} y={0} width={1920} height={1080} fill={palette.bg} opacity={0.14} style={{ mixBlendMode: "color" }} />}
       {dnaGradeOf(ad, palette) && (
@@ -156,7 +162,7 @@ export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: st
       {preset && preset.tint && <rect x={0} y={0} width={1920} height={1080} fill={preset.tint} style={{ mixBlendMode: "multiply" }} />}
       {preset && preset.keys.map((_, i) => <rect key={i} x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-key${i})`} style={{ mixBlendMode: "screen" }} />)}
       <rect x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-vig)`} />
-      <rect x={0} y={0} width={1920} height={1080} filter={`url(#${idPrefix}-grain)`} opacity={0.09} style={{ mixBlendMode: "overlay" }} />
+      {!ownTexture && <rect x={0} y={0} width={1920} height={1080} filter={`url(#${idPrefix}-grain)`} opacity={0.09} style={{ mixBlendMode: "overlay" }} />}
     </g>
   );
 };

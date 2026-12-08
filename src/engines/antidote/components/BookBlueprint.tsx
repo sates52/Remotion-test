@@ -4,6 +4,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
 
+import { fs } from "../legibility";
 export type BookBlueprintSpec = {
   title?: string;
   subtitle?: string;
@@ -103,14 +104,14 @@ export const BookBlueprint: React.FC<{
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <span style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 15, letterSpacing: "0.14em", color: col }}>
+                <span style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(15), letterSpacing: "0.14em", color: col }}>
                   {p.number ?? `0${i + 1}`}
                 </span>
                 <span
                   style={{
                     fontFamily: fonts.display,
                     fontWeight: 900,
-                    fontSize: 13,
+                    fontSize: fs(13),
                     padding: "3px 10px",
                     borderRadius: 999,
                     background: `${col}24`,
@@ -122,7 +123,7 @@ export const BookBlueprint: React.FC<{
               </div>
               <FitText text={p.label} maxWidth={340} maxLines={2} baseSize={26} minSize={18} fontFamily={fonts.display} fontWeight={900} color={palette.ink} />
               {p.detail && (
-                <div style={{ fontFamily: fonts.body, fontSize: 18, fontWeight: 500, color: palette.muted, lineHeight: 1.35 }}>
+                <div style={{ fontFamily: fonts.body, fontSize: fs(18), fontWeight: 500, color: palette.muted, lineHeight: 1.35 }}>
                   {p.detail}
                 </div>
               )}
@@ -142,7 +143,7 @@ export const BookBlueprint: React.FC<{
             color: light ? "#FFFFFF" : palette.bg,
             fontFamily: fonts.display,
             fontWeight: 800,
-            fontSize: 21,
+            fontSize: fs(21),
             opacity: synthP,
             transform: `translateY(${(1 - synthP) * 10}px)`,
           }}

@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 
+import { fs as pfs } from "../legibility";
 /**
  * RelationshipStage — EXPERIMENT. One reusable mechanism: CONTROL THROUGH A MESSAGE.
  *
@@ -69,7 +70,7 @@ const MiniPanel: React.FC<{ x: number; y: number; o: number; lie: number; marker
     <line x1={-30} y1={-16} x2={30} y2={-16} stroke="#1E1E22" strokeWidth={5} />
     <line x1={-30} y1={0} x2={18} y2={0} stroke="#1E1E22" strokeWidth={5} />
     <path d="M -6 22 L 0 36 L 6 22 Z" fill="#FFFFFF" stroke="#1E1E22" strokeWidth={4} />
-    <text x={0} y={-40} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={22} fill="#D0312D" opacity={lie}>{marker}</text>
+    <text x={0} y={-40} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={pfs(22)} fill="#D0312D" opacity={lie}>{marker}</text>
   </g>
 );
 
@@ -156,7 +157,7 @@ export const RelationshipStage: React.FC<{ spec: RelationshipStagingSpec; local:
       {Array.from({ length: R.count }).map((_, i) => (
         <Figure key={`r${i}`} x={330 + i * 140} y={420} s={1.05} body={R.body} accent={R.accent} />
       ))}
-      <text x={470} y={500} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill={R.accent}>{R.label.toUpperCase()}</text>
+      <text x={470} y={500} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={pfs(34)} fill={R.accent}>{R.label.toUpperCase()}</text>
 
       {/* message panel from the controlling side; text fits inside; stamp sits below the text */}
       <g opacity={tPanel} transform={`translate(0 ${(1 - tPanel) * 20})`}>
@@ -190,7 +191,7 @@ export const RelationshipStage: React.FC<{ spec: RelationshipStagingSpec; local:
               <Wheel x={SINGLE_X} y={820} s={0.6 + 0.4 * tCounter} />
             </g>
           ) : null}
-          <text x={SINGLE_X} y={1000} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill={D.accent}>{D.label.toUpperCase()}</text>
+          <text x={SINGLE_X} y={1000} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={pfs(34)} fill={D.accent}>{D.label.toUpperCase()}</text>
           {spec.counterAction ? (
             <text x={SINGLE_X - 170} y={1048} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={fitSize(spec.counterAction.label, 900, 32)} fill="#1E1E22" opacity={tCounter}>{spec.counterAction.label}</text>
           ) : null}
@@ -209,7 +210,7 @@ export const RelationshipStage: React.FC<{ spec: RelationshipStagingSpec; local:
               </g>
             );
           })}
-          <text x={1430} y={1010 + sink * 0.4} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill={D.accent}>{D.label.toUpperCase()}</text>
+          <text x={1430} y={1010 + sink * 0.4} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={pfs(34)} fill={D.accent}>{D.label.toUpperCase()}</text>
         </g>
       )}
 
@@ -222,7 +223,7 @@ export const RelationshipStage: React.FC<{ spec: RelationshipStagingSpec; local:
             <line x1={-110} y1={-160} x2={110} y2={70} stroke="#D0312D" strokeWidth={16} strokeLinecap="round" />
             <line x1={110} y1={-160} x2={-110} y2={70} stroke="#D0312D" strokeWidth={16} strokeLinecap="round" />
           </g>
-          <text x={0} y={140} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill="#1E1E22">{spec.rejected.label}</text>
+          <text x={0} y={140} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={pfs(30)} fill="#1E1E22">{spec.rejected.label}</text>
         </g>
       ) : null}
       {spec.negation ? (

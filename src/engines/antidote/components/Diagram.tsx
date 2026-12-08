@@ -12,6 +12,7 @@ import { mechanismState, stackOf, averageTotal, factorEl, type Mechanism } from 
 import { CausalChain } from "./CausalChain";
 import { CausalLoop } from "./CausalLoop";
 
+import { fs } from "../legibility";
 /**
  * Diagram.tsx — Antidote 4.0 EXPLANATORY GRAPHICS.
  *
@@ -177,7 +178,7 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
             {c.owner ? <FitText fit={fitLabel(c.owner.toUpperCase(), { maxW: 400, baseSize: 30, minSize: 18, maxLines: 1 })} x={36} y={y - 78} anchor="start" fill={accent} letterSpacing={2} /> : null}
             <FitText fit={lab} x={36} y={y - 34} anchor="start" fill={ink} />
             <rect x={36} y={y} width={Math.max(8, WMAX * c.weight * e)} height={44} rx={10} fill={ink} />
-            {c.weightText ? <text x={36 + WMAX * c.weight * e + 14} y={y + 34} fontWeight={800} fontSize={36} fill={ink}>{c.weightText}</text> : null}
+            {c.weightText ? <text x={36 + WMAX * c.weight * e + 14} y={y + 34} fontWeight={800} fontSize={fs(36)} fill={ink}>{c.weightText}</text> : null}
           </g>
         );
       })}
@@ -198,10 +199,10 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
                 <g key={`s${i}`}>
                   {/* not graded yet: a dashed track with "?" — an empty solid track would read as a zero */}
                   <rect x={x0} y={y} width={trackW} height={44} rx={11} fill="none" stroke={ink} strokeWidth={4} opacity={0.5} strokeDasharray={cell.unknown ? "10 9" : undefined} />
-                  {cell.unknown ? <text x={x0 + trackW / 2} y={y + 34} textAnchor="middle" fontWeight={800} fontSize={34} fill={ink} opacity={0.55}>?</text> : null}
+                  {cell.unknown ? <text x={x0 + trackW / 2} y={y + 34} textAnchor="middle" fontWeight={800} fontSize={fs(34)} fill={ink} opacity={0.55}>?</text> : null}
                   {w > 0.5 ? <rect x={x0} y={y} width={w} height={44} rx={11} fill={accent} /> : null}
                   {st.showScores && cell.text ? (
-                    <text x={x0 + trackW + 12} y={y + 36} fontWeight={800} fontSize={40} fill={accent}>{cell.text}</text>
+                    <text x={x0 + trackW + 12} y={y + 36} fontWeight={800} fontSize={fs(40)} fill={accent}>{cell.text}</text>
                   ) : null}
                 </g>
               );
@@ -210,7 +211,7 @@ const Scorecard: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, 
               // a total that depends on an ungraded criterion is not known yet: no bar, no comparison
               <g opacity={totalGrow}>
                 <rect x={colX(j) - trackW / 2} y={totalY} width={trackW} height={56} rx={14} fill="none" stroke={ink} strokeWidth={4} strokeDasharray="12 10" opacity={0.55} />
-                <text x={colX(j)} y={totalY + 42} textAnchor="middle" fontWeight={800} fontSize={40} fill={ink} opacity={0.6}>?</text>
+                <text x={colX(j)} y={totalY + 42} textAnchor="middle" fontWeight={800} fontSize={fs(40)} fill={ink} opacity={0.6}>?</text>
               </g>
             ) : null}
             {st.showTotals && o.totalKnown ? (
@@ -393,8 +394,6 @@ const Matrix: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
     { x: midX + 10, y: midY + 10, label: qLabels[3], hero: false },
   ];
 
-  const heroPulse = 1 + Math.sin(loop * 0.12) * 0.02;
-
   return (
     <g opacity={show}>
       <Title text={spec.title} ink={ink} show={titleShowOf(carry, frame, fps, show)} />
@@ -416,8 +415,6 @@ const Matrix: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
               strokeWidth={q.hero ? 6 : 3}
               strokeDasharray={q.hero ? "none" : "6,6"}
               opacity={q.hero ? 1 : 0.6}
-              transform={q.hero ? `scale(${heroPulse})` : undefined}
-              style={q.hero ? { transformOrigin: `${q.x + qWidth / 2}px ${q.y + qHeight / 2}px` } : undefined}
             />
             {q.hero && (
               <circle cx={q.x + 32} cy={q.y + 32} r={10} fill={accent} />
@@ -441,10 +438,10 @@ const Matrix: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
       <path d={`M${midX - 8},${y0 + 12} L${midX},${y0 - 6} L${midX + 8},${y0 + 12}`} fill={ink} opacity={0.7} />
 
       {/* Axis Labels */}
-      <text x={x1 + 18} y={midY + 8} textAnchor="start" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
+      <text x={x1 + 18} y={midY + 8} textAnchor="start" fontWeight={800} fontSize={fs(22)} fill={ink} opacity={0.8}>
         {xAxis.toUpperCase()} →
       </text>
-      <text x={midX} y={y0 - 18} textAnchor="middle" fontWeight={800} fontSize={22} fill={ink} opacity={0.8}>
+      <text x={midX} y={y0 - 18} textAnchor="middle" fontWeight={800} fontSize={fs(22)} fill={ink} opacity={0.8}>
         ↑ {yAxis.toUpperCase()}
       </text>
     </g>
@@ -610,7 +607,7 @@ const Funnel: React.FC<ArchProps> = ({ spec, accent, ink, paper, frame, fps, car
             {val !== undefined && (
               <g transform={`translate(${cx + w.top / 2 + 30} ${y + stageH / 2})`} opacity={carry && carry.labels[i] && !carry.values[i] ? spring({ frame, fps, config: { damping: 16 } }) : undefined}>
                 <rect x={-36} y={-18} width={72} height={36} rx={18} fill={accent} opacity={0.9} />
-                <text y={7} textAnchor="middle" fontWeight={800} fontSize={18} fill="#FFFFFF">
+                <text y={7} textAnchor="middle" fontWeight={800} fontSize={fs(18)} fill="#FFFFFF">
                   {val}%
                 </text>
               </g>
@@ -659,7 +656,7 @@ const Refute: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       <path d="M210,470 L180,530 L270,470 Z" fill="#FFFFFF" fillOpacity={0.55} stroke={cInk} strokeWidth={5} />
       <FitText fit={fitLabel(r.owner.toUpperCase(), { maxW: 560, baseSize: 34, minSize: 20, maxLines: 1 })} x={170} y={44} anchor="start" fill={cAccent} letterSpacing={2} />
       <rect x={860} y={18} width={190} height={50} rx={25} fill={st.chip === "REJECTED" ? REJ : st.chip === "?" ? "#E0A33A" : cInk} />
-      <text x={955} y={53} textAnchor="middle" fontWeight={800} fontSize={st.chip === "REJECTED" ? 26 : 30} fill="#FFFFFF">{st.chip}</text>
+      <text x={955} y={53} textAnchor="middle" fontWeight={800} fontSize={fs(st.chip === "REJECTED" ? 26 : 30)} fill="#FFFFFF">{st.chip}</text>
       {r.inputs.map((lab, i) => (
         <g key={`ci${i}`}>
           <rect x={180} y={inY(i) - 34} width={200} height={68} rx={16} fill={cAccent} opacity={0.92} />
@@ -725,10 +722,10 @@ const Refute: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
       {P.ring > 0 ? (
         <g>
           <circle cx={665} cy={tIn(0)} r={74} fill="none" stroke={accent} strokeWidth={8} strokeDasharray={`${465 * P.ring} 465`} transform={`rotate(-90 665 ${tIn(0)})`} />
-          <text x={790} y={tIn(0) - 44} fontWeight={800} fontSize={26} fill={accent}>2 SEC</text>
+          <text x={790} y={tIn(0) - 44} fontWeight={800} fontSize={fs(26)} fill={accent}>2 SEC</text>
         </g>
       ) : null}
-      {P.off > 0 ? <text x={665} y={tIn(0) + 70} textAnchor="middle" fontWeight={800} fontSize={26} fill="#77746D" opacity={P.off}>DISENGAGE</text> : null}
+      {P.off > 0 ? <text x={665} y={tIn(0) + 70} textAnchor="middle" fontWeight={800} fontSize={fs(26)} fill="#77746D" opacity={P.off}>DISENGAGE</text> : null}
     </g>
   ) : null;
   return <g>{claim}{truth}</g>;
@@ -830,7 +827,7 @@ const Mechanism: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
     return (
       <g key={`c${b.k}`}>
         {block({ ...b2, y }, x, 1, `cb${b.k}`, q >= 1 ? "in" : "in")}
-        {q >= 1 ? <text x={C2 + W / 2 + 16} y={b2.y + b2.h / 2 + 12} fontWeight={900} fontSize={30} fill={ink}>SAME</text> : null}
+        {q >= 1 ? <text x={C2 + W / 2 + 16} y={b2.y + b2.h / 2 + 12} fontWeight={900} fontSize={fs(30)} fill={ink}>SAME</text> : null}
         {q >= 1 ? <text x={(C1 + C2) / 2} y={b2.y + b2.h / 2 + 22} textAnchor="middle" fontWeight={900} fontSize={64} fill={ink}>=</text> : null}
       </g>
     );
@@ -843,7 +840,7 @@ const Mechanism: React.FC<ArchProps> = ({ spec, accent, ink, frame }) => {
     return (
       <g key={`${key}${i}`}>
         <circle cx={cx - W / 2} cy={y} r={17} fill="#FFFFFF" stroke={ink} strokeWidth={4} />
-        <text x={cx - W / 2} y={y + 11} textAnchor="middle" fontWeight={900} fontSize={32} fill={ink}>+</text>
+        <text x={cx - W / 2} y={y + 11} textAnchor="middle" fontWeight={900} fontSize={fs(32)} fill={ink}>+</text>
       </g>
     );
   });

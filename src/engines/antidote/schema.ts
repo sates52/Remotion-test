@@ -1915,7 +1915,7 @@ export const antidoteConfigSchema = z.object({
      *  heard the effects as "beeps" over the narration (2026-11-23); a film without it is the narration alone */
     sfx: z.boolean().optional(),
     /** Optional SFX palette: "foley" (default when sfx=true, organic CC0 paper/book/swish) or "synthetic" (legacy WAVs) */
-    sfxPack: z.enum(["foley", "synthetic"]).optional(),
+    sfxPack: z.enum(["foley", "synthetic", "softFoley"]).optional(),
     /** THE PRODUCER'S NOTE (2026-11-20, src/components/ProducerNote.tsx): the operator's approved sentence about the
      *  book, shown once near the start. Absent: nothing is drawn. */
     take: z.object({ note: z.string() }).optional(),
@@ -1941,6 +1941,8 @@ export const antidoteConfigSchema = z.object({
     volume: z.number().default(0.15),
     durationFrames: z.number().optional(),
     reason: z.string().optional(),
+    /** "scene" = a mirror of a scene.audioEvents entry (the engine mounts the scene copy, not this one) */
+    source: z.string().optional(),
   })).optional(),
   captions: z.array(captionSchema).default([]),
 });

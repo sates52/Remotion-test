@@ -4,6 +4,7 @@ import type { AnalyticsFunnelSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * AnalyticsFunnel — Pure SVG multi-stage conversion / distillation funnel
  * with bottleneck callout highlight.
@@ -54,7 +55,7 @@ export const AnalyticsFunnel: React.FC<{ spec: AnalyticsFunnelSpec; localFrame?:
                 opacity: ep,
               }}
             >
-              <div style={{ width: 250, textAlign: "right", fontFamily: fonts.display, fontWeight: 800, fontSize: 25, color: palette.ink }}>
+              <div style={{ width: 250, textAlign: "right", fontFamily: fonts.display, fontWeight: 800, fontSize: fs(25), color: palette.ink }}>
                 {st.label}
               </div>
 
@@ -71,12 +72,12 @@ export const AnalyticsFunnel: React.FC<{ spec: AnalyticsFunnelSpec; localFrame?:
                   boxShadow: light ? "0 8px 18px rgba(0,0,0,0.06)" : "0 10px 24px rgba(0,0,0,0.42)",
                 }}
               >
-                <span style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 32, color: col }}>
+                <span style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(32), color: col }}>
                   {st.value}
                 </span>
               </div>
 
-              <div style={{ width: 250, textAlign: "left", fontFamily: fonts.body, fontWeight: 600, fontSize: 21, color: isBottleneck ? palette.danger : palette.muted }}>
+              <div style={{ width: 250, textAlign: "left", fontFamily: fonts.body, fontWeight: 600, fontSize: fs(21), color: isBottleneck ? palette.danger : palette.muted }}>
                 {st.dropNote ?? ""}
               </div>
             </div>
@@ -94,7 +95,7 @@ export const AnalyticsFunnel: React.FC<{ spec: AnalyticsFunnelSpec; localFrame?:
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 22,
+            fontSize: fs(22),
             color: palette.ink,
           }}
         >

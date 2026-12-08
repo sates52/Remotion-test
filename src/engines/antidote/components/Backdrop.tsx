@@ -5,6 +5,7 @@ import { ANTIDOTE_FONT } from "./KineticText";
 import { backdropFit, backdropScene } from "../told";
 import { STAGE_MOODS, isLightPalette, useArtDirection } from "./artDirection";
 
+import { fs } from "../legibility";
 /**
  * Backdrop — the world behind the cast.
  *
@@ -180,7 +181,8 @@ export const SETS: Record<string, Array<React.FC<LayerProps>>> = {
       <g fill={accent} opacity={0.22}>
         {Array.from({ length: 9 }).map((_, i) => {
           const x = 140 + i * 205;
-          const y = 700 + Math.sin(frame * 0.02 + i) * 46;
+          // bounded one-way settle (the old sin() bobbed forever)
+          const y = 700 + (i % 2 ? 1 : -1) * 46 * Math.min(1, frame / 600);
           return <circle key={i} cx={x} cy={y} r={9 + (i % 3) * 4} />;
         })}
       </g>
@@ -483,7 +485,7 @@ export const SETS: Record<string, Array<React.FC<LayerProps>>> = {
     ({ ink, frame }) => (
       <g opacity={0.2}>
         {[140, 470, 1420, 1760].map((x, i) => (
-          <g key={x} transform={`rotate(${Math.sin(frame / 240 + i) * 0.35} ${x} 900)`}>
+          <g key={x} transform={`rotate(${(i % 2 ? 1 : -1) * 0.35 * Math.min(1, frame / 480)} ${x} 900)`}>
             <path d={`M${x - 34},930 Q${x - 20},560 ${x - 26},170 L${x + 30},170 Q${x + 24},560 ${x + 38},930 Z`} fill={ink} />
             <path d={`M${x + 24},430 Q${x + 90},390 ${x + 130},330`} fill="none" stroke={ink} strokeWidth={13} strokeLinecap="round" />
             <path d={`M${x - 22},560 Q${x - 96},522 ${x - 140},468`} fill="none" stroke={ink} strokeWidth={11} strokeLinecap="round" />
@@ -512,11 +514,12 @@ export const SETS: Record<string, Array<React.FC<LayerProps>>> = {
       <g opacity={0.16} stroke={ink} strokeLinecap="round" fill="none">
         {Array.from({ length: 7 }).map((_, i) => {
           const y = 560 + i * 46;
-          const drift = Math.sin(frame / (150 + i * 21) + i) * 26;
+          // shore wave: one-way travel by exactly one wave period (360 px), so the wrap is invisible
+          const drift = -((frame * 0.3 + i * 53) % 360);
           return (
             <path
               key={i}
-              d={`M${-140 + drift},${y} q90,-16 180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0`}
+              d={`M${-140 + drift},${y} q90,-16 180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0 t180,0`}
               strokeWidth={7 - i * 0.4}
             />
           );
@@ -736,9 +739,9 @@ export const SETS: Record<string, Array<React.FC<LayerProps>>> = {
         <rect x={1002} y={182} width={776} height={416} rx={10} fill="#0F172A" />
         {/* Pitch Slide Content: Growth Bar Chart + Metric Tag */}
         <rect x={1040} y={220} width={280} height={36} rx={8} fill={accent} opacity={0.9} />
-        <text x={1056} y={245} fill="#FFFFFF" fontSize={18} fontWeight="bold" fontFamily={ANTIDOTE_FONT}>
-          48-HOUR VALIDATION
-        </text>
+        {/* abstract header bars (no copy: this stage is shared by every book, so it must not carry another book's words) */}
+        <rect x={1056} y={232} width={168} height={10} rx={5} fill="#FFFFFF" opacity={0.92} />
+        <rect x={1056} y={246} width={92} height={6} rx={3} fill="#FFFFFF" opacity={0.55} />
         {/* Big Hockey-Stick Curve on Screen */}
         <path d="M1060,530 Q1300,520 1480,440 T1720,270" fill="none" stroke={accent} strokeWidth={12} strokeLinecap="round" />
         <circle cx={1720} cy={270} r={14} fill="#FFFFFF" stroke={accent} strokeWidth={6} />
@@ -1118,7 +1121,8 @@ export const Backdrop: React.FC<{ bg: BgSpec; cam: { x: number; y: number; scale
         <AbsoluteFill
           style={{
             opacity: imgSpec.opacity ?? (imgSpec.ambientCanvas ? 0.36 : 1),
-            filter: imgSpec.blur ? `blur(${imgSpec.blur}px)` : imgSpec.ambientCanvas ? "blur(5px)" : undefined,
+            // blur only when the config asks for it (an implicit blur(5px) on every ambient canvas was a per-frame CPU cost)
+            filter: imgSpec.blur ? `blur(${imgSpec.blur}px)` : undefined,
             transform: `translate(${(imgTx + cam.x * 0.25).toFixed(1)}px, ${(cam.y * 0.25).toFixed(1)}px) scale(${(imgScale * (1 + (cam.scale - 1) * 0.35)).toFixed(4)})`,
             transformOrigin: "center",
           }}
@@ -1155,8 +1159,9 @@ export const Backdrop: React.FC<{ bg: BgSpec; cam: { x: number; y: number; scale
             const zoomAmt = Math.max(0, cam.scale - 1);
             const farBlur = Math.min(6, zoomAmt * 18);
             const midBlur = Math.min(2.5, zoomAmt * 7);
+            // ambient parallax drift: one-way and bounded (a slow glide that settles), never a perpetual sin() loop
             const amb = (period: number, phase: number, px: number) =>
-              Math.sin((frame / period) * Math.PI * 2 + phase) * px;
+              (Math.floor(phase) % 2 === 0 ? 1 : -1) * px * (Math.min(1, frame / (period * 4)) * 2 - 1);
             return (
               <>
                 <Layer dx={cam.x * 0.22 + amb(263, 0, 14)} dy={cam.y * 0.22 + amb(197, 1.1, 8)} dz={1 + (cam.scale - 1) * 0.25} blur={farBlur}>

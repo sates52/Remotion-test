@@ -5,6 +5,7 @@ import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type St
 import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * DataMatrix — Antidote 2.0 analytical graphics (2×2 Quadrant Matrix, Dual-Curve Intensity Chart,
  * and Weekly/Daily Schedule Grid). Pure CPU-cheap animated SVG/DOM.
@@ -42,7 +43,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 transform: "translateY(-50%) rotate(-90deg)",
                 fontFamily: displayFont,
                 fontWeight: 800,
-                fontSize: 24,
+                fontSize: fs(24),
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: palette.muted,
@@ -61,7 +62,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 transform: "translateX(-50%)",
                 fontFamily: displayFont,
                 fontWeight: 800,
-                fontSize: 24,
+                fontSize: fs(24),
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: palette.muted,
@@ -229,7 +230,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 fill={palette.muted}
                 fontFamily={displayFont}
                 fontWeight={800}
-                fontSize={24}
+                fontSize={fs(24)}
                 letterSpacing={2}
               >
                 {spec.yLabel ?? "INTENSITY"}
@@ -241,7 +242,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                 fill={palette.muted}
                 fontFamily={displayFont}
                 fontWeight={800}
-                fontSize={26}
+                fontSize={fs(26)}
                 letterSpacing={3}
               >
                 {spec.xLabel ?? "TIME"}
@@ -331,7 +332,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                     textAlign: "center",
                     fontFamily: displayFont,
                     fontWeight: 900,
-                    fontSize: 28,
+                    fontSize: fs(28),
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
                     color: palette.accent,
@@ -363,7 +364,7 @@ export const DataMatrix: React.FC<{ spec: DataMatrixSpec; localFrame?: number; s
                         textAlign: "center",
                         fontFamily: bodyFont,
                         fontWeight: 700,
-                        fontSize: 24,
+                        fontSize: fs(24),
                         color: active ? palette.ink : palette.muted,
                         opacity: bp,
                         transform: `scale(${0.92 + bp * 0.08})`,

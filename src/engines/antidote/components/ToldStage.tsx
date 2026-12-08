@@ -206,7 +206,8 @@ export const ToldStage: React.FC<{ spec: ToldSpec; absBase?: number; speech?: Sp
   const sc0 = shot && shot !== "wide" && focusF ? shotCamera(shot as Parameters<typeof shotCamera>[0], figBox(focusF), figBox(figuresNow.find((x) => x !== focusF)), { minTop: titleBottom + 24 + focusPlate * 1.4 }) : null;
   const pushK = sc0 ? 0.955 + 0.045 * Math.min(1, frame / 300) : 1;
   const cam = sc0 ? { x: sc0.cx, y: sc0.cy, s: sc0.k * pushK, o: 1, r: 0 } : cam0;
-  const dof = sc0 && sc0.blur ? sc0.blur / (sc0.k * pushK) : 0;
+  // the blur radius is divided by the SHOT zoom only: dividing by the pushing zoom made it creep every frame of the hold
+  const dof = sc0 && sc0.blur ? sc0.blur / sc0.k : 0;
   const worldFilter = lightingWorldFilter(sceneLight.lighting);
   // the plate discipline of a cinema stage (told-apply sets plates: "first"): a person's name stands on their first
   // appearance (or after a long absence); a person already introduced carries no plate unless the author forces it

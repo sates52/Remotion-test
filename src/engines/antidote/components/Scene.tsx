@@ -187,6 +187,7 @@ const CharacterLayer: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const flow = React.useContext(FlowContext); // a hook: before any early return
+  const personAd = useArtDirection(); // a hook too (motionDoctrine mutes the idle micro-saccade)
   // whoever walked out / ran away on an earlier beat is GONE (endState.ts): never drawn back on their slot
   if (rest && rest.posture === "gone") return null;
   const variant = resolveVariant(spec, cast);
@@ -240,8 +241,11 @@ const CharacterLayer: React.FC<{
     const gy = screenGy;
 
     // Living micro-saccade: eyes never stay 100% frozen on a static coordinate
-    const saccadeX = Math.sin(frame * 0.14) * 0.035;
-    const saccadeY = Math.cos(frame * 0.18) * 0.025;
+    // (gated off when the performance is live — flow ≥ 1 already glances on its own — or the film runs motionDoctrine:
+    // an idle sin/cos on the eyes is exactly the perpetual wobble that doctrine bans)
+    const still = flow.level >= 1 || !!personAd?.motionDoctrine;
+    const saccadeX = still ? 0 : Math.sin(frame * 0.14) * 0.035;
+    const saccadeY = still ? 0 : Math.cos(frame * 0.18) * 0.025;
 
     p = {
       ...p,
@@ -266,7 +270,9 @@ const CharacterLayer: React.FC<{
     ? interpolate(frame, [0, Math.max(1, durationFrames)], spec.travel, { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
     : 0;
   const isNervous = spec.emotion === "sweat";
-  const jitterX = isNervous && frame >= (spec.emotionAt ?? 8) ? Math.sin(frame * 1.6) * 1.5 : 0;
+  // a nervous tremor is a REACTION: a 16-frame burst that dies away, not a standing vibration
+  const nerveAt = spec.emotionAt ?? 8;
+  const jitterX = isNervous && frame >= nerveAt && frame < nerveAt + 16 ? Math.sin((frame - nerveAt) * 1.6) * 1.5 * (1 - (frame - nerveAt) / 16) : 0;
 
   // C19 THROW: once the object has left the hand (pose.released) it is drawn HERE, in stage px, flying on an arc from
   // the hand to `throwTo` (it lands and stays) — or out of the frame on the side the figure faces. A pure function of
@@ -484,7 +490,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
       <AbsoluteFill style={t.style}>
         <Backdrop bg={stageBg} cam={cam} durationFrames={scene.durationFrames} />
         {scene.depthCarry && stagePrevBg ? (
-          <AbsoluteFill style={{ opacity: 0.2, filter: "blur(6px)", pointerEvents: "none" }}>
+          <AbsoluteFill style={{ opacity: 0.14, filter: "saturate(0.35) contrast(0.9)", pointerEvents: "none" }}>
             <Backdrop bg={stagePrevBg} cam={{ x: 0, y: 0, scale: 1.03 }} durationFrames={scene.durationFrames} />
           </AbsoluteFill>
         ) : null}
@@ -656,7 +662,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
         if (pc) {
           // CARRIED: the same object stays on stage — mounted from frame 0, its own clock
           // (draw-in, sway, spin) carries on, no pop, and the arc it already ran is held.
-          const amb = ambient(pc.seed, local + pc.ambClock);
+          const amb = ambient(pc.seed, local + pc.ambClock, 1, !!ad?.motionDoctrine);
           const arc = composeArcs([
             ...pc.heldArcs.map((a) => arcOf(a as Parameters<typeof arcOf>[0], 2, 2)),
             arcOf(pc.arc as Parameters<typeof arcOf>[0], local, Math.max(1, scene.durationFrames)),
@@ -688,7 +694,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
         // Ambient float: a prop that stops moving after its draw-in is what
         // makes a long scene read as a still. Seeded by index so no two
         // props on the same stage drift in phase.
-        const amb = ambient((i * 0.37 + 0.11) % 1, local);
+        const amb = ambient((i * 0.37 + 0.11) % 1, local, 1, !!ad?.motionDoctrine);
         // The metaphor's arc: what this object DOES over the beat.
         const from = (p.at ?? 0);
         const arc = arcOf(p.arc as Parameters<typeof arcOf>[0], local - from, Math.max(1, scene.durationFrames - from));
@@ -726,7 +732,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
     <AbsoluteFill style={t.style}>
       <Backdrop bg={bg} cam={cam} durationFrames={scene.durationFrames} />
       {scene.depthCarry && prevBg ? (
-        <AbsoluteFill style={{ opacity: 0.18, filter: "blur(6px)", pointerEvents: "none" }}>
+        <AbsoluteFill style={{ opacity: 0.14, filter: "saturate(0.35) contrast(0.9)", pointerEvents: "none" }}>
           <Backdrop bg={prevBg} cam={{ x: 0, y: 0, scale: 1.03 }} durationFrames={scene.durationFrames} />
         </AbsoluteFill>
       ) : null}

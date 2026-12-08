@@ -78,6 +78,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: `transition_${trans.type}`,
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: Math.max(0, s.fromFrame + offset),
         type: tType,
         volume: 0.14,
@@ -98,6 +99,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: "chapter_card_hit",
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: s.fromFrame,
         type: cType,
         volume: isFoley ? 0.16 : 0.22,
@@ -118,6 +120,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: isContradiction ? "counter_intuitive_turn" : "narrative_tension",
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: s.fromFrame + offset,
         type: "thud",
         volume: isContradiction ? 0.18 : 0.14,
@@ -153,6 +156,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: "promise_payoff_revelation",
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: s.fromFrame + offset,
         type: "ding",
         volume: 0.16,
@@ -175,6 +179,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: "kinetic_text_pop",
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: s.fromFrame + textAt,
         type: "pop",
         volume: 0.11,
@@ -194,6 +199,7 @@ function directAudioEvents(scenes, fps = 30, opts = {}) {
         reason: "prop_pop_in",
       });
       globalAudioEvents.push({
+        source: "scene", // mirror of s.audioEvents: AudioEngine mounts the scene copy only
         frame: s.fromFrame + propAt,
         type: "pop",
         volume: 0.12,

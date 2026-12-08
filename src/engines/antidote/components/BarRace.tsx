@@ -4,6 +4,7 @@ import type { BarRaceSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * BarRace — Pure SVG/CSS animated overtaking horizontal bar chart across epochs.
  */
@@ -73,7 +74,7 @@ export const BarRace: React.FC<{ spec: BarRaceSpec; localFrame?: number; stageMo
                 gap: 20,
               }}
             >
-              <div style={{ width: 220, textAlign: "right", fontFamily: fonts.display, fontWeight: 800, fontSize: 22, color: palette.ink }}>
+              <div style={{ width: 220, textAlign: "right", fontFamily: fonts.display, fontWeight: 800, fontSize: fs(22), color: palette.ink }}>
                 {b.label}
               </div>
               <div
@@ -85,7 +86,7 @@ export const BarRace: React.FC<{ spec: BarRaceSpec; localFrame?: number; stageMo
                   boxShadow: light ? "0 6px 14px rgba(0,0,0,0.08)" : "0 8px 20px rgba(0,0,0,0.42)",
                 }}
               />
-              <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 24, color: col }}>
+              <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(24), color: col }}>
                 {b.displayValue ?? `${Math.round(b.value)}${spec.unit ?? ""}`}
               </div>
             </div>
@@ -103,7 +104,7 @@ export const BarRace: React.FC<{ spec: BarRaceSpec; localFrame?: number; stageMo
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 22,
+            fontSize: fs(22),
             color: palette.ink,
           }}
         >

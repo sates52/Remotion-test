@@ -1551,9 +1551,8 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
               path: ambientPool[i % ambientPool.length],
               ambientCanvas: true,
               emptyStage: true,
-              opacity: 0.36,
-              blur: 5,
-              tintOpacity: 0.52,
+              opacity: 0.24,
+              tintOpacity: 0.62, // (was blur: 5 — a per-frame blur on a full-bleed layer; a lower opacity + stronger tint hushes it for free)
               kenBurns: "pushIn",
             },
           };

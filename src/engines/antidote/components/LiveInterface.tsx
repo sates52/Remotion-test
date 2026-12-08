@@ -4,6 +4,7 @@ import type { LiveInterfaceSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * LiveInterface — Animated Digital Workspace, Calendar Tetris & Notification Flood.
  *
@@ -48,7 +49,7 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
               boxShadow: light ? "0 14px 32px rgba(24,24,27,0.08)" : "0 18px 40px rgba(0,0,0,0.42)",
             }}
           >
-            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 18, letterSpacing: "0.1em", color: palette.muted }}>
+            <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(18), letterSpacing: "0.1em", color: palette.muted }}>
               CHANNELS & ALERTS
             </div>
             {(spec.channels ?? []).map((ch, ci) => {
@@ -71,11 +72,11 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
                   }}
                 >
                   <div>
-                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 21, color: palette.ink }}>
+                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(21), color: palette.ink }}>
                       {ch.name}
                     </div>
                     {ch.preview && (
-                      <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 16, color: palette.muted, marginTop: 2 }}>
+                      <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(16), color: palette.muted, marginTop: 2 }}>
                         {ch.preview}
                       </div>
                     )}
@@ -89,7 +90,7 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
                       color: "#FFFFFF",
                       fontFamily: fonts.display,
                       fontWeight: 800,
-                      fontSize: 17,
+                      fontSize: fs(17),
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -119,7 +120,7 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
           >
             <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 12, marginBottom: 12 }}>
               {days.map((d) => (
-                <div key={d} style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 18, color: palette.muted, textAlign: "center", letterSpacing: "0.08em" }}>
+                <div key={d} style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(18), color: palette.muted, textAlign: "center", letterSpacing: "0.08em" }}>
                   {d}
                 </div>
               ))}
@@ -165,7 +166,7 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
                             justifyContent: "center",
                           }}
                         >
-                          <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 16, color: palette.ink, lineHeight: 1.15 }}>
+                          <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(16), color: palette.ink, lineHeight: 1.15 }}>
                             {b.label}
                           </div>
                         </div>
@@ -200,11 +201,11 @@ export const LiveInterface: React.FC<{ spec: LiveInterfaceSpec; localFrame?: num
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 26, color: palette.ink }}>{ch.name}</div>
-                  {ch.preview && <div style={{ fontFamily: fonts.body, fontSize: 19, color: palette.muted, marginTop: 4 }}>{ch.preview}</div>}
+                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(26), color: palette.ink }}>{ch.name}</div>
+                  {ch.preview && <div style={{ fontFamily: fonts.body, fontSize: fs(19), color: palette.muted, marginTop: 4 }}>{ch.preview}</div>}
                 </div>
                 {ch.count != null && (
-                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 28, color: col }}>{ch.count}</div>
+                  <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(28), color: col }}>{ch.count}</div>
                 )}
               </div>
             );

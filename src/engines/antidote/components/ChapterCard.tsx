@@ -4,6 +4,7 @@ import { loadFont as loadCinzel } from "@remotion/google-fonts/Cinzel";
 import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
 import { SKIN_FONT, useSkin } from "./skin";
 
+import { fs } from "../legibility";
 const { fontFamily: cinzelFont } = loadCinzel("normal", { weights: ["700", "800"], subsets: ["latin"] });
 const { fontFamily: playfairFont } = loadPlayfair("italic", { weights: ["600", "700"], subsets: ["latin"] });
 
@@ -142,7 +143,7 @@ export const ChapterCard: React.FC<{
           <span
             style={{
               fontFamily: fonts.title,
-              fontSize: 24,
+              fontSize: fs(24),
               fontWeight: 800,
               letterSpacing: "6px",
               color: cardAccent,
@@ -208,7 +209,7 @@ export const ChapterCard: React.FC<{
               style={{
                 margin: 0,
                 fontFamily: fonts.subtitle,
-                fontSize: 34,
+                fontSize: fs(34),
                 fontStyle: "italic",
                 lineHeight: 1.35,
                 letterSpacing: "1px",

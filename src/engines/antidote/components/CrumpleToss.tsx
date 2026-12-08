@@ -6,6 +6,7 @@ import { GrammarStage } from "./layoutGrammar";
 import { RoughMarks } from "./RoughMarks";
 import { FitText } from "./textFit";
 
+import { fs } from "../legibility";
 /**
  * CrumpleToss — Pure CSS/SVG stop-motion paper-crumple & parabolic toss
  * discarding a myth card and unveiling the clean truth underneath.
@@ -65,7 +66,7 @@ export const CrumpleToss: React.FC<{ spec: CrumpleTossSpec; localFrame?: number;
                   display: "inline-block",
                   fontFamily: fonts.display,
                   fontWeight: 900,
-                  fontSize: 16,
+                  fontSize: fs(16),
                   letterSpacing: "0.12em",
                   padding: "5px 16px",
                   borderRadius: 999,
@@ -93,7 +94,7 @@ export const CrumpleToss: React.FC<{ spec: CrumpleTossSpec; localFrame?: number;
             </div>
           </div>
           {spec.truth.detail && (
-            <div style={{ fontFamily: fonts.body, fontSize: 25, fontWeight: 500, color: palette.muted, marginTop: 14 }}>
+            <div style={{ fontFamily: fonts.body, fontSize: fs(25), fontWeight: 500, color: palette.muted, marginTop: 14 }}>
               {spec.truth.detail}
             </div>
           )}
@@ -123,7 +124,7 @@ export const CrumpleToss: React.FC<{ spec: CrumpleTossSpec; localFrame?: number;
                   display: "inline-block",
                   fontFamily: fonts.display,
                   fontWeight: 900,
-                  fontSize: 16,
+                  fontSize: fs(16),
                   letterSpacing: "0.12em",
                   padding: "4px 14px",
                   borderRadius: 4,
@@ -148,7 +149,7 @@ export const CrumpleToss: React.FC<{ spec: CrumpleTossSpec; localFrame?: number;
             {(spec.myth.bullets ?? []).length > 0 && (
               <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 6 }}>
                 {(spec.myth.bullets ?? []).map((b, bi) => (
-                  <div key={bi} style={{ fontFamily: fonts.body, fontSize: 23, color: palette.muted }}>
+                  <div key={bi} style={{ fontFamily: fonts.body, fontSize: fs(23), color: palette.muted }}>
                     • {b}
                   </div>
                 ))}

@@ -5,6 +5,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * StackReveal — Two Variants:
  *   1. "burners": Tactile 2x2 Four-Burner Stove / Control-Dial Grid (dynamically dials burners up/down on cue).
@@ -82,7 +83,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                 {/* Label + Status + Rotary Dial */}
                 <div style={{ flex: 1, paddingLeft: 20, display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
                   <div>
-                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: palette.ink, lineHeight: 1.1 }}>
+                    <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(40), color: palette.ink, lineHeight: 1.1 }}>
                       {item.label}
                     </div>
                     {item.detail && (
@@ -140,7 +141,7 @@ export const StackReveal: React.FC<{ spec: StackRevealSpec; localFrame?: number;
                   justifyContent: "space-between",
                 }}
               >
-                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 40, color: palette.ink }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(40), color: palette.ink }}>
                   {item.label}
                 </div>
                 {item.detail && (

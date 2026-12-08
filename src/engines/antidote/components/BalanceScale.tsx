@@ -5,6 +5,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { CARD_TYPE, grammarSafeBand } from "./InlineVisualSlot";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * BalanceScale — Animated Physical Fulcrum & Trade-Off Seesaw.
  *
@@ -89,7 +90,7 @@ export const BalanceScale: React.FC<{
           bottom: -44,
           fontFamily: fonts.display,
           fontWeight: 800,
-          fontSize: 24,
+          fontSize: fs(24),
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: palette.muted,
@@ -122,7 +123,7 @@ export const BalanceScale: React.FC<{
               {w.label}
             </div>
             {w.sublabel && (
-              <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 24, color: palette.muted, marginTop: 4 }}>
+              <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(24), color: palette.muted, marginTop: 4 }}>
                 {w.sublabel}
               </div>
             )}

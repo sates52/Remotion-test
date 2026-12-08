@@ -44,6 +44,9 @@ function resolveSfxFile(type: string, idx: number, useFoley: boolean): string {
     : "sfx/whoosh.wav";
 }
 
+type SfxEvt = { type: string; frame: number; volume: number; durationFrames?: number; name: string };
+const defaultDuration = (type: string, d?: number) => d ?? (type === "ding" ? 36 : type === "thud" ? 24 : 15);
+
 export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
   const globalEvents = config.audioEvents ?? [];
   // OPT-IN (operator, 2026-11-23, from viewers' feedback): the dings and ticks land ON the narration — the narration is
@@ -58,118 +61,59 @@ export const AudioEngine: React.FC<{ config: AntidoteConfig }> = ({ config }) =>
   const soft = pack === "softFoley";
   const SOFT_SKIP = new Set(["pop", "tick", "ding", "thud", "paperShift"]);
   const gainOf = (v: number) => Math.min(0.16, v) * (soft ? 0.6 : 1);
+  const skipped = (type: string) => type === "silence" || (soft && SOFT_SKIP.has(type));
 
+  // The Audio Director mirrors every scene event into the top-level list (tagged source: "scene"). Mounting both
+  // doubled each sound (+6 dB, phasing). Scene events are the authority; a global event survives only when it is
+  // not a scene mirror and no scene event of the same type sits on the same frame (±1).
+  const sceneEvents: SfxEvt[] = [];
+  config.scenes.forEach((scene) => {
+    (scene.audioEvents ?? []).forEach((evt, evtIdx) => {
+      sceneEvents.push({
+        type: evt.type, volume: evt.volume, durationFrames: evt.durationFrames,
+        frame: Math.max(0, scene.fromFrame + (evt.frameOffset ?? 0)), name: `sfx-${evt.type}-${scene.id}-${evtIdx}`,
+      });
+    });
+  });
+  const near = new Set<string>();
+  sceneEvents.forEach((e) => { for (const d of [-1, 0, 1]) near.add(`${e.frame + d}:${e.type}`); });
+  const globals: SfxEvt[] = [];
+  globalEvents.forEach((evt, idx) => {
+    if ((evt as { source?: string }).source === "scene") return;
+    const frame = Math.max(0, evt.frame);
+    if (near.has(`${frame}:${evt.type}`)) return;
+    globals.push({ type: evt.type, volume: evt.volume, durationFrames: evt.durationFrames, frame, name: `sfx-${evt.type}-global-${idx}` });
+  });
+
+  // Procedural fallback: ONLY when the director wrote nothing at all (both arrays empty).
+  const fallback: SfxEvt[] = [];
+  if (globalEvents.length === 0 && sceneEvents.length === 0) {
+    config.scenes.forEach((scene, i) => {
+      const isChapter = scene.shot === "chapterCard" || Boolean(scene.chapterCard);
+      const trans = scene.transition;
+      const hasTransition = trans && trans.type !== "cut" && trans.frames > 0 && i > 0;
+      const isPayoff = scene.narrative?.function === "PAYOFF" || scene.visualJob === "reveal";
+      const isContradiction = scene.narrative?.function === "CONTRADICTION" || scene.visualJob === "contrast";
+      if (hasTransition) fallback.push({ type: "whoosh", frame: Math.max(0, scene.fromFrame - Math.floor(trans.frames / 2)), volume: 0.14, durationFrames: Math.max(15, trans.frames + 5), name: `sfx-trans-${scene.id}` });
+      if (isChapter) fallback.push({ type: "thud", frame: Math.max(0, scene.fromFrame), volume: 0.22, durationFrames: 25, name: `sfx-chapter-${scene.id}` });
+      if (isPayoff && !isChapter) fallback.push({ type: "ding", frame: Math.max(0, scene.fromFrame + 6), volume: 0.16, durationFrames: 36, name: `sfx-payoff-${scene.id}` });
+      if (isContradiction && !isChapter) fallback.push({ type: "thud", frame: Math.max(0, scene.fromFrame + 4), volume: 0.18, durationFrames: 20, name: `sfx-contradiction-${scene.id}` });
+      (scene.texts ?? []).slice(0, 1).forEach((tx) => {
+        fallback.push({ type: "pop", frame: Math.max(0, scene.fromFrame + (tx.at ?? 0)), volume: 0.11, durationFrames: 12, name: `sfx-pop-${scene.id}` });
+      });
+    });
+  }
+
+  const all = [...sceneEvents, ...globals, ...fallback];
   return (
     <>
-      {/* 1. Explicit Top-Level Audio Events (authored by Audio Director) */}
-      {globalEvents.map((evt, idx) => {
-        if (evt.type === "silence" || (soft && SOFT_SKIP.has(evt.type))) return null;
+      {all.map((evt, idx) => {
+        if (skipped(evt.type)) return null;
         const sfxFile = resolveSfxFile(evt.type, idx, useFoley);
-        const duration = evt.durationFrames ?? (evt.type === "ding" ? 36 : evt.type === "thud" ? 24 : 15);
-
         return (
-          <Sequence
-            key={`global-sfx-${idx}`}
-            from={Math.max(0, evt.frame)}
-            durationInFrames={duration}
-            name={`sfx-${evt.type}-${idx}`}
-          >
+          <Sequence key={`${evt.name}-${idx}`} from={evt.frame} durationInFrames={defaultDuration(evt.type, evt.durationFrames)} name={evt.name}>
             <Audio src={staticFile(sfxFile)} volume={gainOf(evt.volume)} />
           </Sequence>
-        );
-      })}
-
-      {/* 2. Scene-Level Audio Design (explicit or procedurally mapped) */}
-      {config.scenes.map((scene, i) => {
-        // If scene has explicit audioEvents, render them directly
-        if (scene.audioEvents && scene.audioEvents.length > 0) {
-          return (
-            <React.Fragment key={`sfx-scene-${scene.id}`}>
-              {scene.audioEvents.map((evt, evtIdx) => {
-                if (evt.type === "silence" || (soft && SOFT_SKIP.has(evt.type))) return null;
-                const sfxFile = resolveSfxFile(evt.type, i + evtIdx, useFoley);
-                const duration = evt.durationFrames ?? (evt.type === "ding" ? 36 : evt.type === "thud" ? 24 : 15);
-
-                return (
-                  <Sequence
-                    key={`sfx-${scene.id}-${evtIdx}`}
-                    from={Math.max(0, scene.fromFrame + (evt.frameOffset ?? 0))}
-                    durationInFrames={duration}
-                    name={`sfx-${evt.type}-${scene.id}`}
-                  >
-                    <Audio src={staticFile(sfxFile)} volume={gainOf(evt.volume)} />
-                  </Sequence>
-                );
-              })}
-            </React.Fragment>
-          );
-        }
-
-        // Procedural Fallback if audioEvents not explicitly populated
-        const isChapter = scene.shot === "chapterCard" || Boolean(scene.chapterCard);
-        const trans = scene.transition;
-        const hasTransition = trans && trans.type !== "cut" && trans.frames > 0 && i > 0;
-        const isPayoff = scene.narrative?.function === "PAYOFF" || scene.visualJob === "reveal";
-        const isContradiction = scene.narrative?.function === "CONTRADICTION" || scene.visualJob === "contrast";
-
-        return (
-          <React.Fragment key={`sfx-scene-${scene.id}`}>
-            {/* Transition Swoosh */}
-            {hasTransition && (
-              <Sequence
-                from={Math.max(0, scene.fromFrame - Math.floor(trans.frames / 2))}
-                durationInFrames={Math.max(15, trans.frames + 5)}
-                name={`sfx-trans-${scene.id}`}
-              >
-                <Audio src={staticFile("sfx/whoosh.wav")} volume={0.14} />
-              </Sequence>
-            )}
-
-            {/* Chapter Card Monumental Thud */}
-            {isChapter && (
-              <Sequence
-                from={Math.max(0, scene.fromFrame)}
-                durationInFrames={25}
-                name={`sfx-chapter-${scene.id}`}
-              >
-                <Audio src={staticFile("sfx/thud.wav")} volume={0.22} />
-              </Sequence>
-            )}
-
-            {/* Payoff Ding */}
-            {isPayoff && !isChapter && (
-              <Sequence
-                from={Math.max(0, scene.fromFrame + 6)}
-                durationInFrames={36}
-                name={`sfx-payoff-${scene.id}`}
-              >
-                <Audio src={staticFile("sfx/ding.wav")} volume={0.16} />
-              </Sequence>
-            )}
-
-            {/* Contradiction Thud */}
-            {isContradiction && !isChapter && (
-              <Sequence
-                from={Math.max(0, scene.fromFrame + 4)}
-                durationInFrames={20}
-                name={`sfx-contradiction-${scene.id}`}
-              >
-                <Audio src={staticFile("sfx/thud.wav")} volume={0.18} />
-              </Sequence>
-            )}
-
-            {/* Kinetic Text Micro-Pop */}
-            {(scene.texts ?? []).slice(0, 1).map((tx, txIdx) => (
-              <Sequence
-                key={`tx-sfx-${txIdx}`}
-                from={Math.max(0, scene.fromFrame + (tx.at ?? 0))}
-                durationInFrames={12}
-                name={`sfx-pop-${scene.id}`}
-              >
-                <Audio src={staticFile("sfx/pop.wav")} volume={0.11} />
-              </Sequence>
-            ))}
-          </React.Fragment>
         );
       })}
     </>

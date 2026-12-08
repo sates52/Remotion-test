@@ -4,6 +4,7 @@ import type { CohortGridSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 const PersonGlyph: React.FC<{ color: string; opacity?: number }> = ({ color, opacity = 1 }) => (
   <svg width={52} height={74} viewBox="0 0 52 74" style={{ opacity }}>
     <circle cx={26} cy={16} r={11} fill={color} />
@@ -60,13 +61,13 @@ export const CohortGrid: React.FC<{ spec: CohortGridSpec; localFrame?: number; s
           </div>
           <div style={{ marginTop: 26, textAlign: "center", opacity: splitP, transform: `translateY(${(1 - splitP) * 14}px)` }}>
             {spec.leftGroup.badge && (
-              <span style={{ display: "inline-block", fontFamily: displayFont, fontWeight: 900, fontSize: 18, letterSpacing: "0.08em", padding: "5px 14px", borderRadius: 999, background: `${leftCol}24`, color: leftCol, marginBottom: 8 }}>
+              <span style={{ display: "inline-block", fontFamily: displayFont, fontWeight: 900, fontSize: fs(18), letterSpacing: "0.08em", padding: "5px 14px", borderRadius: 999, background: `${leftCol}24`, color: leftCol, marginBottom: 8 }}>
                 {spec.leftGroup.badge}
               </span>
             )}
-            <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: 32, color: leftCol }}>{spec.leftGroup.label}</div>
+            <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: fs(32), color: leftCol }}>{spec.leftGroup.label}</div>
             {spec.leftGroup.sublabel && (
-              <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 21, color: palette.ink, marginTop: 4 }}>{spec.leftGroup.sublabel}</div>
+              <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: fs(21), color: palette.ink, marginTop: 4 }}>{spec.leftGroup.sublabel}</div>
             )}
           </div>
         </div>
@@ -99,7 +100,7 @@ export const CohortGrid: React.FC<{ spec: CohortGridSpec; localFrame?: number; s
                 <Img src={staticFile(spec.insetImage.path)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               {spec.insetImage.caption && (
-                <div style={{ marginTop: 12, padding: "5px 14px", borderRadius: 999, background: "rgba(10,13,20,0.88)", border: `1px solid ${palette.accent}`, fontFamily: displayFont, fontWeight: 800, fontSize: 17, letterSpacing: "0.06em", color: palette.accent, whiteSpace: "nowrap" }}>
+                <div style={{ marginTop: 12, padding: "5px 14px", borderRadius: 999, background: "rgba(10,13,20,0.88)", border: `1px solid ${palette.accent}`, fontFamily: displayFont, fontWeight: 800, fontSize: fs(17), letterSpacing: "0.06em", color: palette.accent, whiteSpace: "nowrap" }}>
                   {spec.insetImage.caption}
                 </div>
               )}
@@ -116,13 +117,13 @@ export const CohortGrid: React.FC<{ spec: CohortGridSpec; localFrame?: number; s
           </div>
           <div style={{ marginTop: 26, textAlign: "center", opacity: splitP, transform: `translateY(${(1 - splitP) * 14}px)` }}>
             {spec.rightGroup.badge && (
-              <span style={{ display: "inline-block", fontFamily: displayFont, fontWeight: 900, fontSize: 18, letterSpacing: "0.08em", padding: "5px 14px", borderRadius: 999, background: "rgba(255,255,255,0.08)", color: palette.muted, marginBottom: 8 }}>
+              <span style={{ display: "inline-block", fontFamily: displayFont, fontWeight: 900, fontSize: fs(18), letterSpacing: "0.08em", padding: "5px 14px", borderRadius: 999, background: "rgba(255,255,255,0.08)", color: palette.muted, marginBottom: 8 }}>
                 {spec.rightGroup.badge}
               </span>
             )}
-            <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: 32, color: rightCol }}>{spec.rightGroup.label}</div>
+            <div style={{ fontFamily: displayFont, fontWeight: 900, fontSize: fs(32), color: rightCol }}>{spec.rightGroup.label}</div>
             {spec.rightGroup.sublabel && (
-              <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: 21, color: palette.muted, marginTop: 4 }}>{spec.rightGroup.sublabel}</div>
+              <div style={{ fontFamily: bodyFont, fontWeight: 500, fontSize: fs(21), color: palette.muted, marginTop: 4 }}>{spec.rightGroup.sublabel}</div>
             )}
           </div>
         </div>
@@ -138,7 +139,7 @@ export const CohortGrid: React.FC<{ spec: CohortGridSpec; localFrame?: number; s
             border: `1.5px solid ${palette.accent}66`,
             fontFamily: bodyFont,
             fontWeight: 700,
-            fontSize: 24,
+            fontSize: fs(24),
             color: palette.ink,
             opacity: calloutP,
           }}

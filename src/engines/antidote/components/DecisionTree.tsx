@@ -4,6 +4,7 @@ import type { DecisionTreeSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { frameTopInset } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * DecisionTree — Animated Left-to-Right Branching Choice & Pruning Tree.
  *
@@ -55,7 +56,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
             </div>
           )}
           {spec.subtitle && (
-            <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 24, color: palette.muted, marginTop: 6 }}>
+            <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(24), color: palette.muted, marginTop: 6 }}>
               {spec.subtitle}
             </div>
           )}
@@ -120,11 +121,11 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
           boxShadow: light ? "0 14px 32px rgba(24,24,27,0.12)" : "0 18px 40px rgba(0,0,0,0.45)",
         }}
       >
-        <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 28, color: palette.ink, lineHeight: 1.15 }}>
+        <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(28), color: palette.ink, lineHeight: 1.15 }}>
           {spec.root.label}
         </div>
         {spec.root.sublabel && (
-          <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 19, color: palette.muted, marginTop: 6 }}>
+          <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(19), color: palette.muted, marginTop: 6 }}>
             {spec.root.sublabel}
           </div>
         )}
@@ -161,7 +162,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
                 style={{
                   fontFamily: fonts.display,
                   fontWeight: 800,
-                  fontSize: 23,
+                  fontSize: fs(23),
                   color: palette.ink,
                   textDecoration: pruned ? "line-through" : "none",
                   lineHeight: 1.18,
@@ -170,7 +171,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
                 {br.label}
               </div>
               {br.sublabel && (
-                <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: 17, color: palette.muted, marginTop: 4 }}>
+                <div style={{ fontFamily: fonts.body, fontWeight: 500, fontSize: fs(17), color: palette.muted, marginTop: 4 }}>
                   {br.sublabel}
                 </div>
               )}
@@ -192,7 +193,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
                   boxShadow: light ? "0 10px 24px rgba(24,24,27,0.10)" : "0 14px 28px rgba(0,0,0,0.38)",
                 }}
               >
-                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: 21, color: col, lineHeight: 1.18 }}>
+                <div style={{ fontFamily: fonts.display, fontWeight: 800, fontSize: fs(21), color: col, lineHeight: 1.18 }}>
                   {br.outcome}
                 </div>
               </div>
@@ -222,7 +223,7 @@ export const DecisionTree: React.FC<{ spec: DecisionTreeSpec; localFrame?: numbe
               border: `2px solid ${palette.accent}`,
               fontFamily: fonts.body,
               fontWeight: 700,
-              fontSize: 24,
+              fontSize: fs(24),
               color: palette.ink,
               whiteSpace: "nowrap",
               boxShadow: light ? "0 10px 24px rgba(24,24,27,0.12)" : "0 14px 34px rgba(0,0,0,0.45)",

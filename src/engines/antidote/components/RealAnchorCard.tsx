@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { RealAnchorSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
 
+import { fs } from "../legibility";
 /**
  * RealAnchorCard — Real-world book cover / author portrait / research document / quote
  * with animated curved editorial pointer arrows and callout notes.
@@ -69,7 +70,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
                     textAlign: "right",
                     fontFamily: displayFont,
                     fontWeight: 800,
-                    fontSize: 30,
+                    fontSize: fs(30),
                     lineHeight: 1.2,
                     color: palette.accent,
                     textShadow: "0 4px 18px rgba(0,0,0,0.45)",
@@ -119,7 +120,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
             style={{
               fontFamily: displayFont,
               fontWeight: 800,
-              fontSize: 18,
+              fontSize: fs(18),
               letterSpacing: "0.12em",
               textTransform: "uppercase",
               color: palette.bg,
@@ -153,7 +154,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
           style={{
             fontFamily: displayFont,
             fontWeight: 900,
-            fontSize: 44,
+            fontSize: fs(44),
             lineHeight: 1.12,
             color: palette.ink,
           }}
@@ -166,7 +167,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
             style={{
               fontFamily: bodyFont,
               fontWeight: 600,
-              fontSize: 24,
+              fontSize: fs(24),
               color: palette.muted,
               marginTop: 10,
             }}
@@ -185,7 +186,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
               borderLeft: `6px solid ${palette.accent}`,
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontStyle: "italic",
-              fontSize: 30,
+              fontSize: fs(30),
               lineHeight: 1.38,
               color: palette.ink,
               textAlign: "left",
@@ -238,7 +239,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
                   fontFamily: displayFont,
                   fontStyle: "normal",
                   fontWeight: 700,
-                  fontSize: 20,
+                  fontSize: fs(20),
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   color: palette.accent,
@@ -263,7 +264,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
                 fontFamily: "Georgia, 'Brush Script MT', cursive",
                 fontStyle: "italic",
                 fontWeight: 700,
-                fontSize: 32,
+                fontSize: fs(32),
                 color: palette.accent,
                 transform: "rotate(-1.5deg)",
                 opacity: mp,
@@ -312,7 +313,7 @@ export const RealAnchorCard: React.FC<{ spec: RealAnchorSpec; localFrame?: numbe
                     textAlign: "left",
                     fontFamily: displayFont,
                     fontWeight: 800,
-                    fontSize: 30,
+                    fontSize: fs(30),
                     lineHeight: 1.2,
                     color: palette.accent,
                     textShadow: "0 4px 18px rgba(0,0,0,0.45)",

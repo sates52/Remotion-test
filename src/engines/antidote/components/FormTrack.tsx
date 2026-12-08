@@ -4,6 +4,7 @@ import type { AntidoteConfig } from "../schema";
 import { ANTIDOTE_FONT } from "./KineticText";
 import { useSkin } from "./skin";
 
+import { fs } from "../legibility";
 /**
  * FormTrack — THE FRAME OF THE FILM IS ITS BOOK'S FORM (2026-11-18, scripts/lib/narrative-form.js).
  *
@@ -80,7 +81,7 @@ export const FormTrack: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
       return (
         <g key={i} transform={`translate(${x} ${Y + 2}) rotate(${tilt}) scale(${k})`} opacity={i <= cur ? 0.25 + 0.75 * a : 1}>
           <rect x={-15} y={-17} width={30} height={34} rx={3} fill={i <= cur ? PAPER : "none"} stroke={i <= cur ? "none" : DIM} strokeWidth={2} />
-          {i <= cur ? <text x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} fill="#1A1412">{parts[i].n}</text> : null}
+          {i <= cur ? <text x={0} y={7} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={fs(17)} fill="#1A1412">{parts[i].n}</text> : null}
           {i <= cur ? <circle cx={0} cy={-17} r={5} fill={accent} /> : null}
         </g>
       );
@@ -137,7 +138,7 @@ export const FormTrack: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
       // attempts at an answer: the tried ones are crossed out, the one being tried is underlined
       return (
         <g key={i} transform={`translate(${x} ${Y})`}>
-          <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={22} fill={i <= cur ? PAPER : DIM}>{parts[i].n}</text>
+          <text x={0} y={8} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={fs(22)} fill={i <= cur ? PAPER : DIM}>{parts[i].n}</text>
           {done(i) ? <path d="M-12 10 L12 -10" stroke={accent} strokeWidth={3.5} strokeLinecap="round" /> : null}
           {on(i) ? <path d={`M-12 17 H${-12 + 24 * a}`} stroke={accent} strokeWidth={4} strokeLinecap="round" /> : null}
         </g>
@@ -172,7 +173,7 @@ export const FormTrack: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
   } else if (key === "trial") {
     link = <path d={`M${sx(0) - 20} ${Y - 21} H${sx(N - 1) + 20} M${sx(0) - 20} ${Y + 21} H${sx(N - 1) + 20}`} stroke={DIM} strokeWidth={2.5} strokeLinecap="round" />;
   } else if (key === "question") {
-    link = <text x={X0 + 44} y={Y + 13} textAnchor="middle" fontFamily={ANTIDOTE_FONT} fontWeight={900} fontSize={38} fill={accent}>?</text>;
+    link = <text x={X0 + 44} y={Y + 13} textAnchor="middle" fontFamily={ANTIDOTE_FONT} fontWeight={900} fontSize={fs(38)} fill={accent}>?</text>;
   }
   const cut = (r: number) => (bookSkin.plate === "sharp" ? 3 : bookSkin.plate === "paper" ? 9 : r);
   const leftW = Math.max(250, Math.min(540, 60 + (label.length + (title ? title.length + 3 : 0)) * 14.5));
@@ -187,14 +188,14 @@ export const FormTrack: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
           <g opacity={1 - fold.band}>
             <rect x={40} y={24} width={118} height={38} rx={cut(19)} fill={PLATE} stroke="rgba(255,255,255,0.22)" strokeWidth={1.2} />
             <circle cx={60} cy={43} r={5} fill={accent} />
-            <text x={74} y={49} fontFamily={MONO} fontWeight={800} fontSize={16} letterSpacing={1} fill="rgba(255,255,255,0.86)">{markText}</text>
+            <text x={74} y={49} fontFamily={MONO} fontWeight={800} fontSize={fs(16)} letterSpacing={1} fill="rgba(255,255,255,0.86)">{markText}</text>
           </g>
         ) : null}
         <g opacity={fold.band}>
         {/* the part being told: its number in the form's own word, and the name the book gave it */}
         <rect x={40} y={18} width={leftW} height={54} rx={cut(27)} fill={PLATE} stroke="rgba(255,255,255,0.28)" strokeWidth={1.5} />
         <circle cx={68} cy={45} r={6} fill={accent} />
-        <text x={86} y={52} fontFamily={MONO} fontWeight={800} fontSize={20} letterSpacing={1.5} fill="#FFFFFF">
+        <text x={86} y={52} fontFamily={MONO} fontWeight={800} fontSize={fs(20)} letterSpacing={1.5} fill="#FFFFFF">
           {label}
           {title ? <tspan fill="rgba(255,255,255,0.62)">{`  ·  ${title}`}</tspan> : null}
         </text>
@@ -207,7 +208,7 @@ export const FormTrack: React.FC<{ config: AntidoteConfig }> = ({ config }) => {
         {bookTitle && fold.title > 0 ? (
           <g opacity={fold.title}>
             <rect x={1880 - Math.min(330, 40 + bookTitle.length * 12.5)} y={22} width={Math.min(330, 40 + bookTitle.length * 12.5)} height={46} rx={cut(23)} fill={PLATE} stroke="rgba(255,255,255,0.28)" strokeWidth={1.5} />
-            <text x={1880 - Math.min(330, 40 + bookTitle.length * 12.5) / 2} y={52} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={17} letterSpacing={1.5} fill="#FFFFFF">{bookTitle.slice(0, 22)}</text>
+            <text x={1880 - Math.min(330, 40 + bookTitle.length * 12.5) / 2} y={52} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={fs(17)} letterSpacing={1.5} fill="#FFFFFF">{bookTitle.slice(0, 22)}</text>
           </g>
         ) : null}
       </svg>

@@ -18,7 +18,14 @@ const ROOT = path.resolve(__dirname, "..");
 const esbuild = require(path.join(ROOT, "node_modules", "esbuild"));
 const COMP = "src/engines/antidote/components";
 const FX = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "foundation-phone-devices.json"), "utf8"));
-const PHONE_DEVICES = ["AnnotatedScene", "CutoutStage", "MechanismChain", "UpClose", "EditorialSpread", "ChapterInterstitial", "ComicStrip", "ComparisonGrid", "layoutGrammar", "HookPoster", "VisualEquation", "TimelineScrub", "KineticManifesto", "BeforeAfterWipe"];
+const PHONE_DEVICES = [
+  // the original 14
+  "AnnotatedScene", "CutoutStage", "MechanismChain", "UpClose", "EditorialSpread", "ChapterInterstitial", "ComicStrip", "ComparisonGrid", "layoutGrammar", "HookPoster", "VisualEquation", "TimelineScrub", "KineticManifesto", "BeforeAfterWipe",
+  // Melies 1B: the remaining 17 10x devices (31 in all) ...
+  "AnalyticsFunnel", "BalanceScale", "BarRace", "BookBlueprint", "CohortGrid", "CrumpleToss", "DataMatrix", "DecisionTree", "ExplodedView", "GravityPile", "LiveInterface", "QuoteDialogue", "RealAnchorCard", "SpatialJourney", "StackReveal", "StatSlam", "VennMerge",
+  // ... + the chrome and boards that carry words (Backdrop, Diagram, FormBoard, FormTrack, RelationshipStage, ChapterCard, RetentionHUD)
+  "ChapterCard", "RetentionHUD", "Backdrop", "Diagram", "FormBoard", "FormTrack", "RelationshipStage",
+];
 const MIN = 26;
 
 const results = [];

@@ -4,6 +4,7 @@ import type { StatSlamSpec } from "../schema";
 import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { GrammarStage } from "./layoutGrammar";
 
+import { fs } from "../legibility";
 /**
  * StatSlam — Blog-to-video inspired monumental law / stat / payoff ratio card.
  *
@@ -57,7 +58,7 @@ export const StatSlam: React.FC<{ spec: StatSlamSpec; localFrame?: number; stage
           style={{
             fontFamily: bodyFont,
             fontWeight: 600,
-            fontSize: 31,
+            fontSize: fs(31),
             lineHeight: 1.32,
             color: palette.ink,
             marginTop: 18,
@@ -75,7 +76,7 @@ export const StatSlam: React.FC<{ spec: StatSlamSpec; localFrame?: number; stage
               fontFamily: "Georgia, 'Brush Script MT', cursive",
               fontStyle: "italic",
               fontWeight: 700,
-              fontSize: 28,
+              fontSize: fs(28),
               color: palette.muted,
               marginTop: 14,
             }}
@@ -96,7 +97,7 @@ export const StatSlam: React.FC<{ spec: StatSlamSpec; localFrame?: number; stage
               const bCol = toneColor(b.tone ?? "accent", palette);
               return (
                 <div key={bi}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontFamily: displayFont, fontWeight: 800, fontSize: 21, color: palette.ink, marginBottom: 6 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontFamily: displayFont, fontWeight: 800, fontSize: fs(21), color: palette.ink, marginBottom: 6 }}>
                     <span>{b.label}</span>
                     <span style={{ color: bCol }}>{b.text ?? `${Math.round(b.value * 100)}%`}</span>
                   </div>

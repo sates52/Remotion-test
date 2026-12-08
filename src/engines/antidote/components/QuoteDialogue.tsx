@@ -4,6 +4,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
 
+import { fs } from "../legibility";
 export type QuoteDialogueSpec = {
   title?: string;
   subtitle?: string;
@@ -66,10 +67,10 @@ export const QuoteDialogue: React.FC<{
                 boxShadow: light ? "0 10px 24px rgba(0,0,0,0.07)" : "0 12px 28px rgba(0,0,0,0.4)",
               }}
             >
-              <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 14, letterSpacing: "0.12em", color: col, marginBottom: 6 }}>
+              <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(14), letterSpacing: "0.12em", color: col, marginBottom: 6 }}>
                 {spk.name}{spk.role ? ` · ${spk.role}` : ""}
               </div>
-              <div style={{ fontFamily: fonts.body, fontWeight: 600, fontSize: 24, color: palette.ink, lineHeight: 1.32 }}>
+              <div style={{ fontFamily: fonts.body, fontWeight: 600, fontSize: fs(24), color: palette.ink, lineHeight: 1.32 }}>
                 “{ln.text}”
               </div>
             </div>
@@ -89,12 +90,12 @@ export const QuoteDialogue: React.FC<{
               textAlign: "center",
             }}
           >
-            <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: 13, letterSpacing: "0.14em", color: palette.accent, marginBottom: 4 }}>
+            <div style={{ fontFamily: fonts.display, fontWeight: 900, fontSize: fs(13), letterSpacing: "0.14em", color: palette.accent, marginBottom: 4 }}>
               {spec.subtext.badge ?? "SUBTEXT — WHAT IT REALLY MEANS"}
             </div>
             <FitText text={spec.subtext.headline} maxWidth={960} maxLines={2} baseSize={26} minSize={18} fontFamily={fonts.display} fontWeight={900} color={palette.ink} />
             {spec.subtext.detail && (
-              <div style={{ fontFamily: fonts.body, fontSize: 18, color: palette.muted, marginTop: 4 }}>{spec.subtext.detail}</div>
+              <div style={{ fontFamily: fonts.body, fontSize: fs(18), color: palette.muted, marginTop: 4 }}>{spec.subtext.detail}</div>
             )}
           </div>
         )}

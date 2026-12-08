@@ -60,7 +60,9 @@ export const bob = (frame: number, amp = 6, period = 90) => Math.sin((frame / pe
  * Periods are mutually prime-ish (211/173/307 frames ≈ 7/5.8/10s at 30fps) so
  * the combined motion never visibly loops inside a scene.
  */
-export function ambient(seed: number, frame: number, amp = 1): { ty: number; tx: number; rotate: number; scale: number } {
+export function ambient(seed: number, frame: number, amp = 1, still = false): { ty: number; tx: number; rotate: number; scale: number } {
+  // motionDoctrine films: motion must PERFORM, not breathe — the perpetual float is muted
+  if (still) return { ty: 0, tx: 0, rotate: 0, scale: 1 };
   const p = seed * Math.PI * 2; // phase offset — element `seed` is its index/id hash
   return {
     ty: Math.sin((frame / 211) * Math.PI * 2 + p) * 9 * amp,
@@ -300,7 +302,7 @@ function stepped(frame: number, everyFrames: number, moveFrames: number, seed: n
 }
 
 /** `talk`, `idle`, `think`, `point` performed live; null = this action has no live form yet (the caller keeps the old pose). */
-function livePose(action: CharAction, frame: number, fps: number, blink: number, live: Live): Pose | null {
+function livePose(action: CharAction, frame: number, fps: number, blink: number, live: Live, cue: number = ACTION_CUE_MIN): Pose | null {
   const v = live.voice ?? SILENT;
   const seed = live.seed ?? 0;
   // a glance now and then (eyes hold, then jump), and the weight on one leg, changed every few seconds
@@ -361,6 +363,24 @@ function livePose(action: CharAction, frame: number, fps: number, blink: number,
       const d = easeInOut(frame / (0.9 * fps)), head = easeInOut((frame - 0.15 * fps) / (0.9 * fps));
       return { ...BASE, blink, lean: 10 * d, headY: 12 * head, armL: 4, armR: -4, elbowL: 6 * d, elbowR: -6 * d, hipY: 3 * d, browY: 3 * head, gazeX: -0.4 * head, gazeY: 0.5 * head };
     }
+    case "sit": {
+      // settles into the chair (same spring + seat drop as the old pose) — then no sin() wander: the eyes glance, the
+      // head nods where the speaker lands a phrase
+      const d = spring({ frame, fps, config: { damping: 15, stiffness: 110 } });
+      return { ...BASE, sit: d, hipY: d * 109, lean: interpolate(d, [0, 1], [0, 4]), armL: 26, armR: -26, headY: v.nod * 1.4, blink, gazeX: glance, gazeY: 0, mouth: v.mouth * 0.6 };
+    }
+    case "hold": {
+      // the forearm comes up and presents what `holds` names (same pose as before), the head is steady — no bob
+      const w = spring({ frame, fps, config: { damping: 13, stiffness: 130 } });
+      return { ...BASE, armR: interpolate(w, [0, 1], [-8, -6]), elbowR: interpolate(w, [0, 1], [0, 82]), armL: 12, lean: interpolate(w, [0, 1], [0, -2]), headY: v.nod * 1.2, blink, gazeX: 0.3 + glance * 0.3, gazeY: 0.35, mouth: v.mouth * 0.5 };
+    }
+    case "take":
+    case "place": {
+      // the gesture is the old one (the hand closes on the cue / the object is let go on the table) — the live layer adds
+      // the speech: the mouth says the words and the head marks the phrase
+      const g = pose(action, frame, fps, cue, "lead");
+      return { ...g, mouth: Math.max(g.mouth ?? 0, v.mouth * 0.5), headY: (g.headY ?? 0) + v.nod * 1.2 };
+    }
     default:
       return null;
   }
@@ -369,7 +389,7 @@ function livePose(action: CharAction, frame: number, fps: number, blink: number,
 export function pose(action: CharAction, frame: number, fps: number, cue = ACTION_CUE_MIN, role: "lead" | "partner" = "lead", live?: Live): Pose {
   const t = frame / fps;
   const blink = blinkAt(frame);
-  if (live) { const p = livePose(action, frame, fps, blink, live); if (p) return p; }
+  if (live) { const p = livePose(action, frame, fps, blink, live, cue); if (p) return p; }
   switch (action) {
     case "leave":
     case "flee": {

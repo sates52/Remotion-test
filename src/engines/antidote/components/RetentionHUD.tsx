@@ -2,6 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { AntidoteConfig, SceneSpec } from "../schema";
 
+import { fs } from "../legibility";
 const HUD_FONT =
   'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 const MONO_FONT =
@@ -88,7 +89,7 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
   const progress = Math.max(0, Math.min(1, frame / Math.max(1, totalFrames)));
   const progressPercent = (progress * 100).toFixed(2);
 
-  // Smooth opacity transitions (fade in/out when active scene changes or hides)
+  // hide/show is a hard state change (no CSS transition: it never runs in a frame-by-frame render anyway)
   const hudOpacity = isHidden ? 0 : 1;
 
   return (
@@ -102,7 +103,6 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
         pointerEvents: "none",
         zIndex: 90,
         opacity: hudOpacity,
-        transition: "opacity 0.3s ease",
       }}
     >
       {/* ── Top Slim Progress Track ──────────────────────────────────── */}
@@ -184,9 +184,8 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
               gap: 14,
               padding: "12px 28px",
               borderRadius: 36,
-              backgroundColor: "rgba(15, 23, 42, 0.94)",
+              backgroundColor: "rgba(15, 23, 42, 0.97)",
               border: "1.5px solid rgba(255, 255, 255, 0.28)",
-              backdropFilter: "blur(20px)",
               boxShadow: "0 10px 28px rgba(0, 0, 0, 0.5)",
             }}
           >
@@ -206,7 +205,7 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
               style={{
                 fontFamily: MONO_FONT,
                 fontWeight: 800,
-                fontSize: 20,
+                fontSize: fs(20),
                 letterSpacing: 1.5,
                 color: "#FFFFFF",
                 textTransform: "uppercase",
@@ -218,14 +217,14 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
             {/* Optional Topic Label */}
             {topicText && (
               <>
-                <span style={{ color: "rgba(255, 255, 255, 0.4)", fontSize: 20 }}>
+                <span style={{ color: "rgba(255, 255, 255, 0.4)", fontSize: fs(20) }}>
                   •
                 </span>
                 <span
                   style={{
                     fontFamily: HUD_FONT,
                     fontWeight: 800,
-                    fontSize: 22,
+                    fontSize: fs(22),
                     color: "#FFFFFF",
                     letterSpacing: 0.8,
                   }}
@@ -245,9 +244,8 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
             gap: 10,
             padding: "12px 28px",
             borderRadius: 36,
-            backgroundColor: "rgba(15, 23, 42, 0.94)",
+            backgroundColor: "rgba(15, 23, 42, 0.97)",
             border: "1.5px solid rgba(255, 255, 255, 0.28)",
-            backdropFilter: "blur(20px)",
             boxShadow: "0 10px 28px rgba(0, 0, 0, 0.5)",
           }}
         >
@@ -255,7 +253,7 @@ export const RetentionHUD: React.FC<RetentionHUDProps> = ({
             style={{
               fontFamily: MONO_FONT,
               fontWeight: 800,
-              fontSize: 20,
+              fontSize: fs(20),
               letterSpacing: 1.8,
               color: "#FFFFFF",
               textTransform: "uppercase",

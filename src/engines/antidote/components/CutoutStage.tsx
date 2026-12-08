@@ -50,7 +50,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
   const worldFilter = lightingWorldFilter(sl.lighting);
   const worldStyle: React.CSSProperties = { position: "absolute", inset: 0, ...(filmed ? { transform: `translate(${(960 - cx * k).toFixed(1)}px, ${(540 - cy * k).toFixed(1)}px) scale(${k.toFixed(4)})`, transformOrigin: "0 0" } : {}), ...(worldFilter ? { filter: worldFilter } : {}) };
   // depth: the other person of an overShoulder is the large soft shoulder in the foreground; of a twoShot a step back
-  const depthOf = (a: (typeof actors)[number]) => (!filmed || a === focusA ? null : shot === "overShoulder" ? { s: 1.55, blur: 4 / k, x: (focusA && focusA.x < 960 ? 1 : -1) * 260 } : shot === "twoShot" ? { s: 0.94, blur: 1.2 / k, x: 0 } : null);
+  const depthOf = (a: (typeof actors)[number]) => (!filmed || a === focusA ? null : shot === "overShoulder" ? { s: 1.55, blur: 4 / cam0.k, x: (focusA && focusA.x < 960 ? 1 : -1) * 260 } : shot === "twoShot" ? { s: 0.94, blur: 1.2 / cam0.k, x: 0 } : null);
 
   // one actor's place on the stage at this frame (world coordinates) — shared by the figure and its speech bubble
   const layoutOf = (actor: (typeof actors)[number], ai: number) => {
@@ -128,7 +128,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
           inset: 0,
           transform: `translate(${bgTx.toFixed(1)}px, 0) scale(${bgScale.toFixed(4)})`,
           transformOrigin: "center",
-          ...(filmed && cam0.blur ? { filter: `blur(${(cam0.blur / k).toFixed(2)}px)` } : {}),
+          ...(filmed && cam0.blur ? { filter: `blur(${(cam0.blur / cam0.k).toFixed(2)}px)` } : {}),
         }}
       >
         <Img src={staticFile(spec.backdrop.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />

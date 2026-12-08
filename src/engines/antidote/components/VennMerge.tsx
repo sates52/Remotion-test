@@ -5,6 +5,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { GrammarStage } from "./layoutGrammar";
 import { FitText } from "./textFit";
 
+import { fs } from "../legibility";
 /**
  * VennMerge — Pure SVG + CSS overlapping Venn synthesis (ZERO WebGL).
  * Circles slide together to illuminate their shared intersection lens.
@@ -118,7 +119,7 @@ export const VennMerge: React.FC<{ spec: VennMergeSpec; localFrame?: number; sta
                 color={palette.ink}
               />
               {c.sublabel && (
-                <div style={{ fontFamily: fonts.body, fontSize: 18, fontWeight: 500, color: col, marginTop: 4 }}>
+                <div style={{ fontFamily: fonts.body, fontSize: fs(18), fontWeight: 500, color: col, marginTop: 4 }}>
                   {c.sublabel}
                 </div>
               )}
@@ -154,7 +155,7 @@ export const VennMerge: React.FC<{ spec: VennMergeSpec; localFrame?: number; sta
               color={palette.accent}
             />
             {spec.intersection.detail && (
-              <div style={{ fontFamily: fonts.body, fontSize: 17, fontWeight: 600, color: palette.ink, marginTop: 4 }}>
+              <div style={{ fontFamily: fonts.body, fontSize: fs(17), fontWeight: 600, color: palette.ink, marginTop: 4 }}>
                 {spec.intersection.detail}
               </div>
             )}
@@ -172,7 +173,7 @@ export const VennMerge: React.FC<{ spec: VennMergeSpec; localFrame?: number; sta
             border: `2px solid ${palette.accent}`,
             fontFamily: fonts.body,
             fontWeight: 700,
-            fontSize: 22,
+            fontSize: fs(22),
             color: palette.ink,
           }}
         >

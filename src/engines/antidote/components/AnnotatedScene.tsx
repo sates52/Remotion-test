@@ -122,6 +122,11 @@ export function cameraTourAt(spec: { cameraTour?: boolean | { scale?: number }; 
   return clampCam(cur);
 }
 
+/** a picture point → where the tour camera shows it on the 1920×1080 screen (the inverse of the world transform) */
+export function tourToScreen(x: number, y: number, tour: { k: number; cx: number; cy: number }): { x: number; y: number } {
+  return { x: (x - tour.cx) * tour.k + 960, y: (y - tour.cy) * tour.k + 540 };
+}
+
 export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: number; stageMood?: StageMoodName }> = ({ spec, localFrame, stageMood }) => {
   const ctxFrame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -149,6 +154,33 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
   // for a BookVisualDNA book's full-bleed scene; cameraTour: false keeps the old still frame (every older config).
   const tour = cameraTourAt(spec, frame, { dna: !!(ad as { dnaMedium?: string } | null)?.dnaMedium, fullBleed: framing === "fullBleed" });
   const tourStyle: React.CSSProperties | null = tour ? { position: "absolute", inset: 0, transform: `translate(${(960 - tour.cx * tour.k).toFixed(1)}px, ${(540 - tour.cy * tour.k).toFixed(1)}px) scale(${tour.k.toFixed(4)})`, transformOrigin: "0 0" } : null;
+  // Camera-tour rule: only the ARTWORK and the marks drawn ON it (rings, brackets, traces, connector curves) ride the
+  // camera; their strokes are divided by √k so a 1.55× zoom does not fatten them. Everything the viewer READS — leader
+  // lines, label chips, connector verb pills, stickers — lives in a screen-space layer: projected through tourToScreen,
+  // never scaled, and clamped to the readable zone (x 180–1740, between the matte and the captions).
+  const kk = tour ? tour.k : 1;
+  const sw = (n: number) => n / Math.sqrt(kk);
+  const proj = (x: number, y: number) => (tour ? tourToScreen(x, y, tour) : { x, y });
+  const clampX = (x: number) => Math.max(180, Math.min(1740, x));
+  const clampY = (y: number, half: number) => Math.max(safeReadTop(grammar, frameName) + half, Math.min(SAFE_READ_BOTTOM_Y - half, y));
+  const connectorGeom = (cn: { from: number; to: number; verb?: string; tone?: "neutral" | "accent" | "danger" | "positive"; at?: number }) => {
+    const sps = spec.spotlights ?? [];
+    const A = sps[cn.from], B = sps[cn.to];
+    if (!A || !B || cn.from === cn.to) return null;
+    const dt = frame - (cn.at ?? Math.max(A.at ?? 0, B.at ?? 0) + 10);
+    if (dt < 0) return null;
+    const cp = interpolate(dt, [0, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
+    const col = toneColor(cn.tone ?? "accent", palette);
+    const ang = Math.atan2(B.cy - A.cy, B.cx - A.cx);
+    const edge = (sp: typeof A, a: number) => { const rx = sp.rx ?? 140, ry = sp.ry ?? rx; return { x: sp.cx + Math.cos(a) * rx * 1.04, y: sp.cy + Math.sin(a) * ry * 1.04 }; };
+    const p0 = edge(A, ang), p1 = edge(B, ang + Math.PI);
+    const len = Math.max(1, Math.hypot(p1.x - p0.x, p1.y - p0.y));
+    // bow the line away from the straight path so it never runs through a third subject
+    const mx = (p0.x + p1.x) / 2 - Math.sin(ang) * len * 0.16, my = Math.min(780, (p0.y + p1.y) / 2 + Math.cos(ang) * len * 0.16 * -1);
+    const vw = cn.verb ? Math.max(70, cn.verb.length * 15 + 28) : 0;
+    return { cp, col, p0, p1, len, mx, my, vw };
+  };
+  const connectors = (spec as { connectors?: { from: number; to: number; verb?: string; tone?: "neutral" | "accent" | "danger" | "positive"; at?: number }[] }).connectors ?? [];
 
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
@@ -244,7 +276,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         );
       })()}
 
-      {/* the marks and their labels travel with the picture (the same camera) */}
+      {/* the marks drawn ON the picture travel with it (the same camera); labels live in the screen-space layer below */}
       <div style={tourStyle ?? { position: "absolute", inset: 0 }}>
       {/* 3. Word-Synced Traces & Spotlight Rings (1920x1080 SVG overlay) */}
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -277,7 +309,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
                 x2={tr.to.x}
                 y2={tr.to.y}
                 stroke={col}
-                strokeWidth={7}
+                strokeWidth={sw(7)}
                 strokeLinecap="round"
                 strokeDasharray={len}
                 strokeDashoffset={(1 - tp) * len}
@@ -286,7 +318,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
                 <polygon points={`${cx},${cy} ${p1x},${p1y} ${p2x},${p2y}`} fill={col} />
               )}
               {tp > 0.85 && (
-                <circle cx={tr.to.x} cy={tr.to.y} r={12} fill="none" stroke={col} strokeWidth={4} opacity={0.95} />
+                <circle cx={tr.to.x} cy={tr.to.y} r={12} fill="none" stroke={col} strokeWidth={sw(4)} opacity={0.95} />
               )}
             </g>
           );
@@ -304,11 +336,6 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           const rx = sp.rx ?? 140;
           const ry = sp.ry ?? rx;
           const perim = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
-          const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
-          const sx = lx < sp.cx ? sp.cx - rx * 0.78 : lx > sp.cx ? sp.cx + rx * 0.78 : sp.cx;
-          const sy = ly < sp.cy ? sp.cy - ry * 0.55 : sp.cy + ry * 0.35;
-          const midX = (sx + lx) / 2;
-          const midY = Math.min(sy, ly) - 24;
           const bx0 = sp.cx - rx;
           const bx1 = sp.cx + rx;
           const by0 = sp.cy - ry;
@@ -318,7 +345,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           return (
             <g key={`sp-${si}`}>
               {markerStyle === "bracket" ? (
-                <g stroke={col} strokeWidth={5} fill="none" strokeLinecap="square" opacity={rp}>
+                <g stroke={col} strokeWidth={sw(5)} fill="none" strokeLinecap="square" opacity={rp}>
                   <polyline points={`${bx0 - inset},${by0 + arm - inset} ${bx0 - inset},${by0 - inset} ${bx0 + arm - inset},${by0 - inset}`} />
                   <polyline points={`${bx1 - arm + inset},${by0 - inset} ${bx1 + inset},${by0 - inset} ${bx1 + inset},${by0 + arm - inset}`} />
                   <polyline points={`${bx0 - inset},${by1 - arm + inset} ${bx0 - inset},${by1 + inset} ${bx0 + arm - inset},${by1 + inset}`} />
@@ -331,20 +358,20 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
                   x2={bx0 + (bx1 - bx0) * rp}
                   y2={sp.cy + ry * 0.65}
                   stroke={col}
-                  strokeWidth={8}
+                  strokeWidth={sw(8)}
                   strokeLinecap="round"
                 />
               ) : markerStyle === "spotlightMask" ? (
                 <g opacity={rp}>
-                  <rect x={bx0} y={by0} width={rx * 2} height={ry * 2} rx={4} fill={`${col}14`} stroke={col} strokeWidth={3} />
-                  <line x1={sp.cx - 12} y1={sp.cy} x2={sp.cx + 12} y2={sp.cy} stroke={col} strokeWidth={2} />
-                  <line x1={sp.cx} y1={sp.cy - 12} x2={sp.cx} y2={sp.cy + 12} stroke={col} strokeWidth={2} />
+                  <rect x={bx0} y={by0} width={rx * 2} height={ry * 2} rx={4} fill={`${col}14`} stroke={col} strokeWidth={sw(3)} />
+                  <line x1={sp.cx - 12} y1={sp.cy} x2={sp.cx + 12} y2={sp.cy} stroke={col} strokeWidth={sw(2)} />
+                  <line x1={sp.cx} y1={sp.cy - 12} x2={sp.cx} y2={sp.cy + 12} stroke={col} strokeWidth={sw(2)} />
                 </g>
               ) : markerStyle === "pin" ? (
                 <g opacity={rp}>
                   <circle cx={sp.cx} cy={sp.cy} r={14} fill={col} />
                   <circle cx={sp.cx} cy={sp.cy} r={6} fill="#FFFFFF" />
-                  <line x1={sp.cx} y1={sp.cy} x2={sp.cx} y2={sp.cy - ry * 0.7} stroke={col} strokeWidth={3} />
+                  <line x1={sp.cx} y1={sp.cy} x2={sp.cx} y2={sp.cy - ry * 0.7} stroke={col} strokeWidth={sw(3)} />
                 </g>
               ) : (
                 <>
@@ -355,7 +382,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
                     ry={ry + 6}
                     fill="none"
                     stroke={col}
-                    strokeWidth={2}
+                    strokeWidth={sw(2)}
                     opacity={0.35 * rp}
                   />
                   <ellipse
@@ -365,55 +392,75 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
                     ry={ry}
                     fill="none"
                     stroke={col}
-                    strokeWidth={5.5}
+                    strokeWidth={sw(5.5)}
                     strokeLinecap="round"
                     strokeDasharray={perim}
                     strokeDashoffset={(1 - rp) * perim}
                   />
                 </>
               )}
-              {(sp.label || sp.note) && (
-                <path
-                  d={markerStyle === "bracket" || markerStyle === "pin" ? `M ${sx} ${sy} L ${lx} ${sy} L ${lx} ${ly}` : `M ${sx} ${sy} Q ${midX} ${midY} ${lx} ${ly}`}
-                  fill="none"
-                  stroke={col}
-                  strokeWidth={3.5}
-                  strokeLinecap="round"
-                  strokeDasharray={600}
-                  strokeDashoffset={(1 - rp) * 600}
-                />
-              )}
             </g>
           );
         })}
 
-        {/* Phase 6C: connectors — the mechanism drawn ON the picture: spotlight A → spotlight B, the verb on the line */}
-        {((spec as { connectors?: { from: number; to: number; verb?: string; tone?: "neutral" | "accent" | "danger" | "positive"; at?: number }[] }).connectors ?? []).map((cn, ci) => {
-          const sps = spec.spotlights ?? [];
-          const A = sps[cn.from], B = sps[cn.to];
-          if (!A || !B || cn.from === cn.to) return null;
-          const dt = frame - (cn.at ?? Math.max(A.at ?? 0, B.at ?? 0) + 10);
-          if (dt < 0) return null;
-          const cp = interpolate(dt, [0, 20], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
-          const col = toneColor(cn.tone ?? "accent", palette);
-          const ang = Math.atan2(B.cy - A.cy, B.cx - A.cx);
-          const edge = (sp: typeof A, a: number) => { const rx = sp.rx ?? 140, ry = sp.ry ?? rx; return { x: sp.cx + Math.cos(a) * rx * 1.04, y: sp.cy + Math.sin(a) * ry * 1.04 }; };
-          const p0 = edge(A, ang), p1 = edge(B, ang + Math.PI);
-          const len = Math.max(1, Math.hypot(p1.x - p0.x, p1.y - p0.y));
-          // bow the line away from the straight path so it never runs through a third subject
-          const mx = (p0.x + p1.x) / 2 - Math.sin(ang) * len * 0.16, my = Math.min(780, (p0.y + p1.y) / 2 + Math.cos(ang) * len * 0.16 * -1);
+        {/* Phase 6C: connectors — the mechanism drawn ON the picture: spotlight A → spotlight B (the verb pill is screen-space) */}
+        {connectors.map((cn, ci) => {
+          const g = connectorGeom(cn);
+          if (!g) return null;
+          const { cp, col, p0, p1, len, mx, my } = g;
           const ha = Math.atan2(p1.y - my, p1.x - mx), hs = 18;
-          const vw = cn.verb ? Math.max(70, cn.verb.length * 15 + 28) : 0;
           return (
             <g key={`cn-${ci}`} data-connector={`${cn.from}-${cn.to}`}>
-              <path d={`M ${p0.x} ${p0.y} Q ${mx} ${my} ${p1.x} ${p1.y}`} fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" strokeDasharray={len * 1.3} strokeDashoffset={(1 - cp) * len * 1.3} />
+              <path d={`M ${p0.x} ${p0.y} Q ${mx} ${my} ${p1.x} ${p1.y}`} fill="none" stroke={col} strokeWidth={sw(5)} strokeLinecap="round" strokeDasharray={len * 1.3} strokeDashoffset={(1 - cp) * len * 1.3} />
               {cp > 0.9 ? <polygon points={`${p1.x},${p1.y} ${p1.x - hs * Math.cos(ha - 0.45)},${p1.y - hs * Math.sin(ha - 0.45)} ${p1.x - hs * Math.cos(ha + 0.45)},${p1.y - hs * Math.sin(ha + 0.45)}`} fill={col} /> : null}
-              {cn.verb && cp > 0.5 ? (
-                <g opacity={interpolate(cp, [0.5, 1], [0, 1])}>
-                  <rect x={mx - vw / 2} y={my - 22} width={vw} height={40} rx={20} fill={palette.surface} stroke={col} strokeWidth={2.5} />
-                  <text x={mx} y={my + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{cn.verb}</text>
-                </g>
-              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+      </div>
+
+      {/* SCREEN-SPACE LAYER (after the light): what the viewer reads is projected, never scaled, and kept in the readable zone */}
+      <div data-screen-layer="on" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {/* leader lines + connector verb pills */}
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        {(spec.spotlights ?? []).map((sp, si) => {
+          const dt = frame - (sp.at ?? 0);
+          if (dt < 0 || (!sp.label && !sp.note)) return null;
+          const rp = interpolate(dt, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
+          const col = toneColor(sp.tone ?? "accent", palette);
+          const rx = sp.rx ?? 140;
+          const ry = sp.ry ?? rx;
+          const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
+          const sx = lx < sp.cx ? sp.cx - rx * 0.78 : lx > sp.cx ? sp.cx + rx * 0.78 : sp.cx;
+          const sy = ly < sp.cy ? sp.cy - ry * 0.55 : sp.cy + ry * 0.35;
+          const midX = (sx + lx) / 2;
+          const midY = Math.min(sy, ly) - 24;
+          const half = labelHalfHeight(sp.label, sp.note);
+          const A = proj(sx, sy), M = proj(midX, midY), Lp = proj(lx, ly);
+          const L = { x: clampX(Lp.x), y: clampY(Lp.y, half) };
+          return (
+            <path
+              key={`ld-${si}`}
+              data-leader={si}
+              d={markerStyle === "bracket" || markerStyle === "pin" ? `M ${A.x} ${A.y} L ${L.x} ${A.y} L ${L.x} ${L.y}` : `M ${A.x} ${A.y} Q ${M.x} ${M.y} ${L.x} ${L.y}`}
+              fill="none"
+              stroke={col}
+              strokeWidth={3.5}
+              strokeLinecap="round"
+              strokeDasharray={2400}
+              strokeDashoffset={(1 - rp) * 2400}
+            />
+          );
+        })}
+        {connectors.map((cn, ci) => {
+          const g = connectorGeom(cn);
+          if (!g || !cn.verb || g.cp <= 0.5) return null;
+          const m = proj(g.mx, g.my);
+          const cx = clampX(m.x), cy = clampY(m.y, 22);
+          return (
+            <g key={`cv-${ci}`} data-connector-verb={`${cn.from}-${cn.to}`} opacity={interpolate(g.cp, [0.5, 1], [0, 1])}>
+              <rect x={cx - g.vw / 2} y={cy - 22} width={g.vw} height={40} rx={20} fill={palette.surface} stroke={g.col} strokeWidth={2.5} />
+              <text x={cx} y={cy + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{cn.verb}</text>
             </g>
           );
         })}
@@ -426,13 +473,16 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         const lp = spring({ frame: Math.max(0, dt - 4), fps, config: { damping: 15, stiffness: 150 } });
         const col = toneColor(sp.tone ?? "accent", palette);
         const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
+        const lp0 = proj(lx, ly);
+        const sxl = clampX(lp0.x), syl = clampY(lp0.y, labelHalfHeight(sp.label, sp.note));
         return (
           <div
             key={`lbl-${si}`}
+            data-label-chip={si}
             style={{
               position: "absolute",
-              left: lx,
-              top: ly,
+              left: sxl,
+              top: syl,
               transform: `translate(-50%, -50%) rotate(-1.2deg) scale(${0.86 + lp * 0.14})`,
               opacity: lp,
               background: "#FFF9EE",
@@ -466,14 +516,17 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         if (dt < 0) return null;
         const sp = spring({ frame: dt, fps, config: { damping: 13, stiffness: 170 } });
         const col = toneColor(st.tone ?? "positive", palette);
-        const safeY = stickerSafeY(st.y, grammar, st.subtitle, frameName);
+        const half = st.subtitle ? 64 : 48;
+        const stp = proj(st.x, stickerSafeY(st.y, grammar, st.subtitle, frameName));
+        const stx = clampX(stp.x), sty = clampY(stp.y, half);
         return (
           <div
             key={`st-${ki}`}
+            data-sticker={ki}
             style={{
               position: "absolute",
-              left: st.x,
-              top: safeY,
+              left: stx,
+              top: sty,
               transform: `translate(-50%, -50%) rotate(${st.rot ?? -2.2}deg) scale(${1.18 - sp * 0.18})`,
               opacity: Math.min(1, sp * 1.4),
               background: "#FFF9EE",
