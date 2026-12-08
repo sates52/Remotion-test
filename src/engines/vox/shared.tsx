@@ -153,7 +153,8 @@ export const Scene: React.FC<{ beat: Beat; children: React.ReactNode; accent?: b
   const planned = beat.transition != null;
   const inOp = planned ? 1 : interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const outOp = planned ? 1 : interpolate(frame, [beat.durationFrames - 8, beat.durationFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const inY = interpolate(frame, [0, 10], [26, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  // a planned seam owns the arrival: no 26 px vertical bounce under a hard cut / a directional transition (legacy: unchanged)
+  const inY = planned ? 0 : interpolate(frame, [0, 10], [26, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   // authored focal pushes (camera.focalPushes); a heroMoment / staticHold beat is locked off; none = no extra transform
   const focal = evalFocalPushes(frame, beat.durationFrames, beat.camera?.focalPushes, { heroMoment: beat.heroMoment, staticHold: beat.staticHold });
   const focalCss = focalTransform(focal);

@@ -154,14 +154,13 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
       </FramedPicture>
       {/* Phase 5a: the medium's SURFACE (paper, canvas, riso, engraving …) over the picture, under the words */}
       <SurfaceTexture />
+      {/* Melies 2A/2B: an authored ratioSwitch's matte bars - over the picture, UNDER the captions (CaptionLayer is z 20, so the bars are z 15) */}
+      <RatioSwitch frame={artDir?.frame} items={config.scenes as { fromFrame: number; ratioSwitch?: unknown }[]} zIndex={15} />
       {/* when a part of the book's narrative form is announced, its board comes up over the scene for three seconds */}
       {!hideHud && config.meta.hud?.enabled !== false && hasFormTrack(config) && <FormBoard config={config} />}
       {/* Subtitles sit above every scene, on the absolute timeline, in the reserved bottom band. */}
       <ProducerNote note={(config.meta as { take?: { note?: string } }).take?.note} accent={artDir ? resolveArtPalette(artDir).accent : config.meta.hud?.accent ?? "#F5C544"} font={artDir?.fontDisplay ?? SKIN_FONT[skinOf(config.meta as { skin?: Record<string, string> }).font]} variant={variantOf(skinOf(config.meta as { skin?: Record<string, string> }))} surface={artDir ? resolveArtPalette(artDir).surface : undefined} ink={artDir ? resolveArtPalette(artDir).ink : undefined} border={artDir ? resolveArtPalette(artDir).surfaceBorder : undefined} />
       <CaptionLayer captions={config.captions} />
-      {/* Melies 2A: an authored ratioSwitch (16:9 <-> 2.39:1) draws its matte bars here - under the captions (z 20), over the
-          picture; a pure CSS scaleY, never inside FrameAndSurface.tsx (that file stays free of useCurrentFrame) */}
-      <RatioSwitch frame={artDir?.frame} items={config.scenes as { fromFrame: number; ratioSwitch?: unknown }[]} />
       {/* Top safe-zone retention HUD: timeline progress & insight trackers */}
       {/* a book told in a narrative form draws its PARTS in that form's shape instead (components/FormTrack.tsx) */}
       {!hideHud && config.meta.hud?.enabled !== false && (hasFormTrack(config) ? <FormTrack config={config} /> : <RetentionHUD config={config} />)}

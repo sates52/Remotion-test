@@ -237,7 +237,13 @@ function dnaSimilarity(a, b) {
   if (!a || !b) return 0;
   const ta = filmTriad(a), tb = filmTriad(b);
   const pal = ta && tb ? Math.max(0, 1 - triadDistance(ta, tb) / 40) : 0;
-  return Math.round((0.4 * pal + 0.25 * (a.medium && a.medium === b.medium ? 1 : 0) + 0.1 * (a.frame && a.frame === b.frame ? 1 : 0) + 0.1 * (a.light && a.light === b.light ? 1 : 0) + 0.15 * (a.captionRecipe && b.captionRecipe ? 1 - CR.recipeDistance(a.captionRecipe, b.captionRecipe) / 6 : a.caption && a.caption === b.caption ? 1 : 0)) * 1000) / 1000;
+  const old = Math.round((0.4 * pal + 0.25 * (a.medium && a.medium === b.medium ? 1 : 0) + 0.1 * (a.frame && a.frame === b.frame ? 1 : 0) + 0.1 * (a.light && a.light === b.light ? 1 : 0) + 0.15 * (a.captionRecipe && b.captionRecipe ? 1 - CR.recipeDistance(a.captionRecipe, b.captionRecipe) / 6 : a.caption && a.caption === b.caption ? 1 : 0)) * 1000) / 1000;
+  // Melies 2B: when both films carry a cinematography, how alike they are cut / moved / graded is part of the sameness
+  // (10 %); a film without one scores exactly as before
+  if (!(a.cinematography && b.cinematography)) return old;
+  const ca = a.cinematography, cb = b.cinematography, xa = ca.colorContract || {}, xb = cb.colorContract || {};
+  const cin = (ca.editingStyle === cb.editingStyle ? 0.4 : 0) + (ca.cameraTempo === cb.cameraTempo ? 0.2 : 0) + (xa.flashbackGrade === xb.flashbackGrade ? 0.2 : 0) + (xa.actShiftHueDelta === xb.actShiftHueDelta ? 0.2 : 0);
+  return Math.round((0.9 * old + 0.1 * cin) * 1000) / 1000;
 }
 
 /**
@@ -260,7 +266,7 @@ function readRegistryWithWorktrees(root) {
       let at = dna.plannedAt || null; if (!at) { try { at = fs.statSync(p).mtime.toISOString().slice(0, 10); } catch { at = ""; } }
       const prev = films[slug];
       if (prev && prev.palette && prev.at && (!at || prev.at >= at)) continue;
-      films[slug] = { ...(prev || {}), source: (prev && prev.source) || "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: triadOf(dna.palette), ...(dna.captionRecipe ? { captionRecipe: dna.captionRecipe } : {}), at: at || (prev && prev.at) || "" };
+      films[slug] = { ...(prev || {}), source: (prev && prev.source) || "planned", medium: dna.medium, caption: dna.caption, frame: dna.frame, light: dna.light, palette: dna.palette, triad: triadOf(dna.palette), ...(dna.captionRecipe ? { captionRecipe: dna.captionRecipe } : {}), ...(dna.cinematography ? { cinematography: dna.cinematography } : {}), at: at || (prev && prev.at) || "" };
     }
   }
   return { ...reg, films };
@@ -281,6 +287,45 @@ function pickMedium({ slug, registry, minorHarm = false, prefer = null }) {
   return candidates[0];
 }
 
+// ── Melies 2B: the book's CINEMATOGRAPHY (how it is cut, how the camera behaves, how its colour turns) ─────────────────
+const EDITING_STYLES = ["classicalCut", "kineticEditorial", "contemplativeHold", "documentaryJump"];
+const CAMERA_TEMPOS = ["measured", "driving", "observational"];
+const FLASHBACK_GRADES = ["desaturated", "sepia", "coolFade", "highContrastMono"];
+const ACT_HUE_SHIFTS = [-24, -14, 12, 22];
+const SPOT_ACCENTS = ["accent", "accent2"];
+/** the allowed pairs: a "contemplativeHold" film is never "driving", a "kineticEditorial" one is never "observational" */
+const TEMPO_FOR = { classicalCut: ["measured", "driving"], kineticEditorial: ["driving", "measured"], contemplativeHold: ["observational", "measured"], documentaryJump: ["observational", "driving"] };
+const COLOR_BASE_LIGHT = { noirSpotlight: "lowKey", neonNight: "neonPractical", candlelight: "warmPractical", warmDaylight: "softDaylight", coldFluorescent: "coolOverhead", starkContrast: "hardSide", auto: "motivated" };
+
+/** the value of `values` least used by the last WINDOW films (ties: the seed decides) */
+function leastUsed(values, used, seedKey) {
+  const count = (v) => used.filter((u) => u === v).length;
+  const min = Math.min(...values.map(count));
+  const pool = values.filter((v) => count(v) === min);
+  return pool[Math.floor(seedOf(seedKey) * pool.length) % pool.length];
+}
+/**
+ * cinematography: { editingStyle, cameraTempo, colorContract: { baseLight, actShiftHueDelta, flashbackGrade, spotAccent } },
+ * allocated away from the last WINDOW (24) films of the registry on each axis independently (deterministic from the slug +
+ * the registry), so two neighbouring films are not cut, moved or graded alike. Read by edit-director.js.
+ */
+function allocateCinematography({ slug, registry, light = "auto" }) {
+  const recent = orderedFilms(registry, slug).slice(-WINDOW).map((x) => x.f && x.f.cinematography).filter(Boolean);
+  const editingStyle = leastUsed(EDITING_STYLES, recent.map((c) => c.editingStyle), `${slug}:edit`);
+  const tempos = TEMPO_FOR[editingStyle];
+  const cameraTempo = leastUsed(tempos, recent.map((c) => c.cameraTempo), `${slug}:tempo`);
+  const cc = recent.map((c) => c.colorContract || {});
+  return {
+    editingStyle, cameraTempo,
+    colorContract: {
+      baseLight: COLOR_BASE_LIGHT[light] || "motivated",
+      actShiftHueDelta: leastUsed(ACT_HUE_SHIFTS, cc.map((c) => c.actShiftHueDelta), `${slug}:hue`),
+      flashbackGrade: leastUsed(FLASHBACK_GRADES, cc.map((c) => c.flashbackGrade), `${slug}:flash`),
+      spotAccent: leastUsed(SPOT_ACCENTS, cc.map((c) => c.spotAccent), `${slug}:spot`),
+    },
+  };
+}
+
 /**
  * The whole DNA for a book (deterministic). opts: { medium?, frame?, caption?, polarity? } — an author / operator choice wins.
  * -> { version, medium, label, artLock, texture, fonts {display, body}, light, palette, polarity, frame, matte, caption,
@@ -296,7 +341,9 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   // told stage puts its titles at y 96–160, under the matte)
   let illustrated = false;
   try { const { STYLE_PACKS } = require("./style-packs"); const p = book.stylePack && STYLE_PACKS[book.stylePack]; illustrated = !!(p && p.castMode === "illustrated") && !minorHarm; } catch { illustrated = false; }
-  const frame = opts.frame && FRAMES[opts.frame] ? opts.frame
+  // Melies 2B: a VOX film has no mat and no anamorphic matte (its beats are full-frame paper / photo scenes): always full bleed
+  const isVox = !!book && book.engine === "vox";
+  const frame = isVox ? "fullBleed16x9" : opts.frame && FRAMES[opts.frame] ? opts.frame
     : illustrated && (medium === "anamorphicCinema" || medium === "pastelNoir" || medium === "oilImpasto") ? "anamorphic239"
     : (["copperEngraving", "gildedMiniature", "ukiyoeWoodblock", "inkWatercolor", "charcoalSanguine"].includes(medium) || seed > 0.6 ? "matBoard" : "fullBleed16x9");
   const usedCaps = Object.values(registry.films || {}).map((f) => f.caption).filter(Boolean).slice(-5);
@@ -316,6 +363,7 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
   return {
     version: 2, bed, medium, label: m.label, artLock: `${m.artLock}, ${paletteWords}`, mediumLock: m.artLock, paletteWords, texture: m.texture, fonts: { display: m.fonts[0], body: m.fonts[1] }, light: m.light,
     palette: pal.palette, polarity: pal.polarity, hue: pal.hue, accentHue: pal.accentHue, frame, frameScale: FRAMES[frame].scale, caption, captionRecipe: cap6.recipe, captionNearest: cap6.nearest,
+    cinematography: opts.cinematography && typeof opts.cinematography === "object" ? opts.cinematography : allocateCinematography({ slug, registry, light: m.light }),
     triad: pal.triad, fingerprint: pal.fingerprint.map((v) => Math.round(v * 1000) / 1000), nearest: pal.nearest, windowMin: pal.windowMin, windowSize: pal.windowSize, meetsTarget: pal.meetsTarget,
     ...(opts.at ? { plannedAt: opts.at } : {}),
   };
@@ -352,6 +400,23 @@ function artDirectionOf(dna) {
     style: dna.artLock, palette: dna.palette, polarity: dna.polarity, fontDisplay: `"${dna.fonts.display}"`, fontBody: `"${dna.fonts.body}"`,
     dnaMedium: dna.medium, dnaTexture: dna.texture, frame: dna.frame, captionArch: dna.caption,
     ...(dna.captionRecipe ? { captionRecipe: dna.captionRecipe } : {}),
+    ...(dna.cinematography ? { cinematography: dna.cinematography } : {}),
+  };
+}
+
+/**
+ * Melies 2B: the DNA as the VOX film's own look (plan-vox meta). The Vox art direction is { paper, ink, accent }: the DNA's
+ * ground becomes the PAPER (bg -> paper), plus the second accent, the type families (CSS values), the caption recipe and
+ * the cinematography the edit director reads.
+ */
+function voxArtFromDna(dna) {
+  if (!dna || !dna.palette) return null;
+  const p = dna.palette;
+  return {
+    paper: p.bg, ink: p.ink, accent: p.accent, accent2: p.accent2 || p.accent,
+    fonts: dna.fonts ? { display: `"${dna.fonts.display}"`, body: `"${dna.fonts.body}"` } : null,
+    captionRecipe: dna.captionRecipe || null,
+    cinematography: dna.cinematography || null,
   };
 }
 
@@ -370,4 +435,4 @@ function registerFilm(registry, slug, entry) {
 }
 
 const pigmentName = CS.pigmentName;
-module.exports = { colorName, pigmentName, LAYERS, TRIAD_TARGET, WINDOW, paletteOklch, triadOf, triadFromHist, filmTriad, triadDistance, orderedFilms, dnaSimilarity, readRegistryWithWorktrees, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };
+module.exports = { allocateCinematography, voxArtFromDna, EDITING_STYLES, CAMERA_TEMPOS, FLASHBACK_GRADES, colorName, pigmentName, LAYERS, TRIAD_TARGET, WINDOW, paletteOklch, triadOf, triadFromHist, filmTriad, triadDistance, orderedFilms, dnaSimilarity, readRegistryWithWorktrees, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };

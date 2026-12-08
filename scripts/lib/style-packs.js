@@ -8,14 +8,20 @@
  * typography, annotationStyle, and nodeShape so no two books cluster.
  */
 
+// Melies 2B: the seams a pack may use are CRISP (the Phase 5b two-sided types: matchCut, inkBleed, filmSplice, irisShutter,
+// venetianWipe, plus the slides / pushes / page and paper cuts). The heavy blur transitions (focusPull, blurCut, whipPan) are
+// deprioritized: kept OUT of every family; the edit director (lib/edit-director.js) never picks them, and an authored
+// transitionOverride can still name one. The family biases the director's pool; it is no longer a modulo rotation.
 const TRANSITION_FAMILIES = {
-  paper: ["pageTurn", "paperTear", "slideCarryLeft", "dissolve"],
-  editorial: ["pushThrough", "slideCarryLeft", "focusPull", "slideCarryUp"],
-  blueprint: ["focusPull", "zoomPush", "pushThrough", "blurCut"],
-  print: ["halftoneCut", "paperTear", "whipPan", "slideCarryLeft"],
-  cinema: ["focusPull", "whipPan", "zoomPush", "zoomPull"],
-  kinetic: ["whipPan", "pushThrough", "halftoneCut", "slideCarryUp"],
+  paper: ["pageTurn", "paperTear", "slideCarryLeft", "filmSplice", "inkBleed"],
+  editorial: ["pushThrough", "slideCarryLeft", "matchCut", "slideCarryUp", "venetianWipe"],
+  blueprint: ["zoomPush", "pushThrough", "irisShutter", "matchCut", "venetianWipe"],
+  print: ["halftoneCut", "paperTear", "filmSplice", "slideCarryLeft", "inkBleed"],
+  cinema: ["matchCut", "zoomPush", "zoomPull", "irisShutter", "filmSplice"],
+  kinetic: ["pushThrough", "halftoneCut", "slideCarryUp", "venetianWipe", "zoomPush"],
 };
+/** the heavy blur transitions (see above) */
+const BLUR_TRANSITIONS = ["focusPull", "blurCut", "whipPan"];
 
 const STYLE_PACKS = {
   midCenturyEditorial: {
@@ -560,4 +566,4 @@ function toArtDirection(packOrId, overrides = {}) {
   };
 }
 
-module.exports = { STYLE_PACKS, TRANSITION_FAMILIES, pickStylePack, toArtDirection };
+module.exports = { STYLE_PACKS, TRANSITION_FAMILIES, BLUR_TRANSITIONS, pickStylePack, toArtDirection };

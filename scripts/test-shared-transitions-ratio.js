@@ -170,7 +170,13 @@ test("E. RatioSwitch: fullBleed16x9 only (never inside matBoard / a standing ana
   assert.ok(LG.resolveStageLayout({ layoutGrammar: "centered" }, "2.39:1").contentBox.top >= 156 - 1);
   assert.strictEqual(LG.frameTopInset("anamorphic239"), 156);
   const ix = read("src/engines/antidote/index.tsx");
-  assert.ok(/<RatioSwitch frame=\{artDir\?\.frame\}/.test(ix) && ix.indexOf("<CaptionLayer") < ix.indexOf("<RatioSwitch") && ix.indexOf("<SurfaceTexture />") < ix.indexOf("<CaptionLayer"), "mounted below <CaptionLayer>; <SurfaceTexture /> still before it");
+  const zi = /<RatioSwitch frame=\{artDir\?\.frame\}[^>]*zIndex=\{(\d+)\}/.exec(ix);
+  assert.ok(zi && Number(zi[1]) < 20, "Antidote: the matte is UNDER the captions (CaptionLayer is z 20)");
+  assert.ok(ix.indexOf("<SurfaceTexture />") < ix.indexOf("<RatioSwitch") && ix.indexOf("<RatioSwitch") < ix.indexOf("<CaptionLayer"), "after <SurfaceTexture />, before <CaptionLayer>");
+  assert.ok(/zIndex = 15/.test(read("src/engines/shared/RatioSwitch.tsx")), "the default z is 15");
+  assert.ok(/zIndex=\{40\}/.test(read("src/engines/vox/index.tsx")), "Vox: z 40, under the captions (z 55)");
+  assert.ok(/zIndex: 20/.test(read("src/engines/antidote/components/CaptionLayer.tsx")));
+  assert.ok(html(R.RatioSwitch, { frame: "fullBleed16x9", items: [{ fromFrame: 0, ratioSwitch: "2.39:1" }] }, 100).includes("z-index:15"), "rendered z-index 15 by default");
 });
 
 const MB = load('export * from "./MusicBed";');

@@ -555,6 +555,8 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
   let causalDone = []; // MECHANISM 2.0 (causal.ts): elements the current causal chain already reached
   let causalCount = {}; // MECHANISM 3.0 (causalLedger.ts): loop / clap / relabel firings the chain already ran
   let lastPlannedBg = null; // …and its final background (2026-10-24)
+  // scenes whose seam lib/edit-director.js decides (a 10x scene of a style-pack book that is not authored / continued / cold-open)
+  const editDirectable = new Set();
   const sceneSpecs = scenes.map((s, i) => {
     const next = scenes[i + 1];
     const durationFrames = (next ? next.from : s.end) - s.from;
@@ -1566,8 +1568,10 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       if (A.transitionOverride) {
         out.transition = { type: A.transitionOverride, frames: 12, color: PAL.red || "#F7C948" };
       } else if (pack10x && hasAny10xDevice(out) && i > 0 && !authorContinue && !coldOpenTransitionApplied) {
-        const fam = TRANSITION_FAMILIES[pack10x.transitionFamily || "editorial"] || TRANSITION_FAMILIES.editorial;
-        out.transition = { type: fam[i % fam.length], frames: 12, color: PAL.red || "#F7C948" };
+        // Melies 2B: no more `family[i % family.length]` (a blurred seam on EVERY scene, in a fixed order). The seam of this
+        // scene is decided by lib/edit-director.js planEditGrammar once the whole film exists (hard-cut baseline + motivated
+        // seams); here it is only marked as the director's to decide.
+        editDirectable.add(i);
       }
       if (fullStage10x) {
         out.characters = [];
@@ -1649,6 +1653,29 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
   {
     const entered = enterNewcomers(sceneSpecs, (shot) => !shotPreset(shot).dropsCast);
     if (entered.length) console.log(`↳ ${entered.length} figure(s) new to a continued take given a normal entrance: ${entered.slice(0, 8).join(", ")}${entered.length > 8 ? " …" : ""}`);
+  }
+
+  // MELIES 2B - THE EDIT. (1) the seams: a hard-cut baseline + motivated seams, in place of the per-scene modulo rotation;
+  // (2) the droughts: every > 3.7 s stretch with no visual event gets one (spotlights nobody timed, CutoutStage camera cuts,
+  // focal pushes on a single plate). Runs after every scene exists and after compile10xCues (so authored / cue-compiled
+  // times are already in), and never rewrites an authored decision (continueFromPrev, transitionOverride, authored `at`,
+  // cameraBeats, focalPushes). exitTransition is never stored: index.tsx derives it from the next scene's transition.
+  {
+    const ED = require("./lib/edit-director");
+    let man = {}; try { man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")) || {}; } catch { man = {}; }
+    const dna = man.visualDna || null;
+    let formParts = null;
+    try { const ff = man.form && require("./lib/narrative-form").filmForm(man.form, scenes.map((x) => ({ text: x.text, from: x.from }))); formParts = ff && ff.parts ? ff.parts : null; } catch { formParts = null; }
+    const { STYLE_PACKS: SP2, TRANSITION_FAMILIES: TF2 } = require("./lib/style-packs");
+    const pk = man.stylePack && SP2[man.stylePack] ? SP2[man.stylePack] : null;
+    const edit = ED.planEditGrammar(sceneSpecs, {
+      engine: "antidote", dna, opening: man.opening || null, formParts, fps: FPS, color: PAL.red || PAL.gold || null,
+      family: pk ? (TF2[pk.transitionFamily || "editorial"] || null) : null,
+      skip: (sc, i) => !editDirectable.has(i),
+    });
+    const fill = ED.fillMotionDroughts(sceneSpecs, { engine: "antidote", fps: FPS, wordsOf: (sc, i) => (scenes[i] && scenes[i].words ? scenes[i].words.map((w) => w.s - scenes[i].from) : []) });
+    if (edit.stats.candidates) console.log(`edit director: ${edit.stats.hardCuts}/${edit.stats.candidates} hard cuts (${Math.round(edit.stats.hardShare * 100)} %, ${edit.stats.axial} axial, ${edit.stats.smash} smash), ${edit.stats.seams} seams [${edit.stats.style}]`);
+    if (fill.stats.filled) console.log(`motion droughts filled on ${fill.stats.filled} scene(s): ${fill.stats.spotlights} spotlight time(s), ${fill.stats.cameraBeats} camera cut(s), ${fill.stats.focalPushes} focal push(es)`);
   }
 
   if (unresolvedAuthored.length) {
@@ -1802,6 +1829,8 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); const mb = man.musicBed; return (typeof mb === "string" && mb) || (mb && typeof mb === "object" && mb.bed) ? { musicBed: mb } : {}; } catch { return {}; } })(),
       // Phase 4 Single-World Cinema (2026-11-30): book.json `cinema` (4 = the cinema rules bind: lib/cinema-metrics.js)
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return Number(man.cinema) >= 4 ? { cinema: Number(man.cinema) } : {}; } catch { return {}; } })(),
+      // Melies 2B: the book's cinematography contract (BookVisualDNA): how it is cut, how the camera behaves, how its colour turns
+      ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); return man.visualDna && man.visualDna.cinematography ? { cinematography: man.visualDna.cinematography } : {}; } catch { return {}; } })(),
       // Antidote 10x (opt-in): per-book stylePack / artDirection from book.json
       // Phase 5a: a book with a BookVisualDNA wears it over its pack (medium lock, palette, fonts, frame, caption, surface)
       ...(() => { try { const man = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); const dnaAd = require("./lib/visual-dna").artDirectionOf(man.visualDna); const base = man.artDirection ? man.artDirection : man.stylePack ? require("./lib/style-packs").toArtDirection(man.stylePack) : null; if (!base && !Object.keys(dnaAd).length) return {}; return { artDirection: { ...(base || {}), ...dnaAd } }; } catch { return {}; } })(),

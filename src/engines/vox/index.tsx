@@ -123,7 +123,7 @@ export const VoxBook: React.FC<{ config: VoxConfig }> = ({ config }) => {
     {recipe ? <VoxRecipeCaptions captions={config.captions} recipe={recipe} pal={recipePal} fonts={recipeFonts} />
       : art ? <CinemaCaptions captions={config.captions} /> : <CaptionLayer captions={config.captions} skin={config.meta.skin} />}
     {/* Melies 2A: an authored ratioSwitch's matte bars - over the picture (z 40), under the captions (z 55) */}
-    <RatioSwitch frame="fullBleed16x9" items={config.beats} />
+    <RatioSwitch frame="fullBleed16x9" items={config.beats} zIndex={40} />
     {/* Melies 2A: the book's room tone (meta.musicBed; absent = none), ducked under the narration */}
     <MusicBed bed={config.meta.musicBed} captions={config.captions} />
     <ChapterOverlay chapters={chapters} word={parts && config.meta.form ? config.meta.form.part : undefined} />

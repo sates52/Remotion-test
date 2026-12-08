@@ -52,7 +52,7 @@ function plan(slug, { write = false } = {}) {
   if (write) {
     book.visualDna = dna;
     fs.writeFileSync(bookPath, JSON.stringify(book, null, 2) + "\n");
-    writeRegistry(DNA.registerFilm(DNA.readRegistry(ROOT), slug, { source: "planned", medium: dna.medium, caption: dna.caption, captionRecipe: dna.captionRecipe, frame: dna.frame, light: dna.light, palette: dna.palette, triad: dna.triad, hist: dna.fingerprint, at: today }));
+    writeRegistry(DNA.registerFilm(DNA.readRegistry(ROOT), slug, { source: "planned", medium: dna.medium, caption: dna.caption, captionRecipe: dna.captionRecipe, cinematography: dna.cinematography, frame: dna.frame, light: dna.light, palette: dna.palette, triad: dna.triad, hist: dna.fingerprint, at: today }));
     console.log(`✓ books/${slug}/book.json visualDna · data/visual-dna-registry.json`);
   }
   return dna;

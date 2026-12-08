@@ -48,6 +48,10 @@ const HOOK_DEVICE_MAP = {
   },
 };
 
+/** the cold open is the first 50 s: its seams are the hook-aligned ones below; the edit director (edit-director.js) leaves them alone */
+const COLD_OPEN_SECONDS = 50;
+const isColdOpen = (fromSec) => Number.isFinite(fromSec) && fromSec < COLD_OPEN_SECONDS;
+
 function coldOpenRulesBlock(opening) {
   if (!opening || !opening.hook) return "";
   const spec = HOOK_DEVICE_MAP[opening.hook] || HOOK_DEVICE_MAP.scene;
@@ -63,7 +67,7 @@ function coldOpenRulesBlock(opening) {
 }
 
 function applyColdOpenDirection(scene, { index = 0, fromSec = 999, opening = null, pack = null, authorContinue = false } = {}) {
-  if (!scene || typeof scene !== "object" || fromSec >= 50) return scene;
+  if (!scene || typeof scene !== "object" || !isColdOpen(fromSec)) return scene;
 
   // Energetic cold-open camera momentum without breaking authored zoom
   const cam = scene.camera || { zoom: [1, 1], panX: [0, 0], panY: [0, 0] };
@@ -98,4 +102,4 @@ function eventRelayRulesBlock() {
   ].join("\n");
 }
 
-module.exports = { HOOK_DEVICE_MAP, coldOpenRulesBlock, applyColdOpenDirection, eventRelayRulesBlock };
+module.exports = { COLD_OPEN_SECONDS, isColdOpen, HOOK_DEVICE_MAP, coldOpenRulesBlock, applyColdOpenDirection, eventRelayRulesBlock };

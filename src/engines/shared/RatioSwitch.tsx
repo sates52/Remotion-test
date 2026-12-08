@@ -62,7 +62,7 @@ export function frameForRatio(frame: string | null | undefined, ratioSwitch: unk
   return frame;
 }
 
-export const RatioSwitch: React.FC<{ frame?: string | null; items: { fromFrame: number; ratioSwitch?: unknown }[]; zIndex?: number }> = ({ frame: filmFrame, items, zIndex = 40 }) => {
+export const RatioSwitch: React.FC<{ frame?: string | null; items: { fromFrame: number; ratioSwitch?: unknown }[]; zIndex?: number }> = ({ frame: filmFrame, items, zIndex = 15 }) => {
   const now = useCurrentFrame();
   // only a plain full-bleed film (no mat, no standing anamorphic frame)
   if (filmFrame && filmFrame !== "fullBleed16x9") return null;

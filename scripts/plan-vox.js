@@ -1163,8 +1163,30 @@ function placePrompt(look) {
     ownFrame.placeImages = placeIds.map((id) => ({ id, path: `scenes/${SLUG}/place-${id}.png`, prompt: placePrompt(BOOK_PLACES[id].look) }));
     ownFrame.home = finalBeats.find((b) => b.place) ? finalBeats.find((b) => b.place).place : homeId;
   }
+  // MELIES 2B - THE EDIT AND THE LOOK (new plans only; `--legacy-edit` keeps the old paper-dip film). The book's
+  // BookVisualDNA (or, for a book without one, the DNA the planner would give it: engine "vox" = a full-bleed frame) supplies
+  // the cinematography, the type families and the six-axis caption recipe; the edit director then decides every seam
+  // (hard-cut baseline + motivated seams -> beat.transition) and fills every > 3.7 s drought (-> camera.focalPushes).
+  // Authored beats keep their own: a design that names a transition / camera is never rewritten (invariant 1).
+  const editMeta = {};
+  if (!args["legacy-edit"]) {
+    const DNA = require("./lib/visual-dna"), ED = require("./lib/edit-director");
+    let man = {}; try { man = JSON.parse(fs.readFileSync(require("./lib/paths").abs.manifest(SLUG), "utf8")) || {}; } catch { man = {}; }
+    let dna = man.visualDna || null;
+    if (!dna) { try { dna = DNA.planDna({ slug: SLUG, book: { ...man, engine: "vox" }, registry: DNA.readRegistryWithWorktrees(require("path").join(__dirname, "..")) }); } catch { dna = null; } }
+    const look = DNA.voxArtFromDna(dna);
+    if (look) {
+      if (look.cinematography) editMeta.cinematography = look.cinematography;
+      if (look.fonts) editMeta.fonts = look.fonts;
+      if (look.captionRecipe) editMeta.captionRecipe = look.captionRecipe;
+    }
+    // a beat that already carries a transition / focal pushes was set by an author or an earlier pass: not the director's
+    const authoredBeat = (b) => !!(b && (b.transition || (b.camera && b.camera.focalPushes)));
+    ED.planEditGrammar(finalBeats, { engine: "vox", dna, formParts: ownFrame.form && ownFrame.form.parts ? ownFrame.form.parts : null, fps: FPS, color: dna && dna.palette ? dna.palette.accent : null, skip: authoredBeat });
+    ED.fillMotionDroughts(finalBeats, { engine: "vox", fps: FPS });
+  }
   const config = {
-    meta: { title: TITLE, author: AUTHOR, genre: GENRE, slug: SLUG, audio: AUDIO, fps: FPS, width: 1920, height: 1080, totalFrames, until: UNTIL === Infinity ? null : UNTIL, planner: USE_LLM ? "llm" : "heuristic", ...(SFX ? { sfx: true } : {}), ...ownFrame, generatedAt: new Date().toISOString() },
+    meta: { title: TITLE, author: AUTHOR, genre: GENRE, slug: SLUG, audio: AUDIO, fps: FPS, width: 1920, height: 1080, totalFrames, until: UNTIL === Infinity ? null : UNTIL, planner: USE_LLM ? "llm" : "heuristic", ...(SFX ? { sfx: true, sfxPack: "softFoley" } : {}), ...editMeta, ...ownFrame, generatedAt: new Date().toISOString() },
     captions,
     beats: finalBeats,
   };

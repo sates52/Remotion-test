@@ -106,6 +106,7 @@ test("opacity dip: beat.transition != null turns the 8f / 6f dip off (a hard cut
   for (const b of [planned, planned2]) { for (const f of [0, 4, 60, 119]) assert.strictEqual(dipped(b, f), 1, `planned seam: opaque at ${f}`); }
   // the legacy transform string is exactly what it was (no focal prefix)
   assert.ok(/transform:translateY\(26px\)/.test(html(M.StatementScene, { beat: legacy }, 0)), "legacy transform unchanged");
+  for (const b of [planned, planned2]) for (const f of [0, 3, 9]) assert.ok(/transform:translateY\(0px\)/.test(html(M.StatementScene, { beat: b }, f)), `planned seam: no vertical bounce at ${f}`);
   // cinema: the FadeIn 0.6 -> 1 dip
   const cin = (b, f) => html(M.CinemaPanel, { beat: { ...b, type: "cinemaPanel", images: [{ path: "scenes/x/a.png" }] } }, f);
   assert.ok(/opacity:0\.6/.test(cin(legacy, 0)) && !/opacity:0\.6/.test(cin(planned, 0)), "CinemaPanel: the soft dip is off on a planned seam");

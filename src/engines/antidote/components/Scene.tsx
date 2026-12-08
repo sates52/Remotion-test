@@ -7,7 +7,7 @@ import { ChapterCard } from "./ChapterCard";
 import { Diagram } from "./Diagram";
 import { RelationshipStage } from "./RelationshipStage";
 import { transitionRender, transitionExit } from "./Transition";
-import { evalFocalPushes } from "../../shared/camera";
+import { evalFocalPushes, focalTransform } from "../../shared/camera";
 import { AtmosphereOverlay } from "./AtmosphereOverlay";
 import { Motif } from "../motifs";
 import { resolveBody, shotPreset, stageChar, stageText } from "../shots";
@@ -435,6 +435,10 @@ const slotOrdered = (bodies: CharacterSpec[], plan: ScenePlan): CharacterSpec[] 
  * still frame before it). `exitStart` is the frame of THIS scene's sequence at which the next scene's sequence starts
  * (= where its entry begins); `exitFrames` is that overlap. Absent = the scene draws exactly as before (no wrapper).
  */
+/** Melies 2B: a focal push moves the DEVICE layer too (a single plate is not on the Backdrop). No push = no wrapper, DOM unchanged. */
+const FocalLayer: React.FC<{ css?: string; children: React.ReactNode }> = ({ css, children }) =>
+  css ? <div data-focal-layer="" style={{ position: "absolute", inset: 0, transform: css, transformOrigin: "50% 50%" }}>{children}</div> : <>{children}</>;
+
 export const Scene: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible; multiplane?: boolean; continuity?: ScenePlan; prevBg?: SceneSpec["bg"]; singleRelation?: boolean; exitTransition?: TransitionSpec | null; exitFrames?: number; exitStart?: number }> = (props) => {
   const { scene, transIn = 0, exitTransition, exitFrames = 0, exitStart } = props;
   const frame = useCurrentFrame();
@@ -467,10 +471,12 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
   // camera.focalPushes (shared/camera.ts) ride on top of the old zoom/pan/punch. Neither present = cam0, byte-identical.
   const lockedOff = (scene as { heroMoment?: boolean }).heroMoment === true || (scene as { staticHold?: boolean }).staticHold === true;
   const focalPushes = (scene.camera as { focalPushes?: Parameters<typeof evalFocalPushes>[2] } | undefined)?.focalPushes;
+  const fp = !lockedOff && focalPushes && focalPushes.length ? evalFocalPushes(local, scene.durationFrames, focalPushes) : null;
   const cam = lockedOff ? { ...cam0, scale: 1, x: 0, y: 0 }
-    : focalPushes && focalPushes.length
-      ? (() => { const fp = evalFocalPushes(local, scene.durationFrames, focalPushes); return { ...cam0, scale: cam0.scale * fp.zoom, x: cam0.x - fp.panX, y: cam0.y - fp.panY }; })()
+    : fp ? { ...cam0, scale: cam0.scale * fp.zoom, x: cam0.x - fp.panX, y: cam0.y - fp.panY }
       : cam0;
+  // the same push on the device layer of a 10x scene (a plate does not live on the Backdrop): see <FocalLayer> below
+  const focalCss = fp ? focalTransform(fp) : undefined;
   const t = transitionRender(transition, frame);
   const bg = scene.bg ?? { type: "flat" as const, colors: ["#8FC0E8"], set: "none" as const, texture: "none" as const };
   const stagePal = bg.stageMood ? resolveArtPalette(ad, bg.stageMood) : null;
@@ -503,6 +509,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
             <Backdrop bg={stagePrevBg} cam={{ x: 0, y: 0, scale: 1.03 }} durationFrames={scene.durationFrames} />
           </AbsoluteFill>
         ) : null}
+        <FocalLayer css={focalCss}>
         {scene.annotatedScene ? <AnnotatedScene spec={scene.annotatedScene} localFrame={local} stageMood={bg.stageMood} /> : null}
         {scene.cohortGrid ? <CohortGrid spec={scene.cohortGrid} localFrame={local} stageMood={bg.stageMood} /> : null}
         {scene.timelineScrub ? <TimelineScrub spec={scene.timelineScrub} localFrame={local} stageMood={bg.stageMood} /> : null}
@@ -554,6 +561,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
             overImage={!!bg.image}
           />
         )) : null}
+        </FocalLayer>
         {!ownLight && scene.lighting ? <CinemaLight stageMood={bg.stageMood} soft /> : null}
         {/* Phase 5b: the air of the place (rain / snow / dust / fog / embers) — absent = nothing */}
         {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}

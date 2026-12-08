@@ -30,7 +30,20 @@ function loadTs(entry, tag) {
 
 const TRANS_REL = "src/engines/antidote/components/Transition.tsx";
 const cur = loadTs(path.join(ROOT, TRANS_REL), "transition-current");
-const headSrc = execFileSync("git", ["show", `HEAD:${TRANS_REL}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 << 20 });
+// The byte-identity baseline is Transition.tsx as it was BEFORE Melies 2A moved it to src/engines/shared (that commit's
+// parent, 8d63f0a6): at HEAD the antidote path is a one-line re-export, so HEAD's own file would compare the code with
+// itself. A checkout that does not have the base commit (a shallow clone) falls back to HEAD's file (the shared module).
+const SHARED_REL = "src/engines/shared/Transition.tsx";
+const BASELINE_REFS = [["8d63f0a6", TRANS_REL], ["HEAD", TRANS_REL], ["HEAD", SHARED_REL]];
+let headSrc = null;
+for (const [ref, rel] of BASELINE_REFS) {
+  try {
+    const src = execFileSync("git", ["show", `${ref}:${rel}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 16 << 20, stdio: ["ignore", "pipe", "ignore"] });
+    if (/^\s*export \* from/.test(src)) continue; // a re-export shim is not a baseline
+    headSrc = src; break;
+  } catch { /* ref or path not there */ }
+}
+assert.ok(headSrc, "a baseline Transition.tsx exists");
 const headDir = path.join(TMP, "head", "components");
 fs.mkdirSync(headDir, { recursive: true });
 fs.writeFileSync(path.join(TMP, "head", "schema.ts"), "export type TransitionSpec = { type: string; frames: number; color?: string };\n");
