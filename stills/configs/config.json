@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "slug": "bargaining-for-advantage",
+    "title": "Bargaining for Advantage: Negotiation Strategies for Reasonable People",
+    "author": "G. Richard Shell",
+    "genre": "business",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "botanicalWoodcut",
+      "style": "thick oil impasto painting, heavy visible brush strokes, rich chiaroscuro, midnight blue, chartreuse and pale lavender grey color palette",
+      "mood": "sageBotanical",
+      "polarity": "dark",
+      "typography": "slab",
+      "annotationStyle": "underline",
+      "nodeShape": "arch",
+      "layoutGrammar": "editorialRight",
+      "transitionFamily": "paper",
+      "captionAlign": "center",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#1F003E",
+        "bgAlt": "#2A1049",
+        "surface": "#362055",
+        "surfaceBorder": "#4E3E69",
+        "ink": "#EEE7FF",
+        "muted": "#C5BADD",
+        "accent": "#B5CE5F",
+        "accent2": "#83D1A8",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"DM Serif Display\"",
+      "fontBody": "\"Crimson Pro\"",
+      "dnaMedium": "oilImpasto",
+      "dnaTexture": "canvasWeave",
+      "frame": "anamorphic239",
+      "captionArch": "serifItalicPlain",
+      "captionRecipe": {
+        "face": "bodyRoman",
+        "size": 46,
+        "block": "gradient",
+        "align": "lowerThird",
+        "mark": "weight",
+        "edge": "accentDot"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a kitchen phone call",
+        "action": "the box of citrus grows",
+        "payoff": "a teenager wins the bargain"
+      },
+      "hookPoster": {
+        "kicker": "A KITCHEN, THANKSGIVING WEEK",
+        "setup": "A professor of negotiation takes a call.",
+        "payoff": "A teenager outbargains him.",
+        "beforeImage": "scenes/bargaining-for-advantage/ld-box-small.png",
+        "afterImage": "scenes/bargaining-for-advantage/ld-box-big.png",
+        "beforeLabel": "The $11 box",
+        "afterLabel": "The $20 box",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "twoShot",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the engraved watch",
+        "action": "a small gift breaks the script",
+        "payoff": "the shark owes a favor"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/bargaining-for-advantage/ld-boardroom.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "smith",
+            "image": "scenes/bargaining-for-advantage/ld-smith.png",
+            "x": 1330,
+            "y": 520,
+            "height": 560,
+            "enter": "fade"
+          },
+          {
+            "id": "jovanovich",
+            "image": "scenes/bargaining-for-advantage/ld-jovanovich.png",
+            "x": 620,
+            "y": 600,
+            "height": 600,
+            "enter": "left",
+            "at": 20,
+            "action": "stepIn",
+            "actionAt": 70
+          }
+        ],
+        "banner": {
+          "text": "A gift, not a move.",
+          "at": 40
+        }
+      },
+      "id": "lookdev-ld-watch",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the $1,000 chair experiment",
+        "action": "two strangers swap chairs",
+        "payoff": "both win"
+      },
+      "annotatedScene": {
+        "image": "scenes/bargaining-for-advantage/ld-roundtable.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 760,
+            "cy": 520,
+            "rx": 150,
+            "label": "one chair",
+            "note": "the obvious fight",
+            "at": 30
+          },
+          {
+            "cx": 1180,
+            "cy": 520,
+            "rx": 150,
+            "label": "swap places",
+            "note": "both get paid",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-chairs",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "closeUp",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the gauge nobody trusts",
+        "action": "a doubt is raised and dropped",
+        "payoff": "deference has a cost",
+        "mechanismSpec": {
+          "cause": "the co-pilot sees a wrong reading",
+          "mechanism": [
+            "he says it looks wrong",
+            "the captain says it is fine"
+          ],
+          "effect": "he defers and the flight goes on"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/bargaining-for-advantage/ld-cockpit-panel.png",
+        "kenBurns": "panRight",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 820,
+            "cy": 600,
+            "rx": 150,
+            "label": "a reading that looks wrong",
+            "at": 20
+          },
+          {
+            "cx": 1260,
+            "cy": 400,
+            "rx": 160,
+            "label": "the captain's call",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "verb": "overruled",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-cockpit",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the Washington standoff",
+        "action": "three hours of talk",
+        "payoff": "consistency, not force, ends it"
+      },
+      "editorialSpread": {
+        "image": "scenes/bargaining-for-advantage/ld-foldingtable.png",
+        "mediaSide": "left",
+        "kicker": "WASHINGTON, 1977",
+        "headline": "Three hours of talk.",
+        "points": [
+          {
+            "label": "Two small demands met",
+            "detail": "a channel opens",
+            "at": 40
+          },
+          {
+            "label": "Three ambassadors",
+            "detail": "he is heard",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-standoff",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the moved deadline",
+        "action": "scarcity is priced",
+        "payoff": "an hour costs $45 million",
+        "mechanismSpec": {
+          "cause": "the offer expires at one o'clock",
+          "mechanism": [
+            "the board needs time",
+            "the bidder sells the hour"
+          ],
+          "effect": "the deadline moves for $45 million"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "the offer",
+            "image": "scenes/bargaining-for-advantage/ld-step-pad.png",
+            "at": 10
+          },
+          {
+            "label": "1 P.M.",
+            "image": "scenes/bargaining-for-advantage/ld-step-one.png",
+            "at": 60
+          },
+          {
+            "label": "the board waits",
+            "image": "scenes/bargaining-for-advantage/ld-step-door.png",
+            "at": 110
+          },
+          {
+            "label": "2 P.M.",
+            "image": "scenes/bargaining-for-advantage/ld-step-two.png",
+            "at": 160
+          }
+        ],
+        "callout": "An hour, priced.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-deadline",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Sifford and the globe",
+        "action": "a bluff bargains the price down",
+        "payoff": "where a bluff becomes a lie"
+      },
+      "annotatedScene": {
+        "image": "scenes/bargaining-for-advantage/ld-store-globe.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 640,
+            "rx": 150,
+            "label": "a nick in the stand",
+            "at": 50
+          },
+          {
+            "cx": 1300,
+            "cy": 420,
+            "rx": 160,
+            "label": "a made-up catalog price",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-globe",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 150,
+      "shotScale": "closeUp",
+      "lighting": "starkContrast",
+      "cast": [],
+      "concept": null,
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the engraved watch",
+        "action": "a gift crosses the table",
+        "payoff": "reasonable people win"
+      },
+      "annotatedScene": {
+        "image": "scenes/bargaining-for-advantage/ld-watch-hero.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1000,
+            "cy": 560,
+            "rx": 120,
+            "label": "one small gift",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
