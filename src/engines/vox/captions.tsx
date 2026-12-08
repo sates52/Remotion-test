@@ -46,7 +46,6 @@ export const CaptionLayer: React.FC<{ captions: Caption[]; highlightColor?: stri
           maxWidth: 1480,
           textAlign: "center",
           background: "rgba(18, 20, 24, 0.90)",
-          backdropFilter: "blur(12px)",
           borderRadius: 16,
           padding: "16px 32px",
           display: "flex",
@@ -84,7 +83,6 @@ export const CaptionLayer: React.FC<{ captions: Caption[]; highlightColor?: stri
                   : "none",
                 transform: current ? "scale(1.04)" : "scale(1)",
                 display: "inline-block",
-                transition: "transform 0.08s ease-out",
               }}
             >
               {w.w}

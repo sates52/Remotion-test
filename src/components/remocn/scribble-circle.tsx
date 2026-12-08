@@ -69,7 +69,7 @@ export function scribbleCirclePath(args: ScribbleCircleGeometry): {
   marginX: number;
   marginY: number;
 } {
-  const grain = args.grain ?? 1;
+  const grain = args.grain ?? 0;
   const reach = brushReach(args.strokeWidth, grain);
   const marginX = reach + (args.width / 2) * NOISE + args.width * CENTRE;
   const marginY = reach + (args.height / 2) * NOISE + args.height * CENTRE;
@@ -122,7 +122,7 @@ export function ScribbleCircle({
   strokeWidth = 14,
   pressure = 0.2,
   release = 1,
-  grain = 1,
+  grain = 0,
   delay = 0,
   durationSteps = 10,
   laps = 1.15,

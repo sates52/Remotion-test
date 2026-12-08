@@ -43,8 +43,10 @@ export const DeskPerspective: React.FC<{
   const frame = useCurrentFrame();
 
   // Temel yaşayan kamera nefes alması (asla donuk kalmaz)
-  const driftX = drift ? Math.sin(frame / 65) * 0.8 : 0;
-  const driftY = drift ? Math.cos(frame / 75) * 0.6 : 0;
+  // one-way, bounded settle (no perpetual sin/cos wobble)
+  const clampOpt = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const driftX = drift ? interpolate(frame, [0, 900], [-0.4, 0.4], clampOpt) : 0;
+  const driftY = drift ? interpolate(frame, [0, 900], [0.3, -0.3], clampOpt) : 0;
 
   // Kameranın masadaki sinematik seyahati (Kamera Koreografisi)
   let motionX = 0;
@@ -66,8 +68,9 @@ export const DeskPerspective: React.FC<{
     motionZoom = interpolate(frame, [0, 180], [1.06, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   } else {
     // Klasik hafif gezinme
-    motionX = drift ? Math.sin(frame / 120) * 16 : 0;
-    motionY = drift ? (frame * 0.12) % 20 : 0;
+    motionX = drift ? interpolate(frame, [0, 900], [-16, 16], clampOpt) : 0;
+    // bounded monotonic glide (the old `% 20` snapped back 20px every ~167 frames)
+    motionY = drift ? interpolate(frame, [0, 900], [0, 20], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   }
 
   return (
@@ -92,7 +95,6 @@ export const DeskPerspective: React.FC<{
           justifyContent: "center",
           transformStyle: "preserve-3d",
           transform: `scale(${motionZoom}) rotateX(${tiltX + driftY}deg) rotateY(${tiltY + driftX}deg) translateZ(${depth}px) translate(${motionX}px, ${motionY}px)`,
-          transition: "transform 0.1s ease-out",
         }}
       >
         {children}

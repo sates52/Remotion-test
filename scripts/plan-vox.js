@@ -909,6 +909,11 @@ function placePrompt(look) {
     const sourceMatch = texts[i].match(/\b(?:according to|study by|research at|published in|harvard|stanford|in chapter \d+)\b[^,\.\;]{0,36}/i);
     const sourceRef = sourceMatch ? sourceMatch[0].trim().toUpperCase() : undefined;
     const props = { text: texts[i], kicker, emphasis, items, keywords: kws, ...payload, ...(sourceRef ? { sourceRef } : {}) };
+    // authored on-screen text (storyboard.onScreenText) rides to the beat; the renderer's checker decides if it shows
+    if (d.storyboard && typeof d.storyboard.onScreenText === "string") {
+      const onScreenText = d.storyboard.onScreenText.trim();
+      if (onScreenText && !/^none$/i.test(onScreenText)) props.onScreenText = onScreenText;
+    }
     if (i === 0) { props.title = TITLE; props.author = AUTHOR; if (!props.kicker) props.kicker = "BOOK BREAKDOWN"; }
 
     if (type === "compare") {

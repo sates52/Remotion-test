@@ -12,6 +12,8 @@ export interface StrikethroughReplaceProps {
   speed?: number;
   className?: string;
   containerStyle?: React.CSSProperties;
+  /** Beat-local length; defaults to min(composition duration, 90). */
+  durationFrames?: number;
 }
 
 export function StrikethroughReplace({
@@ -25,9 +27,11 @@ export function StrikethroughReplace({
   speed = 1,
   className,
   containerStyle,
+  durationFrames,
 }: StrikethroughReplaceProps) {
   const frame = useCurrentFrame() * speed;
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames: compFrames } = useVideoConfig();
+  const durationInFrames = durationFrames ?? Math.min(compFrames, 90);
 
   // Phases:
   // 0 .. 35% -> draw strikethrough across `from`

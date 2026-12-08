@@ -126,6 +126,8 @@ export function BrushGrain({
   strokeWidth: number;
   grain: number;
 }) {
+  // grain <= 0 draws no filter: feTurbulence is a per-frame CPU cost on the 2-vCPU runners
+  if (!(grain > 0)) return null;
   return (
     <defs>
       <filter

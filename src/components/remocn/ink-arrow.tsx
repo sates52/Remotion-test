@@ -99,7 +99,7 @@ export function inkArrowViewport(
   curvature: number,
   headSize: number,
   strokeWidth: number,
-  grain = 1,
+  grain = 0,
 ): { width: number; height: number } {
   const distance = Math.hypot(to.x - from.x, to.y - from.y);
   const margin =
@@ -137,7 +137,7 @@ export function InkArrow({
   strokeWidth = 8,
   pressure = 0.2,
   release = 1,
-  grain = 1,
+  grain = 0,
   delay = 0,
   drawDur = 24,
   headSize = 24,

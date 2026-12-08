@@ -34,6 +34,21 @@ const CONTINENTS: Record<string, string> = {
   // Avustralya & Okyanusya
   oceania:
     "M 720,340 L 800,330 L 830,380 L 790,430 L 730,410 Z M 835,420 L 850,430 L 840,460 Z",
+  // Orta Doğu (Anadolu–Arap Yarımadası–İran platosu; Asya/Afrika ile sınır paylaşır, sonra çizilir)
+  middleEast:
+    "M 535,160 L 585,150 L 635,170 L 650,215 L 620,250 L 585,270 L 560,235 L 540,200 Z",
+};
+
+/** Per-region map furniture: default pin, coordinate-ruler text, scale text. */
+const REGION_META: Record<string, { pin: [number, number]; grid: string; scale: string }> = {
+  world: { pin: [480, 180], grid: "GRID: 48°N / 12°E", scale: "SCALE: 1:50M" },
+  europe: { pin: [465, 125], grid: "GRID: 50°N / 10°E", scale: "SCALE: 1:20M" },
+  northAmerica: { pin: [225, 140], grid: "GRID: 45°N / 100°W", scale: "SCALE: 1:40M" },
+  southAmerica: { pin: [265, 380], grid: "GRID: 15°S / 60°W", scale: "SCALE: 1:35M" },
+  africa: { pin: [490, 280], grid: "GRID: 5°N / 20°E", scale: "SCALE: 1:40M" },
+  asia: { pin: [660, 160], grid: "GRID: 40°N / 90°E", scale: "SCALE: 1:45M" },
+  middleEast: { pin: [592, 205], grid: "GRID: 30°N / 45°E", scale: "SCALE: 1:15M" },
+  oceania: { pin: [775, 385], grid: "GRID: 25°S / 135°E", scale: "SCALE: 1:30M" },
 };
 
 // ── 2. ROTA İZLEME (ANIMATED ROUTE FLIGHT PATH) ────────────────────────────
@@ -272,6 +287,8 @@ export const GeoMap: React.FC<{
   highlightRegion?: "europe" | "northAmerica" | "asia" | "middleEast" | "world";
   route?: { from: [number, number]; to: [number, number]; label?: string };
   targetLabel?: string;
+  /** explicit pin position (map space 960×540); wins over the region's default pin */
+  pinCoord?: [number, number];
   width?: number;
   height?: number;
   showCreases?: boolean;
@@ -280,12 +297,15 @@ export const GeoMap: React.FC<{
   highlightRegion = "world",
   route,
   targetLabel,
+  pinCoord,
   width = 1100,
   height = 620,
   showCreases = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  const meta = REGION_META[highlightRegion] || REGION_META.world;
 
   const unfold = spring({
     frame: frame - startFrame,
@@ -338,11 +358,7 @@ export const GeoMap: React.FC<{
         {/* Kıtalar ve Kara Parçaları */}
         <g opacity={drawIn}>
           {Object.entries(CONTINENTS).map(([key, path]) => {
-            const isHighlighted =
-              highlightRegion === "world" ||
-              (highlightRegion === "europe" && key === "europe") ||
-              (highlightRegion === "northAmerica" && key === "northAmerica") ||
-              (highlightRegion === "asia" && key === "asia");
+            const isHighlighted = highlightRegion === "world" || key === highlightRegion;
 
             return (
               <path
@@ -378,8 +394,8 @@ export const GeoMap: React.FC<{
           />
         ) : targetLabel ? (
           <DropPin
-            x={480}
-            y={180}
+            x={(pinCoord || meta.pin)[0]}
+            y={(pinCoord || meta.pin)[1]}
             startFrame={startFrame + 16}
             label={targetLabel}
           />
@@ -387,8 +403,8 @@ export const GeoMap: React.FC<{
 
         {/* Harita Kenar Koordinat Cetveli (Compass & Scale ticks) */}
         <g fill={INK} opacity={0.4} fontSize={10} fontFamily={HEADLINE}>
-          <text x={14} y={24}>GRID: 48°N / 12°E</text>
-          <text x={840} y={524}>SCALE: 1:50M</text>
+          <text x={14} y={24}>{meta.grid}</text>
+          <text x={840} y={524}>{meta.scale}</text>
         </g>
       </svg>
     </div>

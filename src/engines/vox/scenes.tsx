@@ -228,6 +228,7 @@ const StatScene: React.FC<{ beat: Beat }> = ({ beat }) => {
                 suffix={cleanMatch![3] ?? ""}
                 fontSize={160}
                 color={RED}
+                durationFrames={Math.min(60, Math.max(24, Math.round(beat.durationFrames * 0.45)))}
               />
             </ScribbleCircle>
           </div>
@@ -359,6 +360,7 @@ const CompareScene: React.FC<{ beat: Beat }> = ({ beat }) => {
             toColor={INK}
             fontSize={68}
             fontWeight={900}
+            durationFrames={Math.min(120, Math.max(45, Math.round(beat.durationFrames * 0.65)))}
           />
         </div>
       </Scene>
@@ -486,6 +488,7 @@ const ChartScene: React.FC<{ beat: Beat }> = ({ beat }) => {
           strokeColor={RED}
           textColor={INK}
           gridColor="rgba(30,42,36,0.14)"
+          durationFrames={Math.min(120, Math.max(36, Math.round(beat.durationFrames * 0.6)))}
         />
       </div>
     </Scene>

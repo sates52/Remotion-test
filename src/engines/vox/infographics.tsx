@@ -81,7 +81,6 @@ export const ScaleMatrix: React.FC<{
                 backgroundColor: isTarget && i < counter ? RED : "rgba(26,26,26,0.2)",
                 transform: `scale(${isTarget && i < counter ? 0.8 + pop * 0.4 : 0.8})`,
                 boxShadow: isTarget && i < counter ? `0 0 6px rgba(224,67,41,0.6)` : "none",
-                transition: "background-color 0.15s ease",
               }}
             />
           );

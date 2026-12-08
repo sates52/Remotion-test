@@ -19,6 +19,8 @@ export interface RollingNumberProps {
   suffix?: string;
   className?: string;
   style?: React.CSSProperties;
+  /** Beat-local count length; defaults to min(composition duration, 45). */
+  durationFrames?: number;
 }
 
 const COUNT_PORTION = 0.8;
@@ -125,6 +127,7 @@ export function RollingNumber({
   suffix = "",
   className,
   style,
+  durationFrames,
 }: RollingNumberProps) {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -132,7 +135,8 @@ export function RollingNumber({
   const start = Math.max(0, Math.round(from));
   const end = Math.max(0, Math.round(to));
 
-  const e = easedProgress(frame, speed, durationInFrames);
+  const countFrames = durationFrames ?? Math.min(durationInFrames, 45);
+  const e = easedProgress(frame, speed, countFrames);
   const current = start + e * (end - start);
 
   const maxVal = Math.max(start, end);

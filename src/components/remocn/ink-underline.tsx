@@ -49,7 +49,7 @@ export function InkUnderline({
   thickness = 12,
   pressure = 1,
   release = 0.15,
-  grain = 1,
+  grain = 0,
   delay = 0,
   durationSteps = 5,
   seed = "ink",

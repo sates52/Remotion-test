@@ -15,6 +15,8 @@ export interface AnimatedLineChartProps {
   showDot?: boolean;
   speed?: number;
   className?: string;
+  /** Beat-local draw length; defaults to min(composition duration, 90). */
+  durationFrames?: number;
 }
 
 export function AnimatedLineChart({
@@ -31,9 +33,11 @@ export function AnimatedLineChart({
   showDot = true,
   speed = 1,
   className,
+  durationFrames,
 }: AnimatedLineChartProps) {
   const frame = useCurrentFrame() * speed;
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames: compFrames } = useVideoConfig();
+  const durationInFrames = durationFrames ?? Math.min(compFrames, 90);
 
   const paddingLeft = 70;
   const paddingRight = 40;

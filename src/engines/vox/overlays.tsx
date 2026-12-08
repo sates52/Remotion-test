@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Chapter } from "./schema";
 import { INK, RED, PAPER, HEADLINE, SERIF } from "./palette";
 import { InkUnderline } from "../../components/remocn";
@@ -12,14 +12,8 @@ export function formChapters(form?: { part: string; parts: { n: number; from: nu
   return form.parts.map((p) => ({ index: p.n, fromFrame: p.from, label: p.title || `${form.part} ${p.n}` }));
 }
 
-export const ChapterOverlay: React.FC<{ chapters?: Chapter[]; word?: string }> = ({ chapters, word = "CHAPTER" }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (!chapters || !chapters.length) return null;
-  const hold = Math.round(CHAPTER_HOLD * fps);
-  const active = chapters.find((c) => c.index > 0 && frame >= c.fromFrame && frame < c.fromFrame + hold);
-  if (!active) return null;
-  const local = frame - active.fromFrame;
+const ChapterCard: React.FC<{ active: Chapter; hold: number; word: string }> = ({ active, hold, word }) => {
+  const local = useCurrentFrame(); // inside <Sequence>: already card-local
   const inX = interpolate(local, [0, 12], [-620, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const op = Math.min(
     interpolate(local, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
@@ -43,6 +37,21 @@ export const ChapterOverlay: React.FC<{ chapters?: Chapter[]; word?: string }> =
         </div>
       </div>
     </AbsoluteFill>
+  );
+};
+
+export const ChapterOverlay: React.FC<{ chapters?: Chapter[]; word?: string }> = ({ chapters, word = "CHAPTER" }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!chapters || !chapters.length) return null;
+  const hold = Math.round(CHAPTER_HOLD * fps);
+  const active = chapters.find((c) => c.index > 0 && frame >= c.fromFrame && frame < c.fromFrame + hold);
+  if (!active) return null;
+  // card-local clock: InkUnderline (and any spring inside) starts at the card, not at the film
+  return (
+    <Sequence from={active.fromFrame} durationInFrames={hold} layout="none">
+      <ChapterCard active={active} hold={hold} word={word} />
+    </Sequence>
   );
 };
 
