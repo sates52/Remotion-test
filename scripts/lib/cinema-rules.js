@@ -89,6 +89,8 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
       "  184 / 187): name the act on screen in 2–4 words on the verb. Flux surfaces are clean, blank and unlabelled (wordless editorial",
       "  art) — the engine writes the words.");
   }
+  // Melies 2C: Flux prompts name the physical cause of the picture, not its mood
+  L.push("", "### Prompts — name the cause, not the mood (Melies law 5)", "", ...require("./physical-prompt").physicalRulesLines());
   L.push("", "### Motion — film the passage, not the slide (Phase 5b)", "",
     "- **Sequences of 3–5 beats**: establish (wide, the place; an `atmosphere`: rain / snow / dust / fog / embers) → escalate",
     "  (medium, the people; `cameraBeats` cut shot / reverse shot inside one cutoutStage) → detail (closeUp or an",

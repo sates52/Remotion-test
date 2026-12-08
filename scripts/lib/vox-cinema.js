@@ -51,6 +51,9 @@ fills the whole frame with one slow camera move. Use them for the book's stronge
 - \`"type": "cinemaAnnotatedSplit"\` — a split whose halves point at what to look at:
   \`"leftNotes"/"rightNotes": [{ "x": 40, "y": 30, "text": "≤ 5 words" }]\` (x, y in % of that half).
 The merge checks each one has what it needs to draw.
+
+## Prompts — name the cause, not the mood (Melies law 5)
+${require("./physical-prompt").physicalRulesLines().join("\n")}
 `;
 }
 

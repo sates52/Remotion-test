@@ -32,7 +32,7 @@ const pv = src("scripts/plan-vox.js");
 check("plan-vox reads the story bible's places and writes beat.place", /BOOK_PLACES/.test(pv) && /\.\.\.\(bookPlace \? \{ place: bookPlace \} : \{\}\)/.test(pv));
 check("plan-vox writes meta.places, placeImages and home", /ownFrame\.places = /.test(pv) && /ownFrame\.placeImages = /.test(pv) && /ownFrame\.home = /.test(pv));
 check("a book with places is not demoted imagefocus → statement", /!Object\.keys\(BOOK_PLACES\)\.length\) type = "statement"/.test(pv));
-check("the place prompt asks for an empty place with a calm middle and no text", /No people, no figures, nobody/.test(pv) && /calm open middle third/.test(pv) && /no text/.test(pv));
+check("the place prompt asks for an empty place with a calm middle and no text", /No people, no figures, nobody/.test(pv + src("scripts/lib/physical-prompt.js")) && /calm open middle third/.test(pv + src("scripts/lib/physical-prompt.js")) && /no text/.test(pv + src("scripts/lib/physical-prompt.js")));
 
 // 3. the generator makes the place images and drops a place whose image did not generate
 const gen = src("scripts/gen-vox-images.py");

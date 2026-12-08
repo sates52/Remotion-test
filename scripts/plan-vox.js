@@ -638,16 +638,19 @@ const SLUG_PALETTES = {
   "the-mountain-is-you": "cold alpine blue-slate shadows warming into golden summit dawn light, misty high-altitude air, restrained palette",
 };
 
-function imagePrompt(subject, style) {
-  const palette = SLUG_PALETTES[SLUG]
-    || (GENRE === "romance" ? "warm cinematic light, muted earthy tones, emotional"
-    : ["thriller", "mystery", "horror"].includes(GENRE) ? "moody low-key lighting, desaturated, tense"
-    : "cinematic, filmic, atmospheric");
-  const iso = style === "cutout" ? "single isolated subject, plain seamless studio background, centered, full subject in frame, " : "";
-  // Flux is bad at rendering text — suppress it so Remotion handles all on-screen text.
-  const NO_TEXT = "no text, no words, no letters, no writing, no typography, no labels, no captions, no titles";
-  return `cinematic editorial still: ${subject}. ${iso}${palette}, shallow depth of field, ${NO_TEXT}, no watermark, high detail, 8k`;
-}
+// MELIES 2C - physical prompts (lib/physical-prompt.js): every prompt names the stand / framing, the motivated key (source +
+// side + hardness), the figure-ground separation, the edges and the palette - never "cinematic, filmic, atmospheric, 8k".
+// The key comes from the book's BookVisualDNA colour contract (book.json visualDna.cinematography.colorContract) and the
+// story bible (world.era / world.colorContract / places[id].light / .stand); a book with neither gets the genre's key.
+const PHYS = require("./lib/physical-prompt");
+const PHYS_CTX = (() => {
+  let man = {}, bible = {};
+  try { man = JSON.parse(fs.readFileSync(require("./lib/paths").abs.manifest(SLUG), "utf8")) || {}; } catch { man = {}; }
+  try { bible = JSON.parse(fs.readFileSync(require("path").join(require("./lib/paths").abs.bookDir(SLUG), "story-bible.json"), "utf8")) || {}; } catch { bible = {}; }
+  const world = bible.world || {};
+  return { genre: GENRE, slugPalette: SLUG_PALETTES[SLUG] || null, dna: man.visualDna || null, era: world.era || "", contract: world.colorContract || null, bible };
+})();
+function imagePrompt(subject, style) { return PHYS.imagePrompt(subject, style, PHYS_CTX); }
 
 // THE BOOK'S OWN PLACES (2026-11-23, YPP "repetitive content": every Vox film stood on the same paper image). The story
 // bible's places (books/<slug>/story-bible.json places: { id: { look, mentions } }) each become ONE empty-set image,
@@ -657,15 +660,11 @@ const BOOK_PLACES = (() => {
   try {
     const bible = JSON.parse(fs.readFileSync(require("path").join(require("./lib/paths").abs.bookDir(SLUG), "story-bible.json"), "utf8"));
     const out = {};
-    for (const [id, p] of Object.entries(bible.places || {})) if (p && typeof p.look === "string" && p.look.trim().length >= 12 && /^[a-z0-9][a-z0-9-]*$/i.test(id)) out[id] = { look: p.look.trim(), mentions: Number(p.mentions) || 0 };
+    for (const [id, p] of Object.entries(bible.places || {})) if (p && typeof p.look === "string" && p.look.trim().length >= 12 && /^[a-z0-9][a-z0-9-]*$/i.test(id)) out[id] = { look: p.look.trim(), mentions: Number(p.mentions) || 0, ...(typeof p.light === "string" && p.light.trim() ? { light: p.light.trim() } : {}), ...(typeof p.stand === "string" && p.stand.trim() ? { stand: p.stand.trim() } : {}) };
     return out;
   } catch { return {}; }
 })();
-function placePrompt(look) {
-  const palette = SLUG_PALETTES[SLUG]
-    || (["thriller", "mystery", "horror"].includes(GENRE) ? "moody low-key light, desaturated" : "soft natural light, muted palette");
-  return `cinematic wide establishing shot of an empty place: ${look}. No people, no figures, nobody. Wide composition, calm open middle third, details at the edges, ${palette}, painterly matte, no text, no words, no letters, no signs with writing, no watermark`;
-}
+function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, PHYS_CTX); }
 
 // ── build ─────────────────────────────────────────────────────────────────
 (async () => {
@@ -1160,7 +1159,7 @@ function placePrompt(look) {
   if (placeIds.length) {
     const homeId = placeIds.slice().sort((a, b) => BOOK_PLACES[b].mentions - BOOK_PLACES[a].mentions)[0];
     ownFrame.places = Object.fromEntries(placeIds.map((id) => [id, `scenes/${SLUG}/place-${id}.png`]));
-    ownFrame.placeImages = placeIds.map((id) => ({ id, path: `scenes/${SLUG}/place-${id}.png`, prompt: placePrompt(BOOK_PLACES[id].look) }));
+    ownFrame.placeImages = placeIds.map((id) => ({ id, path: `scenes/${SLUG}/place-${id}.png`, prompt: placePrompt(BOOK_PLACES[id].look, BOOK_PLACES[id]) }));
     ownFrame.home = finalBeats.find((b) => b.place) ? finalBeats.find((b) => b.place).place : homeId;
   }
   // MELIES 2B - THE EDIT AND THE LOOK (new plans only; `--legacy-edit` keeps the old paper-dip film). The book's

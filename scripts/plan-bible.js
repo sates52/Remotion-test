@@ -461,6 +461,8 @@ function validate(b) {
   for (const o of b.objects || []) {
     if (o.concept && !known.has(o.concept)) warns.push(`objects: "${o.concept}" has no icon yet (Phase 4 draws it)`);
   }
+  // Melies 2C: the optional physical fields - their SHAPE is checked when present (an absent field is never a problem)
+  errs.push(...require("./lib/physical-prompt").bibleProblems(b));
   // Phase 4: hero moments (a cinema book's prep refuses without 5–8; here a warning, the bible may be authored in steps)
   { const hp = require("./lib/cinema-rules").heroMomentProblems(b); if (hp.length) warns.push(...hp); }
   return { errs, warns };
@@ -572,6 +574,13 @@ const CONCEPT_RE = new Map(CONCEPT_LEXICON);
         "objects: the book's OWN recurring subjects. `concept` may name an icon we do not have yet;",
         "  say so in `why` and Phase 4 will draw it.",
         "world.forbid: icons this period cannot contain. An anachronism is the loudest mistake we can make.",
+        "OPTIONAL PHYSICAL FIELDS (Melies 2C - additive; a bible without them stays valid, and the planners use them when present):",
+        "  places[id].light  the physical source / side / hour of the place's key light, e.g. \"cold north window light from camera-left at dawn\" -",
+        "                    a CAUSE, never a mood (not \"dramatic\", \"atmospheric\", \"moody\").",
+        "  places[id].stand  where the camera stands and how it frames the place, e.g. \"wide eye-level 35mm\".",
+        "  world.colorContract  { basePalette, contrastStrand? } - the film's colours as pigments (\"Prussian blue, ochre and bone white\"), and the one",
+        "                    colour a rival / flashback / act threshold turns to. Fixed by the bible, never random drift between beats.",
+        "  heroMoments[].shots  2-3 shots of that moment, establishing -> detail/insert -> reaction/payoff: [{ role, desc }] or [\"desc\", ...].",
         "spine: one entry per act; `claim` is the argument that act makes, in one sentence.",
         "The draft's era, cast keys, ages and places are a HEURISTIC and are often wrong (Trust Fall: one metaphor gave a",
         "  sci-fi era; The Art of Strategy: 'lean', 'fred', 'end' as characters). Correcting them from the narration is",
