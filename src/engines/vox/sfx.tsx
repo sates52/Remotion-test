@@ -1,6 +1,6 @@
 import React from "react";
 import { Audio, Sequence, staticFile } from "remotion";
-import type { Beat } from "./schema";
+import type { Beat, Chapter } from "./schema";
 
 /**
  * sfx.tsx — the transition sound layer.
@@ -33,8 +33,40 @@ import type { Beat } from "./schema";
 const WHOOSH_GAIN = 0.4;
 const TICK_GAIN = 0.26;
 
-export const SfxLayer: React.FC<{ beats: Beat[]; enabled?: boolean }> = ({ beats, enabled }) => {
+/**
+ * Melies 2A "softFoley" (meta.sfxPack): the quiet pack. Paper / book foley only (public/sfx/foley/), and ONLY where the film
+ * itself turns: a planned, non-cut transition (a soft swish; a page turn for pageTurn / paperTear) and a chapter card (a book
+ * set down). Never a tick, never a whoosh, never a sound on a word - the narration is ~98.5 % speech and viewers heard the
+ * synthetic effects as beeps. Gain is at most SOFT_GAIN_MAX (0.16 x 0.6 = 0.096). Still behind meta.sfx === true.
+ */
+export const SOFT_GAIN_MAX = 0.096;
+const SOFT_SWISH = 0.07, SOFT_FLIP = 0.085, SOFT_PLACE = SOFT_GAIN_MAX;
+export type SoftEvent = { frame: number; src: string; gain: number; dur: number; name: string };
+export function softFoleyEvents(beats: Beat[], chapters?: Pick<Chapter, "index" | "fromFrame">[]): SoftEvent[] {
+  const out: SoftEvent[] = [];
+  beats.forEach((b, i) => {
+    const t = b.transition;
+    if (i === 0 || !t || t.type === "cut" || !(t.frames > 0)) return; // cuts are silent
+    const flip = t.type === "pageTurn" || t.type === "paperTear";
+    out.push({ frame: Math.max(0, b.fromFrame - Math.floor(t.frames / 2)), src: flip ? `sfx/foley/book_flip_${(i % 3) + 1}.wav` : `sfx/foley/soft_swish_${(i % 4) + 1}.wav`, gain: Math.min(SOFT_GAIN_MAX, flip ? SOFT_FLIP : SOFT_SWISH), dur: Math.max(15, t.frames + 5), name: `sfx-soft-${b.id}` });
+  });
+  (chapters || []).filter((c) => c.index > 0).forEach((c, k) => out.push({ frame: Math.max(0, c.fromFrame), src: `sfx/foley/book_place_${(k % 2) + 1}.wav`, gain: Math.min(SOFT_GAIN_MAX, SOFT_PLACE), dur: 25, name: `sfx-soft-chapter-${c.index}` }));
+  return out;
+}
+
+export const SfxLayer: React.FC<{ beats: Beat[]; enabled?: boolean; pack?: string; chapters?: Pick<Chapter, "index" | "fromFrame">[] }> = ({ beats, enabled, pack, chapters }) => {
   if (!enabled) return null;
+  if (pack === "softFoley") {
+    return (
+      <>
+        {softFoleyEvents(beats, chapters).map((e) => (
+          <Sequence key={e.name} from={e.frame} durationInFrames={e.dur} layout="none" name={e.name}>
+            <Audio src={staticFile(e.src)} volume={e.gain} />
+          </Sequence>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       {beats.map((beat, i) => {

@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { z } from "zod";
 import { INK, RED, HEADLINE, SERIF, resolvePaletteOr, Palette } from "./palette";
-import { ensureDnaFonts } from "../antidote/components/dnaFonts";
+import { ensureDnaFonts } from "../shared/dnaFonts";
 import { BG } from "./backgrounds";
 import {
   thumbLayoutSchema,

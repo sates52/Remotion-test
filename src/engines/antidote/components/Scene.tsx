@@ -7,6 +7,7 @@ import { ChapterCard } from "./ChapterCard";
 import { Diagram } from "./Diagram";
 import { RelationshipStage } from "./RelationshipStage";
 import { transitionRender, transitionExit } from "./Transition";
+import { evalFocalPushes } from "../../shared/camera";
 import { AtmosphereOverlay } from "./AtmosphereOverlay";
 import { Motif } from "../motifs";
 import { resolveBody, shotPreset, stageChar, stageText } from "../shots";
@@ -461,7 +462,15 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
   // has `shot` / `transition` / `bg.accent` genuinely undefined here.
   const preset = shotPreset(scene.shot);
   const transition = scene.transition ?? DEFAULT_TRANSITION;
-  const cam = camera(scene.camera ?? { zoom: [1, 1], panX: [0, 0], panY: [0, 0] }, local, scene.durationFrames);
+  const cam0 = camera(scene.camera ?? { zoom: [1, 1], panX: [0, 0], panY: [0, 0] }, local, scene.durationFrames);
+  // Melies 2A: a heroMoment / staticHold scene is LOCKED OFF (Ken Burns drift 1.0, no focal push); otherwise authored
+  // camera.focalPushes (shared/camera.ts) ride on top of the old zoom/pan/punch. Neither present = cam0, byte-identical.
+  const lockedOff = (scene as { heroMoment?: boolean }).heroMoment === true || (scene as { staticHold?: boolean }).staticHold === true;
+  const focalPushes = (scene.camera as { focalPushes?: Parameters<typeof evalFocalPushes>[2] } | undefined)?.focalPushes;
+  const cam = lockedOff ? { ...cam0, scale: 1, x: 0, y: 0 }
+    : focalPushes && focalPushes.length
+      ? (() => { const fp = evalFocalPushes(local, scene.durationFrames, focalPushes); return { ...cam0, scale: cam0.scale * fp.zoom, x: cam0.x - fp.panX, y: cam0.y - fp.panY }; })()
+      : cam0;
   const t = transitionRender(transition, frame);
   const bg = scene.bg ?? { type: "flat" as const, colors: ["#8FC0E8"], set: "none" as const, texture: "none" as const };
   const stagePal = bg.stageMood ? resolveArtPalette(ad, bg.stageMood) : null;

@@ -58,7 +58,7 @@ test("2. one source: the medium sets Flux lock, texture, fonts; artDirectionOf /
   assert.strictEqual(DNA.packWithDna({ artLock: "old" }, {}).artLock, "old", "no DNA = the pack as it was");
   assert.deepStrictEqual(DNA.artDirectionOf(null), {});
   // every texture and font a medium names exists in the engine
-  const FS = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/FrameAndSurface.tsx"), "utf8"), FN = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/dnaFonts.ts"), "utf8");
+  const FS = fs.readFileSync(path.join(ROOT, "src/engines/antidote/components/FrameAndSurface.tsx"), "utf8"), FN = fs.readFileSync(path.join(ROOT, "src/engines/shared/dnaFonts.ts"), "utf8");
   for (const m of Object.values(DNA.MEDIA)) { assert.ok(new RegExp(`\\b${m.texture}:`).test(FS), `texture ${m.texture}`); for (const f of m.fonts) assert.ok(FN.includes(`"${f}"`) || FN.includes(` ${f}: `) || new RegExp(`\\b${f}:`).test(FN), `font ${f}`); }
   // a minorHarm book gets a medium whose lock passes the minorHarm prompt guard
   const { validateMinorHarmSafePrompt } = require("./lib/build-10x-prompts");

@@ -15,6 +15,7 @@ import { useCardHand } from "./cardHand";
 import { AccentBurst } from "./backgrounds";
 import { SourceFootnote } from "./documents";
 import { EmphasisTokens, fitTokenSize } from "./emphasis";
+import { evalFocalPushes, focalTransform } from "../shared/camera";
 
 /**
  * beatAnchors — the sub-beat event clock for an archetype.
@@ -138,18 +139,26 @@ export const HalftoneCard: React.FC<{ asset?: string; keyword?: string; startFra
 export const BackdropImg: React.FC<{ asset: string }> = ({ asset }) => {
   const frame = useCurrentFrame();
   const scale = 1.08 + frame * 0.0004;
-  const tx = Math.sin(frame / 130) * 14;
+  // one-way, bounded pan (the old sin() swayed forever: a perpetual wobble)
+  const tx = interpolate(frame, [0, 900], [-14, 14], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <Img src={staticFile(asset)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(0.4) contrast(1.15) brightness(0.9)", transform: `scale(${scale}) translateX(${tx}px)` }} />;
 };
 
 export const Scene: React.FC<{ beat: Beat; children: React.ReactNode; accent?: boolean; bleed?: React.ReactNode }> = ({ beat, children, accent = true, bleed }) => {
   const frame = useCurrentFrame();
   const seed = hash(beat.id);
-  const inOp = interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const outOp = interpolate(frame, [beat.durationFrames - 8, beat.durationFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // Melies 2A: a beat with a PLANNED transition (beat.transition, even a hard cut) is joined to its neighbours by that
+  // transition - the legacy 8f in / 8f out opacity dip (a dissolve through the paper on EVERY cut) is off. A beat without
+  // one (every older config) keeps the dip, byte-identical.
+  const planned = beat.transition != null;
+  const inOp = planned ? 1 : interpolate(frame, [0, 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const outOp = planned ? 1 : interpolate(frame, [beat.durationFrames - 8, beat.durationFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const inY = interpolate(frame, [0, 10], [26, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  // authored focal pushes (camera.focalPushes); a heroMoment / staticHold beat is locked off; none = no extra transform
+  const focal = evalFocalPushes(frame, beat.durationFrames, beat.camera?.focalPushes, { heroMoment: beat.heroMoment, staticHold: beat.staticHold });
+  const focalCss = focalTransform(focal);
   return (
-    <AbsoluteFill style={{ opacity: Math.min(inOp, outOp), transform: `translateY(${inY}px)`, transformOrigin: "center" }}>
+    <AbsoluteFill style={{ opacity: Math.min(inOp, outOp), transform: `${focalCss ? focalCss + " " : ""}translateY(${inY}px)`, transformOrigin: "center" }}>
       {bleed}
       {accent ? <AccentBurst seed={seed} x={35 + seed * 30} y={44} /> : null}
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", paddingBottom: CAPTION_BAND, paddingInline: 130, zIndex: 10 }}>{children}</AbsoluteFill>

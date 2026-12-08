@@ -7,6 +7,7 @@ import { FramedPicture, SurfaceTexture } from "./components/FrameAndSurface";
 import { ensureDnaFonts } from "./components/dnaFonts";
 import { AudioEngine } from "./components/AudioEngine";
 import { MusicBed } from "./components/MusicBed";
+import { RatioSwitch, frameForRatio } from "../shared/RatioSwitch";
 import { RetentionHUD } from "./components/RetentionHUD";
 import { FormTrack, hasFormTrack } from "./components/FormTrack";
 import { FormBoard } from "./components/FormBoard";
@@ -90,7 +91,7 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
         const next = config.scenes[i + 1];
         const nextTransIn = next ? sceneTransIn(config.scenes, i + 1) : 0;
         const nextTransition = next ? next.transition ?? DEFAULT_TRANSITION : null;
-        const nextHero = !!next && ((next as { heroMoment?: boolean }).heroMoment === true || nextTransition?.type === "matchCut");
+        const nextHero = !!next && ((next as { heroMoment?: boolean }).heroMoment === true || nextTransition?.type === "matchCut" || (nextTransition as { cutKind?: string } | undefined)?.cutKind === "smash");
         const exitTransition = next && nextTransIn > 0 && !nextHero ? nextTransition : null;
         // frame of THIS scene's sequence at which the next scene's sequence (and so its entry) starts
         const exitStartSeq = next ? next.fromFrame - nextTransIn - (scene.fromFrame - transIn) : 0;
@@ -102,14 +103,19 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
             name={scene.id}
           >
             {(() => {
+              // Melies 2A: a scene letterboxed to 2.39:1 lays its devices out in the anamorphic readable zone (156 px top
+              // inset) for its whole length; the film's own frame (and FrameAndSurface) is untouched
+              const sceneFrame = frameForRatio(artDir?.frame, (scene as { ratioSwitch?: unknown }).ratioSwitch);
+              const sceneAd = artDir && sceneFrame !== artDir.frame ? { ...artDir, frame: sceneFrame as typeof artDir.frame } : artDir;
+              const wrapAd = (el: React.ReactNode) => (sceneAd !== artDir ? <ArtDirectionContext.Provider value={sceneAd}>{el}</ArtDirectionContext.Provider> : el);
               const beat = continues ? { ...scene, transition: { ...transition, type: "cut" as const, frames: 0, color: keptAccent[i] } } : afterStaged ? { ...scene, transition: { ...transition, type: "cut" as const, frames: 0 } } : scene;
               const prevBg = i > 0 && beat.depthCarry ? config.scenes[i - 1].bg : undefined;
               const shots = (scene as { shots?: BeatShot[] }).shots;
-              if (!shots || !shots.length) return <FlowContext.Provider value={flowAt(scene.fromFrame - transIn)}><Scene scene={beat} transIn={transIn} cast={config.meta.cast} multiplane={config.meta.multiplane} continuity={continues ? continuity[i] : undefined} singleRelation={(config.meta as { singleRelation?: boolean }).singleRelation === true} prevBg={prevBg} exitTransition={exitTransition} exitFrames={nextTransIn} exitStart={exitStartSeq} /></FlowContext.Provider>;
+              if (!shots || !shots.length) return wrapAd(<FlowContext.Provider value={flowAt(scene.fromFrame - transIn)}><Scene scene={beat} transIn={transIn} cast={config.meta.cast} multiplane={config.meta.multiplane} continuity={continues ? continuity[i] : undefined} singleRelation={(config.meta as { singleRelation?: boolean }).singleRelation === true} prevBg={prevBg} exitTransition={exitTransition} exitFrames={nextTransIn} exitStart={exitStartSeq} /></FlowContext.Provider>);
               // C19 BEAT SHOTS: the beat keeps its id, order, start, length and transition; its shots are cut INSIDE it
               // on the narrator's words (from/to are beat-relative). The beat transition enters the first shot only;
               // every later shot is a hard cut. A shot carries its own staging and inherits only the beat's records.
-              return shots.map((sh, k) => {
+              return wrapAd(<>{shots.map((sh, k) => {
                 const len = sh.to - sh.from;
                 // only the LAST shot is on screen when the beat ends, so only it leaves with the next beat's exit
                 const last = k === shots.length - 1;
@@ -130,7 +136,7 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
                     </FlowContext.Provider>
                   </Sequence>
                 );
-              });
+              })}</>);
             })()}
           </Sequence>
         );
@@ -153,6 +159,9 @@ export const AntidoteBook: React.FC<{ config: AntidoteConfig }> = ({ config }) =
       {/* Subtitles sit above every scene, on the absolute timeline, in the reserved bottom band. */}
       <ProducerNote note={(config.meta as { take?: { note?: string } }).take?.note} accent={artDir ? resolveArtPalette(artDir).accent : config.meta.hud?.accent ?? "#F5C544"} font={artDir?.fontDisplay ?? SKIN_FONT[skinOf(config.meta as { skin?: Record<string, string> }).font]} variant={variantOf(skinOf(config.meta as { skin?: Record<string, string> }))} surface={artDir ? resolveArtPalette(artDir).surface : undefined} ink={artDir ? resolveArtPalette(artDir).ink : undefined} border={artDir ? resolveArtPalette(artDir).surfaceBorder : undefined} />
       <CaptionLayer captions={config.captions} />
+      {/* Melies 2A: an authored ratioSwitch (16:9 <-> 2.39:1) draws its matte bars here - under the captions (z 20), over the
+          picture; a pure CSS scaleY, never inside FrameAndSurface.tsx (that file stays free of useCurrentFrame) */}
+      <RatioSwitch frame={artDir?.frame} items={config.scenes as { fromFrame: number; ratioSwitch?: unknown }[]} />
       {/* Top safe-zone retention HUD: timeline progress & insight trackers */}
       {/* a book told in a narrative form draws its PARTS in that form's shape instead (components/FormTrack.tsx) */}
       {!hideHud && config.meta.hud?.enabled !== false && (hasFormTrack(config) ? <FormTrack config={config} /> : <RetentionHUD config={config} />)}

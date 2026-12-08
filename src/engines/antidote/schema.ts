@@ -121,6 +121,10 @@ export const transitionSchema = z.object({
   type: transitionType.default("cut"),
   frames: z.number().default(10),
   color: z.string().optional(), // accent used by flash / whip streak / iris ring
+  /** Melies 2A: what KIND of hard cut a {type:"cut", frames:0} is - "axial" (same axis, new scale: pair it with a focalPush)
+   *  or "smash" (a cut that lands on a held, quiet frame). Not a new transition type: `type` stays "cut" so every
+   *  cut rule (continuity, authorship, the exit/entry renders) holds. */
+  cutKind: z.enum(["axial", "smash"]).optional(),
 });
 export type TransitionSpec = z.infer<typeof transitionSchema>;
 /**
@@ -730,6 +734,14 @@ export const cameraSchema = z.object({
   // Frames are RELATIVE to the scene start, same as `punch.at`. Optional, so
   // every pre-existing config renders exactly as before.
   pulses: z.array(z.number()).optional(),
+  /** Melies 2A (src/engines/shared/camera.ts evalFocalPushes): absolute framing targets in time order. Each push eases
+   *  ("measured" 24 f, "crash" 10 f then locked dead still, "axial" 0 f) from where the last one left the camera.
+   *  zoom >= 1; panX / panY are px offsets, clamped so the artwork always covers the frame. A heroMoment / staticHold scene
+   *  ignores them. Absent = the camera is exactly zoom/pan/punch/pulses, as before. */
+  focalPushes: z.array(z.object({
+    at: z.number(), cue: z.string().optional(), dur: z.number().optional(), zoom: z.number(),
+    panX: z.number().optional(), panY: z.number().optional(), ease: z.enum(["measured", "crash", "axial"]).optional(),
+  })).optional(),
 });
 
 export const sceneHudSchema = z.object({
@@ -1667,6 +1679,10 @@ export const sceneSchema = z.object({
   atmosphere: z.enum(["none", "rain", "snow", "dust", "fog", "embers"]).optional(),
   /** Phase 5b: a hero moment of the bible — the scene before it holds still (stillness before the climax) */
   heroMoment: z.boolean().optional(),
+  /** Melies 2A: a locked-off frame - Ken Burns drift 1.0, no focal push, exempt from DEAD_MOTION_STRETCH (like a heroMoment) */
+  staticHold: z.boolean().optional(),
+  /** Melies 2A: letterbox this scene to 2.39:1 (shared/RatioSwitch.tsx) - authored only, never injected; fullBleed16x9 films only */
+  ratioSwitch: z.union([z.enum(["16:9", "2.39:1"]), z.object({ to: z.enum(["16:9", "2.39:1"]), at: z.number().optional(), cue: z.string().optional(), dur: z.number().optional() })]).optional(),
   shotIntent: shotIntentSchema.optional(),
   annotatedScene: annotatedSceneSchema.optional(),
   cohortGrid: cohortGridSchema.optional(),
@@ -1916,6 +1932,11 @@ export const antidoteConfigSchema = z.object({
     sfx: z.boolean().optional(),
     /** Optional SFX palette: "foley" (default when sfx=true, organic CC0 paper/book/swish) or "synthetic" (legacy WAVs) */
     sfxPack: z.enum(["foley", "synthetic", "softFoley"]).optional(),
+    /** Phase 5c: the room tone under the narration - "<bed id>" or { bed, gain? }; Melies 2A adds mode "hookOnly" (the bed ends at
+     *  hookEndSec, default 75 s, fading over fadeOutSec, default 6 s). Absent = no bed. */
+    musicBed: z.union([z.string(), z.object({ bed: z.string(), gain: z.number().optional(), mode: z.enum(["full", "hookOnly"]).optional(), hookEndSec: z.number().optional(), fadeOutSec: z.number().optional() })]).optional(),
+    /** Melies 2A: the film's cinematography contract (editing style / camera tempo / colour) - read by the edit director (2B) */
+    cinematography: z.object({ editingStyle: z.string().optional(), cameraTempo: z.string().optional(), colorContract: z.string().optional() }).passthrough().optional(),
     /** THE PRODUCER'S NOTE (2026-11-20, src/components/ProducerNote.tsx): the operator's approved sentence about the
      *  book, shown once near the start. Absent: nothing is drawn. */
     take: z.object({ note: z.string() }).optional(),

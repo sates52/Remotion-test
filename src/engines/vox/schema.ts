@@ -27,6 +27,12 @@ export type VoxArchetype =
   | "chart";
 
 export type VImage = { path: string; prompt: string; style: "cutout" | "card"; cut?: string };
+/** Melies 2A: how a beat ARRIVES (the same shape and renders as Antidote's transitionSchema - shared/Transition.tsx). A hard cut is
+ *  {type: "cut", frames: 0}, optionally cutKind "axial" | "smash" (never a new type). ABSENT = the legacy seam: the beat's own 8f /
+ *  6f opacity dip, byte-identical. PRESENT (even a hard cut) = a planned seam: the dip is off and the transition is the seam. */
+export type VoxTransition = { type: string; frames: number; color?: string; cutKind?: "axial" | "smash" };
+export type VoxFocalPush = { at: number; cue?: string; dur?: number; zoom: number; panX?: number; panY?: number; ease?: "measured" | "crash" | "axial" };
+export type VoxRatioSwitch = "16:9" | "2.39:1" | { to: "16:9" | "2.39:1"; at?: number; cue?: string; dur?: number };
 export type Beat = {
   id: string;
   type: VoxArchetype | string;
@@ -35,6 +41,16 @@ export type Beat = {
   images: VImage[];
   /** 2026-11-23: the book's place this beat stands in (a key of meta.places); absent = where the film was */
   place?: string;
+  /** Melies 2A (see VoxTransition) */
+  transition?: VoxTransition;
+  /** a hero moment: the beat before it holds still, and its own camera is locked off */
+  heroMoment?: boolean;
+  /** a locked-off frame (Ken Burns drift 1.0, no focal push, exempt from the dead-stretch audit) */
+  staticHold?: boolean;
+  /** authored letterbox to 2.39:1 (shared/RatioSwitch.tsx) - never injected */
+  ratioSwitch?: VoxRatioSwitch;
+  /** focal pushes (shared/camera.ts evalFocalPushes) */
+  camera?: { focalPushes?: VoxFocalPush[] };
   props: {
     text: string;
     kicker?: string;
@@ -97,4 +113,15 @@ export type VoxForm = { key: string; part: string; name: string; parts: { n: num
 export type VoxConfig = { meta: { audio: string; slug?: string; progress?: boolean; /** Opt-in transition sound layer — see sfx.tsx for why it is not on by default. */ sfx?: boolean; skin?: VoxSkin; form?: VoxForm; /** the producer's note (src/components/ProducerNote.tsx) */ take?: { note: string };
   /** 2026-11-23, the book's OWN places (one image each, scenes/<slug>/place-<id>.png) drawn behind the beats instead of
    *  the shared paper every Vox film stood on; `home` is where the film starts. Absent = the shared paper, as before. */
-  places?: Record<string, string>; home?: string; artDirection?: VoxArtDirection }; captions: Caption[]; beats: Beat[]; chapters?: Chapter[] };
+  places?: Record<string, string>; home?: string; artDirection?: VoxArtDirection;
+  /** Melies 2A: "softFoley" = paper swishes / page turns on planned transitions and chapter cards only (no ticks), gain <= 0.096;
+   *  needs meta.sfx === true like every sfx pack. */
+  sfxPack?: "foley" | "synthetic" | "softFoley";
+  /** the room tone under the narration: "<bed id>" | { bed, gain?, mode?: "full" | "hookOnly", hookEndSec?, fadeOutSec? } - opt-in, absent = none */
+  musicBed?: string | { bed: string; gain?: number; mode?: "full" | "hookOnly"; hookEndSec?: number; fadeOutSec?: number };
+  /** the book's six-axis caption recipe (shared/captionRecipe.ts) - present = WCAG-adaptive recipe captions in the bottom band */
+  captionRecipe?: { face?: string; size?: number; block?: string; align?: string; mark?: string; edge?: string };
+  /** the BookVisualDNA type families as CSS values ('"Bebas Neue", sans-serif') - used by the recipe captions */
+  fonts?: { display?: string; body?: string };
+  /** the cinematography contract (editing style / camera tempo / colour), read by the edit director (2B) */
+  cinematography?: { editingStyle?: string; cameraTempo?: string; colorContract?: string } }; captions: Caption[]; beats: Beat[]; chapters?: Chapter[] };

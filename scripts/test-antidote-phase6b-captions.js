@@ -53,7 +53,7 @@ test("1. one axis table (TS = JS); italic table mirrors FONT_CAPS; >= 500 recipe
   assert.ok(!CR.faceOk("displayItalic", { display: '"Bebas Neue"' }) && CR.faceOk("displayItalic", { display: '"Fraunces"' }));
   assert.strictEqual(FN.weightFor('"Bebas Neue"', 700), 400);
   assert.strictEqual(FN.weightFor('"Fraunces"', 700), 600);
-  const src = fs.readFileSync(path.join(COMP, "dnaFonts.ts"), "utf8");
+  const src = fs.readFileSync(path.join(ROOT, "src/engines/shared/dnaFonts.ts"), "utf8");
   assert.ok(/fn\("italic"/.test(src), "the italic cut is loaded");
 });
 

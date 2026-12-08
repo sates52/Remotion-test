@@ -2,7 +2,8 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Beat, Caption, VoxArtDirection } from "./schema";
 import { SKIN_FONT } from "../antidote/components/skin";
-import { ensureContrast } from "../antidote/components/captionRecipe";
+import { ensureContrast } from "../shared/captionRecipe";
+import { evalFocalPushes, focalTransform } from "../shared/camera";
 
 /**
  * CINEMA MODES (2026-11-24 pilot, opt-in by meta.artDirection + beat.type "cinemaPanel" | "cinemaSplit" | "cinemaStatement").
@@ -31,14 +32,14 @@ function camera(cam: Cam | undefined, t: number) {
   }
 }
 
-const Plate: React.FC<{ path: string; cam?: Cam; focus?: [number, number]; dur: number; start?: number }> = ({ path, cam, focus = [50, 45], dur, start = 0 }) => {
+const Plate: React.FC<{ path: string; cam?: Cam; focus?: [number, number]; dur: number; start?: number; focal?: string }> = ({ path, cam, focus = [50, 45], dur, start = 0, focal }) => {
   const frame = useCurrentFrame();
   const art = React.useContext(ArtContext);
   const c = camera(cam, (frame - start) / Math.max(1, dur - start));
   return (
     <AbsoluteFill style={{ background: art.paper, overflow: "hidden" }}>
       <Img src={staticFile(path)} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
-        transformOrigin: `${focus[0]}% ${focus[1]}%`, transform: `translateX(${c.x}%) scale(${c.s})`, mixBlendMode: "multiply" }} />
+        transformOrigin: `${focus[0]}% ${focus[1]}%`, transform: `${focal ? focal + " " : ""}translateX(${c.x}%) scale(${c.s})`, mixBlendMode: "multiply" }} />
     </AbsoluteFill>
   );
 };
@@ -62,13 +63,13 @@ const CutLayer: React.FC<{ cut: Cut; dur: number; cam?: Cam }> = ({ cut, dur, ca
   );
 };
 
-const FadeIn: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const FadeIn: React.FC<{ children: React.ReactNode; dip?: boolean }> = ({ children, dip = true }) => {
   const frame = useCurrentFrame();
   const art = React.useContext(ArtContext);
   return (
     <AbsoluteFill style={{ background: art.ink }}>
       {/* a soft dip, never black: 0.6 → 1 over 6 frames (a full fade from black blinked at every cut, 2026-11-24) */}
-      <AbsoluteFill style={{ opacity: interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ opacity: dip ? interpolate(frame, [0, 6], [0.6, 1], { extrapolateRight: "clamp" }) : 1 }}>{children}</AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -77,11 +78,14 @@ const cin = (beat: Beat) => ((beat.props as { cinema?: CinemaProps }).cinema || 
 const img = (beat: Beat, i = 0) => beat.images[i]?.path;
 
 export const CinemaPanel: React.FC<{ beat: Beat }> = ({ beat }) => {
+  const frame = useCurrentFrame();
   const c = cin(beat), p = img(beat);
   if (!p) return null;
+  // Melies 2A: authored focal pushes ride on the plate's own slow move; heroMoment / staticHold = locked off
+  const focal = focalTransform(evalFocalPushes(frame, beat.durationFrames, beat.camera?.focalPushes, { heroMoment: beat.heroMoment, staticHold: beat.staticHold }));
   return (
-    <FadeIn>
-      <Plate path={p} cam={c.camera} focus={c.focus} dur={beat.durationFrames} />
+    <FadeIn dip={beat.transition == null}>
+      <Plate path={p} cam={c.camera} focus={c.focus} dur={beat.durationFrames} focal={focal} />
       {c.cut ? <CutLayer cut={c.cut} dur={beat.durationFrames} cam={c.camera} /> : null}
     </FadeIn>
   );
@@ -102,7 +106,7 @@ export const CinemaSplit: React.FC<{ beat: Beat }> = ({ beat }) => {
   const wipe = interpolate(frame, [at, at + 18], [100, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   if (!p) return null;
   return (
-    <FadeIn>
+    <FadeIn dip={beat.transition == null}>
       <AbsoluteFill style={{ clipPath: "inset(0 50% 0 0)" }}>
         <Plate path={p} cam="panRight" focus={c.focus} dur={dur} />
         <Label text={c.leftLabel} side="left" />
@@ -126,7 +130,7 @@ export const CinemaStatement: React.FC<{ beat: Beat }> = ({ beat }) => {
   const dur = beat.durationFrames, start = Math.round(0.12 * dur), span = Math.max(12, Math.round(0.35 * dur));
   const rule = spring({ frame: frame - start + 6, fps, config: { damping: 24 } });
   return (
-    <FadeIn>
+    <FadeIn dip={beat.transition == null}>
       {p ? <Plate path={p} cam={c.camera || "pushIn"} focus={c.focus || [side === "left" ? 70 : 30, 45]} dur={dur} /> : null}
       <AbsoluteFill style={{ background: `linear-gradient(${side === "left" ? 90 : 270}deg, ${art.ink}F2 0%, ${art.ink}CC 34%, ${art.ink}00 62%)` }} />
       <div style={{ position: "absolute", top: `${c.cardTop ?? 50}%`, [side]: c.cardInset ?? 130, width: c.cardWidth ?? 760, transform: "translateY(-50%)" }}>

@@ -10,6 +10,7 @@ import {
 } from "./artDirection";
 import { FitText } from "./textFit";
 import { fs } from "../legibility";
+import { frameForRatio } from "../../shared/RatioSwitch";
 
 export type LayoutGrammarName =
   | "centered"
@@ -42,8 +43,9 @@ export const V1_MUTE_CROP_Y = 820;
 /** the lowest y a readable box / label may reach (v1 crop minus a margin) */
 export const SAFE_READ_BOTTOM_Y = 795;
 /** the highest y a readable box / label may start at: under the cinemaWide band, else under the HUD edge */
-export function safeReadTop(grammar?: string | null, frame?: string | null): number {
-  return Math.max(grammar === "cinemaWide" ? 92 : 56, frameTopInset(frame));
+export function safeReadTop(grammar?: string | null, frame?: string | null, ratioSwitch?: unknown): number {
+  // Melies 2A: a scene letterboxed to 2.39:1 (scene.ratioSwitch) reads under the same 156 px matte inset as an anamorphic frame
+  return Math.max(grammar === "cinemaWide" ? 92 : 56, frameTopInset(frameForRatio(frame, ratioSwitch)));
 }
 /** Phase 5b anamorphic 2.39:1 frame: the matte height (top and bottom) and the first readable y under it */
 export const ANAMORPHIC_MATTE = Math.round((1080 - 1920 / 2.39) / 2); // 138
@@ -64,9 +66,9 @@ export function safeCardBottom(layout: StageLayout): number {
  * under the top matte and ends the content box above the bottom matte; every device that reads resolveStageLayout /
  * safeReadTop follows. Any other frame = the grammar's layout unchanged.
  */
-export function resolveStageLayout(ad?: ArtDirectionConfig | null): StageLayout {
+export function resolveStageLayout(ad?: ArtDirectionConfig | null, ratioSwitch?: unknown): StageLayout {
   const base = resolveGrammarLayout(ad);
-  const frame = (ad as { frame?: string } | null | undefined)?.frame;
+  const frame = frameForRatio((ad as { frame?: string } | null | undefined)?.frame, ratioSwitch) as string | undefined;
   if (frame !== "anamorphic239") return base;
   const inset = frameTopInset(frame), bottom = framePictureBottom(frame) - 16;
   const headerTop = Math.max(base.headerBox.top, inset - 6);
