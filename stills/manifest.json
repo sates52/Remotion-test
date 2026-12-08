@@ -1,0 +1,38 @@
+{
+ "schema": "stills/1",
+ "name": "cast sheet bargaining-for-advantage",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "cast",
+   "config": "configs/cast.json",
+   "frames": [
+    45,
+    105,
+    165,
+    225,
+    285,
+    345,
+    405,
+    465,
+    525,
+    585,
+    645,
+    705,
+    765,
+    825,
+    885,
+    945
+   ]
+  }
+ ],
+ "inputHash": "ba9258d04eec14f6",
+ "files": {
+  "stills/configs/cast.json": "c362c2c7e4520007290287c1993351e2800434f7a82294611478c480b7c3024f"
+ },
+ "builtAt": "2026-12-08T06:28:17.050Z"
+}
