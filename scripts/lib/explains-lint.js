@@ -59,6 +59,7 @@ function hasPicture(scene) {
   if (scene.comicStrip && (scene.comicStrip.panels || []).length && scene.comicStrip.panels.every(imgOf)) return true;
   if (scene.visualEquation && (scene.visualEquation.nodes || []).some(imgOf)) return true;
   if (scene.comparisonGrid && (scene.comparisonGrid.columns || []).some(imgOf)) return true;
+  if (scene.upClose && imgOf(scene.upClose)) return true; // Melies 1C: an up-close detail IS a picture (a Flux still), it was not counted
   return false;
 }
 const hasConnectors = (scene) => !!(scene.annotatedScene && ((scene.annotatedScene.connectors || []).length || (scene.annotatedScene.traces || []).length)) || !!(scene.diagram && (scene.diagram.type === "causal" || scene.diagram.type === "mechanism"));

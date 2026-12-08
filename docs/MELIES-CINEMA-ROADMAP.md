@@ -119,8 +119,8 @@
 | Step | Phase | Scope | Status | Commit SHA | Verified Tests |
 |---|---|---|---|---|---|
 | **1A** | Phase 1 | Vox P0 Bugfixes & CPU Hot-Path Removal | `[x]` | `97426733` | test-p9a-vox 25/25, test-vox-own-frame 5/5, test-vox-p0-bugs 10/10; tsc --noEmit: 55 errors, all pre-existing, 0 in touched files |
-| **1B** | Phase 1 | Antidote P0 Bugfixes, 34-File Legibility & CPU Cleanup | `[x]` | this commit (`git log --grep='Step 1B'`) | test-antidote-bugfixes-v2 20/20, test-mobile-legibility 17/17 (38 files), test-sfx-optin 2/2, phase3-fixes 18/18, phase4-cinema 11/11, phase5b-motion 5/5, phase6b-captions 7/7; node --check plan-antidote.js + antidote-audio-director.js OK; tsc not run (per rules) |
-| **1C** | Phase 1 | Pipeline, Flux Budget & Asset-Verification Reliability | `[ ]` | — | — |
+| **1B** | Phase 1 | Antidote P0 Bugfixes, 34-File Legibility & CPU Cleanup | `[x]` | `a234aecb` | test-antidote-bugfixes-v2 20/20, test-mobile-legibility 17/17 (38 files), test-sfx-optin 2/2, phase3-fixes 18/18, phase4-cinema 11/11, phase5b-motion 5/5, phase6b-captions 7/7; node --check plan-antidote.js + antidote-audio-director.js OK; tsc not run (per rules) |
+| **1C** | Phase 1 | Pipeline, Flux Budget & Asset-Verification Reliability | `[x]` | this commit (`git log --grep='Step 1C'`) | test-flux-cutout-budget 11/11, test-mute-cloud-assets 9/9, phase6e-explain-fill 6/6, preview-ready-checks 16 ok, gen-vox-images 23 ok, phase5a-dna 7/7, preview-state 110 ok, maintenance-upgrade 21 ok; node --check + py_compile OK; test-antidote-p0-pipeline FAILS on the baseline too (stale fixture: hero-moments gate, look-dev gate, pilot assets absent in a worktree) |
 | **1D** | Phase 1 | Vox Thumbnail Overhaul (`browse168Check` + `magazine-cover`) | `[ ]` | — | — |
 | **2A** | Phase 2 | Shared Cinema Primitives + Vox Transitions/Audio/Captions | `[ ]` | — | — |
 | **2B** | Phase 2 | Edit & Pacing Director + Cross-Engine Cinematography DNA | `[ ]` | — | — |

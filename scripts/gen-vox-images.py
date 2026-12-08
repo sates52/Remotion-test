@@ -12,6 +12,9 @@ them although only 11 beats had new prompts):
   --dry-run                   print the call plan (what would be generated / skipped and why) - no API call, no write
   --max-calls=N               stop after N Flux requests in this run (the rest: outcome "not-attempted-cap")
   --retry-failed              also retry images whose prompt is UNCHANGED since a failed attempt (default: never)
+  --concurrency=N             Flux requests in flight at once (default 3; always 1 under FLUX_INVOKE_URL_FOR_TESTS so the
+                              test server's call counts stay deterministic). A request times out after 60 s; four network
+                              failures IN A ROW open a circuit breaker and the rest of the run is not attempted
   --root=<checkout>           the checkout that holds the book (config, public/, images.report.json) - e.g. a pinned
                               book worktree run with current tools; default: this checkout
 
@@ -22,7 +25,8 @@ are always kept. This never searches for wording that passes the content filter:
 author (a narration-grounded alternative). The in-run rewording below (_SOFTEN) is the pre-existing behaviour,
 unchanged.
 """
-import requests, base64, os, sys, time, json, hashlib
+import requests, base64, os, sys, time, json, hashlib, threading
+from concurrent.futures import ThreadPoolExecutor
 
 # ---- arguments (positional config path + --flags) ---------------------------------------------------------------------
 _flags = {}
@@ -33,7 +37,7 @@ for a in sys.argv[1:]:
         _flags[k] = v if eq else True
     else:
         _pos.append(a)
-KNOWN = {"beats", "dry-run", "max-calls", "retry-failed", "root"}
+KNOWN = {"beats", "dry-run", "max-calls", "retry-failed", "root", "concurrency"}
 _unknown = [k for k in _flags if k not in KNOWN]
 if _unknown:
     print(f"ERROR: unknown option(s): {', '.join('--' + k for k in _unknown)} (known: {', '.join('--' + k for k in sorted(KNOWN))})"); sys.exit(2)
@@ -49,6 +53,16 @@ if "max-calls" in _flags:
         assert MAX_CALLS >= 0
     except Exception:
         print("ERROR: --max-calls needs a number >= 0"); sys.exit(2)
+
+CONCURRENCY = 3
+if "concurrency" in _flags:
+    try:
+        CONCURRENCY = int(_flags["concurrency"])
+        assert CONCURRENCY >= 1
+    except Exception:
+        print("ERROR: --concurrency needs a number >= 1"); sys.exit(2)
+if os.environ.get("FLUX_INVOKE_URL_FOR_TESTS"):
+    CONCURRENCY = 1  # the fake server counts calls in order: keep the tests deterministic
 
 TOOLS_ROOT = os.path.join(os.path.dirname(__file__), "..")
 ROOT = os.path.abspath(_flags["root"]) if isinstance(_flags.get("root"), str) else TOOLS_ROOT
@@ -192,6 +206,24 @@ def soften_prompt(prompt):
     return _re.sub(r'\s{2,}', ' ', softened).strip()
 
 calls = 0
+_lock = threading.Lock()
+NET_FAIL_LIMIT = 4          # consecutive network failures (exception / HTTP >= 500 / 429) that open the breaker
+_net_fails = 0
+_tripped = False
+REQUEST_TIMEOUT = 60
+
+def _net_ok():
+    global _net_fails
+    with _lock:
+        _net_fails = 0
+
+def _net_fail():
+    global _net_fails, _tripped
+    with _lock:
+        _net_fails += 1
+        if _net_fails >= NET_FAIL_LIMIT and not _tripped:
+            _tripped = True
+            print(f"  [BREAKER] {_net_fails} network failures in a row - the rest of this run is not attempted", flush=True)
 
 def gen(rel_path, prompt):
     global calls
@@ -203,7 +235,15 @@ def gen(rel_path, prompt):
     filtered_count = 0
     rec["outcome"] = "failed"
     for attempt in range(1, 4):
-        if MAX_CALLS is not None and calls >= MAX_CALLS:
+        with _lock:
+            if _tripped:
+                if attempt == 1: rec["outcome"] = "not-attempted-breaker"
+                rec["lastError"] = "circuit breaker: repeated network failures"
+                return False
+            capped = MAX_CALLS is not None and calls >= MAX_CALLS
+            if not capped:
+                calls += 1  # reserved under the lock: --max-calls holds with several requests in flight
+        if capped:
             if attempt == 1: rec["outcome"] = "not-attempted-cap"
             print(f"  [CAP] {rel_path}: --max-calls={MAX_CALLS} reached"); return False
         cur_prompt = prompt if filtered_count < 2 else soften_prompt(prompt)
@@ -213,8 +253,11 @@ def gen(rel_path, prompt):
         try:
             label = f"attempt {attempt}" + (" [softened]" if filtered_count >= 2 else "")
             print(f"  [{rel_path}] {label}", flush=True)
-            calls += 1
-            r = requests.post(INVOKE_URL, headers=headers, json=payload, timeout=120)
+            r = requests.post(INVOKE_URL, headers=headers, json=payload, timeout=REQUEST_TIMEOUT)
+            if r.status_code >= 500 or r.status_code == 429:
+                _net_fail()
+            else:
+                _net_ok()
             if r.status_code == 200:
                 arts = r.json().get("artifacts") or []
                 b64 = arts[0].get("base64") if arts else None
@@ -236,11 +279,13 @@ def gen(rel_path, prompt):
             print(f"    [ERR] HTTP {r.status_code}: {r.text[:140]}")
         except Exception as e:
             rec["lastError"] = f"EXC: {str(e)[:140]}"
+            _net_fail()
             print(f"    [ERR] {e}")
         time.sleep(0 if os.environ.get("FLUX_INVOKE_URL_FOR_TESTS") else 8 * attempt)
     return False
 
 ok = 0
+_jobs = []
 for i, (rel, prompt, why) in enumerate(plan):
     if why == "not-selected":
         continue  # zero calls, the record is left exactly as it was
@@ -254,14 +299,36 @@ for i, (rel, prompt, why) in enumerate(plan):
     if why != "generate":
         print(f"  [SKIP] {rel}: {why} (change the prompt, name the beat with --beats, or --retry-failed)")
         continue  # the earlier failed record stays as it is
-    if gen(rel, prompt): ok += 1
-    if i < len(plan) - 1 and not os.environ.get("FLUX_INVOKE_URL_FOR_TESTS"): time.sleep(3)
+    _jobs.append((rel, prompt))
+
+# bounded parallel generation (2026-12: 200+ images one after another took hours; Flux accepts a few in flight)
+with ThreadPoolExecutor(max_workers=CONCURRENCY) as _pool:
+    for _done in _pool.map(lambda j: gen(*j), _jobs):
+        if _done: ok += 1
 
 # reconcile: drop image entries whose file didn't generate, so the renderer
 # never references a missing file (that beat just renders text-only).
 def exists(rel):
     p = os.path.join(ROOT, "public", rel)
     return os.path.exists(p) and os.path.getsize(p) > 8000
+
+def _path_of(v):
+    return v.get("path") if isinstance(v, dict) else v if isinstance(v, str) else None
+
+def _reconcile_cinema(b):
+    cin = (b.get("props") or {}).get("cinema")
+    if not isinstance(cin, dict):
+        return 0
+    n = 0
+    for key in ("right", "cut"):
+        if key in cin and _path_of(cin[key]) and not exists(_path_of(cin[key])):
+            del cin[key]; n += 1
+    if isinstance(cin.get("cuts"), list):
+        kept = [c for c in cin["cuts"] if not _path_of(c) or exists(_path_of(c))]
+        n += len(cin["cuts"]) - len(kept)
+        if kept: cin["cuts"] = kept
+        else: del cin["cuts"]
+    return n
 
 dropped = 0
 for b in cfg["beats"]:
@@ -274,6 +341,9 @@ for b in cfg["beats"]:
         else:
             dropped += 1
     b["images"] = keep
+    # props.cinema.{right, cut, cuts} point at plates that live OUTSIDE images[] entries' own path field (right = a card,
+    # cut = the object's cut-out): when the file is not there, clear the reference — a dangling path 404s the whole render
+    dropped += _reconcile_cinema(b)
 # a place whose image did not generate is not drawn (the beats there stand on the shared paper, as before)
 _meta = cfg.get("meta") or {}
 if isinstance(_meta.get("places"), dict):

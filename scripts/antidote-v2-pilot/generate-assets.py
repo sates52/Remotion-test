@@ -76,9 +76,15 @@ def subject_of(P, s, quiet=False):
     return p
 
 
+def is_cutout_scene(s):
+    """ONE definition of "this job is a cutout" -- assemble() (prompt length / cache key) and the job list / write_image()
+    (alpha cut) must agree, or a mode:"cutout" job is cut but budgeted and hashed as a plain picture."""
+    return bool(s.get("cutout") or s.get("mode") == "cutout")
+
+
 def assemble(subject, art_lock, s):
     out = subject + ". " + art_lock
-    if s.get("cutout"):
+    if is_cutout_scene(s):
         out += CUTOUT_TAIL
     return out
 
@@ -294,7 +300,7 @@ def main():
         with open(REP, "w", encoding="utf-8") as f:
             json.dump(rep, f, indent=2)
 
-    jobs = [(s["id"], full_prompt(P, s), s, bool(s.get("cutout") or s.get("mode") == "cutout")) for s in P["scenes"]]
+    jobs = [(s["id"], full_prompt(P, s), s, is_cutout_scene(s)) for s in P["scenes"]]
     t_all = time.time()
     counter = {"calls": 0}
     skipped_filtered = []

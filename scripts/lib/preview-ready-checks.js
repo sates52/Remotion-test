@@ -92,9 +92,34 @@ function voxImageCoverage({ designs, config, publicDir }) {
         if (f != null && f < MIN_OPAQUE) findings.push({ beat: id, problem: `cut-out nearly empty: public/${im.cut} (${(f * 100).toFixed(3)}% opaque)` });
       }
     }
+    // Melies 1C — cinema plates live in props.cinema.{right, cut, cuts} (not in images[]): an authored one must reach the
+    // config (gen-vox-images / cutout.py clear a reference whose file did not generate) and every one left must be on disk
+    const cin = (b.props && b.props.cinema) || null;
+    const dc = d.cinema && typeof d.cinema === "object" ? d.cinema : null;
+    if (dc) {
+      if (dc.right && dc.right.subject) { asked += 1; if (!cin || !cin.right) findings.push({ beat: id, problem: "authored cinema right plate not in config (image dropped or never generated)" }); }
+      if (dc.cut && dc.cut.subject) { asked += 1; if (!cin || !cin.cut) findings.push({ beat: id, problem: "authored cinema cut-out not in config (image dropped or never generated)" }); }
+    }
+    if (cin) {
+      for (const [key, v] of [["right", cin.right], ["cut", cin.cut], ...(Array.isArray(cin.cuts) ? cin.cuts.map((c) => ["cuts", c]) : [])]) {
+        const p = pathOf0(v);
+        if (p && !fileOk(p)) findings.push({ beat: id, problem: `cinema ${key} file missing on disk: public/${p}` });
+      }
+    }
   });
+  // the book's own places (meta.placeImages = the plan; meta.places = what survived generation): each file must be there
+  const meta = (config && config.meta) || {};
+  for (const p of Array.isArray(meta.placeImages) ? meta.placeImages : []) {
+    const rel = pathOf0(p);
+    if (rel) { asked += 1; if (!fileOk(rel)) findings.push({ beat: `place:${(p && p.id) || "?"}`, problem: `place image missing on disk: public/${rel}` }); }
+  }
+  for (const [k, p] of Object.entries(meta.places && typeof meta.places === "object" ? meta.places : {})) {
+    const rel = pathOf0(p);
+    if (rel && !fileOk(rel)) findings.push({ beat: `place:${k}`, problem: `place image missing on disk: public/${rel}` });
+  }
   return { ok: findings.length === 0, findings, asked };
 }
+function pathOf0(v) { return v && typeof v === "object" ? v.path : typeof v === "string" ? v : null; }
 
 // heads of the pipeline steps of THIS production: runs before the pin (production-base.json `at`) are another
 // production's history (same rule as preview-state.js's mute-run scope)

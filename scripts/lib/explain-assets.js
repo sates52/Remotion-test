@@ -93,8 +93,13 @@ function bibleRefs(prompt, beat, bible, { minorHarm = false } = {}) {
 }
 /** the fixed continuity tail for a prompt: same entity -> same words, every time. "" when nothing applies */
 function continuityOf(prompt, beat, bible, opts = {}) {
-  const refs = bibleRefs(prompt, beat, bible, opts).filter((r) => !String(prompt).toLowerCase().includes(r.look.toLowerCase().slice(0, 40)));
-  const era = bible && bible.world && bible.world.era ? clip(bible.world.era, 70) : "";
+  // A CUTOUT is one isolated subject on flat white: its prompt also carries the artLock and a 149-char cutout tail inside
+  // Flux's 800 chars (foundation: 18/34 cutouts blew the cap), and a place or an era has no place on a white sheet. So a
+  // cutout keeps at most ONE named cast / object look (<= 110 chars) and no `world:` / place words.
+  const isCutout = opts.isCutout === true;
+  let refs = bibleRefs(prompt, beat, bible, opts).filter((r) => !String(prompt).toLowerCase().includes(r.look.toLowerCase().slice(0, 40)));
+  if (isCutout) refs = refs.filter((r) => r.kind !== "place").slice(0, 1).map((r) => ({ ...r, look: clip(r.look, 110) }));
+  const era = !isCutout && bible && bible.world && bible.world.era ? clip(bible.world.era, 70) : "";
   const parts = refs.slice(0, 3).map((r) => `${r.name}: ${r.look}`);
   if (era && !String(prompt).toLowerCase().includes(era.toLowerCase().slice(0, 30))) parts.push(`world: ${era}`);
   return { tail: parts.length ? `; continuity — ${parts.join("; ")}` : "", refs: refs.slice(0, 3).map((r) => `${r.kind}:${r.key}`) };

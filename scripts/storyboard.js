@@ -849,13 +849,19 @@ function prep() {
   // (node scripts/plan-visual-dna.js plan --slug=<s> --medium=<id> --write) before the authors start
   if (CINEMA4 && !book.visualDna) {
     const DNA = require("./lib/visual-dna");
-    const reg = DNA.readRegistry(ROOT);
+    // worktree-aware: this checkout's books/*/book.json AND every sibling wt-book-* (a book in its own worktree is not in
+    // the tracked registry file), so two books started the same day still get different palettes
+    const reg = DNA.readRegistryWithWorktrees(ROOT);
     book.visualDna = DNA.planDna({ slug: SLUG, book, registry: reg });
     fs.writeFileSync(path.join(BOOK, "book.json"), JSON.stringify(book, null, 2) + "\n");
+    // Melies 1C: prep no longer WRITES the tracked data/visual-dna-registry.json — the book's own book.json carries its DNA
+    // and readRegistryWithWorktrees() scans it, while a prep run left that tracked file dirty in every book worktree
+    // (and in the shared checkout). `storyboard.js prep --register` (or plan-visual-dna.js plan --write) records it on purpose.
     // the registry is a record, never a reason to stop prep (a checkout without data/ gets the folder)
-    try {
+    if (args.register) try {
       fs.mkdirSync(path.dirname(DNA.REGISTRY_FILE(ROOT)), { recursive: true });
-      fs.writeFileSync(DNA.REGISTRY_FILE(ROOT), JSON.stringify({ ...reg, films: DNA.registerFilm(reg, SLUG, { source: "planned", medium: book.visualDna.medium, caption: book.visualDna.caption, frame: book.visualDna.frame, hist: book.visualDna.fingerprint, at: new Date().toISOString().slice(0, 10) }).films }, null, 1) + "\n");
+      const tracked = DNA.readRegistry(ROOT); // the tracked file only, never the worktree films merged in for planning
+      fs.writeFileSync(DNA.REGISTRY_FILE(ROOT), JSON.stringify({ ...tracked, films: DNA.registerFilm(tracked, SLUG, { source: "planned", medium: book.visualDna.medium, caption: book.visualDna.caption, frame: book.visualDna.frame, hist: book.visualDna.fingerprint, at: new Date().toISOString().slice(0, 10) }).films }, null, 1) + "\n");
     } catch (e) { console.warn(`⚠ visual DNA registry not written: ${e.message}`); }
     console.log(`✓ visual DNA: ${book.visualDna.medium} (${book.visualDna.label}) · ${book.visualDna.polarity} palette ${book.visualDna.palette.bg}/${book.visualDna.palette.accent} · ${book.visualDna.frame} · caption ${book.visualDna.caption} — nearest film ${book.visualDna.nearest.slug || "-"} ${book.visualDna.nearest.deltaE != null ? `ΔE2000 ${book.visualDna.nearest.deltaE}` : `${Math.round((book.visualDna.nearest.cosine || 0) * 100)} %`}`);
   }

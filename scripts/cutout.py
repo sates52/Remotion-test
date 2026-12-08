@@ -61,6 +61,25 @@ for b in cfg["beats"]:
     for img in b.get("images", []):
         if img.get("cut") and img["cut"] not in made:
             del img["cut"]; changed += 1
+# props.cinema.cut / .cuts name the object's cut-out file too (plan-vox writes it there): same rule, a cut that was not made
+# is not referenced — otherwise the cinema plate points at a file that does not exist
+def _cut_path(v):
+    return v.get("path") if isinstance(v, dict) else v if isinstance(v, str) else None
+
+def _made_or_there(rel):
+    return rel in made or (os.path.exists(os.path.join(ROOT, "public", rel)) and os.path.getsize(os.path.join(ROOT, "public", rel)) > 8000)
+
+for b in cfg["beats"]:
+    cin = (b.get("props") or {}).get("cinema")
+    if not isinstance(cin, dict):
+        continue
+    if "cut" in cin and _cut_path(cin["cut"]) and not _made_or_there(_cut_path(cin["cut"])):
+        del cin["cut"]; changed += 1
+    if isinstance(cin.get("cuts"), list):
+        kept = [c for c in cin["cuts"] if not _cut_path(c) or _made_or_there(_cut_path(c))]
+        changed += len(cin["cuts"]) - len(kept)
+        if kept: cin["cuts"] = kept
+        else: del cin["cuts"]
 if changed:
     with open(os.path.join(ROOT, cfg_path), "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2)

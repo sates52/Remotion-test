@@ -98,6 +98,10 @@ function fitArtLock(raw, maxLen = 220) {
   return out;
 }
 
+// generate-assets.py PROMPT_LIMIT and CUTOUT_TAIL (", isolated single subject … no cast shadow", 149 chars)
+const FLUX_PROMPT_LIMIT = 800;
+const CUTOUT_TAIL_LEN = 149;
+
 function conciseArtLock(artLock, { minorHarm = false, maxLen = 220 } = {}) {
   const raw = String(artLock || "").trim();
   const base = raw ? fitArtLock(raw, maxLen) : "editorial gouache and fine-line ink architectural illustration";
@@ -125,7 +129,11 @@ function collectReferencedImages(beats) {
     add(b.hookPoster?.beforeImage);
     add(b.hookPoster?.afterImage);
     add(b.cutoutStage?.backdrop?.image);
-    for (const a of b.cutoutStage?.actors ?? []) add(a.image);
+    for (const a of b.cutoutStage?.actors ?? []) {
+      add(a.image);
+      // every pose picture of an actor (a { image } or a plain path) — a missing pose frame blanked the actor mid-beat
+      for (const po of Array.isArray(a.poses) ? a.poses : Object.values(a.poses || {})) add(po && typeof po === "object" ? po.image : po);
+    }
     for (const p of b.cutoutStage?.props ?? []) add(p.image);
     add(b.beforeAfterWipe?.before?.image);
     add(b.beforeAfterWipe?.after?.image);
@@ -249,6 +257,7 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
   const IMPLIED = impliedViolence(violence, cinema);
   const isMinorHarm = Boolean(minorHarm || (pack && pack.minorHarmSafe === true));
   const budget = computeFluxBudget({ durationMin, minorHarm: isMinorHarm, maxCalls });
+  const artLock = conciseArtLock(pack?.artLock, { minorHarm: isMinorHarm });
   const byId = new Map();
   const warnings = [];
   const rejected = [];
@@ -285,12 +294,28 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
       }
       // Phase 6C (#6): the Character / Place Bible lock — a prompt naming a story-bible place / person / signature object
       // carries that entity's fixed look (same words every time); `continuity: false` on the request opts out
-      const cont = req.continuity === false ? { tail: "", refs: [] } : EA.continuityOf(req.prompt, b, bible, { minorHarm: isMinorHarm });
-      const basePrompt = String(req.prompt).trim() + cont.tail;
+      const isCutout = req.cutout === true || req.mode === "cutout";
+      const cont0 = req.continuity === false ? { tail: "", refs: [] } : EA.continuityOf(req.prompt, b, bible, { minorHarm: isMinorHarm, isCutout });
+      // the 800-char Flux budget: subject + ". " + artLock (+ the 149-char cutout tail) must fit — the Python generator
+      // refuses an over-long prompt, so catch it HERE with the id named, after trying without the continuity tail
+      const limit = FLUX_PROMPT_LIMIT - artLock.length - 2 - (isCutout ? CUTOUT_TAIL_LEN : 0);
+      const compose = (c) => {
+        const base = String(req.prompt).trim() + c.tail;
+        return IMPLIED && !base.includes(IMPLIED_TAIL.slice(2)) ? base + IMPLIED_TAIL : base;
+      };
+      let cont = cont0;
+      let finalPrompt = compose(cont);
+      if (finalPrompt.length > limit && cont.tail) { cont = { tail: "", refs: [] }; finalPrompt = compose(cont); }
+      if (finalPrompt.length > limit) {
+        const msg = `PROMPT_OVER_BUDGET "${id}" (beat ${b.i ?? b.id ?? "?"}): ${finalPrompt.length} chars > ${limit} (${FLUX_PROMPT_LIMIT} - artLock ${artLock.length} - 2${isCutout ? ` - cutout tail ${CUTOUT_TAIL_LEN}` : ""}); shorten the subject`;
+        rejected.push({ id, code: "PROMPT_OVER_BUDGET", length: finalPrompt.length, limit, reason: msg });
+        warnings.push(msg);
+        continue;
+      }
       byId.set(id, {
         id,
         path: req.path ? String(req.path).trim() : `scenes/${slug}/${id}.png`,
-        prompt: IMPLIED && !basePrompt.includes(IMPLIED_TAIL.slice(2)) ? basePrompt + IMPLIED_TAIL : basePrompt,
+        prompt: finalPrompt,
         ...(cont.refs.length ? { continuity: cont.refs } : {}),
         ...(req.mode ? { mode: req.mode } : {}),
         ...(req.cutout != null ? { cutout: !!req.cutout } : {}),
@@ -369,7 +394,7 @@ function buildPrompts10x({ slug, beats, pack, minorHarm = false, maxCalls = null
     slug,
     outDir: `scenes/${slug}`,
     stylePack: pack?.id || null,
-    artLock: conciseArtLock(pack?.artLock, { minorHarm: isMinorHarm }),
+    artLock,
     minorHarm: isMinorHarm,
     maxCalls: budget,
     scenes,
@@ -388,6 +413,8 @@ module.exports = {
   fitArtLock,
   splitArtLock,
   collectReferencedImages,
+  FLUX_PROMPT_LIMIT,
+  CUTOUT_TAIL_LEN,
   promptPreflight,
   textProneWarning,
   GORE_RE,

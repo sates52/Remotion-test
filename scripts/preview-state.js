@@ -320,7 +320,21 @@ function bookState(slug, root = ROOT) {
   // are what told.js reads), before the authors. Writing entities.json makes prep stale (its rules.md has no told
   // section yet), so prep runs again and the authors get the told vocabulary. A book whose authors already ran
   // without it is not sent back; an empty {} is a valid answer (nothing named: no told stage).
-  if (engine === "antidote") {
+  // Melies 1C: an ILLUSTRATED cinema book (cinema >= 4, a castMode "illustrated" style pack, not minorHarm — the same test
+  // storyboard.js IS_10X_ILLUSTRATED and visual-dna.js use) is a painted world: storyboard.js forbids a told stage there, so
+  // entities.json (the flat-rig emblems / people / heads / backdrops) would be written only to be thrown away. Its things
+  // come from story-bible.json (cast / places / signature objects), visualDna and the look-dev gate (5c) below.
+  const illustratedCinema = (() => {
+    try {
+      if (!(Number(book.cinema) >= 4) || (book.engineProfile && book.engineProfile.minorHarm)) return false;
+      const { STYLE_PACKS } = require("./lib/style-packs");
+      const pk = book.stylePack && STYLE_PACKS[book.stylePack];
+      return !!(pk && pk.castMode === "illustrated");
+    } catch { return false; }
+  })();
+  if (engine === "antidote" && illustratedCinema) {
+    stage("entities", "n/a", "illustrated cinema book: a painted world (no flat-rig told stage) — story-bible + visualDna + look-dev carry it");
+  } else if (engine === "antidote") {
     const ents = readJSON(path.join(SB, "entities.json"));
     const authoredAlready = exists(SB) && fs.readdirSync(SB).some((f) => /^authored-\d+\.json$/.test(f));
     if (ents === null && authoredAlready) stage("entities", "n/a", "authored before Film Flow 2 (no told stages)");

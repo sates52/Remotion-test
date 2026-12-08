@@ -112,6 +112,26 @@ const jobs = variants.slice(0, 3).map((g, i) => ({
 // machine load (lib/local-load-guard.js): free on a runner; locally within the still budget, one still render at a time
 require("./lib/local-load-guard").guardStills({ what: `render-thumbnails ${SLUG}`, stills: jobs.length * (args["no-hook-check"] ? 1 : 2), operatorLocal: args["operator-local"] });
 
+// one still: 120 s per attempt, two attempts (a hung page is abandoned, not retried for ten minutes)
+const THUMB_TIMEOUT = { timeout: 120000, attempts: 2 };
+const hasPublicFile = (rel) => typeof rel === "string" && rel.trim() && fs.existsSync(path.join(ROOT, "public", rel.replace(/^public\//, "")));
+const defaultFluxHero = `scenes/${SLUG}/thumbnail-hero.png`;
+const rawCut = thumb.cut || thumb.cutoutImg;
+// FAIL FAST on a declared picture that is not on disk — before the registry regeneration, the 25-minute bundle and the
+// stills: the composition would request it, get a 404 and Remotion retries the still (2 x 120 s) before giving up with an
+// unrelated error. Say which file, now. A declared hero with a usable default Flux hero behind it is not missing.
+// (--allow-missing-image: render the text-only thumbnail anyway.)
+{
+  const heroFallback = thumb.heroFlux === true && hasPublicFile(defaultFluxHero);
+  const declared = [["thumbnail.image", heroFallback ? null : thumb.image], ["thumbnail.cut", rawCut]].filter(([, v]) => typeof v === "string" && v.trim());
+  if (thumb.heroFlux === true && !hasPublicFile(thumb.image) && !heroFallback && !declared.some(([k]) => k === "thumbnail.image")) declared.push(["thumbnail.heroFlux (default hero)", defaultFluxHero]);
+  const missing = declared.filter(([, v]) => !hasPublicFile(v));
+  if (missing.length && !args["allow-missing-image"]) {
+    for (const [k, v] of missing) console.error(`  ✗ ${k} declares "${v}" but public/${String(v).replace(/^public\//, "")} does not exist`);
+    console.error("  ✗ generate it first (node scripts/gen-thumbnail.py books/<slug>/youtube-meta.json) or fix the path; --allow-missing-image renders without it");
+    process.exit(1);
+  }
+}
 (async () => {
   fs.mkdirSync(path.join(ROOT, "out"), { recursive: true });
   // The Thumb composition reads the hook from the registry's youtube-meta import and falls back to the config's
@@ -125,12 +145,9 @@ require("./lib/local-load-guard").guardStills({ what: `render-thumbnails ${SLUG}
   }
   const hook = String(thumb.hook || "").trim();
   if (!hook) console.warn("  ⚠ youtube-meta.thumbnail.hook is empty — the thumbnails carry no hook");
-  const hasPublicFile = (rel) => typeof rel === "string" && rel.trim() && fs.existsSync(path.join(ROOT, "public", rel.replace(/^public\//, "")));
-  const defaultFluxHero = `scenes/${SLUG}/thumbnail-hero.png`;
   const resolvedHeroImg = hasPublicFile(thumb.image)
     ? String(thumb.image).replace(/^public\//, "")
     : (thumb.heroFlux === true && hasPublicFile(defaultFluxHero) ? defaultFluxHero : "");
-  const rawCut = thumb.cut || thumb.cutoutImg;
   const resolvedCutoutImg = hasPublicFile(rawCut) ? String(rawCut).replace(/^public\//, "") : "";
   const isAntidote = Boolean(cfg);
   console.log(`Bundling Thumb-${SLUG} (slim registry)…`);
@@ -150,7 +167,7 @@ require("./lib/local-load-guard").guardStills({ what: `render-thumbnails ${SLUG}
         ...(resolvedCutoutImg ? { cutoutImg: resolvedCutoutImg } : {}),
         ...(hook ? { hook } : {}),
       };
-      await renderThumb(serveUrl, SLUG, j.file, props);
+      await renderThumb(serveUrl, SLUG, j.file, props, THUMB_TIMEOUT);
       console.log(`  ✓ ${j.letter}  ${path.relative(ROOT, j.file)}  (${describe(j.grammar)})`);
       done.push(j);
       const fileSha = sha256File(j.file);
@@ -163,7 +180,7 @@ require("./lib/local-load-guard").guardStills({ what: `render-thumbnails ${SLUG}
         // the same still without the hook: what the hook adds is what a viewer can read
         const bare = path.join(ROOT, "out", "_thumbpreview", `${SLUG}-${j.letter}-nohook.png`);
         fs.mkdirSync(path.dirname(bare), { recursive: true });
-        await renderThumb(serveUrl, SLUG, bare, { ...props, hook: "" });
+        await renderThumb(serveUrl, SLUG, bare, { ...props, hook: "" }, THUMB_TIMEOUT);
         const v = hookVisibility(imgGray, grayOf(bare));
         const b168 = browse168Check(j.file, bare);
         fs.rmSync(bare, { force: true });

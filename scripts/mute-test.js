@@ -154,34 +154,7 @@ function takePrepLock() {
   fs.writeFileSync(lock, JSON.stringify({ pid: process.pid, at: new Date().toISOString() }));
   process.on("exit", () => { try { if ((readJSON(lock) || {}).pid === process.pid) fs.rmSync(lock, { force: true }); } catch {} });
 }
-function collectCloudExtraAssets(rootDir, config, sampledIds) {
-  const list = Array.isArray(config?.scenes) ? config.scenes : Array.isArray(config?.beats) ? config.beats : [];
-  const targets = [];
-  list.forEach((sc, idx) => {
-    if (!sc || !sampledIds.has(String(sc.id))) return;
-    targets.push(sc);
-    if (sc.depthCarry && idx > 0 && list[idx - 1]) targets.push(list[idx - 1]);
-  });
-  const found = new Set();
-  const assetRx = /^(?:public\/)?((?:scenes|images|assets|cutouts|media)\/[^\s"'<>]+\.(?:png|jpe?g|webp|svg))$/i;
-  const walk = (v) => {
-    if (!v) return;
-    if (typeof v === "string") {
-      const norm = v.trim().replace(/\\/g, "/");
-      const m = norm.match(assetRx);
-      if (m) {
-        const rel = m[1];
-        const abs = path.join(rootDir, "public", rel);
-        if (fs.existsSync(abs) && fs.statSync(abs).isFile()) found.add(`public/${rel}`);
-      }
-      return;
-    }
-    if (Array.isArray(v)) { v.forEach(walk); return; }
-    if (typeof v === "object") Object.values(v).forEach(walk);
-  };
-  targets.forEach(walk);
-  return [...found].sort();
-}
+const { collectCloudExtraAssets } = require("./lib/cloud-extra-assets"); // Melies 1C: a module of its own (testable)
 
 function prep() {
   if (!args.dry && !args.seal) takePrepLock();
