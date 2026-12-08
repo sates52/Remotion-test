@@ -46,7 +46,11 @@ export const GrammarHook: React.FC<{
   align: "left" | "right" | "center";
   /** true when the hook sits over a photo (adds a legibility shadow) */
   overPhoto?: boolean;
-}> = ({ hook, type, fontSize, base, accent, ink, align, overPhoto = false }) => {
+  /** the book's own display face (BookVisualDNA fonts.display); falls back to the channel stack when absent / not loaded */
+  fontFamily?: string;
+}> = ({ hook, type, fontSize, base, accent, ink, align, overPhoto = false, fontFamily }) => {
+  const headFont = fontFamily ? `'${fontFamily}', ${HEADLINE}` : HEADLINE;
+  const serifFont = fontFamily ? `'${fontFamily}', ${SERIF}` : SERIF;
   const words = hook.trim().split(/\s+/);
   const ei = emphasisIndex(hook);
   const justify = align === "left" ? "flex-start" : align === "right" ? "flex-end" : "center";
@@ -62,7 +66,7 @@ export const GrammarHook: React.FC<{
             <span
               key={i}
               style={{
-                fontFamily: HEADLINE,
+                fontFamily: headFont,
                 fontWeight: 900,
                 fontSize,
                 lineHeight: 1,
@@ -84,7 +88,7 @@ export const GrammarHook: React.FC<{
   if (type === "editorial") {
     // Magazine cover: serif caps (case kept — lowercasing would eat proper nouns), key word in accent italic.
     return (
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: justify, columnGap: 18, fontFamily: SERIF, fontWeight: 900, fontSize, lineHeight: 1.0, letterSpacing: 1, textShadow: shadow, textAlign: align }}>
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: justify, columnGap: 18, fontFamily: serifFont, fontWeight: 900, fontSize, lineHeight: 1.0, letterSpacing: 1, textShadow: shadow, textAlign: align }}>
         {words.map((w, i) => (
           <span key={i} style={{ color: i === ei ? accent : base, fontStyle: i === ei ? "italic" : "normal" }}>
             {w}
@@ -96,7 +100,7 @@ export const GrammarHook: React.FC<{
 
   // block — heavy caps, one emphasis word
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: justify, columnGap: 18, fontFamily: HEADLINE, fontWeight: 900, fontSize, lineHeight: 0.92, textTransform: "uppercase", textShadow: shadow, textAlign: align }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: justify, columnGap: 18, fontFamily: headFont, fontWeight: 900, fontSize, lineHeight: 0.92, textTransform: "uppercase", textShadow: shadow, textAlign: align }}>
       {words.map((w, i) => (
         <span key={i} style={{ color: i === ei ? accent : base }}>
           {w}

@@ -1,5 +1,5 @@
 import { loadFont as loadDisplay } from "@remotion/google-fonts/PlayfairDisplay";
-import { BOOK_PALETTES } from "../../books.generated";
+import { BOOK_PALETTES, type Palette } from "../../books.generated";
 
 const { fontFamily: SERIF } = loadDisplay();
 
@@ -14,6 +14,9 @@ export { SERIF };
 export type { Palette } from "../../books.generated";
 export const DEFAULT_PALETTE = { paper: "#DAD9D5", ink: "#1A1A1A", red: "#E04329", gold: "#E8A417", captionHighlight: "#FFD23F" };
 export const resolvePalette = (slug?: string) => BOOK_PALETTES[slug ?? ""] ?? DEFAULT_PALETTE;
+/** book palette → a fallback (the BookVisualDNA palette the render script maps: paper/ink/red/gold) → the default */
+export const resolvePaletteOr = (slug?: string, fallback?: Partial<Palette> | null): Palette =>
+  BOOK_PALETTES[slug ?? ""] ?? (fallback && fallback.paper && fallback.ink ? ({ ...DEFAULT_PALETTE, ...fallback } as Palette) : DEFAULT_PALETTE);
 
 export const CAPTION_BAND = 210;
 

@@ -117,6 +117,13 @@ const THUMB_TIMEOUT = { timeout: 120000, attempts: 2 };
 const hasPublicFile = (rel) => typeof rel === "string" && rel.trim() && fs.existsSync(path.join(ROOT, "public", rel.replace(/^public\//, "")));
 const defaultFluxHero = `scenes/${SLUG}/thumbnail-hero.png`;
 const rawCut = thumb.cut || thumb.cutoutImg;
+// Melies 1D: a Vox book whose book.json has no palette is drawn in its BookVisualDNA palette (paper <- bg, red <- accent)
+// and display face, not the engine default: book.json palette -> visualDna.palette -> default. (Antidote thumbnails take
+// their own props; the registry's BOOK_PALETTES carries the same fallback for a full bundle.)
+const { bookPalette, dnaDisplayFont } = require("./lib/book-palette");
+const bookJson = readJson(path.join(ROOT, "books", SLUG, "book.json")) || {};
+const dnaPalette = !cfg && !(bookJson.palette && bookJson.palette.paper) ? bookPalette(bookJson) : null;
+const dnaFont = !cfg ? dnaDisplayFont(bookJson) : null;
 // FAIL FAST on a declared picture that is not on disk — before the registry regeneration, the 25-minute bundle and the
 // stills: the composition would request it, get a 404 and Remotion retries the still (2 x 120 s) before giving up with an
 // unrelated error. Say which file, now. A declared hero with a usable default Flux hero behind it is not missing.
@@ -166,6 +173,8 @@ const rawCut = thumb.cut || thumb.cutoutImg;
         ...(resolvedHeroImg || isAntidote ? { heroImg: resolvedHeroImg } : {}),
         ...(resolvedCutoutImg ? { cutoutImg: resolvedCutoutImg } : {}),
         ...(hook ? { hook } : {}),
+        ...(dnaPalette ? { palette: dnaPalette } : {}),
+        ...(dnaFont ? { fontDisplay: dnaFont } : {}),
       };
       await renderThumb(serveUrl, SLUG, j.file, props, THUMB_TIMEOUT);
       console.log(`  ✓ ${j.letter}  ${path.relative(ROOT, j.file)}  (${describe(j.grammar)})`);

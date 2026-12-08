@@ -18,7 +18,8 @@ export const THUMB_LAYOUTS = [
   "cinematic-bleed",  // HIGH-CTR 16:9 full-bleed cinematic image + left scrim + giant bold typography
   "portrait-right",   // cutout right, text left (current default, improved)
   "split-face",       // subject fills left half hard-crop, hook on solid right
-  "full-bleed",       // image full-frame darkened, centered 2-word hook
+  "full-bleed",       // photo full-frame (graded, uncrushed), hook on the text side
+  "magazine-cover",   // Vox: clean masthead band (28%) + full-width hero below
   "object-hero",      // NO face — iconic object on saturated ground
   "two-subject-vs",   // two cutouts facing each other + divider
   "text-poster",      // NO image — giant hook on torn-paper texture
@@ -111,7 +112,7 @@ export type ThumbGrammarInput = z.infer<typeof thumbGrammarSchema>;
  * Keep in sync with scripts/lib/thumbnail-grammar.js.
  */
 export const AUTO_LAYOUTS: Record<ThumbEngine, ThumbLayout[]> = {
-  vox: ["cinematic-bleed", "split-face", "full-bleed", "portrait-right"],
+  vox: ["cinematic-bleed", "split-face", "full-bleed", "portrait-right", "magazine-cover"],
   antidote: ["scene-still", "scene-still", "scene-still", "text-poster"],
 };
 /** Treatments that make sense per engine (flat vector is already stylised). */

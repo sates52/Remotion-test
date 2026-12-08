@@ -60,7 +60,10 @@ const bookPath = path.join(ROOT, "books", SLUG, "book.json");
 
 const bible = readJson(biblePath, "story-bible.json");
 const meta = readJson(metaPath, "youtube-meta.json");
+const { bookPalette } = require("./lib/book-palette");
 const bookJson = readJson(bookPath, "book.json");
+// Melies 1D: a book with no palette of its own is briefed in its BookVisualDNA palette (in memory only: book.json is never rewritten here)
+if (bookJson && !(bookJson.palette && bookJson.palette.paper)) { const dp = bookPalette(bookJson); if (dp) bookJson.palette = dp; }
 
 if (!meta) {
   console.error(`❌ youtube-meta.json not found for slug "${SLUG}". Run plan-meta.js first.`);

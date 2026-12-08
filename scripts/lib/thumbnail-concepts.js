@@ -257,7 +257,7 @@ function buildFluxPrompt(concept, bible, bookJson) {
   const camera = concept.camera || concept.defaultCamera || "medium shot";
 
   // Palette from book.json (use red/gold as accent descriptors)
-  const palette = buildPaletteDesc(bookJson?.palette, concept.angle);
+  const palette = buildPaletteDesc(require("./book-palette").bookPalette(bookJson) || bookJson?.palette, concept.angle);
 
   // Style — comes from the concept's STYLE_DNA pick; legacy default if unset.
   const style =

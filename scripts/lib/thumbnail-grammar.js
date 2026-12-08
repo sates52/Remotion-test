@@ -21,7 +21,7 @@ const path = require("path");
 // Keep in sync with AUTO_LAYOUTS / AUTO_TREATMENTS in thumbnail-shared.ts.
 const TENX_LAYOUTS = new Set(["editorial-cover-10x", "poster-drama-10x", "split-poster-10x", "cutout-hero-10x", "diagram-hook-10x"]);
 const AUTO_LAYOUTS = {
-  vox: ["cinematic-bleed", "split-face", "full-bleed", "portrait-right"],
+  vox: ["cinematic-bleed", "split-face", "full-bleed", "portrait-right", "magazine-cover"],
   antidote: ["scene-still", "text-poster"],
   antidote10x: ["editorial-cover-10x", "poster-drama-10x", "split-poster-10x", "diagram-hook-10x"],
   antidote10xMinorHarm: ["poster-drama-10x", "split-poster-10x", "editorial-cover-10x"],
@@ -32,8 +32,13 @@ const TREATMENTS = { vox: ["color", "duotone", "mono"], antidote: ["color"], ant
 const ACCENT_KEYS = ["red", "gold"];
 
 // Which axes a layout actually renders (others are inert → not compared).
+const VOX_AXES = { textPos: true, type: true, treatment: true, accent: true }; // all four grammar axes are drawn
 const USES = {
-  "cinematic-bleed": { textPos: true, type: true, treatment: true, accent: true },
+  "cinematic-bleed": VOX_AXES,
+  "split-face": VOX_AXES,
+  "full-bleed": VOX_AXES,
+  "portrait-right": VOX_AXES,
+  "magazine-cover": VOX_AXES,
   "scene-still": { textPos: true, type: true, treatment: false, accent: true },
   "editorial-cover-10x": { textPos: true, type: true, treatment: false, accent: true },
   "poster-drama-10x": { textPos: true, type: true, treatment: false, accent: true },

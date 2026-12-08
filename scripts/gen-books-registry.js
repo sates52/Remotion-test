@@ -14,6 +14,7 @@
 const fs = require("fs");
 const path = require("path");
 const { ROOT, rel, abs, listVoxSlugs, listAntidoteSlugs, readManifest } = require("./lib/paths");
+const { bookPalette } = require("./lib/book-palette");
 
 const ident = (s) => s.replace(/[^a-zA-Z0-9]/g, "_");
 const imp = (p) => `../${p}`; // src/books.generated.ts → repo-relative import
@@ -65,7 +66,8 @@ const antidoteBooks = listAntidoteSlugs().map((slug) => {
 const allSlugs = [...new Set([...voxBooks.map((b) => b.slug), ...antidoteBooks.map((b) => b.slug)])].sort();
 const paletteEntries = allSlugs
   .map((slug) => {
-    const p = manifestOf(slug).palette;
+    // book.json palette, else the BookVisualDNA palette (Melies 1D), else none (the engine default)
+    const p = bookPalette(manifestOf(slug));
     if (!p || !p.paper) return null;
     const ch = p.captionHighlight ? `, captionHighlight: '${p.captionHighlight}'` : "";
     return `  '${slug}': { paper: '${p.paper}', ink: '${p.ink}', red: '${p.red}', gold: '${p.gold}'${ch} },`;
