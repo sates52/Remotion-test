@@ -1,0 +1,278 @@
+{
+ "schema": "stills/1",
+ "name": "mute bargaining-for-advantage final",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/bargaining-for-advantage/a1-accuse.png",
+  "public/scenes/bargaining-for-advantage/a1-arena.png",
+  "public/scenes/bargaining-for-advantage/a1-boast.png",
+  "public/scenes/bargaining-for-advantage/a1-bulova-buyer.png",
+  "public/scenes/bargaining-for-advantage/a1-insult.png",
+  "public/scenes/bargaining-for-advantage/a1-lawyer-desk.png",
+  "public/scenes/bargaining-for-advantage/a1-mba-man.png",
+  "public/scenes/bargaining-for-advantage/a1-mba-woman.png",
+  "public/scenes/bargaining-for-advantage/a1-morita-firm.png",
+  "public/scenes/bargaining-for-advantage/a1-office-1955.png",
+  "public/scenes/bargaining-for-advantage/a1-recruiter-office.png",
+  "public/scenes/bargaining-for-advantage/a3-council-chamber.png",
+  "public/scenes/bargaining-for-advantage/a3-hut-gong.png",
+  "public/scenes/bargaining-for-advantage/a3-sarber.png",
+  "public/scenes/bargaining-for-advantage/a3-smith-wary.png",
+  "public/scenes/bargaining-for-advantage/a3-stadium-plan.png",
+  "public/scenes/bargaining-for-advantage/a3-trucks.png",
+  "public/scenes/bargaining-for-advantage/a3-two-talk.png",
+  "public/scenes/bargaining-for-advantage/a3-watch-slide.png",
+  "public/scenes/bargaining-for-advantage/a4-airbus-exec.png",
+  "public/scenes/bargaining-for-advantage/a4-borman.png",
+  "public/scenes/bargaining-for-advantage/a4-consortium-room.png",
+  "public/scenes/bargaining-for-advantage/a4-new-fleet.png",
+  "public/scenes/bargaining-for-advantage/a4-old-jet.png",
+  "public/scenes/bargaining-for-advantage/a4-roof-lights.png",
+  "public/scenes/bargaining-for-advantage/a4-stop-eyes.png",
+  "public/scenes/bargaining-for-advantage/a4-stop-slow.png",
+  "public/scenes/bargaining-for-advantage/a4-two-doors.png",
+  "public/scenes/bargaining-for-advantage/a6-call.png",
+  "public/scenes/bargaining-for-advantage/a6-cashclean.png",
+  "public/scenes/bargaining-for-advantage/a6-eyes.png",
+  "public/scenes/bargaining-for-advantage/a6-globepoint.png",
+  "public/scenes/bargaining-for-advantage/a6-kravis.png",
+  "public/scenes/bargaining-for-advantage/a6-nycwindow.png",
+  "public/scenes/bargaining-for-advantage/a6-offer.png",
+  "public/scenes/bargaining-for-advantage/a6-rivalbonds.png",
+  "public/scenes/bargaining-for-advantage/a6-think.png",
+  "public/scenes/bargaining-for-advantage/a6-yellowpad.png",
+  "public/scenes/bargaining-for-advantage/b2-arusha.png",
+  "public/scenes/bargaining-for-advantage/b2-cap-calm.png",
+  "public/scenes/bargaining-for-advantage/b2-cp-silent.png",
+  "public/scenes/bargaining-for-advantage/b2-elders-argue.png",
+  "public/scenes/bargaining-for-advantage/b2-grievances.png",
+  "public/scenes/bargaining-for-advantage/b2-pig-pen.png",
+  "public/scenes/bargaining-for-advantage/b2-runway-snow.png",
+  "public/scenes/bargaining-for-advantage/c5-adviser.png",
+  "public/scenes/bargaining-for-advantage/c5-calm-woman.png",
+  "public/scenes/bargaining-for-advantage/c5-cassette-shelf.png",
+  "public/scenes/bargaining-for-advantage/c5-small-give.png",
+  "public/scenes/bargaining-for-advantage/c5-two-hers.png",
+  "public/scenes/bargaining-for-advantage/c5-valuation.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-01",
+   "config": "configs/config.json",
+   "frames": [
+    420
+   ]
+  },
+  {
+   "id": "scene-21",
+   "config": "configs/config.json",
+   "frames": [
+    6206
+   ]
+  },
+  {
+   "id": "scene-24",
+   "config": "configs/config.json",
+   "frames": [
+    7030
+   ]
+  },
+  {
+   "id": "scene-30",
+   "config": "configs/config.json",
+   "frames": [
+    8713
+   ]
+  },
+  {
+   "id": "scene-31",
+   "config": "configs/config.json",
+   "frames": [
+    8996
+   ]
+  },
+  {
+   "id": "scene-39",
+   "config": "configs/config.json",
+   "frames": [
+    11118
+   ]
+  },
+  {
+   "id": "scene-61",
+   "config": "configs/config.json",
+   "frames": [
+    16644
+   ]
+  },
+  {
+   "id": "scene-62",
+   "config": "configs/config.json",
+   "frames": [
+    16967
+   ]
+  },
+  {
+   "id": "scene-74",
+   "config": "configs/config.json",
+   "frames": [
+    20105
+   ]
+  },
+  {
+   "id": "scene-75",
+   "config": "configs/config.json",
+   "frames": [
+    20481
+   ]
+  },
+  {
+   "id": "scene-78",
+   "config": "configs/config.json",
+   "frames": [
+    21326
+   ]
+  },
+  {
+   "id": "scene-84",
+   "config": "configs/config.json",
+   "frames": [
+    22765
+   ]
+  },
+  {
+   "id": "scene-102",
+   "config": "configs/config.json",
+   "frames": [
+    27833
+   ]
+  },
+  {
+   "id": "scene-103",
+   "config": "configs/config.json",
+   "frames": [
+    28128
+   ]
+  },
+  {
+   "id": "scene-114",
+   "config": "configs/config.json",
+   "frames": [
+    31312
+   ]
+  },
+  {
+   "id": "scene-115",
+   "config": "configs/config.json",
+   "frames": [
+    31597
+   ]
+  },
+  {
+   "id": "scene-126",
+   "config": "configs/config.json",
+   "frames": [
+    34314
+   ]
+  },
+  {
+   "id": "scene-140",
+   "config": "configs/config.json",
+   "frames": [
+    38187
+   ]
+  },
+  {
+   "id": "scene-142",
+   "config": "configs/config.json",
+   "frames": [
+    38723
+   ]
+  },
+  {
+   "id": "scene-143",
+   "config": "configs/config.json",
+   "frames": [
+    38975
+   ]
+  },
+  {
+   "id": "scene-149",
+   "config": "configs/config.json",
+   "frames": [
+    40650
+   ]
+  },
+  {
+   "id": "scene-159",
+   "config": "configs/config.json",
+   "frames": [
+    43591
+   ]
+  },
+  {
+   "id": "scene-176",
+   "config": "configs/config.json",
+   "frames": [
+    48352
+   ]
+  },
+  {
+   "id": "scene-183",
+   "config": "configs/config.json",
+   "frames": [
+    50399
+   ]
+  },
+  {
+   "id": "scene-193",
+   "config": "configs/config.json",
+   "frames": [
+    52985
+   ]
+  },
+  {
+   "id": "scene-197",
+   "config": "configs/config.json",
+   "frames": [
+    54188
+   ]
+  },
+  {
+   "id": "scene-198",
+   "config": "configs/config.json",
+   "frames": [
+    54431
+   ]
+  },
+  {
+   "id": "scene-212",
+   "config": "configs/config.json",
+   "frames": [
+    58316
+   ]
+  },
+  {
+   "id": "scene-215",
+   "config": "configs/config.json",
+   "frames": [
+    59146
+   ]
+  },
+  {
+   "id": "scene-222",
+   "config": "configs/config.json",
+   "frames": [
+    60986
+   ]
+  }
+ ],
+ "inputHash": "5cd0b4374703b378",
+ "files": {
+  "stills/configs/config.json": "544581820988a6b370996ef9111ffcedc76a13833e4f41d2c7d1aa02eb2a9b83"
+ },
+ "builtAt": "2026-12-09T08:07:36.622Z"
+}
