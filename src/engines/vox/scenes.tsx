@@ -6,6 +6,7 @@ import { AccentBurst } from "./backgrounds";
 import { Scene, KineticWords, MarkerUnderline, KickerChip, Cutout, HalftoneCard, BackdropImg, beatAnchors, UngroundedFallback } from "./shared";
 import { EmphasisTokens, fitTokenSize } from "./emphasis";
 import { Annotated, annotatedFor } from "./annotations";
+import { NoteGroups } from "./cinema";
 import { onScreenHeadline } from "./screenTextBridge";
 import { QuestionScene, TimelineScene, PlaceScene, DuoScene, RevealScene } from "./scenes-narrative";
 import { DocumentScene, MapScene, DataVizScene, NetworkScene, TrendlineScene, FlowScene } from "./scenes-journalism";
@@ -248,7 +249,7 @@ const StatScene: React.FC<{ beat: Beat }> = ({ beat }) => {
   );
 };
 
-const ImageFocusScene: React.FC<{ beat: Beat }> = ({ beat }) => {
+const ImageFocusBody: React.FC<{ beat: Beat }> = ({ beat }) => {
   // P9-A V2: INDEPENDENT emphasis tokens — never one joined phrase.
   const tokens = beat.props.emphasis.length ? beat.props.emphasis.slice(0, 3) : (beat.props.keywords[0] ? [beat.props.keywords[0].toUpperCase()] : []);
   const widest = tokens.length ? Math.max(4, ...tokens.map((t) => t.length)) : 8;
@@ -256,7 +257,10 @@ const ImageFocusScene: React.FC<{ beat: Beat }> = ({ beat }) => {
   const img = beat.images[0];
   const seed = hash(beat.id);
   const cut = img && img.style === "cutout" && img.cut ? img.cut : null;
-  const variant = img ? Math.floor(hash(beat.id + "v") * 3) : -1;
+  // Melies 3A: the planner's anti-run layoutVariant (never the same layout twice in a row) picks the layout; absent = the old hash
+  // splitLeft / splitRight = the side-by-side layout (0) with the picture on the left / right; fullBleed = 1; centered = 2
+  const lv = beat.props.layoutVariant;
+  const variant = !img ? -1 : lv === "fullBleed" ? 1 : lv === "centered" ? 2 : lv === "splitLeft" || lv === "splitRight" ? 0 : Math.floor(hash(beat.id + "v") * 3);
   // imagefocus is 45%+ of a book's beats: the image lands early, the label
   // lands on its spoken word, then the underline — and on ~1 in 3 beats a
   // marker stroke is thrown around the label on a LATE pulse. Four events.
@@ -315,7 +319,7 @@ const ImageFocusScene: React.FC<{ beat: Beat }> = ({ beat }) => {
     );
   }
 
-  const flip = seed > 0.5;
+  const flip = lv === "splitLeft" ? false : lv === "splitRight" ? true : seed > 0.5;
   const visual = img
     ? cut
       ? <Cutout asset={cut} startFrame={4} height={640} strokeX={flip ? 24 : -24} />
@@ -337,6 +341,22 @@ const ImageFocusScene: React.FC<{ beat: Beat }> = ({ beat }) => {
         {flip ? (<>{text}{visual}</>) : (<>{visual}{text}</>)}
       </div>
     </Scene>
+  );
+};
+
+/**
+ * imagefocus + Melies 3A spatial annotations: props.annotations ([{x, y, text, at?}], x / y in % of the frame) draw crisp callout
+ * pins with a connector and the words (<= 5, >= 26 px phone type) - above y 800, clear of the caption band. Without them the body
+ * is returned as it was (no extra DOM).
+ */
+const ImageFocusScene: React.FC<{ beat: Beat }> = ({ beat }) => {
+  const notes = beat.props.annotations;
+  if (!notes || !notes.length) return <ImageFocusBody beat={beat} />;
+  return (
+    <>
+      <ImageFocusBody beat={beat} />
+      <NoteGroups notes={notes} dur={beat.durationFrames} from={30} />
+    </>
   );
 };
 

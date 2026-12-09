@@ -25,8 +25,8 @@ export const DocumentScene: React.FC<{ beat: Beat }> = ({ beat }) => {
   // token alone (the others never fuse into an invented phrase).
   const headline = beat.props.emphasis[0] || beat.props.keywords.slice(0, 3).join(" ").toUpperCase();
   const subhead = beat.props.kicker || "PRIMARY HISTORICAL RECORD";
-  const seed = hash(beat.id);
-  const docType = beat.props.docType || (seed > 0.5 ? "declassified" : "newspaper");
+  // Melies 3A: never a coin flip (a 1956 novel got a TOP SECRET dossier on hash(beat.id)): the planner states the paper, else a newspaper
+  const docType = beat.props.docType || "newspaper";
 
   return (
     <Scene beat={beat} accent={false}>

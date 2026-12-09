@@ -9,7 +9,8 @@
 "use strict";
 
 const CINEMA_TYPES = ["cinemaPanel", "cinemaSplit", "cinemaStatement", "cinemaAnnotatedSplit"];
-const CAMERAS = ["pushIn", "pullOut", "panLeft", "panRight"];
+const CAMERAS = ["pushIn", "pullOut", "panLeft", "panRight", "static"]; // static = locked off (the tableau / hero stillness)
+const MATCH_AXES = ["horizon", "table", "eyeline", "vertical"];
 const words = (s) => String(s || "").trim().split(/\s+/).filter(Boolean).length;
 
 /** an authored Vox design → ["what is missing"] (empty for a non-cinema type) */
@@ -33,6 +34,28 @@ function cinemaDesignProblems(d) {
     if (!(n && Number.isFinite(n.x) && Number.isFinite(n.y) && String(n.text || "").trim())) out.push(`${d.type}: cinema.${side} entries are {x, y, text}`);
     else if (words(n.text) > 5) out.push(`${d.type}: cinema.${side} "${n.text}" — at most 5 words`);
   }
+  // Melies 3A (2D craft): each is optional; a wrong shape is named
+  if (c.matchAxis != null) {
+    if (!MATCH_AXES.includes(c.matchAxis)) out.push(`${d.type}: cinema.matchAxis "${c.matchAxis}" — ${MATCH_AXES.join(" | ")}`);
+    if (d.type !== "cinemaSplit" && d.type !== "cinemaAnnotatedSplit") out.push(`${d.type}: cinema.matchAxis is for the splits (one horizon / eyeline across the seam)`);
+  }
+  if (c.seamPos != null && !(Number.isFinite(c.seamPos) && c.seamPos >= 20 && c.seamPos <= 80)) out.push(`${d.type}: cinema.seamPos is a % of the frame between 20 and 80 (default 50)`);
+  if (c.right && c.right.focus != null && !(Array.isArray(c.right.focus) && c.right.focus.length === 2 && c.right.focus.every((v) => Number.isFinite(v) && v >= 0 && v <= 100))) out.push(`${d.type}: cinema.right.focus is [x, y] in % of that half`);
+  if (c.rackFocus != null) {
+    if (typeof c.rackFocus !== "boolean") out.push(`${d.type}: cinema.rackFocus is true / false`);
+    else if (c.rackFocus && !(Array.isArray(c.notes) && c.notes.length >= 1 && c.notes.length <= 3)) out.push(`${d.type}: cinema.rackFocus needs cinema.notes - 1 to 3 {x, y, text}: where the light moves to, in order`);
+  }
+  if (c.notes != null) for (const n of Array.isArray(c.notes) ? c.notes : [null]) {
+    if (!(n && Number.isFinite(n.x) && Number.isFinite(n.y) && String(n.text || "").trim())) out.push(`${d.type}: cinema.notes entries are {x, y (% of the frame), text}`);
+    else if (words(n.text) > 5) out.push(`${d.type}: cinema.notes "${n.text}" — at most 5 words`);
+  }
+  const cutsAll = [c.cut, ...(Array.isArray(c.cuts) ? c.cuts : [])].filter(Boolean);
+  if (cutsAll.length > 2) out.push(`${d.type}: cinema.cut + cinema.cuts hold ${cutsAll.length} objects - at most 2`);
+  for (const k of cutsAll) {
+    if (k.depth != null && !(Number.isFinite(k.depth) && k.depth >= 1.1 && k.depth <= 2)) out.push(`${d.type}: a cut's depth is 1.1-2 (mid 1.25, near 1.85; default 1.6)`);
+    if (k.silhouette != null && typeof k.silhouette !== "boolean") out.push(`${d.type}: a cut's silhouette is true / false`);
+    if (k.backlight != null && !/^#[0-9a-f]{6}$/i.test(String(k.backlight))) out.push(`${d.type}: a cut's backlight is a 6-digit hex colour`);
+  }
   return out;
 }
 
@@ -41,8 +64,10 @@ function cinemaRulesBlock() {
   return `
 ## Cinema beats — the book's photograph fills the frame (optional, 2026-12-05)
 For the moments that should feel like a film, not a card: the plate (\`image.subject\`, a described photograph, wide)
-fills the whole frame with one slow camera move. Use them for the book's strongest images — at most 1 beat in 4.
-- \`"type": "cinemaPanel"\` — the plate alone. \`"cinema": { "camera": "pushIn|pullOut|panLeft|panRight" }\`; optional
+fills the whole frame with one slow camera move. Use them for the book's strongest images — 25–45% of the visual beats (prefer
+\`cinemaStatement\` for beats that tell someone's story over their photograph, \`cinemaPanel\` / \`cinemaSplit\` for the dramatic turns).
+- \`"type": "cinemaPanel"\` — the plate alone. \`"cinema": { "camera": "pushIn|pullOut|panLeft|panRight|static" }\` (\`static\` = locked off: the
+  tableau, the hero stillness); optional
   \`"cut": { "subject": "one object, isolated", "x": 66, "y": 52 }\` (an object on its own plane, in % of the frame).
 - \`"type": "cinemaSplit"\` — two photographs side by side (then / now, his room / hers):
   \`"cinema": { "leftLabel": "1922", "right": { "subject": "a described photograph", "label": "1956" } }\`.
@@ -50,6 +75,14 @@ fills the whole frame with one slow camera move. Use them for the book's stronge
   \`"cinema": { "card": "…", "by": "optional attribution" }\`.
 - \`"type": "cinemaAnnotatedSplit"\` — a split whose halves point at what to look at:
   \`"leftNotes"/"rightNotes": [{ "x": 40, "y": 30, "text": "≤ 5 words" }]\` (x, y in % of that half).
+Craft options (all optional):
+- **Match split** (\`cinemaSplit\`): \`"matchAxis": "horizon|table|eyeline|vertical"\`, \`"seamPos": 50\`, \`"right": { "focus": [x, y] }\` — both halves share ONE height and scale,
+  the seam is a hairline, so the horizon / table edge / eyeline runs across it unbroken (shoot the two plates with the same horizon).
+- **Rack focus** (\`cinemaPanel\`): \`"rackFocus": true, "notes": [{ "x": 30, "y": 40, "text": "≤ 5 words" }, …]\` (1–3, in % of the frame) — as each note appears a
+  light-and-dark scrim glides to it: attention moves on the beat, nothing is blurred.
+- **Shadow box** (\`cinemaPanel\`): \`"cut": { …, "depth": 1.6, "silhouette": true, "backlight": "#E8A24A" }\` — an object on its own plane (depth 1.25 mid, 1.85 near);
+  \`silhouette\` draws it as a crisp dark shape against the \`backlight\`. \`"cuts": [ … ]\` adds one more object (two in all).
+- An \`imagefocus\` beat may carry \`"annotations": [{ "x": 40, "y": 30, "text": "≤ 5 words", "at": 90 }]\` (1–3 spatial callouts, x / y in % of the frame).
 The merge checks each one has what it needs to draw.
 
 ## Prompts — name the cause, not the mood (Melies law 5)

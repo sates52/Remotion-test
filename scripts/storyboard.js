@@ -758,7 +758,7 @@ Book context: \`books/${SLUG}/story-bible.json\` — world/era: ${era}.
 \`\`\`json
 { "i": 12,
   "design": {
-    "type": "statement|imagefocus|list|quote|stat|compare|checklist|polaroid|chart|timeline|question|punchline|place|document|map|flow|cinemaPanel|cinemaSplit|cinemaStatement|cinemaAnnotatedSplit",
+    "type": "statement|imagefocus|list|quote|stat|compare|checklist|polaroid|chart|timeline|question|punchline|place|document|map|trendline|dataviz|network|flow|cinemaPanel|cinemaSplit|cinemaStatement|cinemaAnnotatedSplit",
     "cinema": null,                                   // cinema types only — see "Cinema beats" below
     "kicker": "2-4 word ALL-CAPS tag or ''",
     "emphasis": ["1-3 SHORT ALL-CAPS specific words from THIS beat: names, places, numbers"],
@@ -803,6 +803,24 @@ Every Vox film used to stand on the same paper. Now the book's places (story bib
 are drawn behind the beats. Write \`"place": "<id>"\` on a beat whenever the narration goes there; a beat without one
 stays where the film last was. Open every PART of the film somewhere else than the part before, so a viewer jumping
 through the film lands in different places. A text card then stands IN the book's place, not on blank paper.
+
+## Diagrams — only what THIS beat's narration says (Melies 3A)
+A \`flow\`, \`network\`, \`trendline\`, \`dataviz\`, \`chart\` or \`map\` beat draws a graphic, so its data is yours: write it into the design,
+and **every number, every link and every place must appear in THIS beat's narration** (a number the beat never says is invented
+evidence; a relation nobody stated is a false claim). A beat with no data stays a statement / imagefocus. Exact shapes:
+- \`"type": "flow"\` — \`"flowNodes": [{ "label": "≤ 6 words", "sub": "optional" }, …]\` (2–5 steps, in the order the narration gives them).
+- \`"type": "network"\` — \`"networkNodes": [{ "label", "sub"? }, …]\` (2–5) and \`"networkLinks": [{ "from": 1, "to": 2, "label": "the relation as said" }, …]\`
+  (1–5; \`from\` / \`to\` are 1-based indices into networkNodes, two different nodes; the label is the narration's own verb).
+- \`"type": "trendline"\` — \`"trendPoints": [{ "label": "1929", "year": "1929", "value": 380, "isHighlight": true }, …]\` (2–6; each \`value\` is a number the narration says).
+- \`"type": "dataviz"\` / \`"chart"\` — \`"chartData": [45, 12]\` (1–8 numbers the narration says) + \`"chartLabels": ["45%", "12%"]\` (same length) + optional
+  \`"chartTitle"\` / \`"chartSubtitle"\`; or, for a two-sided weighing, \`"compareLabels": ["LABOR", "CAPITAL"]\`.
+- \`"type": "map"\` — \`"mapRegion": "northAmerica|europe|asia|middleEast|world"\`, optionally \`"mapRoute": { "from": [x, y], "to": [x, y], "label"? }\` (only for a journey the
+  narration describes; both ends or none) and \`"mapPin": [x, y]\`.
+- \`"type": "document"\` — \`"docType": "newspaper|declassified|parchment|telegram|lab|financial"\`. \`declassified\` (a TOP SECRET dossier) only for a spy / government-record
+  beat from 1940 on; a novel's "case file" is a \`newspaper\` or \`telegram\`.
+- An \`imagefocus\` beat may set \`"layoutVariant": "splitLeft|splitRight|fullBleed|centered"\` (the planner alternates them when you do not) and
+  \`"annotations": [{ "x": 40, "y": 30, "text": "≤ 5 words", "at": 90 }]\` (1–3 spatial callouts; x / y in % of the frame).
+A non-fiction book should carry several diagram beats where the narration really gives data or a mechanism (the merge reports a book with none).
 
 ${require("./lib/vox-cinema").cinemaRulesBlock()}
 ## Output
@@ -1585,6 +1603,9 @@ function merge() {
       if (!TYPES.has(d.type)) P(i, `type "${d.type}"`);
       // 2026-12-05: the cinema modes (a full-frame plate) — what each one needs to draw at all
       for (const m of require("./lib/vox-cinema").cinemaDesignProblems(d)) P(i, m);
+      // Melies 3A: an authored diagram payload (flowNodes / networkNodes + networkLinks / trendPoints / chartData / compareLabels / map*)
+      // must be well-formed and grounded in THIS beat's narration, or it is refused here (the planner would silently drop it)
+      for (const m of require("./lib/vox-grounding").diagramProblems(d, String(e.narration || e.text || ""))) P(i, m);
       const sb = d.storyboard || a.storyboard || {};
       sbFields.forEach((k) => { if (!sb[k]) P(i, `storyboard.${k} missing`); });
       if (d.image) {
@@ -1599,6 +1620,9 @@ function merge() {
       out.push({ ...d, storyboard: sb });
     }
     console.log(`beats ${out.length} | with image ${out.filter((d) => d.image).length}${VOX_PLACES.size ? ` | at a place of the book ${voxPlaced} (the rest stay where the film was)` : ""}`);
+    // Melies 3A: a non-fiction book with no diagram beat at all over 60 beats - report only (a diagram is the strongest EXPLAINS device Vox has)
+    { const DIAG = new Set(["flow", "network", "trendline", "dataviz", "chart", "map"]); const nd = out.filter((d) => DIAG.has(d.type)).length;
+      if (out.length > 60 && nd === 0 && book.engineProfile && book.engineProfile.kind === "nonfiction") warnings.push(`no diagram beat in ${out.length} beats of a non-fiction book - where the narration gives numbers, a sequence or a relation, author flow / trendline / dataviz / network (rules.md "Diagrams"); the mute test scores EXPLAINS`); }
     // 2026-12-07: a text beat that narrates a person of the book, with no picture (vox-cinema.textOnlyPeople) — report only
     { const VC = require("./lib/vox-cinema"); const line = VC.textOnlyPeopleLine(VC.textOnlyPeople({ beats: emitted.beats.map((e) => ({ i: e.i, narration: e.narration || e.text, design: (authored.get(e.i) || {}).design })), cast: (bible && bible.cast) || {} }), out.length); if (line) warnings.push(line); }
     // 2026-12-07: an image subject that frames a hand / eyes instead of the person (vox-subject-lint) — report only

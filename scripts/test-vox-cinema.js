@@ -43,7 +43,7 @@ test("merge validation: each mode says what it needs; a complete design is silen
 test("rules text names the modes and their fields (Vox rules.md)", () => {
   const t = VC.cinemaRulesBlock();
   for (const k of VC.CINEMA_TYPES) assert.ok(t.includes(k), k);
-  assert.ok(/at most 1 beat in 4/.test(t) && /≤ 12 words/.test(t));
+  assert.ok(/25–45% of the visual beats/.test(t) && !/at most 1 beat in 4/.test(t) && /≤ 12 words/.test(t), "Melies 3A: the cinema budget is 25-45 %");
   const sb = src("scripts/storyboard.js");
   assert.ok(/require\("\.\/lib\/vox-cinema"\)\.cinemaRulesBlock\(\)/.test(sb), "the Vox rules embed the block");
   assert.ok(/\|flow\|cinemaPanel\|cinemaSplit\|cinemaStatement\|cinemaAnnotatedSplit"/.test(sb), "the output schema lists the types");

@@ -372,91 +372,15 @@ function spokenNumbers(text) {
  * Returns the grounded payload for a data archetype, or null when the beat
  * cannot support it. Null means "pick a different archetype".
  */
-/** place -> the region GeoMap can legitimately highlight. Small and literal on purpose. */
-const MAP_REGIONS = [
-  [/\b(america|american|u\.?s\.?a?\b|united states|washington|new york|california|texas|chicago|canada|mexico)\b/i, "northAmerica"],
-  [/\b(europe|european|england|english|britain|british|london|france|french|paris|germany|german|berlin|italy|rome|spain|russia|moscow|poland|greece|athens)\b/i, "europe"],
-  [/\b(asia|asian|china|chinese|beijing|japan|japanese|tokyo|india|indian|korea|vietnam|thailand)\b/i, "asia"],
-  [/\b(middle east|iran|iraq|persia|israel|jerusalem|egypt|cairo|syria|arabia|baghdad|turkey|istanbul)\b/i, "middleEast"],
-];
-
-/**
- * Returns the grounded payload for a data archetype, or null when the beat
- * cannot support it. Null means "pick a different archetype".
- *
- * The shapes here must match src/engines/vox/schema.ts exactly — the renderers
- * now REFUSE to draw without them (UngroundedFallback), so a malformed payload
- * is a silently blank graphic rather than a crash.
- */
-function groundedPayload(type, text) {
-  const nums = spokenNumbers(text);
-  if (type === "dataviz") {
-    // every percentage the sentence actually states; nothing is compared
-    // against a benchmark we would have to invent
-    const pcts = [...String(text).matchAll(/\b(\d{1,3}(?:\.\d+)?)\s?(?:%|percent)\b/gi)];
-    if (!pcts.length) return null;
-    return {
-      chartData: pcts.slice(0, 3).map((m) => parseFloat(m[1])),
-      chartLabels: pcts.slice(0, 3).map((m) => `${m[1]}%`),
-    };
-  }
-  if (type === "trendline") {
-    // a trend needs stated figures AND something to hang them on
-    const years = String(text).match(/\b(19\d\d|20\d\d)\b/g) || [];
-    const vals = nums.filter((n) => !(n >= 1900 && n <= 2099));
-    if (vals.length < 2) return null;
-    return {
-      trendPoints: vals.slice(0, 5).map((v, i) => ({
-        label: years[i] || String(v),
-        year: years[i],
-        value: v,
-        ...(i === Math.min(vals.length, 5) - 1 ? { isHighlight: true } : {}),
-      })),
-    };
-  }
-  if (type === "chart") {
-    const vals = nums.filter((n) => !(n >= 1900 && n <= 2099));
-    return vals.length >= 2 ? { chartData: vals.slice(0, 8) } : null;
-  }
-  if (type === "flow") {
-    const stops = cleanItems(listItems(text) || []);
-    return stops.length >= 2 ? { flowNodes: stops.slice(0, 4).map((s) => ({ label: s })) } : null;
-  }
-  if (type === "network") {
-    // A relation graph asserts that A is LINKED TO B. Nothing here can extract
-    // real entities and real relations from one sentence, and a guessed
-    // relation is a fabricated claim, so `network` is never selected. Phase 3
-    // of VISUAL_RELEVANCE_PLAN.md supplies props.networkNodes/networkLinks.
-    return null;
-  }
-  if (type === "map") {
-    // GeoMap used to invent a North-America -> Europe flight path from
-    // hash(beat.id). It draws only when the narration names a real place, and
-    // the highlighted region comes from that place -- never a route we made up.
-    const p = placeName(text);
-    if (!p) return null;
-    const hit = MAP_REGIONS.find(([re]) => re.test(text));
-    return hit ? { mapRegion: hit[1] } : {};
-  }
-  return null;
-}
-
-/**
- * Which paper a `document` beat is: today the renderer coin-flips newspaper vs
- * declassified on hash(beat.id), so a 1930s novel got a TOP SECRET dossier.
- * The narration names it; write it down. (Consumed by DocumentScene's
- * `beat.props.docType`.)
- */
-function docTypeOf(text) {
-  // Values MUST come from the `docType` union in src/engines/vox/schema.ts:
-  // newspaper | declassified | parchment | telegram | lab | financial
-  if (/\b(classified|declassified|dossier|top secret|case file)\b/i.test(text)) return "declassified";
-  if (/\b(newspaper|headline|the press|front page)\b/i.test(text)) return "newspaper";
-  if (/\b(telegram|wrote to|a letter|his letter|her letter|diary|journal entry)\b/i.test(text)) return "telegram";
-  if (/\b(manuscript|scroll|ancient text|the gospel|parchment|inscription)\b/i.test(text)) return "parchment";
-  if (/\b(study|experiment|laboratory|researchers?|clinical|trial)\b/i.test(text)) return "lab";
-  if (/\b(ledger|balance sheet|the accounts|invoice|financial record)\b/i.test(text)) return "financial";
-  return "newspaper";
+// Melies 3A: the grounding rules live in lib/vox-grounding.js (testable; this file runs on load). An AUTHOR's structured fields
+// (flowNodes, networkNodes + networkLinks, trendPoints, chartData / compareLabels, mapRegion / mapRoute / mapPin) are validated
+// and used first; the regex extraction is the fallback. docType honours an authored d.docType and the book's era / genre.
+const VG = require("./lib/vox-grounding");
+const MAP_REGIONS = VG.MAP_REGIONS;
+function groundedPayload(type, text, d) { return VG.groundedPayload(type, text, d, { listItems, cleanItems, placeName }); }
+function docTypeOf(text, d) {
+  const yr = (String(text).match(/\b(1[0-9]\d\d|20\d\d)\b/) || [])[1];
+  return VG.docTypeOf(text, { genre: GENRE, era: PHYS_CTX.era, approxYear: yr ? parseInt(yr, 10) : null, context: GENRE }, d && d.docType);
 }
 
 /**
@@ -850,7 +774,7 @@ function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, P
     // from the narration does not get selected: it falls back to the ordinary
     // treatment of the same words.
     if (NEEDS_REAL_DATA.has(type)) {
-      const g = groundedPayload(type, texts[i]);
+      const g = groundedPayload(type, texts[i], d);
       if (g) Object.assign(payload, g);
       else {
         ungrounded[type] = (ungrounded[type] || 0) + 1;
@@ -859,7 +783,7 @@ function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, P
     }
     // A `document` beat knows which paper it is; the renderer otherwise
     // coin-flips newspaper vs TOP SECRET dossier on hash(beat.id).
-    if (type === "document") payload.docType = docTypeOf(texts[i]);
+    if (type === "document") payload.docType = docTypeOf(texts[i], d);
     // ── MONOTONY BREAKER ───────────────────────────────────────────────────
     // The content detectors above are strict on purpose, so they stay rare and
     // most beats still land on statement/imagefocus. This rotation is what
@@ -908,6 +832,13 @@ function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, P
     const sourceMatch = texts[i].match(/\b(?:according to|study by|research at|published in|harvard|stanford|in chapter \d+)\b[^,\.\;]{0,36}/i);
     const sourceRef = sourceMatch ? sourceMatch[0].trim().toUpperCase() : undefined;
     const props = { text: texts[i], kicker, emphasis, items, keywords: kws, ...payload, ...(sourceRef ? { sourceRef } : {}) };
+    // Melies 3A: authored layout / scale / spatial annotations ride to the beat (validated: an author's value, or nothing)
+    if (VG.LAYOUT_VARIANTS.includes(d.layoutVariant)) props.layoutVariant = d.layoutVariant;
+    if (["establishing", "medium", "close", "insert"].includes(d.shotScale)) props.shotScale = d.shotScale;
+    if (Array.isArray(d.annotations)) {
+      const ann = d.annotations.filter((n) => n && Number.isFinite(n.x) && Number.isFinite(n.y) && n.x >= 0 && n.x <= 100 && n.y >= 0 && n.y <= 100 && typeof n.text === "string" && n.text.trim() && n.text.trim().split(/\s+/).length <= 5).slice(0, 3);
+      if (ann.length) props.annotations = ann.map((n) => ({ x: n.x, y: n.y, text: n.text.trim(), ...(Number.isFinite(n.at) && n.at >= 0 ? { at: Math.round(n.at) } : {}) }));
+    }
     // authored on-screen text (storyboard.onScreenText) rides to the beat; the renderer's checker decides if it shows
     if (d.storyboard && typeof d.storyboard.onScreenText === "string") {
       const onScreenText = d.storyboard.onScreenText.trim();
@@ -952,11 +883,17 @@ function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, P
       const c = d.cinema && typeof d.cinema === "object" ? d.cinema : {};
       addImg("", d.image.subject, "card");
       const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] != null).map((k) => [k, o[k]]));
-      const cinema = pick(c, ["camera", "focus", "card", "by", "side", "leftLabel", "at", "cardTop", "cardWidth", "cardInset", "leftNotes", "rightNotes"]);
+      const cinema = pick(c, ["camera", "focus", "card", "by", "side", "leftLabel", "at", "cardTop", "cardWidth", "cardInset", "leftNotes", "rightNotes", "matchAxis", "seamPos", "rackFocus", "notes"]);
       if ((type === "cinemaSplit" || type === "cinemaAnnotatedSplit") && c.right && c.right.subject) {
-        cinema.right = { ...pick(c.right, ["label", "bg"]), path: addImg("-b", c.right.subject, "card").path };
+        cinema.right = { ...pick(c.right, ["label", "bg", "focus"]), path: addImg("-b", c.right.subject, "card").path };
       }
-      if (c.cut && c.cut.subject) cinema.cut = { ...pick(c.cut, ["x", "y", "w", "at", "from"]), path: addImg("-obj", c.cut.subject, "cutout").cut };
+      const CUT_KEYS = ["x", "y", "w", "at", "from", "depth", "silhouette", "backlight"];
+      if (c.cut && c.cut.subject) cinema.cut = { ...pick(c.cut, CUT_KEYS), path: addImg("-obj", c.cut.subject, "cutout").cut };
+      // Melies 3A shadow box: a second object on its own plane (cut + cuts: at most 2 in all - the V1 cap)
+      if (Array.isArray(c.cuts)) {
+        const extra = c.cuts.filter((x) => x && x.subject).slice(0, cinema.cut ? 1 : 2);
+        if (extra.length) cinema.cuts = extra.map((x, k) => ({ ...pick(x, CUT_KEYS), path: addImg(`-obj${k + 2}`, x.subject, "cutout").cut }));
+      }
       props.cinema = cinema;
     } else if (type === "imagefocus") {
       // A confident brief outranks the design's own subject: the brief was built
@@ -1167,6 +1104,8 @@ function placePrompt(look, placeObj) { return PHYS.placePrompt(look, placeObj, P
   // the cinematography, the type families and the six-axis caption recipe; the edit director then decides every seam
   // (hard-cut baseline + motivated seams -> beat.transition) and fills every > 3.7 s drought (-> camera.focalPushes).
   // Authored beats keep their own: a design that names a transition / camera is never rewritten (invariant 1).
+  // Melies 3A: consecutive imagefocus beats never repeat a layout (an authored layoutVariant is kept)
+  VG.assignLayoutVariants(finalBeats);
   const editMeta = {};
   if (!args["legacy-edit"]) {
     const DNA = require("./lib/visual-dna"), ED = require("./lib/edit-director");

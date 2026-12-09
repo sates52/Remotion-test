@@ -89,6 +89,14 @@ export type Beat = {
     chartTitle?: string;
     chartSubtitle?: string;
     polaroidCaption?: string;
+    /** Melies 3A: a layout for an `imagefocus` beat, assigned by the planner so consecutive imagefocus beats never repeat one
+     *  (an authored value is kept). Absent = the engine's own hash-chosen layout, as before. */
+    layoutVariant?: "splitLeft" | "splitRight" | "fullBleed" | "centered";
+    /** Melies 3A: how close this beat's plate is framed (authored; report / rules only for now) */
+    shotScale?: "establishing" | "medium" | "close" | "insert";
+    /** Melies 3A: spatial callouts on an imagefocus plate: a point (x, y in % of the frame), the words (<= 5) and the word frame
+     *  (beat-relative) they land on. Drawn by cinema.tsx NoteLayer: above y 800, >= 26 px. */
+    annotations?: { x: number; y: number; text: string; at?: number }[];
     /**
      * SUB-BEAT EVENT CLOCK (see AGENT_LOG 2026-09-03 "visual event rate").
      * Frames — RELATIVE to the beat's start — at which this beat's on-screen

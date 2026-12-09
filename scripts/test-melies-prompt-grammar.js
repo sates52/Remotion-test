@@ -154,7 +154,7 @@ test("both rules blocks carry the 5-slot formula, the buzzword bans, the key-sid
   assert.strictEqual(P.cutoutBudget(220), 429);
   assert.ok(P.cutoutBudget(220) === require("./lib/build-10x-prompts").FLUX_PROMPT_LIMIT - 220 - 2 - require("./lib/build-10x-prompts").CUTOUT_TAIL_LEN, "the same number build-10x-prompts enforces");
   // landmines
-  assert.ok(/at most 1 beat in 4/.test(vox) && /≤ 12 words/.test(vox), "vox-cinema keeps its budget text (test-vox-cinema.js:46; Step 3A raises it)");
+  assert.ok(/25–45% of the visual beats/.test(vox) && /≤ 12 words/.test(vox), "vox-cinema: the Step 3A budget (25-45 %) and the 12-word statement (test-vox-cinema.js:46)");
   assert.ok(/visual DNA/.test(fs.readFileSync(path.join(ROOT, "scripts/lib/cinema-rules.js"), "utf8")) && /visual DNA/.test(antidote), "test-antidote-phase5a-dna.js:129");
   assert.ok(/lighting/.test(antidote) && /heroMoment/.test(antidote), "test-cinema-scene-fields.js:45");
 });
