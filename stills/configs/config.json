@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "slug": "safe-harbour",
+    "title": "Safe Harbour",
+    "author": "Danielle Steel",
+    "genre": "romance",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "risographPop",
+      "style": "torn paper collage with newsprint fragments, cut shapes, layered paper shadows, midnight blue, chartreuse and pale lavender grey color palette",
+      "mood": "deepViolet",
+      "polarity": "dark",
+      "typography": "poppins",
+      "annotationStyle": "pin",
+      "nodeShape": "tornPaper",
+      "layoutGrammar": "splitSpine",
+      "transitionFamily": "kinetic",
+      "captionAlign": "center",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#1F003E",
+        "bgAlt": "#2A1049",
+        "surface": "#362055",
+        "surfaceBorder": "#4E3E69",
+        "ink": "#EEE7FF",
+        "muted": "#C5BADD",
+        "accent": "#B5CE5F",
+        "accent2": "#83D1A8",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"Anton\"",
+      "fontBody": "\"Work Sans\"",
+      "dnaMedium": "tornCollage",
+      "dnaTexture": "collageTorn",
+      "frame": "matBoard",
+      "captionArch": "editorialBar",
+      "captionRecipe": {
+        "face": "bodyCaps",
+        "size": 41,
+        "block": "label",
+        "align": "left",
+        "mark": "weight",
+        "edge": "bottomRule"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a silent kitchen",
+        "action": "the child feeds herself",
+        "payoff": "the house is run by its youngest"
+      },
+      "hookPoster": {
+        "kicker": "A KITCHEN IN THE FOG",
+        "setup": "A mother cannot lift a cup.",
+        "payoff": "Her daughter feeds herself.",
+        "beforeImage": "scenes/safe-harbour/ld-tea-cold.png",
+        "afterImage": "scenes/safe-harbour/ld-toast.png",
+        "beforeLabel": "The cold tea",
+        "afterLabel": "The toast",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "twoShot",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "establish",
+        "subject": "Matt and Pip on the sand",
+        "action": "two strangers notice each other",
+        "payoff": "a pencil is about to change a house"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/safe-harbour/ld-beach-public.png",
+          "dim": 0.1,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "matt",
+            "image": "scenes/safe-harbour/ld-matt.png",
+            "x": 620,
+            "y": 600,
+            "height": 620,
+            "enter": "fade"
+          },
+          {
+            "id": "pip",
+            "image": "scenes/safe-harbour/ld-pip.png",
+            "x": 1340,
+            "y": 700,
+            "height": 440,
+            "enter": "right",
+            "at": 20
+          }
+        ],
+        "banner": {
+          "text": "Two exiles.",
+          "at": 60
+        }
+      },
+      "id": "lookdev-ld-easel",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the property line",
+        "action": "a child crosses it",
+        "payoff": "the fortress gets a door"
+      },
+      "annotatedScene": {
+        "image": "scenes/safe-harbour/ld-boundary.png",
+        "kenBurns": "panRight",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 700,
+            "cy": 520,
+            "rx": 150,
+            "label": "the gated side",
+            "note": "a fortress of quiet",
+            "at": 30
+          },
+          {
+            "cx": 1300,
+            "cy": 560,
+            "rx": 150,
+            "label": "the public end",
+            "note": "where a stranger paints",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-line",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the drawing lesson",
+        "action": "a wrong line is fixed",
+        "payoff": "a child speaks her loss",
+        "mechanismSpec": {
+          "cause": "Pip's drawing looks wrong",
+          "mechanism": [
+            "Matt asks to see the pad",
+            "he corrects the lines"
+          ],
+          "effect": "she tells him what happened"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/safe-harbour/ld-pad.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 760,
+            "cy": 560,
+            "rx": 150,
+            "label": "a dog that looks wrong",
+            "at": 20
+          },
+          {
+            "cx": 1180,
+            "cy": 520,
+            "rx": 150,
+            "label": "the corrected line",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "verb": "fixed",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-dog",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the rescue",
+        "action": "a stranger is pulled aboard",
+        "payoff": "she can pull life out of the water"
+      },
+      "editorialSpread": {
+        "image": "scenes/safe-harbour/ld-sailboat.png",
+        "mediaSide": "left",
+        "kicker": "THE BAY, LATE SUMMER",
+        "headline": "A rope, a wheel, a boy.",
+        "points": [
+          {
+            "label": "A riptide",
+            "detail": "he cannot swim back",
+            "at": 40
+          },
+          {
+            "label": "Her hands",
+            "detail": "the first time she acts",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-bay",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "who looks after whom",
+        "action": "a child takes the parent's place",
+        "payoff": "the house runs on its youngest",
+        "mechanismSpec": {
+          "cause": "the mother goes silent",
+          "mechanism": [
+            "the child feeds herself",
+            "she crosses the line"
+          ],
+          "effect": "a stranger's pencil opens the house"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "a silent mother",
+            "image": "scenes/safe-harbour/ld-step-mother.png",
+            "at": 10
+          },
+          {
+            "label": "a child feeds herself",
+            "image": "scenes/safe-harbour/ld-step-child.png",
+            "at": 60
+          },
+          {
+            "label": "a line crossed",
+            "image": "scenes/safe-harbour/ld-step-line.png",
+            "at": 110
+          },
+          {
+            "label": "a pencil",
+            "image": "scenes/safe-harbour/ld-step-pencil.png",
+            "at": 160
+          }
+        ],
+        "callout": "The child leads.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-chain",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "closeUp",
+      "lighting": "noirSpotlight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Andrea's letter",
+        "action": "the past is rewritten",
+        "payoff": "the last chain is cut"
+      },
+      "annotatedScene": {
+        "image": "scenes/safe-harbour/ld-stairs.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 620,
+            "rx": 160,
+            "label": "a letter from beyond",
+            "at": 50
+          }
+        ]
+      },
+      "id": "lookdev-ld-letter",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 150,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the wedding on the sand",
+        "action": "the circle closes",
+        "payoff": "the child said I do"
+      },
+      "annotatedScene": {
+        "image": "scenes/safe-harbour/ld-wedding-hero.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 580,
+            "rx": 130,
+            "label": "she says I do",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
