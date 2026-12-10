@@ -1,0 +1,74 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev safe-harbour",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/safe-harbour/ld-tea-cold.png",
+  "public/scenes/safe-harbour/ld-toast.png",
+  "public/scenes/safe-harbour/ld-beach-public.png",
+  "public/scenes/safe-harbour/ld-matt.png",
+  "public/scenes/safe-harbour/ld-pip.png",
+  "public/scenes/safe-harbour/ld-boundary.png",
+  "public/scenes/safe-harbour/ld-pad.png",
+  "public/scenes/safe-harbour/ld-sailboat.png",
+  "public/scenes/safe-harbour/ld-step-mother.png",
+  "public/scenes/safe-harbour/ld-step-child.png",
+  "public/scenes/safe-harbour/ld-step-line.png",
+  "public/scenes/safe-harbour/ld-step-pencil.png",
+  "public/scenes/safe-harbour/ld-wedding-hero.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1395
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1439,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "785ca367fa685648",
+ "files": {
+  "stills/configs/config.json": "9051742c79f14014dc5d94ea12074deb4bd7a5c1a85ae1fde5657f531fdfde69"
+ },
+ "builtAt": "2026-12-10T10:17:36.694Z"
+}
