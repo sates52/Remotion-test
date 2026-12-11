@@ -8852,3 +8852,9 @@ Operator approved after two rounds of clips.
   unchanged and passing; full regression green on Actions.
 - **Next (the book's agent):** `Downloads\film-flow-told\then-she-was-gone-rewrite.md` — move the pin, re-author the
   listed beats, sealed mute test; targets kitchen < 40 %, empty < 5 %, ADDS ≥ 25/30.
+
+## 2026-12-11 — safe-harbour published and cleaned (preview-hazirla + render + cleanup)
+
+Safe Harbour (Danielle Steel, Antidote painted cinema) went from audio+VTT to a verified 30-min film in the book worktree `wt-book-safe-harbour` (pin 345fb60b). Mute PASS (WRONG 1/30, DEAD 3/30, ADDS 90 %), readcheck 2/199, 0 fix rounds, 10-worker cloud render, YouTube pack hand-refined (no producer note; packaged with --allow-unready on the operator's "Notsuz devam"). Operator confirmed it live on YouTube and ordered cleanup: GitHub artifacts + 12 render refs + local film/audio removed. Recorded in PUBLISHED_BOOKS.md (row 73).
+
+for-review (engine, not fixed): `scripts/lib/build-10x-prompts.js` silently drops a Flux asset whose prompt contains "knife" (GORE_RE), so the book fails the 10x QA gate with a plain "missing asset" and no hint why; the single-relation author hand-back showed an author skipping two of the three required skill files with no gate to notice.
