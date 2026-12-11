@@ -1,0 +1,275 @@
+{
+ "schema": "stills/1",
+ "name": "mute safe-harbour final",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/safe-harbour/b2-back-door.png",
+  "public/scenes/safe-harbour/b2-canvas-sunset.png",
+  "public/scenes/safe-harbour/b2-crescent.png",
+  "public/scenes/safe-harbour/b2-door-flung.png",
+  "public/scenes/safe-harbour/b2-fence-gap.png",
+  "public/scenes/safe-harbour/b2-gate-closed.png",
+  "public/scenes/safe-harbour/b2-phone-down.png",
+  "public/scenes/safe-harbour/b2-sand-wind.png",
+  "public/scenes/safe-harbour/b2-step-over.png",
+  "public/scenes/safe-harbour/c1-counter-stool.png",
+  "public/scenes/safe-harbour/c1-kitchen-blur.png",
+  "public/scenes/safe-harbour/c1-kitchen-dark.png",
+  "public/scenes/safe-harbour/c1-living-room.png",
+  "public/scenes/safe-harbour/c1-ophelie-chest.png",
+  "public/scenes/safe-harbour/c1-ophelie-face.png",
+  "public/scenes/safe-harbour/c1-oven-pizza.png",
+  "public/scenes/safe-harbour/c1-plate-untouched.png",
+  "public/scenes/safe-harbour/c4-brush-kit.png",
+  "public/scenes/safe-harbour/c4-gate-ajar.png",
+  "public/scenes/safe-harbour/c4-matt-seated.png",
+  "public/scenes/safe-harbour/c4-oph-fury.png",
+  "public/scenes/safe-harbour/c4-oph-stare.png",
+  "public/scenes/safe-harbour/c4-plate-chair.png",
+  "public/scenes/safe-harbour/c4-rail-sea.png",
+  "public/scenes/safe-harbour/c4-shack-sand.png",
+  "public/scenes/safe-harbour/c4-shadow-lurk.png",
+  "public/scenes/safe-harbour/c4-sunset-calm.png",
+  "public/scenes/safe-harbour/s5-baby-arms.png",
+  "public/scenes/safe-harbour/s5-chain-snapped.png",
+  "public/scenes/safe-harbour/s5-envelope-mat.png",
+  "public/scenes/safe-harbour/s5-hoodie-chair.png",
+  "public/scenes/safe-harbour/s5-letter-step.png",
+  "public/scenes/safe-harbour/s5-matt-alone.png",
+  "public/scenes/safe-harbour/s5-matt-arms.png",
+  "public/scenes/safe-harbour/s5-open-door-light.png",
+  "public/scenes/safe-harbour/s5-ophelie-back.png",
+  "public/scenes/safe-harbour/s5-ophelie-van.png",
+  "public/scenes/safe-harbour/s5-rumpled-bed.png",
+  "public/scenes/safe-harbour/s5-street-night-bg.png",
+  "public/scenes/safe-harbour/sh3-beach-golden.png",
+  "public/scenes/safe-harbour/sh3-deck-grey.png",
+  "public/scenes/safe-harbour/sh3-dog-crooked.png",
+  "public/scenes/safe-harbour/sh3-dog-fixed.png",
+  "public/scenes/safe-harbour/sh3-hall-dim.png",
+  "public/scenes/safe-harbour/sh3-hands-pad.png",
+  "public/scenes/safe-harbour/sh3-ophelie-away.png",
+  "public/scenes/safe-harbour/sh3-sailboats-sketch.png",
+  "public/scenes/safe-harbour/sh3-sand-lesson.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-01",
+   "config": "configs/config.json",
+   "frames": [
+    425
+   ]
+  },
+  {
+   "id": "scene-18",
+   "config": "configs/config.json",
+   "frames": [
+    5404
+   ]
+  },
+  {
+   "id": "scene-21",
+   "config": "configs/config.json",
+   "frames": [
+    6113
+   ]
+  },
+  {
+   "id": "scene-27",
+   "config": "configs/config.json",
+   "frames": [
+    7823
+   ]
+  },
+  {
+   "id": "scene-28",
+   "config": "configs/config.json",
+   "frames": [
+    8064
+   ]
+  },
+  {
+   "id": "scene-35",
+   "config": "configs/config.json",
+   "frames": [
+    9950
+   ]
+  },
+  {
+   "id": "scene-52",
+   "config": "configs/config.json",
+   "frames": [
+    14587
+   ]
+  },
+  {
+   "id": "scene-53",
+   "config": "configs/config.json",
+   "frames": [
+    14816
+   ]
+  },
+  {
+   "id": "scene-61",
+   "config": "configs/config.json",
+   "frames": [
+    17211
+   ]
+  },
+  {
+   "id": "scene-62",
+   "config": "configs/config.json",
+   "frames": [
+    17528
+   ]
+  },
+  {
+   "id": "scene-64",
+   "config": "configs/config.json",
+   "frames": [
+    18148
+   ]
+  },
+  {
+   "id": "scene-69",
+   "config": "configs/config.json",
+   "frames": [
+    19668
+   ]
+  },
+  {
+   "id": "scene-82",
+   "config": "configs/config.json",
+   "frames": [
+    23511
+   ]
+  },
+  {
+   "id": "scene-83",
+   "config": "configs/config.json",
+   "frames": [
+    23785
+   ]
+  },
+  {
+   "id": "scene-93",
+   "config": "configs/config.json",
+   "frames": [
+    26427
+   ]
+  },
+  {
+   "id": "scene-94",
+   "config": "configs/config.json",
+   "frames": [
+    26724
+   ]
+  },
+  {
+   "id": "scene-103",
+   "config": "configs/config.json",
+   "frames": [
+    29009
+   ]
+  },
+  {
+   "id": "scene-116",
+   "config": "configs/config.json",
+   "frames": [
+    32335
+   ]
+  },
+  {
+   "id": "scene-118",
+   "config": "configs/config.json",
+   "frames": [
+    32875
+   ]
+  },
+  {
+   "id": "scene-119",
+   "config": "configs/config.json",
+   "frames": [
+    33186
+   ]
+  },
+  {
+   "id": "scene-126",
+   "config": "configs/config.json",
+   "frames": [
+    35206
+   ]
+  },
+  {
+   "id": "scene-136",
+   "config": "configs/config.json",
+   "frames": [
+    38096
+   ]
+  },
+  {
+   "id": "scene-153",
+   "config": "configs/config.json",
+   "frames": [
+    42095
+   ]
+  },
+  {
+   "id": "scene-160",
+   "config": "configs/config.json",
+   "frames": [
+    44086
+   ]
+  },
+  {
+   "id": "scene-168",
+   "config": "configs/config.json",
+   "frames": [
+    46323
+   ]
+  },
+  {
+   "id": "scene-172",
+   "config": "configs/config.json",
+   "frames": [
+    47459
+   ]
+  },
+  {
+   "id": "scene-173",
+   "config": "configs/config.json",
+   "frames": [
+    47760
+   ]
+  },
+  {
+   "id": "scene-185",
+   "config": "configs/config.json",
+   "frames": [
+    50803
+   ]
+  },
+  {
+   "id": "scene-187",
+   "config": "configs/config.json",
+   "frames": [
+    51235
+   ]
+  },
+  {
+   "id": "scene-193",
+   "config": "configs/config.json",
+   "frames": [
+    52752
+   ]
+  }
+ ],
+ "inputHash": "c7c41b254c956c02",
+ "files": {
+  "stills/configs/config.json": "3a796bba186775e4a24afb4741bc078379287a79bdc4c9aa5f4780ee908f01c5"
+ },
+ "builtAt": "2026-12-11T01:57:27.429Z"
+}
