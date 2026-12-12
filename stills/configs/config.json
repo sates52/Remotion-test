@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "slug": "meditations",
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "genre": "philosophy",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "velvetSalon",
+      "style": "charcoal and red sanguine chalk drawing on toned paper, expressive smudged strokes, deep dioxazine purple, chartreuse and pale lavender grey color palette",
+      "mood": "plumVelvet",
+      "polarity": "dark",
+      "typography": "serif",
+      "annotationStyle": "spotlightMask",
+      "nodeShape": "arch",
+      "layoutGrammar": "editorialRight",
+      "transitionFamily": "cinema",
+      "captionAlign": "left",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#280426",
+        "bgAlt": "#341232",
+        "surface": "#40203E",
+        "surfaceBorder": "#583E55",
+        "ink": "#F6E5F4",
+        "muted": "#CFB9CC",
+        "accent": "#B7CC75",
+        "accent2": "#90CEAC",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"EB Garamond\"",
+      "fontBody": "\"Lora\"",
+      "dnaMedium": "charcoalSanguine",
+      "dnaTexture": "charcoalTooth",
+      "frame": "matBoard",
+      "captionArch": "inkLabel",
+      "captionRecipe": {
+        "face": "displayItalic",
+        "size": 44,
+        "block": "shadow",
+        "align": "center",
+        "mark": "outline",
+        "edge": "topRule"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a candle in a tent",
+        "action": "the camera pulls out to the fortress",
+        "payoff": "the most powerful man writes alone"
+      },
+      "hookPoster": {
+        "kicker": "CARNUNTUM, WINTER",
+        "setup": "Thirteen children. Most buried.",
+        "payoff": "He writes to himself.",
+        "beforeImage": "scenes/meditations/ld-candle-tent.png",
+        "afterImage": "scenes/meditations/ld-fort-night.png",
+        "beforeLabel": "The candle",
+        "afterLabel": "The fortress",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "establish",
+        "subject": "Marcus at his desk",
+        "action": "he writes",
+        "payoff": "a private notebook begins"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/meditations/ld-tent-inside.png",
+          "dim": 0.1,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "marcus",
+            "image": "scenes/meditations/ld-marcus.png",
+            "x": 900,
+            "y": 620,
+            "height": 640,
+            "enter": "fade"
+          }
+        ],
+        "banner": {
+          "text": "No audience.",
+          "at": 60
+        }
+      },
+      "id": "lookdev-ld-desk",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the camp outside the walls",
+        "action": "the army sleeps",
+        "payoff": "the war is outside, the question inside"
+      },
+      "annotatedScene": {
+        "image": "scenes/meditations/ld-camp-mud.png",
+        "kenBurns": "panRight",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 600,
+            "cy": 480,
+            "rx": 160,
+            "label": "the palisade",
+            "note": "a wall of timber",
+            "at": 30
+          },
+          {
+            "cx": 1300,
+            "cy": 640,
+            "rx": 170,
+            "label": "the sleeping army",
+            "note": "waiting for dawn",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-walls",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "closeUp",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the purple robe",
+        "action": "power is stripped to its materials",
+        "payoff": "nothing here can tempt him",
+        "mechanismSpec": {
+          "cause": "he sees the robe",
+          "mechanism": [
+            "he strips the story from it",
+            "wool and shell remain"
+          ],
+          "effect": "it has no hold on him"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/meditations/ld-robe-wool.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 700,
+            "cy": 520,
+            "rx": 170,
+            "label": "imperial purple",
+            "at": 20
+          },
+          {
+            "cx": 1250,
+            "cy": 640,
+            "rx": 150,
+            "label": "wool and a shell",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "verb": "is only",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-robe",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "Antoninus's farm",
+        "action": "a ruler lives simply",
+        "payoff": "a model to copy, already dead"
+      },
+      "editorialSpread": {
+        "image": "scenes/meditations/ld-farm-fields.png",
+        "mediaSide": "left",
+        "kicker": "LORIUM, A MEMORY",
+        "headline": "A plain robe.",
+        "points": [
+          {
+            "label": "The fields",
+            "detail": "he works with his hands",
+            "at": 40
+          },
+          {
+            "label": "No sweat",
+            "detail": "never frantic, never panicked",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-farm",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "shotScale": "wide",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the answers that fail",
+        "action": "each answer is tried and breaks",
+        "payoff": "the question is asked again",
+        "mechanismSpec": {
+          "cause": "how do I act well?",
+          "mechanism": [
+            "copy the good",
+            "live this hour",
+            "strip the world",
+            "retreat inward"
+          ],
+          "effect": "each one breaks"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "a ledger of debts",
+            "image": "scenes/meditations/ld-step-ledger.png",
+            "at": 10
+          },
+          {
+            "label": "one hour",
+            "image": "scenes/meditations/ld-step-river.png",
+            "at": 60
+          },
+          {
+            "label": "a stripped robe",
+            "image": "scenes/meditations/ld-step-robe.png",
+            "at": 110
+          },
+          {
+            "label": "a fortress",
+            "image": "scenes/meditations/ld-step-citadel.png",
+            "at": 160
+          }
+        ],
+        "callout": "Every answer breaks.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-chain",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "closeUp",
+      "lighting": "noirSpotlight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the closing curtain",
+        "action": "the play ends",
+        "payoff": "leave with grace"
+      },
+      "annotatedScene": {
+        "image": "scenes/meditations/ld-stage-curtain.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 600,
+            "rx": 200,
+            "label": "three acts, no more",
+            "at": 50
+          }
+        ]
+      },
+      "id": "lookdev-ld-curtain",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 150,
+      "shotScale": "wide",
+      "lighting": "candlelight",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Marcus and the candle",
+        "action": "he writes alone",
+        "payoff": "a private notebook"
+      },
+      "thumbnailHero": true,
+      "annotatedScene": {
+        "image": "scenes/meditations/ld-thumb-hero.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 540,
+            "rx": 220,
+            "label": "a note to himself",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev meditations",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/meditations/ld-candle-tent.png",
+  "public/scenes/meditations/ld-fort-night.png",
+  "public/scenes/meditations/ld-tent-inside.png",
+  "public/scenes/meditations/ld-marcus.png",
+  "public/scenes/meditations/ld-camp-mud.png",
+  "public/scenes/meditations/ld-robe-wool.png",
+  "public/scenes/meditations/ld-farm-fields.png",
+  "public/scenes/meditations/ld-step-ledger.png",
+  "public/scenes/meditations/ld-step-river.png",
+  "public/scenes/meditations/ld-step-robe.png",
+  "public/scenes/meditations/ld-step-citadel.png",
+  "public/scenes/meditations/ld-thumb-hero.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1395
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1439,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "57884acae5128284",
+ "files": {
+  "stills/configs/config.json": "ec813b11937905f348d8fa8a0bd00aa11acde3437e8308459f60ea722aa599a6"
+ },
+ "builtAt": "2026-12-12T12:58:56.591Z"
+}
