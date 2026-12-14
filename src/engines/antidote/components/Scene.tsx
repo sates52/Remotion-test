@@ -40,7 +40,7 @@ import { CohortGrid } from "./CohortGrid";
 import { TimelineScrub } from "./TimelineScrub";
 import { StatSlam } from "./StatSlam";
 import { CutoutStage } from "./CutoutStage";
-import { CinemaLight, SceneLightContext } from "./CinemaLight";
+import { CinemaLight, Epiphany, SceneLightContext } from "./CinemaLight";
 import { EditorialSpread } from "./EditorialSpread";
 import { KineticManifesto } from "./KineticManifesto";
 import { DecisionTree } from "./DecisionTree";
@@ -563,6 +563,8 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
         )) : null}
         </FocalLayer>
         {!ownLight && scene.lighting ? <CinemaLight stageMood={bg.stageMood} soft /> : null}
+        {/* Melies 3B: the epiphany light (dim -> warm key) over any device stage, under the words */}
+        {scene.epiphany ? <Epiphany spec={scene.epiphany} durationFrames={scene.durationFrames} localFrame={local} /> : null}
         {/* Phase 5b: the air of the place (rain / snow / dust / fog / embers) — absent = nothing */}
         {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}
         {t.overlay}
@@ -865,6 +867,7 @@ const SceneBody: React.FC<{ scene: SceneSpec; transIn?: number; cast?: CastBible
       ) : null}
       {/* Phase 4: the scene light on a figure scene — over the place and the people, under the words */}
       {scene.lighting ? <CinemaLight lighting={scene.lighting} stageMood={bg.stageMood} /> : null}
+      {scene.epiphany ? <Epiphany spec={scene.epiphany} durationFrames={scene.durationFrames} localFrame={local} /> : null}
       {/* Phase 5b: the air of the place — over the place and the people, under the words */}
       {scene.atmosphere && scene.atmosphere !== "none" ? <AtmosphereOverlay kind={scene.atmosphere} localFrame={local} /> : null}
       {texts.map((tx, i) => {

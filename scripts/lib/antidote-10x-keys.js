@@ -56,8 +56,45 @@ const CINEMA_SCENE_FIELDS = {
   atmosphere: ["none", "rain", "snow", "dust", "fog", "embers"],
   shotScale: ["wide", "medium", "closeUp", "twoShot", "overShoulder"],
   heroMoment: [true, false],
+  // Melies 2A/3B: a locked-off frame (Ken Burns 1.0, no focal push, exempt from the dead-stretch audit)
+  staticHold: [true, false],
 };
 const CINEMA_SCENE_KEYS = Object.keys(CINEMA_SCENE_FIELDS);
+/**
+ * Melies 3B: the scene-level cinema OBJECTS (not enums): `ratioSwitch` (16:9 <-> 2.39:1, shared/RatioSwitch.tsx) and `epiphany`
+ * (a pre-dim that lifts to a warm key on the moment of realisation, CinemaLight.tsx). Authored in art.json, carried by the
+ * planner onto the scene, cue-resolved (`cue` -> `at`) by compile10xCues' top-level loop and timing-checked by scene-event-timing.
+ */
+const CINEMA_OBJECT_KEYS = ["ratioSwitch", "epiphany"];
+const ALL_CINEMA_SCENE_KEYS = [...CINEMA_SCENE_KEYS, ...CINEMA_OBJECT_KEYS];
+const RATIOS = ["16:9", "2.39:1"];
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+/** the shape problems of the cinema objects of an authored beat -> ["<field>: <why>"] */
+function cinemaObjectProblems(beat) {
+  const out = [];
+  if (!beat) return out;
+  const r = beat.ratioSwitch;
+  if (r != null) {
+    if (typeof r === "string") { if (!RATIOS.includes(r)) out.push(`ratioSwitch "${r}" is not one of ${RATIOS.join(" / ")}`); }
+    else if (typeof r !== "object" || Array.isArray(r) || !RATIOS.includes(r.to)) out.push(`ratioSwitch must be "16:9" | "2.39:1" or { to: "16:9" | "2.39:1", at?, cue?, dur? }`);
+    else {
+      for (const k of ["at", "dur"]) if (r[k] != null && !(isNum(r[k]) && r[k] >= 0)) out.push(`ratioSwitch.${k} must be a number >= 0`);
+      if (r.cue != null && typeof r.cue !== "string") out.push("ratioSwitch.cue must be a phrase of the narration");
+    }
+  }
+  const e = beat.epiphany;
+  if (e != null) {
+    if (typeof e !== "object" || Array.isArray(e)) out.push("epiphany must be { at?, cue?, dur?, x?, y?, color?, preDim? }");
+    else {
+      for (const k of ["at", "dur"]) if (e[k] != null && !(isNum(e[k]) && e[k] >= 0)) out.push(`epiphany.${k} must be a number >= 0`);
+      for (const k of ["x", "y"]) if (e[k] != null && !(isNum(e[k]) && e[k] >= 0 && e[k] <= 100)) out.push(`epiphany.${k} is a % of the frame (0-100)`);
+      if (e.preDim != null && !(isNum(e.preDim) && e.preDim >= 0 && e.preDim <= 0.7)) out.push("epiphany.preDim is 0-0.7 (default 0.32)");
+      if (e.color != null && !/^#[0-9a-f]{6}$/i.test(String(e.color))) out.push("epiphany.color is a 6-digit hex colour");
+      if (e.cue != null && typeof e.cue !== "string") out.push("epiphany.cue must be a phrase of the narration");
+    }
+  }
+  return out;
+}
 /** an authored beat → ["<field>: <why>"] for values the engine cannot draw */
 function cinemaFieldProblems(beat) {
   const out = [];
@@ -127,6 +164,9 @@ module.exports = {
   PASSTHROUGH_10X_KEYS,
   CINEMA_SCENE_FIELDS,
   CINEMA_SCENE_KEYS,
+  CINEMA_OBJECT_KEYS,
+  ALL_CINEMA_SCENE_KEYS,
+  cinemaObjectProblems,
   cinemaFieldProblems,
   ALWAYS_FULL_STAGE_10X_KEYS,
   hasAny10xDevice,

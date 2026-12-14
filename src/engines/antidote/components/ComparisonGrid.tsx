@@ -5,6 +5,9 @@ import { resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type St
 import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
 import { FitText } from "./textFit";
 import { fs } from "../legibility";
+import { SAFE_READ_BOTTOM_Y } from "./layoutGrammar";
+
+const focalPos = (fy?: number) => (fy != null ? { objectPosition: `50% ${(Math.max(0, Math.min(1, fy)) * 100).toFixed(1)}%` } : {});
 
 /** rough line count of a heading/bullet at a size in a width (condensed display ≈ 0.5 em per char) */
 const lineCount = (text: string | undefined, size: number, width: number, em = 0.52) =>
@@ -77,6 +80,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
+                  ...focalPos(col.focalY),
                   transform: `scale(${kb})`,
                   transformOrigin: "center",
                 }}
@@ -221,6 +225,23 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
             transformOrigin: "top center",
           }}
         />
+        {/* MELIES 3B MATCH SPLIT: both halves are positioned by their focalY so ONE line (horizon / axis / eyeline) crosses the seam level;
+            a seam arrow + verb pill sits ON that line. Geometry only, no blur. */}
+        {spec.matchLine && wipeP > 0.6 && (() => {
+          const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, ml.y * 1080), col = palette.accent, tw = ml.label ? Math.max(120, ml.label.length * 14 + 44) : 0;
+          return (
+            <svg data-match-split={ml.style ?? "horizon"} width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+              {ml.style !== "vector" && <line x1={0} y1={sy} x2={1920} y2={sy} stroke={col} strokeWidth={3} strokeDasharray={ml.style === "eyeline" ? "4 12" : undefined} opacity={0.55} />}
+              <polygon points={`${960 - 22},${sy - 16} ${960 + 14},${sy} ${960 - 22},${sy + 16}`} fill={col} />
+              {ml.label ? (
+                <g>
+                  <rect x={960 - tw / 2} y={sy + 26} width={tw} height={42} rx={21} fill={palette.surface} stroke={col} strokeWidth={2.5} />
+                  <text x={960} y={sy + 55} textAnchor="middle" fontFamily={bodyFont} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{ml.label}</text>
+                </g>
+              ) : null}
+            </svg>
+          );
+        })()}
         {spec.title && (
           <div
             style={{
@@ -407,7 +428,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
                   >
                     <Img
                       src={staticFile(col.image)}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", ...focalPos(col.focalY) }}
                     />
                   </div>
                 ) : (col.customSvg || col.icon) ? (

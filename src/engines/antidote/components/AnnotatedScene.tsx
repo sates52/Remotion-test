@@ -3,6 +3,7 @@ import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideo
 import type { AnnotatedSceneSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { SAFE_READ_BOTTOM_Y, frameTopInset, safeReadTop } from "./layoutGrammar";
+import { rackPoint, rackState } from "../rackFocus";
 import { CinemaLight, lightingWorldFilter, useSceneLight } from "./CinemaLight";
 import { fs } from "../legibility";
 
@@ -421,6 +422,15 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
 
       {/* SCREEN-SPACE LAYER (after the light): what the viewer reads is projected, never scaled, and kept in the readable zone */}
       <div data-screen-layer="on" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {/* MELIES 3B RACK FOCUS (CPU-safe, zero blur): a dark radial scrim OUTSIDE the active spotlight that glides from target to target */}
+      {(() => {
+        const sps = spec.spotlights ?? [];
+        const pt = rackPoint(frame, spec.rackFocus, (t) => { const s = sps[Number(t)]; return s ? proj(s.cx, s.cy) : null; });
+        if (!pt) return null;
+        const act = (() => { const l = [...(spec.rackFocus ?? [])].filter((e) => Number.isFinite(e.at) && frame >= (e.at as number)).sort((a, b) => (a.at as number) - (b.at as number)); const s = l.length ? sps[Number(l[l.length - 1].targetId)] : null; return s; })();
+        const rr = Math.max(act?.rx ?? 140, act?.ry ?? 140) * (tour ? tour.k : 1) * 1.35 + 40;
+        return <div data-rack-scrim="on" style={{ position: "absolute", inset: 0, opacity: pt.n, background: `radial-gradient(ellipse ${(rr * 1.25).toFixed(0)}px ${rr.toFixed(0)}px at ${pt.x.toFixed(1)}px ${pt.y.toFixed(1)}px, rgba(8,10,14,0) 0%, rgba(8,10,14,0) 62%, rgba(8,10,14,0.46) 100%)` }} />;
+      })()}
       {/* leader lines + connector verb pills */}
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         {(spec.spotlights ?? []).map((sp, si) => {
@@ -475,6 +485,8 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
         const { lx, ly } = spotlightLabelAnchor(sp, grammar, frameName);
         const lp0 = proj(lx, ly);
         const sxl = clampX(lp0.x), syl = clampY(lp0.y, labelHalfHeight(sp.label, sp.note));
+        const rkS = rackState(frame, spec.rackFocus, String(si), (t) => String(t));
+        const rkOp = rkS ? 1 - (1 - rkS.w) * 0.58 * rkS.n : 1; // inactive chips recede to 0.42
         return (
           <div
             key={`lbl-${si}`}
@@ -484,7 +496,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
               left: sxl,
               top: syl,
               transform: `translate(-50%, -50%) rotate(-1.2deg) scale(${0.86 + lp * 0.14})`,
-              opacity: lp,
+              opacity: lp * rkOp,
               background: "#FFF9EE",
               color: "#1E1914",
               border: `2.5px solid ${col}`,

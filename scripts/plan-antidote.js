@@ -1475,6 +1475,10 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       for (const [k, allowed] of Object.entries(CINEMA_SCENE_FIELDS)) {
         if (hasOwn(A, k) && A[k] != null && allowed.includes(A[k])) out[k] = A[k];
       }
+      // Melies 3B: the cinema OBJECTS (ratioSwitch, epiphany) - copied (not shared with art.json) BEFORE compile10xCues resolves their cues
+      for (const k of require("./lib/antidote-10x-keys").CINEMA_OBJECT_KEYS) {
+        if (hasOwn(A, k) && A[k] != null && !require("./lib/antidote-10x-keys").cinemaObjectProblems({ [k]: A[k] }).length) out[k] = JSON.parse(JSON.stringify(A[k]));
+      }
       let coldOpenTransitionApplied = false;
       if (hasAny10xDevice(out)) {
         const beatWords = Array.isArray(s.words) ? s.words : [];

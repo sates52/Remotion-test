@@ -114,6 +114,9 @@ const TOP_CUE_MAP = [
   ["changeCue", "changeAt"],
 ];
 
+/** arrays whose items only need their `cue` resolved to `at` (their times are authored: never re-spread or re-scaled) */
+const CUE_ONLY_ARRAY_KEYS = ["rackFocus", "cameraBeats"];
+
 const ARRAY_KEYS = [
   "events", "lines", "panels", "circles", "layers", "items", "stages",
   "epochs", "stations", "actors", "props", "connectors", "blocks", "channels",
@@ -158,9 +161,20 @@ function compile10xCues(scene, ctx = {}) {
       }
     }
 
-    for (const arrKey of ARRAY_KEYS) {
+    for (const arrKey of [...ARRAY_KEYS, ...CUE_ONLY_ARRAY_KEYS]) {
       const arr = dev[arrKey];
       if (!Array.isArray(arr) || !arr.length) continue;
+      if (CUE_ONLY_ARRAY_KEYS.includes(arrKey)) {
+        // Melies 3B: rackFocus[] / cameraBeats[] - a spoken `cue` becomes the `at`; an authored `at` is never moved
+        for (const item of arr) {
+          if (!item || typeof item !== "object" || item.cue == null) continue;
+          const f = findCueFrame(item.cue, { ...ctx, durationFrames: dur });
+          if (f != null && item.at == null) item.at = f;
+          else if (f == null && item.at == null) recordUnmatched(ctx, scene, dk, `${arrKey}[].cue`, item.cue);
+          delete item.cue;
+        }
+        continue;
+      }
       let anyExplicitAt = false;
       for (const item of arr) {
         if (!item || typeof item !== "object") continue;
@@ -245,6 +259,18 @@ function compile10xCues(scene, ctx = {}) {
       }
     }
   }
+  // Melies 3B: the TOP-LEVEL cue loop (the per-device loop above only walks DEVICE_10X_KEYS): the scene's own cinema objects
+  // and its camera's focal pushes name a moment by a phrase of the narration; the phrase becomes the frame. Authored `at` wins.
+  const topCue = (obj, label) => {
+    if (!obj || typeof obj !== "object" || obj.cue == null) return;
+    const f = findCueFrame(obj.cue, { ...ctx, durationFrames: dur });
+    if (f != null && obj.at == null) obj.at = Math.min(f, dur - 1);
+    else if (f == null && obj.at == null) recordUnmatched(ctx, scene, label, "cue", obj.cue);
+    delete obj.cue;
+  };
+  topCue(scene.epiphany, "epiphany");
+  if (scene.ratioSwitch && typeof scene.ratioSwitch === "object") topCue(scene.ratioSwitch, "ratioSwitch");
+  if (scene.camera && Array.isArray(scene.camera.focalPushes)) scene.camera.focalPushes.forEach((p) => topCue(p, "camera.focalPushes[]"));
   ensureMotionPacing(scene, dur);
   return scene;
 }

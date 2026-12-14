@@ -3,7 +3,8 @@ import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion"
 import type { BeforeAfterWipeSpec } from "../schema";
 import { contrastInkOn, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CARD_TYPE, fullFrameSafeBand, InlineVisualSlot } from "./InlineVisualSlot";
-import { StageGrammarOverlay } from "./layoutGrammar";
+import { SAFE_READ_BOTTOM_Y, StageGrammarOverlay } from "./layoutGrammar";
+import { fs } from "../legibility";
 import { RoughMarks } from "./RoughMarks";
 
 /**
@@ -50,7 +51,7 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
       <div style={{ position: "absolute", inset: 0, background: hasImg ? undefined : (align === "left" ? palette.bg : palette.bgAlt) }}>
         {hasImg ? (
           <>
-            <Img src={staticFile(side.image!)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Img src={staticFile(side.image!)} style={{ width: "100%", height: "100%", objectFit: "cover", ...(side.focalY != null ? { objectPosition: `50% ${(Math.max(0, Math.min(1, side.focalY)) * 100).toFixed(1)}%` } : {}) }} />
             <div
               style={{
                 position: "absolute",
@@ -202,6 +203,24 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
           />
         </svg>
       )}
+      {/* MELIES 3B MATCH SPLIT: the two worlds share ONE line (a horizon / axis / eyeline) - each image is positioned by its focalY so the line
+          lands on the seam height, and a seam arrow + verb pill sits ON the line. Pure geometry, no blur. */}
+      {spec.matchLine && wp > 0.02 && wp < 0.98 && (() => {
+        const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, ml.y * 1080), sx = (Number(pctTop) + Number(pctBot)) / 200 * 1920;
+        const col = palette.accent, tw = ml.label ? Math.max(120, ml.label.length * 14 + 44) : 0;
+        return (
+          <svg data-match-split={ml.style ?? "horizon"} width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            {ml.style !== "vector" && <line x1={0} y1={sy} x2={1920} y2={sy} stroke={col} strokeWidth={3} strokeDasharray={ml.style === "eyeline" ? "4 12" : undefined} opacity={0.55} />}
+            <polygon points={`${sx - 22},${sy - 16} ${sx + 14},${sy} ${sx - 22},${sy + 16}`} fill={col} />
+            {ml.label ? (
+              <g>
+                <rect x={sx - tw / 2} y={sy + 26} width={tw} height={42} rx={21} fill={palette.surface} stroke={col} strokeWidth={2.5} />
+                <text x={sx} y={sy + 55} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{ml.label}</text>
+              </g>
+            ) : null}
+          </svg>
+        );
+      })()}
       <StageGrammarOverlay stageMood={stageMood} />
     </div>
   );

@@ -13,7 +13,7 @@
  * Only numeric `at` and `*At` keys inside the 10x device fields (lib/antidote-10x-keys.js) count — the analysis
  * fields a planner adds (narrative, director, audioEvents, …) are never read.
  */
-const { ALL_10X_KEYS } = require("./antidote-10x-keys");
+const { ALL_10X_KEYS, CINEMA_OBJECT_KEYS } = require("./antidote-10x-keys");
 
 const TIME_KEY = /^(at|[a-z]+At)$/;
 
@@ -31,7 +31,11 @@ function eventsPastEnd(fields, durationFrames) {
   if (!fields || !Number.isFinite(durationFrames) || durationFrames <= 0) return [];
   const out = [];
   for (const key of ALL_10X_KEYS) if (fields[key] && typeof fields[key] === "object") walk(fields[key], key, out, 0);
-  return out.filter((e) => e.at >= durationFrames);
+  // Melies 3B: the scene-level cinema objects (epiphany, ratioSwitch when an object) and the camera's focal pushes are timed events too
+  for (const key of CINEMA_OBJECT_KEYS) if (fields[key] && typeof fields[key] === "object") walk(fields[key], key, out, 0);
+  const fp = fields.camera && Array.isArray(fields.camera.focalPushes) ? fields.camera.focalPushes : [];
+  fp.forEach((p, k) => { if (p && typeof p === "object" && typeof p.at === "number") out.push({ path: `camera.focalPushes.${k}.at`, at: p.at }); });
+  return out.filter((e) => e.at >= durationFrames || e.at < 0); // [0, durationFrames)
 }
 
 function configEventsPastEnd(config) {
@@ -44,6 +48,7 @@ function configEventsPastEnd(config) {
 
 /** the author's instruction for one finding */
 function fixLine(e, durationFrames) {
+  if (e.at < 0) return `${e.path} = ${e.at} is before this beat starts — it never shows on screen; time it from 0`;
   return `${e.path} = ${e.at} is past this beat's end (${durationFrames} frames) — it never shows on screen; time it at most ${Math.max(0, durationFrames - 10)}`;
 }
 

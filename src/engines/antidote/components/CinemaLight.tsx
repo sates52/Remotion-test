@@ -1,4 +1,5 @@
 import React from "react";
+import { useCurrentFrame } from "remotion";
 import type { LightingName, ShotScale } from "../schema";
 import { resolveArtPalette, useArtDirection, type StageMoodName } from "./artDirection";
 
@@ -98,19 +99,41 @@ export const CinemaLight: React.FC<{ lighting?: LightingName | null; stageMood?:
  *   wide: k 1 · medium: the focus fills ~50 % of the height · closeUp: head-to-chest fills ~70 % · twoShot: the pair
  *   framed tighter · overShoulder: the focus framed, the other person large in the foreground (the stage draws that).
  */
-export function shotCamera(shot: ShotScale | null | undefined, focus: { x: number; y: number; h: number } | null, pair?: { x: number; y: number; h: number } | null, opts: { minTop?: number } = {}): { k: number; cx: number; cy: number; blur: number } {
+export type Blocking = "standard" | "shortSide" | "tightHeadroom" | "openHeadroom";
+/** where the crown of the focus head lands on screen (y px of 1080) per blocking; the anti-crop guard still wins */
+export const BLOCKING_CROWN = { tightHeadroom: 92, openHeadroom: 236 } as const;
+export function shotCamera(shot: ShotScale | null | undefined, focus: { x: number; y: number; h: number } | null, pair?: { x: number; y: number; h: number } | null, opts: { minTop?: number; blocking?: Blocking } = {}): { k: number; cx: number; cy: number; blur: number } {
   if (!shot || shot === "wide" || !focus) return { k: 1, cx: 960, cy: 540, blur: 0 };
   const top = focus.y - focus.h / 2; // the figure's top (head)
   let k = 1, cx = focus.x, cy = focus.y, blur = 0;
   if (shot === "medium") { k = Math.max(1, Math.min(2.2, (0.52 * 1080) / (focus.h * 0.8))); cy = top + focus.h * 0.42; }
   else if (shot === "closeUp") { k = Math.max(1.4, Math.min(3.2, (0.72 * 1080) / (focus.h * 0.5))); cy = top + focus.h * 0.27; blur = 5; }
-  else if (shot === "twoShot") { const p = pair || focus; cx = (focus.x + p.x) / 2; k = Math.max(1, Math.min(1.9, Math.min((0.62 * 1080) / (Math.max(focus.h, p.h) * 0.9), 1700 / (Math.abs(focus.x - p.x) + Math.max(focus.h, p.h) * 0.7)))); cy = top + focus.h * 0.4; blur = 2; }
+  else if (shot === "twoShot") { const p = pair || focus; cx = (focus.x + p.x) / 2; k = Math.max(1, Math.min(1.9, Math.min((0.62 * 1080) / (Math.max(focus.h, p.h) * 0.9), 1700 / (Math.abs(focus.x - p.x) + Math.max(focus.h, p.h) * 0.7)))); cy = top + focus.h * 0.36; }
   else if (shot === "overShoulder") { k = Math.max(1.2, Math.min(2.4, (0.6 * 1080) / (focus.h * 0.7))); cy = top + focus.h * 0.36; blur = 3; }
+  // Melies 3B BLOCKING (a close shot only; wide never reaches here): where the focus person stands in the frame
+  const blocking = opts.blocking || "standard";
+  if (blocking === "shortSide" && shot !== "twoShot") {
+    // short siding: the person sits on the side of the frame they are NEAREST (a third in), looking into the long side's room
+    const screenX = (focus.x < 960 ? 0.36 : 0.64) * 1920;
+    cx = focus.x - (screenX - 960) / k;
+  }
+  if (blocking === "tightHeadroom") cy = top - (BLOCKING_CROWN.tightHeadroom - 540) / k;
+  if (blocking === "openHeadroom") cy = top - (BLOCKING_CROWN.openHeadroom - 540) / k;
   // the head never rises into the title / banner band: its top lands at or below opts.minTop on screen
   if (opts.minTop != null) cy = Math.min(cy, top + (540 - opts.minTop) / k);
-  const half = (n: number) => n / 2 / k;
-  cx = Math.max(half(1920), Math.min(1920 - half(1920), cx));
-  cy = Math.max(half(1080), Math.min(1080 - half(1080), cy));
+  const half = (n: number, kk: number) => n / 2 / kk;
+  const clampC = () => { cx = Math.max(half(1920, k), Math.min(1920 - half(1920, k), cx)); cy = Math.max(half(1080, k), Math.min(1080 - half(1080, k), cy)); };
+  clampC();
+  // HARD ANTI-CROP GUARD (Melies 3B): the crown of the head is at least minTop + 8 on screen. The world clamp above can push the
+  // camera up to the world's top edge and cut the head; when it does, zoom in (the crown then sits at top * k) until it clears.
+  if (opts.minTop != null && top > 0) {
+    const need = opts.minTop + 8, crown = () => (top - cy) * k + 540;
+    if (crown() < need) {
+      k = Math.min(3.4, Math.max(k, need / top));
+      cy = Math.min(cy, top + (540 - need) / k);
+      clampC();
+    }
+  }
   return { k, cx, cy, blur };
 }
 
@@ -164,5 +187,28 @@ export const CinemaLightSvg: React.FC<{ stageMood?: StageMoodName; idPrefix?: st
       <rect x={0} y={0} width={1920} height={1080} fill={`url(#${idPrefix}-vig)`} />
       {!ownTexture && <rect x={0} y={0} width={1920} height={1080} filter={`url(#${idPrefix}-grain)`} opacity={0.09} style={{ mixBlendMode: "overlay" }} />}
     </g>
+  );
+};
+
+/**
+ * Melies 3B EPIPHANY: the light of the moment a thing is understood. Before `at` the frame is DIMMED (multiply, preDim) - the room is
+ * dull; from `at` the dimming lifts over `dur` frames while a warm radial key rises at (x%, y%). Pure opacity + gradients, a function of
+ * the frame: no blur, no filter, no animated shadow. Defaults: preDim 0.32, dur 24, at = 40 % of the scene, x 50 %, y 42 %.
+ */
+export type EpiphanySpec = { at?: number; dur?: number; x?: number; y?: number; color?: string; preDim?: number };
+export function epiphanyState(spec: EpiphanySpec, frame: number, durationFrames: number): { dim: number; key: number; x: number; y: number; color: string } {
+  const at = spec.at ?? Math.round(durationFrames * 0.4), dur = Math.max(1, spec.dur ?? 24), pre = Math.max(0, Math.min(0.7, spec.preDim ?? 0.32));
+  const p = Math.max(0, Math.min(1, (frame - at) / dur)), e = 1 - Math.pow(1 - p, 3);
+  return { dim: pre * (1 - e), key: e * (frame >= at + dur ? 1 - Math.min(1, (frame - at - dur) / 90) * 0.35 : 1), x: spec.x ?? 50, y: spec.y ?? 42, color: spec.color ?? "#FFE2A8" };
+}
+export const Epiphany: React.FC<{ spec: EpiphanySpec; durationFrames: number; localFrame?: number }> = ({ spec, durationFrames, localFrame }) => {
+  const ctxFrame = useCurrentFrame();
+  const frame = Math.max(0, localFrame ?? ctxFrame);
+  const s = epiphanyState(spec, frame, durationFrames);
+  return (
+    <div data-epiphany="on" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {s.dim > 0.004 && <div style={{ position: "absolute", inset: 0, background: "#0A0C12", opacity: s.dim, mixBlendMode: "multiply" }} />}
+      {s.key > 0.004 && <div style={{ position: "absolute", inset: 0, opacity: s.key * 0.62, mixBlendMode: "screen", background: `radial-gradient(ellipse 46% 52% at ${s.x}% ${s.y}%, ${s.color} 0%, rgba(0,0,0,0) 74%)` }} />}
+    </div>
   );
 };

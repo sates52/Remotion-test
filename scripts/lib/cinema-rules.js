@@ -82,6 +82,18 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
     "- **When the narration says WHY or HOW something changed** (because, so, until, becomes, and then …), show the change, not the place:",
     "  `mechanismChain` (cause → effect, a picture on each step), `beforeAfterWipe` (both states), `comicStrip` (each deed a panel). In",
     "  foundation's blind test cutoutStage beats explained 0/10, beforeAfterWipe 5/5. The merge's explains-worklist names such beats.");
+  // Melies 3B: the EXPLAINS staging vocabulary (all CPU-safe: opacity / gradients / transforms - never a blur)
+  L.push("- **Staging an explanation (Melies 3B).** Pick the device by what the narration does:",
+    "  **Match Split** - two states of ONE thing: `beforeAfterWipe` / `comparisonGrid` (`layout: fullBleedSplit`) with `matchLine {y 0.15-0.85, style horizon|axis|eyeline|vector, label}` and each side's `focalY`",
+    "  so one line (a horizon, an axis, an eyeline) crosses the seam; the label is the VERB between the two (\"becomes\", \"hides\"), 1-3 words.",
+    "  **cutoutStage** - `actors[].plane` / `props[].plane` (far | mid | near) parallax at their own rate when the camera moves (a push shears the planes; `parallax: false` keeps one sheet);",
+    "  `connectors: [{fromActor, toActor, verb, at}]` draws a curved arc between two people with the verb pill at its MIDPOINT; `blocking` (standard | shortSide | tightHeadroom | openHeadroom)",
+    "  places the person in the frame, and the head is never cropped by the title band (the engine zooms in to clear it).",
+    "  **comicStrip `layout: \"fragments\"`** - 3-4 angled shards in CAUSE ORDER (cause -> pivot -> effect), each cut in on its `at` / cue, `verbStamp` on the pivot, `direction` ltr|rtl. A shard is a Flux still OR a",
+    "  `customSvg` / `icon` - so on a `minorHarm` or violent book show the object and the consequence, never the harm.",
+    "  **rackFocus** `[{cue|at, targetId, mode: rack|snap}]` on `cutoutStage` (actor / prop id or index) and `annotatedScene` (spotlight index): the target stays lit, the rest recedes (dimmer, desaturated) - a pulled focus without a blur.",
+    "  **epiphany** `{cue|at, x, y, color, preDim}` at the TOP of the beat: the frame is dim until the realisation, then lifts as a warm key rises - one per film section at most, on the line that turns the argument.",
+    "  **staticHold** `true` on a beat that must stay locked off (no push), and **ratioSwitch** `{at|cue, to: \"2.39:1\"}` letterboxes the moment of a reveal - both are scene fields, never nested in a device.");
   if (violent(book)) {
     L.push("- **Violence is implied, never shown (this book's violence is " + book.engineProfile.violence + ").** No blood, weapon, wound or body, in a",
       "  Flux prompt or a drawing. Carry the act with cinematic psychological tension: the aftermath object in focus, a cut-away on the",

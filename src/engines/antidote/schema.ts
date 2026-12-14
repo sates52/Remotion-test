@@ -1039,7 +1039,11 @@ export const comparisonGridSchema = z.object({
     bullets: z.array(z.string()).default([]),
     highlight: z.string().optional(),
     tone: v2Tone.optional(),
+    /** Melies 3B: where the picture's horizon / eyeline sits in THIS column (0..1 of its height) - the match split aligns it */
+    focalY: z.number().min(0).max(1).optional(),
   })).min(2).max(3),
+  /** Melies 3B MATCH SPLIT: both halves share one horizon / eyeline across the seam (x 960): y = where it sits (0.15-0.85, default 0.52) */
+  matchLine: z.object({ y: z.number().min(0.15).max(0.85).optional(), style: z.enum(["horizon", "axis", "eyeline", "vector"]).optional(), label: z.string().optional() }).optional(),
   at: z.number().optional(),
 });
 export type ComparisonGridSpec = z.infer<typeof comparisonGridSchema>;
@@ -1170,6 +1174,11 @@ export const annotatedSceneSchema = z.object({
    *  true / {scale} (default on for a BookVisualDNA book's full-bleed scene; false turns it off) */
   cameraTour: z.union([z.boolean(), z.object({ scale: z.number().min(1.2).max(2.6).optional() })]).optional(),
   markerStyle: z.enum(["circle", "bracket", "underline", "spotlightMask", "pin"]).optional(),
+  /** Melies 3B: CPU-safe rack focus over the spotlights (targetId = a spotlight index): a zero-blur scrim outside the active one, the other chips dimmed */
+  rackFocus: z.array(z.object({
+    at: z.number().optional(), cue: z.string().optional(), targetId: z.union([z.string(), z.number()]),
+    dur: z.number().optional(), mode: z.enum(["rack", "snap"]).optional(),
+  })).optional(),
   banner: z.object({ text: z.string(), at: z.number().optional() }).optional(),
   spotlights: z.array(z.object({
     cx: z.number(),
@@ -1307,6 +1316,8 @@ export const cutoutStageSchema = z.object({
     flip: z.boolean().optional(),
     enter: z.enum(["left", "right", "up", "fade", "pop"]).optional(),
     at: z.number().optional(),
+    /** Melies 3B: the plane this actor lives on - far / mid / near parallax at different rates when the camera moves */
+    plane: z.enum(["far", "mid", "near"]).optional(),
     action: z.enum(["stand", "leanIn", "nod", "stepIn", "overwhelmed", "calm"]).optional(),
     actionAt: z.number().optional(),
     poses: z.array(z.object({ at: z.number(), image: z.string() })).optional(),
@@ -1330,10 +1341,16 @@ export const cutoutStageSchema = z.object({
     tone: v2Tone.optional(),
     at: z.number().optional(),
     fadeAt: z.number().optional(),
+    id: z.string().optional(),
+    plane: z.enum(["far", "mid", "near"]).optional(),
   })).default([]),
   connectors: z.array(z.object({
-    from: z.object({ x: z.number(), y: z.number() }),
-    to: z.object({ x: z.number(), y: z.number() }),
+    from: z.object({ x: z.number(), y: z.number() }).optional(),
+    to: z.object({ x: z.number(), y: z.number() }).optional(),
+    /** Melies 3B: actor-to-actor causal arc - ids of actors (or props with an id); the verb sits at the MIDPOINT of the arc */
+    fromActor: z.string().optional(),
+    toActor: z.string().optional(),
+    verb: z.string().optional(),
     label: z.string().optional(),
     tone: v2Tone.optional(),
     at: z.number().optional(),
@@ -1347,6 +1364,15 @@ export const cutoutStageSchema = z.object({
   /** Phase 5b: in-scene CUTS — at frame `at` the camera cuts to another shot scale / focus (shot / reverse shot, the
    *  object close-up) without a new Flux image; sorted by `at`, the first applies from 0 */
   cameraBeats: z.array(z.object({ at: z.number(), shot: shotScaleSchema.optional(), focus: z.string().optional() })).optional(),
+  /** Melies 3B: multi-plane parallax when the camera moves (default on); true / false / { bgFactor, fgFactor } */
+  parallax: z.union([z.boolean(), z.object({ bgFactor: z.number().optional(), fgFactor: z.number().optional() })]).optional(),
+  /** Melies 3B: where the focus person sits in a close shot (short-siding, tight / open headroom); heads are never cropped */
+  blocking: z.enum(["standard", "shortSide", "tightHeadroom", "openHeadroom"]).optional(),
+  /** Melies 3B: CPU-safe rack focus - the focused figure is lit and lifted, the rest recede (opacity / brightness / saturation; NO blur) */
+  rackFocus: z.array(z.object({
+    at: z.number().optional(), cue: z.string().optional(), targetId: z.union([z.string(), z.number()]),
+    dur: z.number().optional(), mode: z.enum(["rack", "snap"]).optional(),
+  })).optional(),
 });
 export type CutoutStageSpec = z.infer<typeof cutoutStageSchema>;
 
@@ -1466,7 +1492,10 @@ export const liveInterfaceSchema = z.object({
 export type LiveInterfaceSpec = z.infer<typeof liveInterfaceSchema>;
 
 export const comicStripSchema = z.object({
-  layout: z.enum(["triptych", "quad2x2", "asymmetric3"]).default("quad2x2"),
+  layout: z.enum(["triptych", "quad2x2", "asymmetric3", "fragments"]).default("quad2x2"),
+  /** Melies 3B "fragments": reading direction of the shards, and a verb stamped on the pivot shard */
+  direction: z.enum(["ltr", "rtl"]).optional(),
+  verbStamp: z.string().optional(),
   title: z.string().optional(),
   subtitle: z.string().optional(),
   panels: z.array(z.object({
@@ -1497,6 +1526,8 @@ export const beforeAfterWipeSchema = z.object({
     headline: z.string().min(1),
     points: z.array(z.string()).optional(),
     tone: v2Tone.optional(),
+    /** Melies 3B: where this side's horizon / eyeline sits (0..1 of its height) */
+    focalY: z.number().min(0).max(1).optional(),
   }),
   after: z.object({
     image: z.string().optional(),
@@ -1506,7 +1537,10 @@ export const beforeAfterWipeSchema = z.object({
     headline: z.string().min(1),
     points: z.array(z.string()).optional(),
     tone: v2Tone.optional(),
+    focalY: z.number().min(0).max(1).optional(),
   }),
+  /** Melies 3B MATCH SPLIT: both halves share one horizon / eyeline across the seam (x 960): y = where it sits (0.15-0.85, default 0.52) */
+  matchLine: z.object({ y: z.number().min(0.15).max(0.85).optional(), style: z.enum(["horizon", "axis", "eyeline", "vector"]).optional(), label: z.string().optional() }).optional(),
   at: z.number().optional(),
 });
 export type BeforeAfterWipeSpec = z.infer<typeof beforeAfterWipeSchema>;
@@ -1681,6 +1715,9 @@ export const sceneSchema = z.object({
   heroMoment: z.boolean().optional(),
   /** Melies 2A: a locked-off frame - Ken Burns drift 1.0, no focal push, exempt from DEAD_MOTION_STRETCH (like a heroMoment) */
   staticHold: z.boolean().optional(),
+  /** Melies 3B EPIPHANY: the scene sits under a pre-dim until `at` (a word, `cue`), then the light lifts and a warm key rises onto (x, y) in % -
+   *  the moment of realisation, as light. Pure opacity / gradient, no blur. */
+  epiphany: z.object({ at: z.number().optional(), cue: z.string().optional(), dur: z.number().optional(), x: z.number().min(0).max(100).optional(), y: z.number().min(0).max(100).optional(), color: z.string().optional(), preDim: z.number().min(0).max(0.7).optional() }).optional(),
   /** Melies 2A: letterbox this scene to 2.39:1 (shared/RatioSwitch.tsx) - authored only, never injected; fullBleed16x9 films only */
   ratioSwitch: z.union([z.enum(["16:9", "2.39:1"]), z.object({ to: z.enum(["16:9", "2.39:1"]), at: z.number().optional(), cue: z.string().optional(), dur: z.number().optional() })]).optional(),
   shotIntent: shotIntentSchema.optional(),

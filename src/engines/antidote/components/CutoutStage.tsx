@@ -5,6 +5,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { CinemaLight, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";
 import { frameTopInset } from "./layoutGrammar";
 import { fs } from "../legibility";
+import { rackState, rackLook } from "../rackFocus";
 
 /**
  * CutoutStage — Book-Specific Illustrated Character & Prop Theatre.
@@ -41,12 +42,54 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
   const focusA = (focusId ? actors.find((a) => a.id === focusId) : null) ?? actors[0] ?? null;
   const pairA = actors.find((a) => a !== focusA) ?? null;
   const box = (a: (typeof actors)[number] | null) => (a ? { x: a.x, y: Math.min(820, a.y), h: a.height ?? 560 } : null);
-  const cam0 = shotCamera(shot, box(focusA), box(pairA), { minTop: spec.banner ? 110 : 84 });
+  const cam0 = shotCamera(shot, box(focusA), box(pairA), { minTop: spec.banner ? 110 : 84, blocking: spec.blocking });
   const filmed = cam0.k !== 1;
   const push = filmed ? interpolate(frame - beatStart, [0, 300], [0.955, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }) : 1;
   const k = cam0.k * push;
   const cx = Math.max(960 / k, Math.min(1920 - 960 / k, cam0.cx)), cy = Math.max(540 / k, Math.min(1080 - 540 / k, cam0.cy));
   const toScreen = (x: number, y: number) => (filmed ? { x: (x - cx) * k + 960, y: (y - cy) * k + 540 } : { x, y });
+  // MELIES 3B MULTI-PLANE PARALLAX: the world transform above is the MID plane (the people). When the camera really moves
+  // (filmed) the backdrop, far props and near / over-the-shoulder things scale at their own rate, so a push shears the planes
+  // apart instead of scaling one flat sheet: backdrop 0.72, far 0.78, mid 1, near 1.35 (x the camera's zoom above 1). Each plane is
+  // clamped to cover the frame. `parallax: false` = the single flat world, as before.
+  type Plane = "backdrop" | "far" | "mid" | "near";
+  const parOpt = spec.parallax;
+  const FACTOR: Record<Plane, number> = {
+    backdrop: typeof parOpt === "object" && parOpt && parOpt.bgFactor != null ? parOpt.bgFactor : 0.72,
+    far: 0.78, mid: 1,
+    near: typeof parOpt === "object" && parOpt && parOpt.fgFactor != null ? parOpt.fgFactor : 1.35,
+  };
+  const planeGeo = (plane: Plane) => {
+    const kf = 1 + (k - 1) * FACTOR[plane];
+    return { kf, cxf: Math.max(960 / kf, Math.min(1920 - 960 / kf, cx)), cyf: Math.max(540 / kf, Math.min(1080 - 540 / kf, cy)) };
+  };
+  const planeStyle = (plane: Plane): React.CSSProperties | null => {
+    if (!filmed || parOpt === false || FACTOR[plane] === 1) return null;
+    const { kf, cxf, cyf } = planeGeo(plane), sc = kf / k; // relative to the world transform it sits inside
+    return { position: "absolute", inset: 0, transform: `translate(${(cx - cxf * sc).toFixed(1)}px, ${(cy - cyf * sc).toFixed(1)}px) scale(${sc.toFixed(4)})`, transformOrigin: "0 0" };
+  };
+  const inPlane = (plane: Plane, node: React.ReactNode, key: string) => { const st = planeStyle(plane); return st ? <div key={key} data-plane={plane} style={st}>{node}</div> : <React.Fragment key={key}>{node}</React.Fragment>; };
+  const toScreenPlane = (x: number, y: number, plane: Plane) => { if (!filmed) return { x, y }; const { kf, cxf, cyf } = planeGeo(parOpt === false ? "mid" : plane); return { x: (x - cxf) * kf + 960, y: (y - cyf) * kf + 540 }; };
+  const planeOfActor = (a: (typeof actors)[number]): Plane => a.plane ?? (shot === "overShoulder" && a !== focusA ? "near" : "mid");
+  // MELIES 3B RACK FOCUS (CPU-safe: opacity / brightness / saturation / a hair of scale - never a blur)
+  const keyOfTarget = (t: string | number) => (typeof t === "number" ? (actors[t] ? actors[t].id : null) : String(t));
+  const lookOf = (key: string) => rackLook(rackState(frame, spec.rackFocus, key, keyOfTarget));
+  // MELIES 3B CONNECTORS: from / to are points OR actor / prop ids (fromActor / toActor) - an actor-to-actor connector is a curved arc
+  // between their torsos with the verb pill at the arc MIDPOINT, so the deed reads between the two people, not on one of them.
+  const anchorOf = (id: string | undefined): { x: number; y: number } | null => {
+    if (!id) return null;
+    const ai = actors.findIndex((a) => a.id === id);
+    if (ai >= 0) { const L = layoutOf(actors[ai], ai); return L ? { x: L.ax, y: L.ay - L.h * 0.12 } : { x: actors[ai].x, y: actors[ai].y ?? 700 }; }
+    const pr = (spec.props ?? []).find((p) => p.id === id);
+    return pr ? { x: pr.x, y: pr.y } : null;
+  };
+  const resolveCn = (cn: NonNullable<typeof spec.connectors>[number]) => {
+    const a = anchorOf(cn.fromActor) ?? cn.from ?? null, b = anchorOf(cn.toActor) ?? cn.to ?? null;
+    if (!a || !b) return null;
+    const arc = !!(cn.fromActor && cn.toActor);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - (arc ? Math.min(150, Math.hypot(b.x - a.x, b.y - a.y) * 0.22) : 0);
+    return { a, b, arc, mx, my };
+  };
   const worldFilter = lightingWorldFilter(sl.lighting);
   const worldStyle: React.CSSProperties = { position: "absolute", inset: 0, ...(filmed ? { transform: `translate(${(960 - cx * k).toFixed(1)}px, ${(540 - cy * k).toFixed(1)}px) scale(${k.toFixed(4)})`, transformOrigin: "0 0" } : {}), ...(worldFilter ? { filter: worldFilter } : {}) };
   // depth: the other person of an overShoulder is the large soft shoulder in the foreground; of a twoShot a step back
@@ -121,7 +164,8 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
       <div data-cinema-world={shot || "wide"} style={worldStyle}>
-      {/* 1. Empty Painted Stage Backdrop */}
+      {/* 1. Empty Painted Stage Backdrop (its own plane when the camera moves) */}
+      {inPlane("backdrop", (
       <div
         style={{
           position: "absolute",
@@ -142,6 +186,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
           />
         )}
       </div>
+      ), "plane-backdrop")}
 
       {/* 2. Top Editorial Banner (in the words layer when the stage is filmed) */}
       {!filmed && renderBanner()}
@@ -159,16 +204,18 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
         const y = pr.fromY != null ? interpolate(enterP, [0, 1], [pr.fromY, pr.y]) : pr.y;
         const col = toneColor(pr.tone ?? "accent", palette);
         const w = pr.width ?? 280; // 2026-12-05 phone: was 210
-        return (
+        const rk = lookOf(pr.id ?? `prop-${pi}`);
+        return inPlane(pr.plane ?? "mid", (
           <div
             key={`prop-${pi}`}
             style={{
               position: "absolute",
               left: x,
               top: y,
-              transform: `translate(-50%, -50%) rotate(${pr.rot ?? 0}deg) scale(${0.86 + enterP * 0.14})`,
-              opacity: Math.min(1, enterP * 1.4) * fadeOut,
+              transform: `translate(-50%, -50%) rotate(${pr.rot ?? 0}deg) scale(${((0.86 + enterP * 0.14) * rk.scale).toFixed(4)})`,
+              opacity: Math.min(1, enterP * 1.4) * fadeOut * rk.opacity,
               pointerEvents: "none",
+              ...(rk.filter ? { filter: rk.filter } : {}),
             }}
           >
             {pr.image ? (
@@ -205,26 +252,35 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               </div>
             )}
           </div>
-        );
+        ), `prop-plane-${pi}`);
       })}
 
       {/* 3b. Action / Pressure Connectors (turning dialogue into visual drama) */}
       <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         {(spec.connectors ?? []).map((cn, ci) => {
           const dt = frame - (cn.at ?? 0);
-          if (dt < 0) return null;
+          const rc = resolveCn(cn);
+          if (dt < 0 || !rc) return null;
           const tp = interpolate(dt, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
           const col = toneColor(cn.tone ?? "danger", palette);
-          const dx = cn.to.x - cn.from.x;
-          const dy = cn.to.y - cn.from.y;
-          const len = Math.max(1, Math.hypot(dx, dy));
-          const cx = cn.from.x + dx * tp;
-          const cy = cn.from.y + dy * tp;
-          const ang = Math.atan2(dy, dx);
+          const F = rc.a, T = rc.b;
+          const dx = T.x - F.x;
+          const dy = T.y - F.y;
+          const len = Math.max(1, Math.hypot(dx, dy)) * (rc.arc ? 1.12 : 1);
+          // arc: quadratic through a control point so that the curve passes ~ (mx, my); head position + tangent from the curve
+          const qx = 2 * rc.mx - (F.x + T.x) / 2, qy = 2 * rc.my - (F.y + T.y) / 2;
+          const bez = (t: number) => ({ x: (1 - t) * (1 - t) * F.x + 2 * (1 - t) * t * qx + t * t * T.x, y: (1 - t) * (1 - t) * F.y + 2 * (1 - t) * t * qy + t * t * T.y });
+          const cur = rc.arc ? bez(tp) : { x: F.x + dx * tp, y: F.y + dy * tp };
+          const prev = rc.arc ? bez(Math.max(0, tp - 0.04)) : { x: F.x, y: F.y };
+          const cx = cur.x;
+          const cy = cur.y;
+          const ang = rc.arc ? Math.atan2(cur.y - prev.y, cur.x - prev.x) : Math.atan2(dy, dx);
           const hs = 14;
           return (
             <g key={`cn-${ci}`}>
-              <line x1={cn.from.x} y1={cn.from.y} x2={cn.to.x} y2={cn.to.y} stroke={col} strokeWidth={5} strokeDasharray={len} strokeDashoffset={(1 - tp) * len} strokeLinecap="round" />
+              {rc.arc
+                ? <path d={`M ${F.x} ${F.y} Q ${qx} ${qy} ${T.x} ${T.y}`} fill="none" stroke={col} strokeWidth={5} strokeDasharray={len} strokeDashoffset={(1 - tp) * len} strokeLinecap="round" />
+                : <line x1={F.x} y1={F.y} x2={T.x} y2={T.y} stroke={col} strokeWidth={5} strokeDasharray={len} strokeDashoffset={(1 - tp) * len} strokeLinecap="round" />}
               {tp > 0.2 && (
                 <polygon points={`${cx},${cy} ${cx - hs * Math.cos(ang - 0.5)},${cy - hs * Math.sin(ang - 0.5)} ${cx - hs * Math.cos(ang + 0.5)},${cy - hs * Math.sin(ang + 0.5)}`} fill={col} />
               )}
@@ -238,7 +294,8 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
         const L = layoutOf(actor, ai);
         if (!L) return null;
         const { ep, ax, ay, w, h, scale, actRot, actorImg, depth } = L;
-        return (
+        const rk = lookOf(actor.id);
+        return inPlane(planeOfActor(actor), (
           <React.Fragment key={actor.id}>
             {/* Grounded floor contact shadow */}
             <div
@@ -262,10 +319,11 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
                 top: ay,
                 width: w,
                 height: h,
-                transform: `translate(-50%, -50%) scale(${scale.toFixed(4)}) scaleX(${actor.flip ? -1 : 1}) rotate(${actRot.toFixed(2)}deg)`,
+                transform: `translate(-50%, -50%) scale(${(scale * rk.scale).toFixed(4)}) scaleX(${actor.flip ? -1 : 1}) rotate(${actRot.toFixed(2)}deg)`,
                 transformOrigin: "center bottom",
-                opacity: Math.min(1, ep * 1.4),
+                opacity: Math.min(1, ep * 1.4) * rk.opacity,
                 pointerEvents: "none",
+                ...(rk.filter ? { filter: rk.filter } : {}),
               }}
             >
               <Img
@@ -279,7 +337,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               />
             </div>
           </React.Fragment>
-        );
+        ), `actor-plane-${actor.id}`);
       })}
       </div>
 
@@ -290,10 +348,13 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
       {filmed && renderBanner()}
       {(spec.connectors ?? []).map((cn, ci) => {
         const dt = frame - (cn.at ?? 0);
-        if (dt < 0 || !cn.label) return null;
+        const rc = resolveCn(cn);
+        const text = cn.verb ?? cn.label;
+        if (dt < 0 || !text || !rc) return null;
         const lp = spring({ frame: dt, fps, config: { damping: 15, stiffness: 160 } });
         const col = toneColor(cn.tone ?? "danger", palette);
-        const at = toScreen(cn.from.x, cn.from.y);
+        // the pill sits at the MIDPOINT of the connector (it used to sit on its start point)
+        const at = toScreen(rc.arc ? rc.mx : (rc.a.x + rc.b.x) / 2, rc.arc ? rc.my : (rc.a.y + rc.b.y) / 2);
         return (
           <div
             key={`cnl-${ci}`}
@@ -316,7 +377,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               pointerEvents: "none",
             }}
           >
-            {cn.label}
+            {text}
           </div>
         );
       })}
