@@ -1747,6 +1747,20 @@ function merge() {
     console.log(require("./lib/next-step").nextStepLine(SLUG, "Merge"));
   } else {
     fs.writeFileSync(path.join(BOOK, "designs.json"), JSON.stringify(out, null, 2) + "\n");
+    // Melies 3C: a Vox beat whose narration says why / compares / moves a number but is staged as a photograph or a sentence
+    // comes back to the author as the same explains worklist the Antidote merge writes. Report only; never throws.
+    try {
+      const EA = require("./lib/explain-assets");
+      const narOf = new Map((emitted.beats || []).map((b) => [b.i, b.narration || b.text || ""]));
+      const voxBeats = out.map((d, idx) => ({ ...d, i: d.i != null ? d.i : idx, narration: d.narration || narOf.get(d.i != null ? d.i : idx) || "" }));
+      const wl = EA.explainWorklist(voxBeats, { slug: SLUG });
+      if ((wl.opportunities || []).length) {
+        fs.mkdirSync(path.join(BOOK, "storyboard"), { recursive: true });
+        fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.md"), EA.worklistMd(wl, SLUG) + "\n");
+        fs.writeFileSync(path.join(BOOK, "storyboard", "explains-worklist.json"), JSON.stringify(wl, null, 2) + "\n");
+        console.log(`⚠ ${wl.opportunities.length} Vox beat(s) narrate a cause / comparison / number but are staged as a photograph or a sentence (beats ${wl.opportunities.slice(0, 8).map((o) => o.beat).join(", ")}${wl.opportunities.length > 8 ? " …" : ""}) — books/${SLUG}/storyboard/explains-worklist.md (report only)`);
+      }
+    } catch (e) { console.warn(`⚠ explains worklist skipped: ${e.message}`); }
     console.log(`\n✓ books/${SLUG}/designs.json written`);
     console.log(require("./lib/next-step").nextStepLine(SLUG, "Merge"));
   }

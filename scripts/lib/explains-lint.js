@@ -66,6 +66,28 @@ const hasConnectors = (scene) => !!(scene.annotatedScene && ((scene.annotatedSce
 const OTHER_EXPLAIN = ["mechanismChain", "diagram", "visualEquation", "decisionTree", "beforeAfterWipe", "comicStrip", "comparisonGrid", "tradeoffScale"];
 const isExplain = (scene) => !!(scene && ((scene.shotIntent && EXPLAIN_JOBS.has(scene.shotIntent.job)) || DEVICES.some((d) => scene[d] && d !== "annotatedScene")));
 
+/**
+ * Melies 3C STATE DELTA: a beforeAfterWipe / comparisonGrid whose two sides show the same picture or say (nearly) the same
+ * words is a decorative split - no visible change, nothing explained (the Melies "wrong cousin"). Each → a STATE_DELTA_MISSING line.
+ */
+const SAME_WORDS = 0.8;
+const overlap = (a, b) => { const A = new Set(words(a)), B = new Set(words(b)); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size); };
+const sideText = (x) => [x && x.label, x && x.headline, x && x.heading, ...((x && x.points) || []), ...((x && x.bullets) || []), x && x.highlight].filter(Boolean).join(" ");
+function stateDeltaProblems(scene) {
+  const out = [];
+  const pair = (A, B, what) => {
+    if (!A || !B) return;
+    const ia = imgOf(A), ib = imgOf(B);
+    if (ia && ib && ia === ib) out.push(`STATE_DELTA_MISSING: ${what} shows the SAME picture on both sides (${ia}) — a split with no visible change explains nothing`);
+    else { const ov = overlap(sideText(A), sideText(B)); if (ov >= SAME_WORDS && words(sideText(A)).length >= 3) out.push(`STATE_DELTA_MISSING: ${what} says the same thing on both sides (${Math.round(ov * 100)} % word overlap) — name what CHANGED`); }
+  };
+  const b = scene && scene.beforeAfterWipe;
+  if (b) pair(b.before, b.after, "beforeAfterWipe");
+  const g = scene && scene.comparisonGrid;
+  if (g && Array.isArray(g.columns)) for (let i = 0; i < g.columns.length; i++) for (let j = i + 1; j < g.columns.length; j++) pair(g.columns[i], g.columns[j], `comparisonGrid columns ${i}/${j}`);
+  return out;
+}
+
 /** one scene → { id, job, ready, problems[] } (null for a scene that is not an explain beat) */
 function lintScene(scene, i = 0) {
   if (!isExplain(scene)) return null;
@@ -90,6 +112,7 @@ function lintScene(scene, i = 0) {
     if (p.length < 3 || p.length > 4) problems.push(`comicStrip has ${p.length} panels (3–4: a sequence of deeds)`);
     if (p.some((x) => !imgOf(x))) problems.push("comicStrip: every panel is a picture");
   }
+  problems.push(...stateDeltaProblems(scene));
   if (job === "contrast" && !scene.beforeAfterWipe && !scene.comparisonGrid && !scene.annotatedScene) problems.push("a two-state contrast reads best as a beforeAfterWipe with both pictures");
   if (job === "comic-strip" && !scene.comicStrip) problems.push("job comic-strip without a comicStrip device");
   if (job === "before-after-wipe" && !scene.beforeAfterWipe) problems.push("job before-after-wipe without a beforeAfterWipe device");
@@ -108,7 +131,27 @@ const CAUSAL_CUES = [
   ["cause", /\b(because|therefore|so that|which is why|the reason|which (?:made|makes|meant|means|forced|forces|led|leads)|led to|leads to|lead to|causes?|caused|as a result|that'?s why|that is why|thanks to|forcing|results? in)\b|,\s*so\b|\bso (?:he|she|they|the|it|we)\b/i, "mechanismChain (cause → moving part → effect, a picture on a step) or annotatedScene with connectors"],
 ];
 const PLACE_ONLY = (b) => !!(b && (b.cutoutStage || (b.annotatedScene && !hasConnectors(b)))) && !["mechanismChain", "beforeAfterWipe", "comicStrip", "diagram", "decisionTree", "visualEquation", "comparisonGrid"].some((k) => b[k]);
+/**
+ * Melies 3C: the same idea for a VOX beat (type imagefocus / statement): a narration that says WHY, a COMPARISON, a DATA move or
+ * a NETWORK is staged as a photograph or a sentence. Suggests the Vox device that draws it (flow, network, trendline, compare,
+ * cinemaSplit, cinemaAnnotatedSplit). Report only - nothing is restaged.
+ */
+const VOX_PLAIN = new Set(["imagefocus", "statement"]);
+const VOX_CUES = [
+  ["compare", /\b(versus|vs\.?|compared (?:to|with)|whereas|on the other hand|rather than|the other (?:side|hand)|more than|less than|then and now|used to .{0,40}\bnow\b)\b/i, "cinemaSplit / cinemaAnnotatedSplit (two photographs, one shared horizon) or a compare card"],
+  ["data", /\b\d+(?:\.\d+)?\s?(?:%|percent|times|million|billion)|\b(?:rose|fell|grew|doubled|tripled|plunged|soared|climbed|dropped)\b/i, "trendline (the number moving over time)"],
+  ["network", /\b(connected|network|web of|ties between|linked (?:to|with)|spreads? (?:through|across|to))\b/i, "network (who is tied to whom)"],
+  ["cause", CAUSAL_CUES[2][1], "flow (cause -> effect, a step each) or cinemaAnnotatedSplit"],
+  ["change", CAUSAL_CUES[0][1], "cinemaSplit (the state before, the state after)"],
+];
+function voxCausalOpportunity(beat) {
+  if (!beat || !VOX_PLAIN.has(beat.type)) return null;
+  const nar = String(beat.narration || beat._narration || beat.text || "");
+  for (const [kind, re, suggest] of VOX_CUES) { const m = re.exec(nar); if (m) return { kind, cue: m[0].replace(/^,\s*/, "").trim(), suggest, engine: "vox" }; }
+  return null;
+}
 function causalOpportunity(beat) {
+  if (beat && typeof beat.type === "string" && !beat.cutoutStage && !beat.annotatedScene) return voxCausalOpportunity(beat);
   if (!PLACE_ONLY(beat)) return null;
   const nar = String(beat.narration || beat._narration || "");
   for (const [kind, re, suggest] of CAUSAL_CUES) { const m = re.exec(nar); if (m) return { kind, cue: m[0].replace(/^,\s*/, "").trim(), suggest }; }
@@ -131,4 +174,4 @@ function lintConfig(config) {
   };
 }
 
-module.exports = { EXPLAIN_JOBS, SPEC_JOBS, DEVICES, words, deviceText, shows, hasPicture, hasConnectors, isExplain, lintScene, lintConfig, causalOpportunity, CAUSAL_CUES };
+module.exports = { EXPLAIN_JOBS, SPEC_JOBS, DEVICES, words, deviceText, shows, hasPicture, hasConnectors, isExplain, lintScene, lintConfig, causalOpportunity, voxCausalOpportunity, stateDeltaProblems, CAUSAL_CUES };

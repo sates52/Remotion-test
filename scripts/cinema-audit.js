@@ -5,7 +5,7 @@
  *
  *   node scripts/cinema-audit.js --slug=<slug> [--config=<path>] [--json] [--out=<file>]
  *
- * Six measures (lib/cinema-metrics.js, lib/text-hygiene.js, lib/cinema-rules.js, lib/qa-layout-geometry.js):
+ * Eight areas (Area 8, Melies 3C: lib/qa-melies-craft.js, report only) (lib/cinema-metrics.js, lib/text-hygiene.js, lib/cinema-rules.js, lib/qa-layout-geometry.js):
  *   1. single world   — illustrated book: no flat rig; Flux images graded into the book's palette (artDirection)
  *   2. illustrated share + Flux images on screen (an illustrated book: >= 50 %, goal 60–75 %)
  *   3. composition    — shot-scale / place entropy, same shot+place runs (<= 2), one place <= 25 %
@@ -48,7 +48,7 @@ function heroCoverage(config, bible) {
   return { count: hero.length, covered: out.filter((x) => x.covered).length, moments: out };
 }
 
-function audit(config, { book = null, bible = null } = {}) {
+function audit(config, { book = null, bible = null, prompts = null } = {}) {
   const comp = CM.compositionOf(config);
   const findings = CM.compositionFindings(config, book).map((f) => ({ area: "composition", ...f }));
   const text = TH.textHygieneOf(config);
@@ -59,6 +59,9 @@ function audit(config, { book = null, bible = null } = {}) {
   // Phase 5b: motion pacing (report)
   const motion = require("./lib/qa-motion-pacing").motionPacing(config);
   for (const f of motion.findings) findings.push({ area: "motion", code: f.code, message: f.message });
+  // Area 8 (Melies 3C, report only): the wrong-cousin tells
+  const craft = require("./lib/qa-melies-craft").meliesCraft(config, { prompts });
+  for (const f of craft.findings) findings.push({ area: "meliesCraft", code: f.code, message: f.message });
   const cinema4 = Number(config && config.meta && config.meta.cinema) >= 4;
   if (cinema4 && hero.count < 5) findings.push({ area: "hero", code: "HERO_MOMENTS_MISSING", message: `${hero.count} hero moment(s) in the bible (5–8)` });
   for (const m of hero.moments) if (!m.covered) findings.push({ area: "hero", code: "HERO_MOMENT_THIN", message: `hero moment "${m.title}"${m.beats ? ` (beats ${m.beats[0]}–${m.beats[1]})` : ""}: ${m.why || "not staged as >= 2 picture beats"}` });
@@ -72,6 +75,7 @@ function audit(config, { book = null, bible = null } = {}) {
     hero: { count: hero.count, covered: hero.covered },
     cards: { textCardShare: Number(comp.textCardShare.toFixed(3)), max: CM.TARGETS.textCardShareMax },
     motion: { eventsPerMin: motion.eventsPerMin, deadStretches: motion.dead, kenBurnsRuns: motion.kenBurnsRuns },
+    meliesCraft: craft.summary,
   };
   return { cinema: cinema4 ? 4 : 0, summary, hero, findings, geometry: geo };
 }
@@ -86,6 +90,7 @@ function printAudit(r, label) {
   console.log(`  5 hero moments   ${s.hero.covered}/${s.hero.count} staged as picture sequences`);
   console.log(`  6 cards          text cards ${pc(s.cards.textCardShare)} (max ${pc(s.cards.max)})`);
   if (s.motion) console.log(`  7 motion         ${s.motion.eventsPerMin} visual events / min · ${s.motion.deadStretches} dead stretch(es) > 4 s · ${s.motion.kenBurnsRuns} drift-only run(s)`);
+  if (s.meliesCraft) console.log(`  8 melies craft   hard cuts ${pc(s.meliesCraft.hardCutShare)} of ${s.meliesCraft.transitions} transitions · marked looks ${pc(s.meliesCraft.markedShare)} (run ${s.meliesCraft.longestMarkedRun}) · axis flips ${s.meliesCraft.axisFlips} · dead on non-hero ${s.meliesCraft.deadOnNonHero} · buzzword prompts ${s.meliesCraft.buzzwordPrompts} · explain-ready ${pc(s.meliesCraft.readyOfAll)} of beats, ${s.meliesCraft.causalOpportunities} causal opportunit${s.meliesCraft.causalOpportunities === 1 ? "y" : "ies"}`);
   const by = {}; for (const f of r.findings) by[f.code] = (by[f.code] || 0) + 1;
   console.log(`  findings: ${r.findings.length}${r.findings.length ? ` — ${Object.entries(by).map(([k, n]) => `${k} ×${n}`).join(", ")}` : ""}`);
 }
@@ -98,7 +103,8 @@ if (require.main === module) {
   const B = path.dirname(cfgPath);
   const book = readJSON(path.join(B, "book.json"), null) || (slug ? readJSON(path.join(ROOT, "books", slug, "book.json"), null) : null);
   const bible = readJSON(path.join(B, "story-bible.json"), null) || (slug ? readJSON(path.join(ROOT, "books", slug, "story-bible.json"), null) : null);
-  const r = audit(config, { book, bible });
+  const prompts = readJSON(path.join(B, "prompts.10x.json"), null) || (slug ? readJSON(path.join(ROOT, "books", slug, "prompts.10x.json"), null) : null);
+  const r = audit(config, { book, bible, prompts });
   const out = args.out ? path.resolve(String(args.out)) : slug && !args.config ? path.join(ROOT, "books", slug, "cinema-audit.json") : null;
   if (out) { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), config: path.relative(ROOT, cfgPath).replace(/\\/g, "/"), ...r }, null, 2) + "\n"); }
   if (args.json) console.log(JSON.stringify(r, null, 2)); else printAudit(r, slug || path.basename(cfgPath));

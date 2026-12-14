@@ -152,7 +152,7 @@ function explainWorklist(beats, { slug = "book", bible = null, minorHarm = false
   const opportunities = [];
   (beats || []).forEach((beat, idx) => {
     const o = beat && typeof beat === "object" ? EL.causalOpportunity(beat) : null;
-    if (o) opportunities.push({ beat: beat.i != null ? beat.i : beat.id != null ? beat.id : idx, staged: beat.cutoutStage ? "cutoutStage" : "annotatedScene", ...o, narration: String(beat.narration || "").slice(0, 160) });
+    if (o) opportunities.push({ beat: beat.i != null ? beat.i : beat.id != null ? beat.id : idx, staged: beat.cutoutStage ? "cutoutStage" : beat.annotatedScene ? "annotatedScene" : beat.type || "beat", ...o, narration: String(beat.narration || "").slice(0, 160) });
   });
   return { explainBeats: explain, ready, share: explain ? Math.round((ready / explain) * 1000) / 1000 : null, items, opportunities };
 }
