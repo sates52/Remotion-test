@@ -13,6 +13,8 @@ const os = require("os");
 const fs = require("fs");
 
 const ROOT = path.resolve(__dirname, "..");
+process.env.NODE_PATH = path.join(ROOT, "node_modules");
+require("module").Module._initPaths();
 const esbuild = require(path.join(ROOT, "node_modules", "esbuild"));
 
 function loadTs(relPath) {

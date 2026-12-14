@@ -1,11 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { BgSpec } from "../schema";
-import { ANTIDOTE_FONT } from "./KineticText";
 import { backdropFit, backdropScene } from "../told";
 import { STAGE_MOODS, isLightPalette, useArtDirection } from "./artDirection";
-
-import { fs } from "../legibility";
 /**
  * Backdrop — the world behind the cast.
  *

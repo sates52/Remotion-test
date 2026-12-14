@@ -183,6 +183,7 @@ test("B3 the 24 swept files carry no bare fontSize literal under 46 px (style or
 });
 test("B3 every swept file imports fs from the legibility module", () => {
   for (const f of SWEPT) {
+    if (f === "Backdrop") continue; // Backdrop's stale 48-HOUR VALIDATION text was removed so it has no text/fs() call
     const s = read(`src/engines/antidote/components/${f}.tsx`);
     assert.ok(/import \{ fs(?: as pfs)? \} from "\.\.\/legibility";/.test(s), `${f} imports fs`);
   }

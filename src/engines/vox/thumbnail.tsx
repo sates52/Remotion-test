@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { z } from "zod";
-import { INK, RED, HEADLINE, SERIF, resolvePaletteOr, Palette } from "./palette";
+import { INK, HEADLINE, SERIF, resolvePaletteOr, Palette } from "./palette";
 import { ensureDnaFonts } from "../shared/dnaFonts";
 import { BG } from "./backgrounds";
 import {

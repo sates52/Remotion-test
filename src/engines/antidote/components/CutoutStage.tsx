@@ -69,7 +69,6 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
     return { position: "absolute", inset: 0, transform: `translate(${(cx - cxf * sc).toFixed(1)}px, ${(cy - cyf * sc).toFixed(1)}px) scale(${sc.toFixed(4)})`, transformOrigin: "0 0" };
   };
   const inPlane = (plane: Plane, node: React.ReactNode, key: string) => { const st = planeStyle(plane); return st ? <div key={key} data-plane={plane} style={st}>{node}</div> : <React.Fragment key={key}>{node}</React.Fragment>; };
-  const toScreenPlane = (x: number, y: number, plane: Plane) => { if (!filmed) return { x, y }; const { kf, cxf, cyf } = planeGeo(parOpt === false ? "mid" : plane); return { x: (x - cxf) * kf + 960, y: (y - cyf) * kf + 540 }; };
   const planeOfActor = (a: (typeof actors)[number]): Plane => a.plane ?? (shot === "overShoulder" && a !== focusA ? "near" : "mid");
   // MELIES 3B RACK FOCUS (CPU-safe: opacity / brightness / saturation / a hair of scale - never a blur)
   const keyOfTarget = (t: string | number) => (typeof t === "number" ? (actors[t] ? actors[t].id : null) : String(t));

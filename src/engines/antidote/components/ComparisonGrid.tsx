@@ -228,7 +228,7 @@ export const ComparisonGrid: React.FC<{ spec: ComparisonGridSpec; localFrame?: n
         {/* MELIES 3B MATCH SPLIT: both halves are positioned by their focalY so ONE line (horizon / axis / eyeline) crosses the seam level;
             a seam arrow + verb pill sits ON that line. Geometry only, no blur. */}
         {spec.matchLine && wipeP > 0.6 && (() => {
-          const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, ml.y * 1080), col = palette.accent, tw = ml.label ? Math.max(120, ml.label.length * 14 + 44) : 0;
+          const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, (ml.y ?? 0.52) * 1080), col = palette.accent, tw = ml.label ? Math.max(120, ml.label.length * 14 + 44) : 0;
           return (
             <svg data-match-split={ml.style ?? "horizon"} width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
               {ml.style !== "vector" && <line x1={0} y1={sy} x2={1920} y2={sy} stroke={col} strokeWidth={3} strokeDasharray={ml.style === "eyeline" ? "4 12" : undefined} opacity={0.55} />}

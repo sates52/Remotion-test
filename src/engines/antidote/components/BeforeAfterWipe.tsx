@@ -206,7 +206,7 @@ export const BeforeAfterWipe: React.FC<{ spec: BeforeAfterWipeSpec; localFrame?:
       {/* MELIES 3B MATCH SPLIT: the two worlds share ONE line (a horizon / axis / eyeline) - each image is positioned by its focalY so the line
           lands on the seam height, and a seam arrow + verb pill sits ON the line. Pure geometry, no blur. */}
       {spec.matchLine && wp > 0.02 && wp < 0.98 && (() => {
-        const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, ml.y * 1080), sx = (Number(pctTop) + Number(pctBot)) / 200 * 1920;
+        const ml = spec.matchLine!, sy = Math.min(SAFE_READ_BOTTOM_Y - 24, (ml.y ?? 0.52) * 1080), sx = (Number(pctTop) + Number(pctBot)) / 200 * 1920;
         const col = palette.accent, tw = ml.label ? Math.max(120, ml.label.length * 14 + 44) : 0;
         return (
           <svg data-match-split={ml.style ?? "horizon"} width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
