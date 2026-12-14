@@ -3058,6 +3058,14 @@ ender/21-days-of-fear-one-day-one-letter-seg1..10) via purge-render-branches.js.
 
 ## Changelog (newest first)
 
+### 2026-12-09 — bargaining-for-advantage (Antidote, painted cinema) PUBLISHED + cleaned; for-review items from the pilot
+- **Published:** operator confirmed live 2026-12-09; PUBLISHED_BOOKS row 72. 10-worker split render (pin 318396a2), cloud assembly VERIFIED 62617/62617 frames, A/V sync PASS, join dropouts 0. Cleanup run on the operator's order (render-github-cleanup, purge-render-branches --force, render-purge --force). The book source stays only in `../wt-book-bargaining-for-advantage` (not committed).
+- **Preview verdict:** sealed mute `final` WRONG 1/30, dead 5/30, ADDS 23/30 (77 %), EXPLAINS 0/30 -> PASS at the bars; readcheck 0/229 WRONG; firewall 0 BLOCK. The make-book 10x asset step took ~6.4 h wall-clock (251 Flux calls, repeated 180 s ReadTimeouts).
+- for-review: bargaining-for-advantage — ENGINE: `scripts/antidote-v2-pilot/generate-assets.py` caches CONTENT_FILTERED per prompt hash and makes ZERO calls on a rerun (a new NVIDIA key is never tried unless the prompt text changes); it also uses ONE key and generates sequentially (the operator asked for two accounts used alternately). 12 innocuous people-free prompts (brick house, courthouse steps, steel box) stayed CONTENT_FILTERED on two accounts; the beats were re-pointed to existing images.
+- for-review: bargaining-for-advantage — ENGINE: `plan-bible --emit` leaves `visualProvenance.worldId` / `allowedMotifs` / `allowedCharacters` empty and the firewall reports hundreds of BLOCK (STORY_BIBLE_INCOMPLETE / PROVENANCE_MISSING) only at make-book step 1.895, after hours of image generation. A bible lint at `--bible` time would catch it.
+- for-review: bargaining-for-advantage — ENGINE: `told apply` rejects `place: runway` when the place has only a fallback drawing, while `storyboard merge` only warns about the missing place; merge accepted authored `at` cues past the beat end on 7 beats.
+- for-review: bargaining-for-advantage — PIPELINE: the preview-state / maintenance pin-drift warning (3 shared-code commits) was never actionable inside the preview without an operator decision; it printed on every step.
+
 ### 2026-12-07 — ASR name garbles: the source brief's full names count, a single mention is caught, prep says it again
 - **Why (north-woods retrospective):** the published film's captions and on-screen text carry "Arasmus" (Erasmus Nash), "Anna" (Ana) and "Norah" (Nora). plan-bible's `suggestNameMismatches` missed Arasmus twice over — it compared only the bible cast names (the cast had "Nash", the full name is in source-brief.md) and only tokens said ≥ 2 times (Arasmus: once). Anna / Norah WERE suggested in plan-bible's review lines and nobody acted.
 - **vtt-names.js:** `singleMaxDistance` (default 0 = unchanged): a token said once is suggested when ≥ 5 letters and at most that far from a name; a possessive ("Alice's") is the name itself, no longer a garble.
@@ -8852,3 +8860,9 @@ Operator approved after two rounds of clips.
   unchanged and passing; full regression green on Actions.
 - **Next (the book's agent):** `Downloads\film-flow-told\then-she-was-gone-rewrite.md` — move the pin, re-author the
   listed beats, sealed mute test; targets kitchen < 40 %, empty < 5 %, ADDS ≥ 25/30.
+
+## 2026-12-11 — safe-harbour published and cleaned (preview-hazirla + render + cleanup)
+
+Safe Harbour (Danielle Steel, Antidote painted cinema) went from audio+VTT to a verified 30-min film in the book worktree `wt-book-safe-harbour` (pin 345fb60b). Mute PASS (WRONG 1/30, DEAD 3/30, ADDS 90 %), readcheck 2/199, 0 fix rounds, 10-worker cloud render, YouTube pack hand-refined (no producer note; packaged with --allow-unready on the operator's "Notsuz devam"). Operator confirmed it live on YouTube and ordered cleanup: GitHub artifacts + 12 render refs + local film/audio removed. Recorded in PUBLISHED_BOOKS.md (row 73).
+
+for-review (engine, not fixed): `scripts/lib/build-10x-prompts.js` silently drops a Flux asset whose prompt contains "knife" (GORE_RE), so the book fails the 10x QA gate with a plain "missing asset" and no hint why; the single-relation author hand-back showed an author skipping two of the three required skill files with no gate to notice.
