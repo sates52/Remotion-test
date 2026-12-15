@@ -1,0 +1,70 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev antifragile",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/antifragile/lookdev-hook-one-box.png",
+  "public/scenes/antifragile/lookdev-hook-two-boxes.png",
+  "public/scenes/antifragile/lookdev-trading-room.png",
+  "public/scenes/antifragile/lookdev-tony.png",
+  "public/scenes/antifragile/lookdev-analyst.png",
+  "public/scenes/antifragile/lookdev-barbell.png",
+  "public/scenes/antifragile/lookdev-clinic.png",
+  "public/scenes/antifragile/lookdev-oil.png",
+  "public/scenes/antifragile/lookdev-cup.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    120,
+    318,
+    528,
+    738,
+    948,
+    1179,
+    1419,
+    1596
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 171,
+    "to": 620,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1251,
+    "to": 1640,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "e7349c3e94ff5a41",
+ "files": {
+  "stills/configs/config.json": "3fa415252adb5f6ea7468104b3d60969fa50ac478cc2c1878e3038f69e71be2d"
+ },
+ "builtAt": "2026-12-15T06:17:44.211Z"
+}
