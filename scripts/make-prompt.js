@@ -85,6 +85,7 @@ if (args.check) {
   let briefText = null; try { briefText = fs.readFileSync(path.join(path.dirname(abs.manifest(slug)), "source-brief.md"), "utf8"); } catch {}
   const r = checkNotebookPrompt(md, { title: book.title || null, engine: book.engine || null, form: (book.form && book.form.key) || null, brief: briefText });
   if (!book.engine) r.errors.push("book.json has no engine (Step 0 decides it)");
+  if (briefText === null && !book.briefSkipped) r.errors.push("no source brief (books/" + slug + "/source-brief.md): hand the operator the block from `make-prompt.js --brief`, WAIT for NotebookLM's answer, save it, then rewrite the prompt from it (only the operator may waive: --skip-brief=\"<his words>\")");
   const ok = r.errors.length === 0;
   console.log(`${ok ? "STEP 0 READY" : "STEP 0 NOT READY"} ${slug}: engine ${book.engine || "?"} (${book.engineDecidedBy || "?"})${book.engineOverride ? ` — override ${book.engineOverride.from}→${book.engineOverride.to}: ${book.engineOverride.why}` : ""} · paste block ${r.chars} chars`);
   for (const e of r.errors) console.log(`  ✗ ${e}`);
@@ -309,6 +310,22 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
     process.exit(1);
   }
 
+  // 2026-12-16 (radical-compassion): the SOURCE BRIEF is not optional. The prompt is written from NotebookLM's answer about the
+  // book (its real scenes, numbers, order), not from the agent's memory - memory prompts drift to the generic summary every
+  // other film tells (YPP originality). No brief = no scaffold, unless the OPERATOR said to skip it (his words are recorded).
+  {
+    const briefAt = path.join(path.dirname(abs.manifest(SLUG)), "source-brief.md");
+    let prev = {}; try { prev = JSON.parse(fs.readFileSync(abs.manifest(SLUG), "utf8")); } catch {}
+    const skip = typeof args["skip-brief"] === "string" && args["skip-brief"].trim();
+    if (!fs.existsSync(briefAt) && !skip && !prev.briefSkipped) {
+      console.error(`❌ ${SLUG}: no source brief (books/${SLUG}/source-brief.md). Step 0 order: --brief -> the operator pastes the block into the NotebookLM CHAT -> the answer is saved as source-brief.md -> THEN the profile + prompt.`);
+      console.error(`   node scripts/make-prompt.js --brief --title="..." --author="..." --slug=${SLUG}   (hand the operator the block and WAIT for the answer)`);
+      console.error(`   Only the operator may waive it: --skip-brief="<his words, e.g. brief'siz devam>" (recorded in book.json).`);
+      process.exit(1);
+    }
+    if (skip) args._briefSkipped = { by: "operator", words: String(args["skip-brief"]).trim(), at: new Date().toISOString() };
+  }
+
   let picked;
   if (args.engine) {
     picked = { engine: String(args.engine).toLowerCase(), rationale: args["engine-why"] || "Set explicitly by Claude at authoring time." };
@@ -373,6 +390,7 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
     engineOverride: profileFit && args.engine && profileFit.pick !== picked.engine ? { from: profileFit.pick, to: picked.engine, why: String(args["engine-why"]) } : undefined,
     // New books get the per-book palette-tinted background by default (Vox). Existing
     // books lack this field → plain shared background, so they look unchanged.
+    ...(args._briefSkipped ? { briefSkipped: args._briefSkipped } : {}),
     bgTint: manifest.bgTint ?? true };
   // The opening is this book's own (lib/opening-grammar.js): chosen once, farthest from the last 8 books, kept on a re-run.
   const TIER = lengthTier(args.pages || manifest.pages);

@@ -42,6 +42,8 @@ hand-off (step 4). **The engine is your decision: never ask the operator to choo
 them which one and why. A scaffold is not Step 0 done.
 
 ## 0. Ask the book — the source brief (the operator never hands over the PDF)
+
+> **STOP RULE (2026-12-16, radical-compassion).** The brief is the FIRST thing you do for a new book and the prompt is NEVER written before its answer is saved: run `--brief`, give the operator the block, **end your turn and wait**. Writing a "draft" prompt from memory in the same turn is the failure this rule exists for (a generic RAIN summary, parts guessed from the book's famous idea). `make-prompt.js` refuses to scaffold and `--check` is NOT READY without `books/<slug>/source-brief.md`; only the operator's own words waive it (`--skip-brief="<his words>"`, recorded in book.json).
 The book is uploaded to NotebookLM and stays there: **never ask the operator for the PDF or the book's text.**
 What you need from it you ask THERE, in one round trip:
 ```bash
@@ -52,7 +54,7 @@ ending, people and their looks, 12 scenes to see, numbers, objects, the misreadi
 lines). Give the operator that block (Turkish hand-off: "bunu NotebookLM'in sohbet kutusuna yapıştır, cevabı bana
 getir"). When the answer comes back, save it verbatim as `books/<slug>/source-brief.md` and use it for the profile
 (§1), `--pages`, the beats, their pictures and the opening (§3); later the story bible and cast looks read it too.
-If the operator says to skip it ("brief'siz devam"), go on from what you know — `--check` then says the prompt
+If the operator says to skip it ("brief'siz devam"), run make-prompt with `--skip-brief="<his words>"` and go on from what you know — `--check` then says the prompt
 rests on memory. A missing fact later (a scene, a look, a number) is asked the same way: write the question, the
 operator pastes it into NotebookLM, the answer is appended to `source-brief.md`.
 

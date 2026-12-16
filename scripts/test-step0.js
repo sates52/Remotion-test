@@ -18,11 +18,22 @@ const run = (...a) => spawnSync(process.execPath, [path.join(__dirname, "make-pr
 const PORTAL = { kind: "fiction", world: "speculative", era: 1900, realPeople: false, format: "story", violence: "some", minorHarm: false, mustSee: ["two children with magic rings in an attic", "a dead city in another world", "a lion singing a new world into being"] };
 const base = ["--title=Zz Portal Probe", "--author=A. Writer", "--genre=fantasy", `--slug=${SLUG}`];
 try {
+  // 2026-12-16: the source brief comes FIRST - no brief, no scaffold (only the operator's words waive it)
   let r = run(...base, `--profile=${JSON.stringify(PORTAL)}`);
+  t("brief gate: a new book without source-brief.md is refused (no scaffold written)", r.status === 1 && /no source brief/.test(r.stderr) && !fs.existsSync(path.join(DIR, "prompt.notebooklm.md")), r.stderr);
+  r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--skip-brief=brief'siz devam");
+  t("brief gate: the operator's --skip-brief words are recorded in book.json and the scaffold is written", r.status === 0 && JSON.parse(fs.readFileSync(path.join(DIR, "book.json"), "utf8")).briefSkipped.words === "brief'siz devam", r.stderr);
+  fs.rmSync(DIR, { recursive: true, force: true });
+  r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--skip-brief=x");
+  fs.rmSync(path.join(DIR, "book.json"), { force: true });
+  fs.writeFileSync(path.join(DIR, "source-brief.md"), "1. FACTS 2. STRUCTURE 3. OPENING AND ENDING 4. PEOPLE 5. SCENES TO SEE 6. NUMBERS AND NAMES 7. OBJECTS 8. THE MISREADING 9. THE HARDEST MOMENTS 10. THREE SHORT LINES\n" + "x".repeat(1600));
+  r = run(...base, `--profile=${JSON.stringify(PORTAL)}`);
   const book = () => JSON.parse(fs.readFileSync(path.join(DIR, "book.json"), "utf8"));
   t("decision: a speculative world with an early frame year → antidote, from the profile", r.status === 0 && book().engine === "antidote" && book().engineDecidedBy === "book-profile", r.stderr || r.stdout);
   t("decision: the rubric's pick, scores and reasons are recorded", book().engineRubric && book().engineRubric.pick === "antidote" && book().engineRubric.reasons.some((x) => /invented/.test(x)));
   r = run("--check", `--slug=${SLUG}`);
+  const noBrief = (() => { fs.renameSync(path.join(DIR, "source-brief.md"), path.join(DIR, "sb.tmp")); const x = run("--check", `--slug=${SLUG}`); fs.renameSync(path.join(DIR, "sb.tmp"), path.join(DIR, "source-brief.md")); return x; })();
+  t("brief gate: --check is NOT READY without a source brief (an error, no longer a warning)", noBrief.status === 1 && /no source brief/.test(noBrief.stdout), noBrief.stdout);
   t("scaffold: Step 0 is NOT READY (a scaffold is not done)", r.status === 1 && /STEP 0 NOT READY/.test(r.stdout) && /scaffold sentence/.test(r.stdout), r.stdout);
   // finish it the way an agent does: a book-specific thesis, opening image, setup and beats — English
   const md = fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8")
@@ -86,7 +97,7 @@ try {
   const briefMd = fs.existsSync(path.join(DIR, "notebooklm-brief.md")) ? fs.readFileSync(path.join(DIR, "notebooklm-brief.md"), "utf8") : "";
   t("brief: the question for the NotebookLM chat is written; the book is never asked from the operator", r.status === 0 && /Answer only from the uploaded source of "Zz Portal Probe"/.test(briefMd) && /source-brief\.md/.test(r.stdout), r.stderr || r.stdout);
   r = run("--check", `--slug=${SLUG}`);
-  t("brief: --check says when the prompt rests on memory (no returned answer)", /no source brief/.test(r.stdout), r.stdout);
+  t("brief: --check reports the returned answer (headings found)", /source brief: 10\/10 headings/.test(r.stdout), r.stdout);
   fs.writeFileSync(path.join(DIR, "prompt.notebooklm.md"), md); // back to the finished antidote prompt for the checks below
   run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--reopen");
   fs.writeFileSync(path.join(DIR, "prompt.notebooklm.md"), md);
