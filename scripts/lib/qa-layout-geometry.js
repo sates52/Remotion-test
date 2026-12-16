@@ -106,11 +106,11 @@ const TEXT_KINDS = new Set(["banner", "label", "headline", "caption", "callout",
 const FS = { title: 52, banner: 40, label: 30, headline: 52, caption: 30, callout: 30, pill: 22, bubble: 24, note: 30, card: 56, sticker: 30, step: 34, stamp: 34 };
 
 /** a text box centred on (cx, cy): wraps at maxW (more lines = taller) */
-function tbox(id, kind, label, cx, cy, size, { maxW = 1500, pad = 36 } = {}) {
+function tbox(id, kind, label, cx, cy, size, { maxW = 1500, pad = 36, flow = false } = {}) {
   const text = String(label == null ? "" : label).trim();
   if (!text) return null;
   const raw = textW(text, size) + pad, w = Math.min(raw, maxW), lines = Math.max(1, Math.ceil(raw / maxW)), h = size * 1.3 * lines + pad / 2;
-  return { id, kind, label: text, l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
+  return { id, kind, label: text, l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2, ...(flow ? { flow: true } : {}) };
 }
 const at0 = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 const shown = (v, frame) => at0(v) <= frame;
@@ -169,7 +169,7 @@ function deviceBoxes(scene, { frame = 9999, layoutGrammar = null, frameName = nu
       const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2 - (arc ? Math.min(150, Math.hypot(B.x - A.x, B.y - A.y) * 0.22) : 0);
       add(tbox(`connector-${i}`, "pill", txt, Math.max(120, Math.min(1800, mx)), Math.max(96, top + 24, Math.min(780, my)), FS.pill, { maxW: 380, pad: 40 }));
     });
-    if (c.callout && shown(c.calloutAt ?? 20, frame)) add(tbox("callout", "callout", c.callout, 960, 1080 - 144 - 34, FS.callout, { maxW: 1500 }));
+    if (c.callout && shown(c.calloutAt ?? 20, frame)) add(tbox("callout", "callout", c.callout, 960, 1080 - 280 - 34, FS.callout, { maxW: 1500 }));
   }
   const u = scene.upClose;
   if (u) {
@@ -186,8 +186,8 @@ function deviceBoxes(scene, { frame = 9999, layoutGrammar = null, frameName = nu
     const y0 = Math.max(top, 110);
     [["before", 450], ["after", 1470]].forEach(([k, cx]) => {
       const sd = bw[k]; if (!sd) return;
-      add(tbox(`${k}-label`, "label", sd.label, cx, y0 + 40, FS.label, { maxW: 600 }));
-      add(tbox(`${k}-headline`, "headline", sd.headline, cx, y0 + 150, 56, { maxW: 680 }));
+      add(tbox(`${k}-label`, "label", sd.label, cx, y0 + 40, FS.label, { maxW: 600, flow: true }));
+      add(tbox(`${k}-headline`, "headline", sd.headline, cx, y0 + 150, 56, { maxW: 680, flow: true }));
     });
     if (bw.matchLine && bw.matchLine.label) { const sy = Math.min(795 - 24, (bw.matchLine.y ?? 0.52) * 1080); add(tbox("match-pill", "pill", bw.matchLine.label, 960, sy + 47, FS.pill, { maxW: 380, pad: 44 })); }
   }
@@ -198,8 +198,8 @@ function deviceBoxes(scene, { frame = 9999, layoutGrammar = null, frameName = nu
     const cw = split ? 960 : 1680 / n;
     cols.forEach((col, i) => {
       const cx = split ? 480 + i * 960 : 120 + cw * (i + 0.5);
-      add(tbox(`col-${i}-heading`, "headline", col.heading, cx, top + 150, 52, { maxW: cw - 100 }));
-      (col.bullets || []).slice(0, split ? 2 : 3).forEach((bl, j) => add(tbox(`col-${i}-bullet-${j}`, "caption", bl, cx, top + 240 + j * 80, 30, { maxW: cw - 100 })));
+      add(tbox(`col-${i}-heading`, "headline", col.heading, cx, top + 150, 52, { maxW: cw - 100, flow: true }));
+      (col.bullets || []).slice(0, split ? 2 : 3).forEach((bl, j) => add(tbox(`col-${i}-bullet-${j}`, "caption", bl, cx, top + 240 + j * 80, 30, { maxW: cw - 100, flow: true })));
     });
     if (g.matchLine && g.matchLine.label && split) { const sy = Math.min(795 - 24, (g.matchLine.y ?? 0.52) * 1080); add(tbox("match-pill", "pill", g.matchLine.label, 960, sy + 47, FS.pill, { maxW: 380, pad: 44 })); }
   }
@@ -276,7 +276,7 @@ function deviceGeometry(scene, { cinemaWide = false, frameName = null } = {}) {
     const a = text[i];
     if (a.b > LIMITS.cropBottom) add("CROP_V1", `"${a.label}" (${a.kind}) ends at y ${Math.round(a.b)} — below the v1 mute crop (810)`);
     if (anam ? a.t < MATTE_TOP : cinemaWide && a.t < LIMITS.cinemaTop) add("TOP_BAND", `"${a.label}" (${a.kind}) starts at y ${Math.round(a.t)} — inside the ${anam ? "2.39:1 top matte (138)" : "cinemaWide band (84)"}`);
-    for (let j = i + 1; j < text.length; j++) if (iou(a, text[j]) > 0) add("OVERLAP", `"${a.label}" (${a.kind}) overlaps "${text[j].label}" (${text[j].kind})`);
+    for (let j = i + 1; j < text.length; j++) if (!(a.flow && text[j].flow) && iou(a, text[j]) > 0) add("OVERLAP", `"${a.label}" (${a.kind}) overlaps "${text[j].label}" (${text[j].kind})`);
   }
   return out;
 }

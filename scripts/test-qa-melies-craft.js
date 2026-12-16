@@ -45,7 +45,7 @@ test("3. AXIS_FLIP_180: consecutive two-person beats swapping the pair's sides; 
 test("4. DEAD_STRETCH_ON_NON_HERO: a > 4 s drought counts, a heroMoment / staticHold beat does not", () => {
   const long = (extra) => ({ scenes: [{ id: "a", fromFrame: 0, durationFrames: 300, ...extra }, { id: "b", fromFrame: 300, durationFrames: 300 }] });
   const r = C.meliesCraft(long({}));
-  assert.ok(r.summary.deadOnNonHero >= 2 && has(r, "DEAD_STRETCH_ON_NON_HERO"));
+  assert.ok(r.summary.deadOnNonHero >= 2 && !has(r, "DEAD_STRETCH_ON_NON_HERO"), "counted in the summary, not duplicated as findings");
   const hero = C.meliesCraft(long({ heroMoment: true }));
   const hold = C.meliesCraft(long({ staticHold: true }));
   assert.strictEqual(hero.summary.deadOnNonHero, r.summary.deadOnNonHero - 1, "a hero moment is exempt");

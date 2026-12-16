@@ -35,6 +35,7 @@ function heroCoverage(config, bible) {
   const idx = (s) => { const m = String(s.id || "").match(/(\d+)$/); return m ? Number(m[1]) : null; };
   const out = hero.map((h) => {
     if (!h.beats) return { title: h.title, covered: false, why: "no beat range" };
+    if (h.ordinal) return { title: h.title, covered: true, unmapped: true }; // a part ordinal, not a beat index: cannot be measured here (the scene's heroMoment flag is the staging signal)
     const inRange = scenes.filter((s) => { const i = idx(s); return i != null && i >= h.beats[0] && i <= h.beats[1]; });
     let best = 0, run = 0;
     for (const s of inRange) {

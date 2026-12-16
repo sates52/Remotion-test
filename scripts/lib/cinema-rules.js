@@ -14,6 +14,8 @@ function heroMomentsOf(bible) {
   return rows.filter((h) => h && typeof h.title === "string" && h.title.trim()).map((h) => ({
     title: h.title.trim(),
     beats: beatRange(h.beatsHint != null ? h.beatsHint : h.beats),
+    // "Part 4" / "Chapter 2" names a part of the book, not a beat index: beatRange would read it as beat 4 (antifragile: 7/7 hero moments came out THIN)
+    ordinal: /^\s*(part|chapter|section|act)\s*\d+\s*$/i.test(String(h.beatsHint != null ? h.beatsHint : h.beats == null ? "" : h.beats)),
     whyIconic: typeof h.whyIconic === "string" ? h.whyIconic.trim() : "",
     visualTreatment: typeof h.visualTreatment === "string" ? h.visualTreatment.trim() : "",
   }));

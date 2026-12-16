@@ -438,7 +438,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
         );
       })}
 
-      {/* 5. Bottom-Safe Callout */}
+      {/* 5. Callout — bottom edge at y≈800: above the v1 mute crop (810) and the caption band (the old bottom:144 ended at y≈936) */}
       {spec.callout && frame >= (spec.calloutAt ?? 20) && (() => {
         const cp = interpolate(frame - (spec.calloutAt ?? 20), [0, 14], [0, 1], {
           extrapolateLeft: "clamp",
@@ -449,7 +449,7 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
           <div
             style={{
               position: "absolute",
-              bottom: 144,
+              bottom: 280,
               left: "50%",
               transform: `translateX(-50%) translateY(${(1 - cp) * 16}px)`,
               opacity: cp,

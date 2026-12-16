@@ -8,7 +8,7 @@
  *                                row, or on > 20 % of the film: the marked look only reads against a level, normal control beat
  *   AXIS_FLIP_180                two consecutive two-person cutoutStage beats of the same pair reverse their left / right order
  *                                with no wide / neutral beat between (the 180-degree rule)
- *   DEAD_STRETCH_ON_NON_HERO     DEAD_MOTION_STRETCH (> 4 s with no visual event) outside heroMoment / staticHold beats
+ *   DEAD_STRETCH_ON_NON_HERO     (summary count only, no findings: duplicates DEAD_MOTION_STRETCH) DEAD_MOTION_STRETCH (> 4 s with no visual event) outside heroMoment / staticHold beats
  *   MOOD_BUZZWORD_PROMPT         a Flux prompt that asks for "cinematic lighting / dramatic atmosphere / 8k / masterpiece / filmic"
  *                                without naming a physical light source or direction
  *   EXPLAINS_CEILING             explain-lint readyOfAll + causal opportunities staged as a static place / cutout
@@ -77,7 +77,8 @@ function deadNonHero(config) {
   const m = motionPacing(config);
   const dead = m.findings.filter((x) => x.code === "DEAD_MOTION_STRETCH");
   const held = scenesOf(config).filter((s) => s && (s.heroMoment === true || s.staticHold === true)).length;
-  return { findings: dead.map((d) => ({ code: "DEAD_STRETCH_ON_NON_HERO", scene: d.scene, message: d.message })), summary: { deadOnNonHero: dead.length, heldScenes: held } };
+  // SUMMARY ONLY: qa-motion-pacing already exempts heroMoment / staticHold, so these ARE the DEAD_MOTION_STRETCH findings (52 = 52 on antifragile) - repeating them as findings only pads the report
+  return { findings: [], summary: { deadOnNonHero: dead.length, heldScenes: held } };
 }
 
 /** every Flux prompt string reachable: prompts.10x.json scenes, beat.images[].prompt, beat.prompt / imagePrompt, a Vox design's image.subject */

@@ -47,7 +47,7 @@ test("3. the 4 finding codes on a 10x device: OVERLAP, EDGE_CLIP, CROP_V1, TOP_B
   const edge = G.sceneGeometry(sc({ annotatedScene: { image: "i.png", stickers: [{ title: "A STICKER THAT RUNS OFF THE RIGHT EDGE", x: 1880, y: 300 }] } }));
   assert.ok(codes(edge).includes("EDGE_CLIP"));
   const crop = G.sceneGeometry(sc({ cutoutStage: { backdrop: { image: "b" }, actors: [{ id: "a", image: "a", x: 600, y: 700 }], callout: "CALLOUT LOW IN THE FRAME" } }));
-  assert.ok(codes(crop).includes("CROP_V1"), "the bottom callout ends below the v1 crop (810)");
+  assert.ok(!codes(crop).includes("CROP_V1"), "the callout sits above the v1 crop (CutoutStage bottom:280 -> ends y~800)");
   const band = G.sceneGeometry(sc({ comparisonGrid: { title: "TITLE", columns: [{ heading: "a" }, { heading: "b" }] } }), { cinemaWide: true });
   assert.ok(Array.isArray(band));
   const bandHit = G.deviceGeometry(sc({ upClose: { image: "i", zoomTarget: { x: 0.5, y: 0.5 }, title: "T" } }), { cinemaWide: true });
