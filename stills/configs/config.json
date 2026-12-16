@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "slug": "radical-compassion",
+    "title": "Radical Compassion",
+    "author": "Tara Brach",
+    "genre": "self-help",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "chalkSeminar",
+      "style": "mid-century gouache travel poster, matte flat shapes, limited palette, soft gradients, Prussian blue, mauve and pale lavender grey color palette",
+      "mood": "chalkboardLecture",
+      "polarity": "dark",
+      "typography": "poppins",
+      "annotationStyle": "circle",
+      "nodeShape": "circle",
+      "layoutGrammar": "splitSpine",
+      "transitionFamily": "editorial",
+      "captionAlign": "left",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#00172F",
+        "bgAlt": "#002242",
+        "surface": "#002F56",
+        "surfaceBorder": "#224A71",
+        "ink": "#DDEDFF",
+        "muted": "#A6C4E5",
+        "accent": "#FF9ADF",
+        "accent2": "#FAA2A2",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"Syne\"",
+      "fontBody": "\"Work Sans\"",
+      "dnaMedium": "gouachePoster",
+      "dnaTexture": "gouacheMatte",
+      "frame": "matBoard",
+      "captionArch": "cinemaSubtitle",
+      "captionRecipe": {
+        "face": "displayCaps",
+        "size": 38,
+        "block": "gradient",
+        "align": "center",
+        "mark": "highlight",
+        "edge": "none"
+      },
+      "cinematography": {
+        "editingStyle": "contemplativeHold",
+        "cameraTempo": "measured",
+        "colorContract": {
+          "baseLight": "softDaylight",
+          "actShiftHueDelta": -24,
+          "flashbackGrade": "sepia",
+          "spotAccent": "accent"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "neonNight",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a closed fist in the dark",
+        "action": "the fist opens",
+        "payoff": "the first steps come before comfort"
+      },
+      "hookPoster": {
+        "kicker": "2 A.M., A BEDROOM",
+        "setup": "One sentence keeps replaying.",
+        "payoff": "The first two steps come before comfort.",
+        "beforeImage": "scenes/radical-compassion/ld-fist.png",
+        "afterImage": "scenes/radical-compassion/ld-open-hand.png",
+        "beforeLabel": "Fist closed",
+        "afterLabel": "Hand open",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "overShoulder",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the pause at the door",
+        "action": "a hand stops on the handle",
+        "payoff": "the dread gets louder, not quieter"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/radical-compassion/ld-office-hall.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "dave",
+            "image": "scenes/radical-compassion/ld-dave.png",
+            "x": 1380,
+            "y": 560,
+            "height": 520,
+            "enter": "fade"
+          },
+          {
+            "id": "newcomer",
+            "image": "scenes/radical-compassion/ld-newcomer.png",
+            "x": 560,
+            "y": 600,
+            "height": 640,
+            "enter": "left",
+            "at": 20,
+            "action": "stepIn",
+            "actionAt": 80
+          }
+        ],
+        "banner": {
+          "text": "Stop. Feel it.",
+          "at": 40
+        }
+      },
+      "id": "lookdev-ld-door",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the label on the chest",
+        "action": "naming a feeling",
+        "payoff": "a symptom, not a verdict"
+      },
+      "annotatedScene": {
+        "image": "scenes/radical-compassion/ld-chest-label.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 560,
+            "rx": 150,
+            "label": "a blank label",
+            "at": 30
+          },
+          {
+            "cx": 960,
+            "cy": 300,
+            "rx": 150,
+            "label": "tight throat",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-chest",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "investigating with kindness",
+        "action": "the harsh light softens",
+        "payoff": "you ask where it hurts, you do not interrogate",
+        "mechanismSpec": {
+          "cause": "he asks the fear what it believes",
+          "mechanism": [
+            "the light is harsh and accusing",
+            "he asks what it needs instead"
+          ],
+          "effect": "the light turns warm"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/radical-compassion/ld-lamp-outline.png",
+        "kenBurns": "panRight",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 900,
+            "cy": 330,
+            "rx": 160,
+            "label": "harsh light",
+            "at": 20
+          },
+          {
+            "cx": 1100,
+            "cy": 700,
+            "rx": 170,
+            "label": "where it hurts",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 0,
+            "to": 1,
+            "verb": "softens",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-lamp",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the diner on Christmas Day",
+        "action": "a child waves first",
+        "payoff": "goodness seen through a child's eyes"
+      },
+      "editorialSpread": {
+        "image": "scenes/radical-compassion/ld-diner-booth.png",
+        "mediaSide": "left",
+        "kicker": "CHRISTMAS DAY, A DINER",
+        "headline": "A baby waves first.",
+        "points": [
+          {
+            "label": "A stranger waves back",
+            "detail": "peekaboo",
+            "at": 40
+          },
+          {
+            "label": "The mother turns the chair",
+            "detail": "the baby reaches anyway",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-diner",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the four steps of RAIN",
+        "action": "each step is one physical thing",
+        "payoff": "nurture comes last",
+        "mechanismSpec": {
+          "cause": "the mind is in the trance",
+          "mechanism": [
+            "recognize: name what is there",
+            "allow: let it be there",
+            "investigate: ask where it hurts"
+          ],
+          "effect": "nurture: a hand on the chest, then rest"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "Recognize",
+            "image": "scenes/radical-compassion/ld-step-label.png",
+            "at": 10
+          },
+          {
+            "label": "Allow",
+            "image": "scenes/radical-compassion/ld-step-door.png",
+            "at": 60
+          },
+          {
+            "label": "Nurture",
+            "image": "scenes/radical-compassion/ld-step-hand.png",
+            "at": 110
+          },
+          {
+            "label": "After the rain",
+            "image": "scenes/radical-compassion/ld-step-window.png",
+            "at": 160
+          }
+        ],
+        "callout": "Nurture comes last.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-rain",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Siddhartha and Mara",
+        "action": "hospitality to the storm",
+        "payoff": "you invite the worst of it to sit"
+      },
+      "annotatedScene": {
+        "image": "scenes/radical-compassion/ld-bodhi.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 700,
+            "rx": 150,
+            "label": "an empty cup",
+            "at": 50
+          },
+          {
+            "cx": 1400,
+            "cy": 300,
+            "rx": 170,
+            "label": "the storm",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-mara",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 150,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "starkContrast",
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the label on the chest",
+        "action": "naming what is there",
+        "payoff": "RAIN is not about feeling better"
+      },
+      "annotatedScene": {
+        "image": "scenes/radical-compassion/ld-thumb-hand.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1000,
+            "cy": 560,
+            "rx": 120,
+            "label": "name it",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
