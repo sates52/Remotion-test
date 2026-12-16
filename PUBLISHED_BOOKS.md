@@ -85,6 +85,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 71 | `north-woods` | **North Woods** — Daniel Mason | 2026-12-07 | 34:39 | *North Woods Summary (Daniel Mason): Why Mary Osgood Is Not Just the Rigid Twin* | `POISONED BROTH` |
 | 72 | `bargaining-for-advantage` | **Bargaining for Advantage: Negotiation Strategies for Reasonable People** — G. Richard Shell | 2026-12-09 | 34:47 | *Bargaining for Advantage Summary: The Table-Pounding Shark Is a Myth (G. Richard Shell)* | `THE SHARK IS A MYTH` |
 | 73 | `safe-harbour` | **Safe Harbour** — Danielle Steel | 2026-12-11 | 30:06 | *Safe Harbour by Danielle Steel Summary: Why Pip, Not Matt, Drives the Story* | `PIP CHOSE MATT` |
+| 74 | `meditations` | **Meditations** — Marcus Aurelius | 2026-12-14 | 35:26 | *Meditations Summary (Marcus Aurelius): The Notebook of a Man Who Never Found Peace* | `HE NEVER FOUND PEACE` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1583,3 +1584,15 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five titles on book-specific angles (Pip not Matt, Matt is no savior, Andrea's letter, the cold tea is guilt, the comfortable grief timetable), 14 chapters, thumbnail A/B/C (hook PIP CHOSE MATT) via render-thumbnails --cloud. `lint-titles --pack`: NOT READY on one rule only (NO_PRODUCER_NOTE); the operator chose "Notsuz devam" and the bundle was packaged with --allow-unready. No producer note was recorded.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-11 ("kitap youtube da yayında. Local ve github dosyalarını silebilirsin."): render-github-cleanup.js (all workers that rendered the slug; local: mastered m4a, raw mp3, .orig.bak), purge-render-branches.js --force (12 render refs removed), render-purge.js --force (film 796 MB, thumbnails A/B/C, out/safe-harbour bundle 1.6 GB; ~2.4 GB freed). Not touched: the stale god-mode on the render workers.
 - **Kept:** the book worktree `../wt-book-safe-harbour` (pinned 345fb60b), `books/safe-harbour/` and `public/scenes/safe-harbour/` (NOT committed to git — the only copy is in that worktree), `public/captions/safe-harbour.clean.vtt`.
+
+---
+## Meditations — Marcus Aurelius (`meditations`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-14). The pack title #1 is recorded above; the operator chose the title and thumbnail variant at upload.
+- **Length:** 63,769 frames (about 35:26), 1,265 MB. Cloud assembly: 63769/63769 frames, full decode clean, A/V sync PASS, join dropouts 0, -15.3 LUFS.
+- **Render:** 10-worker GitHub split (all 10 workers, runs 49301841725 .. 49301998034), engine pin e0f25e27 (worktree wt-book-meditations); tools ce2997be.
+- **Quality provenance:** painted cinema (cinema 4, charcoal and red sanguine chalk), question form with 11 attempts, 240 beats. Look-dev approved by the operator (appr-1). Readcheck WRONG 0/240. Sealed mute test did NOT pass: final WRONG 2/30 dead 4/30; run2 WRONG 0 dead 9; run3 WRONG 1 dead 6 (limit dead <= 5), two fix rounds used. The operator rendered anyway and accepted the quality debt (render.js --accept-quality-debt, 2026-12-14). 19 Flux images were CONTENT_FILTERED and replaced by existing images (actor beats use the priest cutout).
+- **for-review (not fixed here):** the NVIDIA Flux filter refused harmless theatre/scroll/candle prompts after softening; no way to see why. A fresh holdout kept finding generic-place beats (dead frames) in a painted-world book with no told stage.
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles, 13 chapters, thumbnail A/B/C (hook HE NEVER FOUND PEACE) via render-thumbnails --cloud (a missing thumbnail-hero.png was replaced by ld-candle-tent.png). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-14 ("kitap yayında, local ve github dosyalarını silebilirsin."): render-github-cleanup.js (13 artifacts + 15 runs, ~2.5 GB; local mastered m4a, raw mp3, vtt, .orig.bak), purge-render-branches.js --force, render-purge.js --force (film, thumbnails).
+- **Kept:** the book worktree `../wt-book-meditations` (pinned e0f25e27), `books/meditations/` and `public/scenes/meditations/` (NOT committed to git — the only copy is in that worktree), `public/captions/meditations.clean.vtt`.
