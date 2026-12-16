@@ -112,7 +112,7 @@ function explainsCeiling(config) {
   const f = [];
   const beats = lint.beats || scenesOf(config).length;
   if (beats && (lint.readyOfAll < 0.25 || opportunities > 0)) f.push({ code: "EXPLAINS_CEILING", message: `explain-ready beats are ${Math.round(lint.readyOfAll * 100)} % of all beats (the ceiling of a mute sample's EXPLAINS); ${opportunities} causal beat(s) staged as a static place / photograph${ids.length ? ` (${ids.slice(0, 6).join(", ")}${ids.length > 6 ? " …" : ""})` : ""}` });
-  return { findings: f, summary: { explainBeats: lint.explainBeats, readyOfAll: lint.readyOfAll, causalOpportunities: opportunities } };
+  return { findings: f, summary: { explainBeats: lint.explainBeats, readyOfAll: lint.readyOfAll, expectedExplains: lint.expectedExplains, causalOpportunities: opportunities } };
 }
 
 /** a config (+ optional prompts.10x.json content) -> { findings[], summary } */

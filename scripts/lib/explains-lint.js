@@ -112,6 +112,8 @@ function lintScene(scene, i = 0) {
     if (p.length < 3 || p.length > 4) problems.push(`comicStrip has ${p.length} panels (3–4: a sequence of deeds)`);
     if (p.some((x) => !imgOf(x))) problems.push("comicStrip: every panel is a picture");
   }
+  // Melies 2 (2026-12-16): upClose alone = one detail, 0/4 EXPLAINS on antifragile ("image shows subject"): show the relation or two states
+  if (scene.upClose && !OTHER_EXPLAIN.some((d) => scene[d]) && !hasConnectors(scene)) problems.push("an upClose shows one detail (measured 0/4 EXPLAINS): draw the relation (connectors) or show two states / a sequence");
   problems.push(...stateDeltaProblems(scene));
   if (job === "contrast" && !scene.beforeAfterWipe && !scene.comparisonGrid && !scene.annotatedScene) problems.push("a two-state contrast reads best as a beforeAfterWipe with both pictures");
   if (job === "comic-strip" && !scene.comicStrip) problems.push("job comic-strip without a comicStrip device");
@@ -158,12 +160,27 @@ function causalOpportunity(beat) {
   return null;
 }
 
+/** the device a beat is staged with (for the measured-rate lookup) */
+const deviceOf = (scene) => DEVICES.find((d) => scene[d]) || (scene.cutoutStage ? "cutoutStage" : scene.upClose ? "upClose" : null);
+let MEASURED = null;
+function measured() {
+  if (MEASURED) return MEASURED;
+  try { MEASURED = require("../../data/explains-measured.json").devices || {}; } catch { MEASURED = {}; }
+  return MEASURED;
+}
+/** smoothed mute-test EXPLAINS rate of a device (unmeasured: 0.25, the channel's long-run share) */
+function deviceRate(dev) { const m = measured()[dev]; return m ? (m.explains + 0.5) / (m.n + 1) : 0.25; }
+
 /** a config → { explainBeats, ready, share, readyOfAll, findings[] } (report) */
 function lintConfig(config) {
   const scenes = (config && config.scenes) || [];
   const rows = scenes.map(lintScene).filter(Boolean);
   const ready = rows.filter((r) => r.ready).length;
+  const byId = new Map(scenes.map((s, i) => [s.id || `scene-${i}`, s]));
+  const expected = rows.filter((r) => r.ready).reduce((a, r) => a + deviceRate(deviceOf(byId.get(r.id) || {})), 0);
   return {
+    /** device-calibrated estimate of the mute sample's EXPLAINS share (ready beats x measured rate / all beats) */
+    expectedExplains: scenes.length ? Math.round((expected / scenes.length) * 1000) / 1000 : 0,
     beats: scenes.length,
     explainBeats: rows.length,
     ready,

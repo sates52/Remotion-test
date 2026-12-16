@@ -170,6 +170,18 @@ test("annotatedScene with labels only is NOT explain-ready; with connectors (or 
   assert.ok(L.lintScene({ id: "w", beforeAfterWipe: { before: { image: "1.png" }, after: { image: "2.png" } } }).ready);
 });
 
+test("Melies 2: upClose alone is not explain-ready (0/4 measured); calibrated expectedExplains uses measured device rates", () => {
+  const up = L.lintScene({ id: "u", shotIntent: { job: "annotate-place" }, upClose: { image: "a.png", title: "T" } });
+  assert.ok(!up.ready && up.problems.some((p) => /upClose shows one detail/.test(p)));
+  const wipe = { id: "w", beforeAfterWipe: { before: { image: "1.png", label: "a b c" }, after: { image: "2.png", label: "x y z" } } };
+  const cs = { id: "c", comicStrip: { panels: [{ image: "1.png" }, { image: "2.png" }, { image: "3.png" }] } };
+  const r = L.lintConfig({ scenes: [wipe, cs] });
+  assert.strictEqual(r.ready, 2);
+  assert.ok(r.expectedExplains > 0 && r.expectedExplains < r.readyOfAll, "calibrated estimate is below the raw ceiling when a ready device measured poorly");
+  const only = L.lintConfig({ scenes: [wipe] }).expectedExplains, comic = L.lintConfig({ scenes: [cs] }).expectedExplains;
+  assert.ok(only > comic, "a wipe (7/8) is expected to explain far more than a comic strip (0/4)");
+});
+
 (async () => {
   for (const [n, f] of tests) {
     try { await f(); passed++; console.log(`  ✓ ${n}`); } catch (e) { failed++; console.log(`  ✗ ${n}\n    ${e && e.stack ? e.stack.split("\n").slice(0, 3).join("\n    ") : e}`); }
