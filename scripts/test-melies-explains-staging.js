@@ -119,6 +119,7 @@ test("8. 4-layer vocab sync: keys, cue resolution, timing lint, storyboard + pla
   assert.ok(/CINEMA_OBJECT_KEYS/.test(sb) && /cinemaObjectProblems/.test(sb) && /CINEMA_OBJECT_KEYS/.test(pa), "storyboard + plan-antidote pass the object keys through");
   const rules = fs.readFileSync(path.join(__dirname, "lib/cinema-rules.js"), "utf8");
   for (const w of ["Match Split", "fragments", "rackFocus", "epiphany", "staticHold", "ratioSwitch", "blocking"]) assert.ok(rules.includes(w), `cinema-rules documents ${w}`);
+  assert.ok(rules.includes("Which device for which line") && /beforeAfterWipe.{0,200}7 \/ 8/.test(rules), "the decision table (narration -> device, with measured rates) reaches rules.md");
 });
 
 run();

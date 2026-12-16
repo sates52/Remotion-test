@@ -96,6 +96,17 @@ function cinemaRulesBlock({ book = {}, illustrated = false, heroMoments = [] } =
     "  **rackFocus** `[{cue|at, targetId, mode: rack|snap}]` on `cutoutStage` (actor / prop id or index) and `annotatedScene` (spotlight index): the target stays lit, the rest recedes (dimmer, desaturated) - a pulled focus without a blur.",
     "  **epiphany** `{cue|at, x, y, color, preDim}` at the TOP of the beat: the frame is dim until the realisation, then lifts as a warm key rises - one per film section at most, on the line that turns the argument.",
     "  **staticHold** `true` on a beat that must stay locked off (no push), and **ratioSwitch** `{at|cue, to: \"2.39:1\"}` letterboxes the moment of a reveal - both are scene fields, never nested in a device.");
+  // Melies 2 (2026-12-16): antifragile ran 3B rules in the file and used rackFocus 0, epiphany 0, fragments 1, connectors 2 - a feature list is not a choice.
+  L.push("- **Which device for which line (decision table - read it per beat BEFORE you pick a picture).** Measured in sealed blind tests (EXPLAINS = the muted viewer sees HOW / WHY):",
+    "  | the narration does this | stage it as | measured EXPLAINS |",
+    "  | one thing BEFORE and AFTER (\"became\", \"until\", \"no longer\") | `beforeAfterWipe` + `matchLine` verb pill, two DIFFERENT pictures | 7 / 8 |",
+    "  | cause -> step -> effect (\"because\", \"which meant\", \"led to\") | `mechanismChain`, a picture on every step | 1 / 1 |",
+    "  | a deed between two people (\"blames\", \"sells to\") | `cutoutStage` with `connectors {fromActor, toActor, verb}` + `blocking` (a bare cutoutStage: 1 / 15) | connectors unmeasured |",
+    "  | a sequence of 3-4 deeds (\"and then\") | `comicStrip` - each panel title names the DEED and its picture shows a different state, not a pile of the same objects (\"The second / The third\" with the same pebbles: 0 / 4) | 0 / 4 so far |",
+    "  | a pile of labels on one place (\"where it sits\") | `annotatedScene` + `rackFocus` to the part being named; labels alone show WHERE, not HOW | 4 / 14 |",
+    "  | one detail of an object | `upClose` - it shows the subject, not the mechanism (0 / 4); pair it with connectors or put the second state beside it | 0 / 4 |",
+    "  | the sentence that turns the argument (once per film section) | `epiphany` at the top of that beat | unmeasured |",
+    "  If two rows fit, take the one with the higher measured rate. If NONE fits, the beat is a mood beat: a hero picture, no device. Do not use a device to decorate.");
   if (violent(book)) {
     L.push("- **Violence is implied, never shown (this book's violence is " + book.engineProfile.violence + ").** No blood, weapon, wound or body, in a",
       "  Flux prompt or a drawing. Carry the act with cinematic psychological tension: the aftermath object in focus, a cut-away on the",
