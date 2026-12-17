@@ -1,0 +1,765 @@
+{
+ "schema": "stills/1",
+ "name": "cand radical-compassion r3",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/radical-compassion/a4-150-hand-chest.png",
+  "public/scenes/radical-compassion/a4-brianna.png",
+  "public/scenes/radical-compassion/a4-chest-squeeze.png",
+  "public/scenes/radical-compassion/a4-conference.png",
+  "public/scenes/radical-compassion/a4-curled-bed.png",
+  "public/scenes/radical-compassion/a4-dave-frown.png",
+  "public/scenes/radical-compassion/a4-door-ajar.png",
+  "public/scenes/radical-compassion/a4-dorm.png",
+  "public/scenes/radical-compassion/a4-fran-bed.png",
+  "public/scenes/radical-compassion/a4-fran-bedroom.png",
+  "public/scenes/radical-compassion/a4-fran.png",
+  "public/scenes/radical-compassion/a4-hole-chest.png",
+  "public/scenes/radical-compassion/a4-janice-car.png",
+  "public/scenes/radical-compassion/a4-janice-look.png",
+  "public/scenes/radical-compassion/a4-kitchen.png",
+  "public/scenes/radical-compassion/a4-lot-window.png",
+  "public/scenes/radical-compassion/a4-newcomer-angry.png",
+  "public/scenes/radical-compassion/a4-newcomer-back.png",
+  "public/scenes/radical-compassion/a4-newcomer-soft.png",
+  "public/scenes/radical-compassion/a4-newcomer.png",
+  "public/scenes/radical-compassion/a4-noise-wall.png",
+  "public/scenes/radical-compassion/a4-not-invited.png",
+  "public/scenes/radical-compassion/a4-office-desk-warm.png",
+  "public/scenes/radical-compassion/a4-office-desk.png",
+  "public/scenes/radical-compassion/a4-past-kitchen.png",
+  "public/scenes/radical-compassion/a4-room-window.png",
+  "public/scenes/radical-compassion/a4-sophia.png",
+  "public/scenes/radical-compassion/a4-tara-chest.png",
+  "public/scenes/radical-compassion/a4-tara-office.png",
+  "public/scenes/radical-compassion/a4-tara-warm.png",
+  "public/scenes/radical-compassion/a4-tara.png",
+  "public/scenes/radical-compassion/a4-whisper-flame.png",
+  "public/scenes/radical-compassion/c1-ceiling-night.png",
+  "public/scenes/radical-compassion/c1-cocoon.png",
+  "public/scenes/radical-compassion/c1-eyes-open.png",
+  "public/scenes/radical-compassion/c1-fist-still.png",
+  "public/scenes/radical-compassion/c1-glass-wall.png",
+  "public/scenes/radical-compassion/c1-man-clenched.png",
+  "public/scenes/radical-compassion/c1-newcomer-notebook.png",
+  "public/scenes/radical-compassion/c1-office-evening.png",
+  "public/scenes/radical-compassion/c1-quiet-room.png",
+  "public/scenes/radical-compassion/c1-shoulders.png",
+  "public/scenes/radical-compassion/c1-step-comfort.png",
+  "public/scenes/radical-compassion/c1-step-door.png",
+  "public/scenes/radical-compassion/c1-step-label.png",
+  "public/scenes/radical-compassion/c1-tara-calm.png",
+  "public/scenes/radical-compassion/c1-tara-desk.png",
+  "public/scenes/radical-compassion/c1-tara-office.png",
+  "public/scenes/radical-compassion/c1-walled-in.png",
+  "public/scenes/radical-compassion/c1-world-wide.png",
+  "public/scenes/radical-compassion/c1-zoning-out.png",
+  "public/scenes/radical-compassion/c2-34-desk-night.png",
+  "public/scenes/radical-compassion/c2-34-man-clench.png",
+  "public/scenes/radical-compassion/c2-42-bedroom.png",
+  "public/scenes/radical-compassion/c2-42-man-bed.png",
+  "public/scenes/radical-compassion/c2-43-notepad.png",
+  "public/scenes/radical-compassion/c2-44-bedroom-dim.png",
+  "public/scenes/radical-compassion/c2-44-wince.png",
+  "public/scenes/radical-compassion/c2-49-cushion-room.png",
+  "public/scenes/radical-compassion/c2-49-roger-sit.png",
+  "public/scenes/radical-compassion/c2-52-mara-backdrop.png",
+  "public/scenes/radical-compassion/c2-52-sid-calm.png",
+  "public/scenes/radical-compassion/c2-53-bed-room.png",
+  "public/scenes/radical-compassion/c2-53-hand-chest.png",
+  "public/scenes/radical-compassion/c2-58-chair-out.png",
+  "public/scenes/radical-compassion/c2-62-door-hall.png",
+  "public/scenes/radical-compassion/c2-62-man-in.png",
+  "public/scenes/radical-compassion/c2-62-man-out.png",
+  "public/scenes/radical-compassion/c2-63-corridor-long.png",
+  "public/scenes/radical-compassion/c2-69-report-pile.png",
+  "public/scenes/radical-compassion/c2-70-brianna-freeze.png",
+  "public/scenes/radical-compassion/c2-70-brianna-mark.png",
+  "public/scenes/radical-compassion/c2-70-office-night.png",
+  "public/scenes/radical-compassion/c2-72-retreat-hall.png",
+  "public/scenes/radical-compassion/c2-75-clinic-warm.png",
+  "public/scenes/radical-compassion/c2-75-therapist-nod.png",
+  "public/scenes/radical-compassion/c3-101-roger-witness.png",
+  "public/scenes/radical-compassion/c3-101-room.png",
+  "public/scenes/radical-compassion/c3-102-hands-rest.png",
+  "public/scenes/radical-compassion/c3-102-report-desk.png",
+  "public/scenes/radical-compassion/c3-103-dusk-lot.png",
+  "public/scenes/radical-compassion/c3-103-janice-quiet.png",
+  "public/scenes/radical-compassion/c3-105-plain-mark.png",
+  "public/scenes/radical-compassion/c3-110-cold-room.png",
+  "public/scenes/radical-compassion/c3-111-man-lodged.png",
+  "public/scenes/radical-compassion/c3-111-plain-wall.png",
+  "public/scenes/radical-compassion/c3-112-crossed-fingers.png",
+  "public/scenes/radical-compassion/c3-112-forced-welcome.png",
+  "public/scenes/radical-compassion/c3-112-still-there.png",
+  "public/scenes/radical-compassion/c3-113-dorm.png",
+  "public/scenes/radical-compassion/c3-113-sophia-bed.png",
+  "public/scenes/radical-compassion/c3-80-brianna-desk.png",
+  "public/scenes/radical-compassion/c3-80-brianna-press.png",
+  "public/scenes/radical-compassion/c3-81-weather-window.png",
+  "public/scenes/radical-compassion/c3-86-sticker-blank.png",
+  "public/scenes/radical-compassion/c3-86-sticker-ink.png",
+  "public/scenes/radical-compassion/c3-87-seated-scan.png",
+  "public/scenes/radical-compassion/c3-91-four-strokes.png",
+  "public/scenes/radical-compassion/c3-92-ink-soft.png",
+  "public/scenes/radical-compassion/c3-92-stone-carved.png",
+  "public/scenes/radical-compassion/c3-93-janice-car.png",
+  "public/scenes/radical-compassion/c3-93-lot.png",
+  "public/scenes/radical-compassion/c3-94-windshield.png",
+  "public/scenes/radical-compassion/c3-95-janice-recline.png",
+  "public/scenes/radical-compassion/c3-95-windshield-view.png",
+  "public/scenes/radical-compassion/c3-97-office-aftermath.png",
+  "public/scenes/radical-compassion/c3-97-roger-flushed.png",
+  "public/scenes/radical-compassion/c7-233-desk-phone.png",
+  "public/scenes/radical-compassion/c7-239-plain-office.png",
+  "public/scenes/radical-compassion/c7-240-jonno-slouched.png",
+  "public/scenes/radical-compassion/c7-240-living-room.png",
+  "public/scenes/radical-compassion/c7-246-diner-door.png",
+  "public/scenes/radical-compassion/c7-246-man-holds-child.png",
+  "public/scenes/radical-compassion/c7-252-clay-row.png",
+  "public/scenes/radical-compassion/c7-255-bin-sticker2.png",
+  "public/scenes/radical-compassion/rc5-being-held.png",
+  "public/scenes/radical-compassion/rc5-clay-suit.png",
+  "public/scenes/radical-compassion/rc5-clinic-room.png",
+  "public/scenes/radical-compassion/rc5-cold-hand.png",
+  "public/scenes/radical-compassion/rc5-desk-evening.png",
+  "public/scenes/radical-compassion/rc5-dim-room.png",
+  "public/scenes/radical-compassion/rc5-dry-well.png",
+  "public/scenes/radical-compassion/rc5-email-typing.png",
+  "public/scenes/radical-compassion/rc5-enlarged.png",
+  "public/scenes/radical-compassion/rc5-gold-uncovered.png",
+  "public/scenes/radical-compassion/rc5-hand-breath.png",
+  "public/scenes/radical-compassion/rc5-light-bathed.png",
+  "public/scenes/radical-compassion/rc5-nc-rest-chair.png",
+  "public/scenes/radical-compassion/rc5-nc-rest-desk.png",
+  "public/scenes/radical-compassion/rc5-nc-stop-typing.png",
+  "public/scenes/radical-compassion/rc5-ocean-wave.png",
+  "public/scenes/radical-compassion/rc5-prodigal.png",
+  "public/scenes/radical-compassion/rc5-quiet-room.png",
+  "public/scenes/radical-compassion/rc5-shadow-standing.png",
+  "public/scenes/radical-compassion/rc5-sophia-calm.png",
+  "public/scenes/radical-compassion/rc5-sophia-chest.png",
+  "public/scenes/radical-compassion/rc5-statue-clay.png",
+  "public/scenes/radical-compassion/rc5-tara-bitter.png",
+  "public/scenes/radical-compassion/rc5-tara-rest.png",
+  "public/scenes/radical-compassion/rc5-window-clear.png",
+  "public/scenes/radical-compassion/rc5-window-rain.png",
+  "public/scenes/radical-compassion/rc6-203-stefan.png",
+  "public/scenes/radical-compassion/rc6-204-boy.png",
+  "public/scenes/radical-compassion/rc6-204-room.png",
+  "public/scenes/radical-compassion/rc6-204-stefan.png",
+  "public/scenes/radical-compassion/rc6-211-father.png",
+  "public/scenes/radical-compassion/rc6-212-house.png",
+  "public/scenes/radical-compassion/rc6-212-son.png",
+  "public/scenes/radical-compassion/rc6-213-masks.png",
+  "public/scenes/radical-compassion/rc6-214-empty.png",
+  "public/scenes/radical-compassion/rc6-214-mask.png",
+  "public/scenes/radical-compassion/rc6-215-view.png",
+  "public/scenes/radical-compassion/rc6-217-lamp.png",
+  "public/scenes/radical-compassion/rc6-218-crowd.png",
+  "public/scenes/radical-compassion/rc6-220-floor.png",
+  "public/scenes/radical-compassion/rc6-220-newc.png",
+  "public/scenes/radical-compassion/rc6-220-stack.png",
+  "public/scenes/radical-compassion/rc6-225-hand.png",
+  "public/scenes/radical-compassion/rc6-226-salon.png",
+  "public/scenes/radical-compassion/rc6-231-stand.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-02",
+   "config": "configs/config.json",
+   "frames": [
+    676
+   ]
+  },
+  {
+   "id": "scene-06",
+   "config": "configs/config.json",
+   "frames": [
+    1536
+   ]
+  },
+  {
+   "id": "scene-07",
+   "config": "configs/config.json",
+   "frames": [
+    1762
+   ]
+  },
+  {
+   "id": "scene-12",
+   "config": "configs/config.json",
+   "frames": [
+    3111
+   ]
+  },
+  {
+   "id": "scene-14",
+   "config": "configs/config.json",
+   "frames": [
+    3609
+   ]
+  },
+  {
+   "id": "scene-17",
+   "config": "configs/config.json",
+   "frames": [
+    4475
+   ]
+  },
+  {
+   "id": "scene-19",
+   "config": "configs/config.json",
+   "frames": [
+    5091
+   ]
+  },
+  {
+   "id": "scene-28",
+   "config": "configs/config.json",
+   "frames": [
+    7565
+   ]
+  },
+  {
+   "id": "scene-34",
+   "config": "configs/config.json",
+   "frames": [
+    9457
+   ]
+  },
+  {
+   "id": "scene-42",
+   "config": "configs/config.json",
+   "frames": [
+    11470
+   ]
+  },
+  {
+   "id": "scene-43",
+   "config": "configs/config.json",
+   "frames": [
+    11834
+   ]
+  },
+  {
+   "id": "scene-44",
+   "config": "configs/config.json",
+   "frames": [
+    12106
+   ]
+  },
+  {
+   "id": "scene-49",
+   "config": "configs/config.json",
+   "frames": [
+    13353
+   ]
+  },
+  {
+   "id": "scene-52",
+   "config": "configs/config.json",
+   "frames": [
+    14197
+   ]
+  },
+  {
+   "id": "scene-53",
+   "config": "configs/config.json",
+   "frames": [
+    14503
+   ]
+  },
+  {
+   "id": "scene-58",
+   "config": "configs/config.json",
+   "frames": [
+    16063
+   ]
+  },
+  {
+   "id": "scene-62",
+   "config": "configs/config.json",
+   "frames": [
+    17212
+   ]
+  },
+  {
+   "id": "scene-63",
+   "config": "configs/config.json",
+   "frames": [
+    17456
+   ]
+  },
+  {
+   "id": "scene-69",
+   "config": "configs/config.json",
+   "frames": [
+    18983
+   ]
+  },
+  {
+   "id": "scene-70",
+   "config": "configs/config.json",
+   "frames": [
+    19189
+   ]
+  },
+  {
+   "id": "scene-72",
+   "config": "configs/config.json",
+   "frames": [
+    19763
+   ]
+  },
+  {
+   "id": "scene-75",
+   "config": "configs/config.json",
+   "frames": [
+    20545
+   ]
+  },
+  {
+   "id": "scene-80",
+   "config": "configs/config.json",
+   "frames": [
+    21749
+   ]
+  },
+  {
+   "id": "scene-81",
+   "config": "configs/config.json",
+   "frames": [
+    21995
+   ]
+  },
+  {
+   "id": "scene-87",
+   "config": "configs/config.json",
+   "frames": [
+    23479
+   ]
+  },
+  {
+   "id": "scene-91",
+   "config": "configs/config.json",
+   "frames": [
+    24374
+   ]
+  },
+  {
+   "id": "scene-93",
+   "config": "configs/config.json",
+   "frames": [
+    24831
+   ]
+  },
+  {
+   "id": "scene-94",
+   "config": "configs/config.json",
+   "frames": [
+    25076
+   ]
+  },
+  {
+   "id": "scene-95",
+   "config": "configs/config.json",
+   "frames": [
+    25252
+   ]
+  },
+  {
+   "id": "scene-97",
+   "config": "configs/config.json",
+   "frames": [
+    25696
+   ]
+  },
+  {
+   "id": "scene-101",
+   "config": "configs/config.json",
+   "frames": [
+    26968
+   ]
+  },
+  {
+   "id": "scene-103",
+   "config": "configs/config.json",
+   "frames": [
+    27488
+   ]
+  },
+  {
+   "id": "scene-105",
+   "config": "configs/config.json",
+   "frames": [
+    28071
+   ]
+  },
+  {
+   "id": "scene-111",
+   "config": "configs/config.json",
+   "frames": [
+    29724
+   ]
+  },
+  {
+   "id": "scene-113",
+   "config": "configs/config.json",
+   "frames": [
+    30272
+   ]
+  },
+  {
+   "id": "scene-114",
+   "config": "configs/config.json",
+   "frames": [
+    30474
+   ]
+  },
+  {
+   "id": "scene-116",
+   "config": "configs/config.json",
+   "frames": [
+    31071
+   ]
+  },
+  {
+   "id": "scene-117",
+   "config": "configs/config.json",
+   "frames": [
+    31384
+   ]
+  },
+  {
+   "id": "scene-118",
+   "config": "configs/config.json",
+   "frames": [
+    31666
+   ]
+  },
+  {
+   "id": "scene-121",
+   "config": "configs/config.json",
+   "frames": [
+    32444
+   ]
+  },
+  {
+   "id": "scene-127",
+   "config": "configs/config.json",
+   "frames": [
+    33767
+   ]
+  },
+  {
+   "id": "scene-131",
+   "config": "configs/config.json",
+   "frames": [
+    35153
+   ]
+  },
+  {
+   "id": "scene-133",
+   "config": "configs/config.json",
+   "frames": [
+    35740
+   ]
+  },
+  {
+   "id": "scene-135",
+   "config": "configs/config.json",
+   "frames": [
+    36319
+   ]
+  },
+  {
+   "id": "scene-138",
+   "config": "configs/config.json",
+   "frames": [
+    37218
+   ]
+  },
+  {
+   "id": "scene-139",
+   "config": "configs/config.json",
+   "frames": [
+    37503
+   ]
+  },
+  {
+   "id": "scene-142",
+   "config": "configs/config.json",
+   "frames": [
+    38303
+   ]
+  },
+  {
+   "id": "scene-143",
+   "config": "configs/config.json",
+   "frames": [
+    38551
+   ]
+  },
+  {
+   "id": "scene-147",
+   "config": "configs/config.json",
+   "frames": [
+    39640
+   ]
+  },
+  {
+   "id": "scene-150",
+   "config": "configs/config.json",
+   "frames": [
+    40358
+   ]
+  },
+  {
+   "id": "scene-153",
+   "config": "configs/config.json",
+   "frames": [
+    41160
+   ]
+  },
+  {
+   "id": "scene-155",
+   "config": "configs/config.json",
+   "frames": [
+    41644
+   ]
+  },
+  {
+   "id": "scene-157",
+   "config": "configs/config.json",
+   "frames": [
+    42150
+   ]
+  },
+  {
+   "id": "scene-160",
+   "config": "configs/config.json",
+   "frames": [
+    43020
+   ]
+  },
+  {
+   "id": "scene-161",
+   "config": "configs/config.json",
+   "frames": [
+    43331
+   ]
+  },
+  {
+   "id": "scene-163",
+   "config": "configs/config.json",
+   "frames": [
+    43844
+   ]
+  },
+  {
+   "id": "scene-164",
+   "config": "configs/config.json",
+   "frames": [
+    44026
+   ]
+  },
+  {
+   "id": "scene-168",
+   "config": "configs/config.json",
+   "frames": [
+    45159
+   ]
+  },
+  {
+   "id": "scene-169",
+   "config": "configs/config.json",
+   "frames": [
+    45387
+   ]
+  },
+  {
+   "id": "scene-171",
+   "config": "configs/config.json",
+   "frames": [
+    45756
+   ]
+  },
+  {
+   "id": "scene-174",
+   "config": "configs/config.json",
+   "frames": [
+    46449
+   ]
+  },
+  {
+   "id": "scene-175",
+   "config": "configs/config.json",
+   "frames": [
+    46733
+   ]
+  },
+  {
+   "id": "scene-176",
+   "config": "configs/config.json",
+   "frames": [
+    47019
+   ]
+  },
+  {
+   "id": "scene-181",
+   "config": "configs/config.json",
+   "frames": [
+    48185
+   ]
+  },
+  {
+   "id": "scene-182",
+   "config": "configs/config.json",
+   "frames": [
+    48411
+   ]
+  },
+  {
+   "id": "scene-187",
+   "config": "configs/config.json",
+   "frames": [
+    49822
+   ]
+  },
+  {
+   "id": "scene-188",
+   "config": "configs/config.json",
+   "frames": [
+    50153
+   ]
+  },
+  {
+   "id": "scene-189",
+   "config": "configs/config.json",
+   "frames": [
+    50472
+   ]
+  },
+  {
+   "id": "scene-191",
+   "config": "configs/config.json",
+   "frames": [
+    50961
+   ]
+  },
+  {
+   "id": "scene-203",
+   "config": "configs/config.json",
+   "frames": [
+    53881
+   ]
+  },
+  {
+   "id": "scene-204",
+   "config": "configs/config.json",
+   "frames": [
+    54138
+   ]
+  },
+  {
+   "id": "scene-211",
+   "config": "configs/config.json",
+   "frames": [
+    55974
+   ]
+  },
+  {
+   "id": "scene-212",
+   "config": "configs/config.json",
+   "frames": [
+    56169
+   ]
+  },
+  {
+   "id": "scene-213",
+   "config": "configs/config.json",
+   "frames": [
+    56369
+   ]
+  },
+  {
+   "id": "scene-215",
+   "config": "configs/config.json",
+   "frames": [
+    56970
+   ]
+  },
+  {
+   "id": "scene-218",
+   "config": "configs/config.json",
+   "frames": [
+    57755
+   ]
+  },
+  {
+   "id": "scene-220",
+   "config": "configs/config.json",
+   "frames": [
+    58361
+   ]
+  },
+  {
+   "id": "scene-226",
+   "config": "configs/config.json",
+   "frames": [
+    59737
+   ]
+  },
+  {
+   "id": "scene-231",
+   "config": "configs/config.json",
+   "frames": [
+    61086
+   ]
+  },
+  {
+   "id": "scene-233",
+   "config": "configs/config.json",
+   "frames": [
+    61618
+   ]
+  },
+  {
+   "id": "scene-240",
+   "config": "configs/config.json",
+   "frames": [
+    63358
+   ]
+  },
+  {
+   "id": "scene-246",
+   "config": "configs/config.json",
+   "frames": [
+    65031
+   ]
+  },
+  {
+   "id": "scene-252",
+   "config": "configs/config.json",
+   "frames": [
+    66567
+   ]
+  },
+  {
+   "id": "scene-255",
+   "config": "configs/config.json",
+   "frames": [
+    67224
+   ]
+  }
+ ],
+ "inputHash": "9413ed686582eb2a",
+ "files": {
+  "stills/configs/config.json": "a562970c4907b54d8ac7d071406cd8b96490e221a3321c0aafcdbe8084002517"
+ },
+ "builtAt": "2026-12-17T05:33:02.584Z"
+}
