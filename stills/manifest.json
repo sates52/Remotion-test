@@ -1,0 +1,284 @@
+{
+ "schema": "stills/1",
+ "name": "mute radical-compassion run4",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/radical-compassion/a4-brianna.png",
+  "public/scenes/radical-compassion/a4-conference.png",
+  "public/scenes/radical-compassion/a4-dave-frown.png",
+  "public/scenes/radical-compassion/a4-dye-lake.png",
+  "public/scenes/radical-compassion/a4-dye-sink.png",
+  "public/scenes/radical-compassion/a4-hole-chest.png",
+  "public/scenes/radical-compassion/a4-newcomer.png",
+  "public/scenes/radical-compassion/a4-office-desk.png",
+  "public/scenes/radical-compassion/a4-tara-chest.png",
+  "public/scenes/radical-compassion/c1-bed-above.png",
+  "public/scenes/radical-compassion/c1-chest-pulse.png",
+  "public/scenes/radical-compassion/c1-mother-offering.png",
+  "public/scenes/radical-compassion/c1-tara-ignoring.png",
+  "public/scenes/radical-compassion/c1-tara-office.png",
+  "public/scenes/radical-compassion/c2-34-desk-night.png",
+  "public/scenes/radical-compassion/c2-34-man-clench.png",
+  "public/scenes/radical-compassion/c2-38-bird-spin.png",
+  "public/scenes/radical-compassion/c2-43-notepad.png",
+  "public/scenes/radical-compassion/c2-59-bird-level.png",
+  "public/scenes/radical-compassion/c2-59-bird-spin.png",
+  "public/scenes/radical-compassion/c2-67-busy.png",
+  "public/scenes/radical-compassion/c2-67-still-fire.png",
+  "public/scenes/radical-compassion/c2-71-alarm-head.png",
+  "public/scenes/radical-compassion/c2-71-dim-head.png",
+  "public/scenes/radical-compassion/c2-71-door-open.png",
+  "public/scenes/radical-compassion/c3-101-roger-witness.png",
+  "public/scenes/radical-compassion/c3-101-room.png",
+  "public/scenes/radical-compassion/c3-105-plain-mark.png",
+  "public/scenes/radical-compassion/c3-106-door-room.png",
+  "public/scenes/radical-compassion/c3-86-sticker-blank.png",
+  "public/scenes/radical-compassion/c3-86-sticker-ink.png",
+  "public/scenes/radical-compassion/c3-89-surveyor.png",
+  "public/scenes/radical-compassion/c3-99-throat.png",
+  "public/scenes/radical-compassion/c7-232-asker.png",
+  "public/scenes/radical-compassion/c7-232-office-wide.png",
+  "public/scenes/radical-compassion/c7-232-turned.png",
+  "public/scenes/radical-compassion/c7-233-desk-phone.png",
+  "public/scenes/radical-compassion/c7-234-office-dawn.png",
+  "public/scenes/radical-compassion/c7-235-fist-desk.png",
+  "public/scenes/radical-compassion/c7-235-open-desk.png",
+  "public/scenes/radical-compassion/r3-189-rest.png",
+  "public/scenes/radical-compassion/r3-189-rush.png",
+  "public/scenes/radical-compassion/rc5-being-held.png",
+  "public/scenes/radical-compassion/rc5-father-role.png",
+  "public/scenes/radical-compassion/rc5-hand-breath.png",
+  "public/scenes/radical-compassion/rc5-light-bathed.png",
+  "public/scenes/radical-compassion/rc5-nc-rest-chair.png",
+  "public/scenes/radical-compassion/rc5-quiet-room.png",
+  "public/scenes/radical-compassion/rc5-shadow-standing.png",
+  "public/scenes/radical-compassion/rc5-window-rain.png",
+  "public/scenes/radical-compassion/rc5-woods-arms.png",
+  "public/scenes/radical-compassion/rc6-223-friend2.png",
+  "public/scenes/radical-compassion/rc6-223-kitchen.png",
+  "public/scenes/radical-compassion/rc6-223-tara.png",
+  "public/scenes/radical-compassion/rc6-225-hand.png",
+  "public/scenes/radical-compassion/rc6-226-salon.png",
+  "public/scenes/radical-compassion/rc6-227-girl.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-15",
+   "config": "configs/config.json",
+   "frames": [
+    3873
+   ]
+  },
+  {
+   "id": "scene-16",
+   "config": "configs/config.json",
+   "frames": [
+    4185
+   ]
+  },
+  {
+   "id": "scene-22",
+   "config": "configs/config.json",
+   "frames": [
+    5985
+   ]
+  },
+  {
+   "id": "scene-34",
+   "config": "configs/config.json",
+   "frames": [
+    9486
+   ]
+  },
+  {
+   "id": "scene-38",
+   "config": "configs/config.json",
+   "frames": [
+    10411
+   ]
+  },
+  {
+   "id": "scene-43",
+   "config": "configs/config.json",
+   "frames": [
+    11870
+   ]
+  },
+  {
+   "id": "scene-59",
+   "config": "configs/config.json",
+   "frames": [
+    16346
+   ]
+  },
+  {
+   "id": "scene-67",
+   "config": "configs/config.json",
+   "frames": [
+    18586
+   ]
+  },
+  {
+   "id": "scene-71",
+   "config": "configs/config.json",
+   "frames": [
+    19528
+   ]
+  },
+  {
+   "id": "scene-86",
+   "config": "configs/config.json",
+   "frames": [
+    23309
+   ]
+  },
+  {
+   "id": "scene-89",
+   "config": "configs/config.json",
+   "frames": [
+    23961
+   ]
+  },
+  {
+   "id": "scene-99",
+   "config": "configs/config.json",
+   "frames": [
+    26359
+   ]
+  },
+  {
+   "id": "scene-101",
+   "config": "configs/config.json",
+   "frames": [
+    26994
+   ]
+  },
+  {
+   "id": "scene-106",
+   "config": "configs/config.json",
+   "frames": [
+    28373
+   ]
+  },
+  {
+   "id": "scene-118",
+   "config": "configs/config.json",
+   "frames": [
+    31689
+   ]
+  },
+  {
+   "id": "scene-122",
+   "config": "configs/config.json",
+   "frames": [
+    32701
+   ]
+  },
+  {
+   "id": "scene-131",
+   "config": "configs/config.json",
+   "frames": [
+    35188
+   ]
+  },
+  {
+   "id": "scene-142",
+   "config": "configs/config.json",
+   "frames": [
+    38328
+   ]
+  },
+  {
+   "id": "scene-157",
+   "config": "configs/config.json",
+   "frames": [
+    42182
+   ]
+  },
+  {
+   "id": "scene-162",
+   "config": "configs/config.json",
+   "frames": [
+    43641
+   ]
+  },
+  {
+   "id": "scene-169",
+   "config": "configs/config.json",
+   "frames": [
+    45404
+   ]
+  },
+  {
+   "id": "scene-171",
+   "config": "configs/config.json",
+   "frames": [
+    45779
+   ]
+  },
+  {
+   "id": "scene-172",
+   "config": "configs/config.json",
+   "frames": [
+    46057
+   ]
+  },
+  {
+   "id": "scene-190",
+   "config": "configs/config.json",
+   "frames": [
+    50718
+   ]
+  },
+  {
+   "id": "scene-223",
+   "config": "configs/config.json",
+   "frames": [
+    59175
+   ]
+  },
+  {
+   "id": "scene-226",
+   "config": "configs/config.json",
+   "frames": [
+    59757
+   ]
+  },
+  {
+   "id": "scene-227",
+   "config": "configs/config.json",
+   "frames": [
+    60013
+   ]
+  },
+  {
+   "id": "scene-232",
+   "config": "configs/config.json",
+   "frames": [
+    61382
+   ]
+  },
+  {
+   "id": "scene-234",
+   "config": "configs/config.json",
+   "frames": [
+    61853
+   ]
+  },
+  {
+   "id": "scene-235",
+   "config": "configs/config.json",
+   "frames": [
+    62159
+   ]
+  }
+ ],
+ "inputHash": "1f2e33fd97fcf161",
+ "files": {
+  "stills/configs/config.json": "357b85beb1f568f0bef73e89a85768a8975bc9cba5d618e1cc0122b50839a5e9"
+ },
+ "builtAt": "2026-12-17T06:20:59.522Z"
+}
