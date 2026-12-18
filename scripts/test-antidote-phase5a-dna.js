@@ -34,6 +34,13 @@ export const run = (props, ad) => renderToStaticMarkup(React.createElement(ArtDi
 const hist = (bins) => { const h = new Array(64).fill(0); for (const [i, v] of bins) h[i] = v; return h; };
 const REG = { films: { white: { source: "measured", hist: hist([[63, 0.6], [42, 0.2], [21, 0.2]]) }, dark: { source: "measured", hist: hist([[0, 0.7], [21, 0.2], [63, 0.1]]) }, warm: { source: "measured", hist: hist([[36, 0.5], [41, 0.3], [62, 0.2]]) } } };
 
+test("0. no medium's artLock names a lettered object (poster / cover / newsprint …): Flux prints pseudo-letters on it", () => {
+  const bad = Object.entries(DNA.MEDIA).map(([id, m]) => [id, DNA.letteringPrimers(m.artLock)]).filter((x) => x[1].length);
+  assert.deepStrictEqual(bad, [], JSON.stringify(bad));
+  assert.ok(DNA.letteringPrimers("mid-century gouache travel poster, matte flat shapes").includes("poster"));
+  assert.ok(DNA.dnaProblems({ artLock: "gouache travel poster", medium: "zzz" }, { films: [] }).some((p) => /lettered object/.test(p)));
+});
+
 test("1. planDna: deterministic, valid, readable, away from the registry", () => {
   const a = DNA.planDna({ slug: "the-great-gatsby", registry: REG }), b = DNA.planDna({ slug: "the-great-gatsby", registry: REG });
   assert.deepStrictEqual(a, b, "same book + same registry = same DNA");

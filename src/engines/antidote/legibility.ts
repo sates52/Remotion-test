@@ -14,6 +14,13 @@
 /** the tiers (px on the 1920×1080 frame) */
 export const PHONE_TYPE = { eyebrow: 26, label: 32, body: 36, lead: 40, heading: 44 } as const;
 
+/**
+ * 2026-12-18 (radical-compassion phone check, 390 px contact sheets): connector VERB pills at fs(22)=32 px and fs(16)=26 px
+ * are 5–6 px on an upright phone — the verb is the mechanism's word and could not be read. A pill that carries a verb is
+ * set at the burned subtitles' size, which the 2026-12-05 measurement found readable at 390 px.
+ */
+export const PILL_PX = 40;
+
 /** a design size → the size a phone can read; identity at 46 px and above */
 export function fs(px: number): number {
   if (!Number.isFinite(px)) return px;

@@ -103,7 +103,7 @@ function toldGeometry(scene, { cinemaWide = false } = {}) {
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const MATTE = 138, MATTE_TOP = 138, MATTE_BOTTOM = 942;
 const TEXT_KINDS = new Set(["banner", "label", "headline", "caption", "callout", "pill", "bubble", "note", "card", "sticker", "title", "step", "stamp"]);
-const FS = { title: 52, banner: 40, label: 30, headline: 52, caption: 30, callout: 30, pill: 22, bubble: 24, note: 30, card: 56, sticker: 30, step: 34, stamp: 34 };
+const FS = { title: 52, banner: 40, label: 30, headline: 52, caption: 30, callout: 30, pill: 40, bubble: 24, note: 30, card: 56, sticker: 30, step: 34, stamp: 34 };
 
 /** a text box centred on (cx, cy): wraps at maxW (more lines = taller) */
 function tbox(id, kind, label, cx, cy, size, { maxW = 1500, pad = 36, flow = false } = {}) {

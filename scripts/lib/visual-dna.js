@@ -28,20 +28,29 @@ const MEDIA = {
   linocutMono: { label: "black-and-white linocut", artLock: "black and white linocut print, carved gouge marks, stark high contrast", texture: "woodGrainPrint", fonts: ["Bebas Neue", "Work Sans"], light: "starkContrast", sat: 0.15 },
   pastelNoir: { label: "pastel noir", artLock: "soft pastel noir illustration, chalky gradients, deep shadow shapes, moody rim light", texture: "charcoalTooth", fonts: ["Josefin Sans", "Inter"], light: "neonNight", sat: 0.45 },
   cyanotype: { label: "architectural cyanotype", artLock: "cyanotype blueprint print, prussian blue ground, white line drawing, sun-exposed paper", texture: "blueprintGrid", fonts: ["IBM Plex Mono", "Space Grotesk"], light: "coldFluorescent", sat: 0.7, hue: 212 },
-  tornCollage: { label: "torn paper collage", artLock: "torn paper collage with newsprint fragments, cut shapes, layered paper shadows", texture: "collageTorn", fonts: ["Anton", "Work Sans"], light: "auto", sat: 0.6 },
+  tornCollage: { label: "torn paper collage", artLock: "torn paper collage with plain cut shapes, layered paper shadows", texture: "collageTorn", fonts: ["Anton", "Work Sans"], light: "auto", sat: 0.6 },
   gildedMiniature: { label: "gilded miniature fresco", artLock: "gilded medieval miniature fresco, gold leaf accents, flat perspective, cracked plaster", texture: "gildedCrackle", fonts: ["Cormorant Garamond", "EB Garamond"], light: "candlelight", sat: 0.65 },
   anamorphicCinema: { label: "anamorphic cinema frame", artLock: "anamorphic widescreen cinema frame, painterly cinematic lighting, shallow depth, lens bloom", texture: "filmGrain", fonts: ["Bebas Neue", "Inter"], light: "noirSpotlight", sat: 0.5 },
   copperEngraving: { label: "copper engraving in sepia", artLock: "copperplate engraving, fine cross-hatching, sepia ink on cream laid paper", texture: "copperEngraving", fonts: ["Libre Baskerville", "Crimson Pro"], light: "warmDaylight", sat: 0.3 },
-  gouachePoster: { label: "mid-century gouache poster", artLock: "mid-century gouache travel poster, matte flat shapes, limited palette, soft gradients", texture: "gouacheMatte", fonts: ["Syne", "Work Sans"], light: "warmDaylight", sat: 0.7 },
+  gouachePoster: { label: "mid-century gouache poster", artLock: "mid-century gouache painting, matte flat shapes, limited palette, soft gradients", texture: "gouacheMatte", fonts: ["Syne", "Work Sans"], light: "warmDaylight", sat: 0.7 },
   graphiteAccent: { label: "graphite with one accent color", artLock: "monochrome graphite drawing with a single bright accent color, precise shading", texture: "graphiteSheen", fonts: ["Space Grotesk", "Inter"], light: "starkContrast", sat: 0.2 },
   silkscreenPop: { label: "silkscreen pop art", artLock: "silkscreen pop art print, halftone dots, bold flat color blocks, offset registration", texture: "silkscreenDots", fonts: ["Archivo Black", "Inter"], light: "auto", sat: 0.95 },
   pencilStoryboard: { label: "pencil storyboard sketch", artLock: "pencil storyboard sketch, gestural lines, grey marker tones, film framing marks", texture: "pencilTooth", fonts: ["Special Elite", "IBM Plex Mono"], light: "auto", sat: 0.15 },
   sumiInkWash: { label: "sumi-e ink wash", artLock: "sumi-e ink wash painting, expressive single brush strokes, rice paper, generous empty space", texture: "paperFiber", fonts: ["Cormorant Garamond", "Work Sans"], light: "auto", sat: 0.25 },
-  artDecoLithograph: { label: "art deco lithograph", artLock: "art deco lithograph poster, streamlined geometric forms, fine metallic gold lines, airbrushed gradients", texture: "gouacheMatte", fonts: ["DM Serif Display", "Josefin Sans"], light: "warmDaylight", sat: 0.65 },
+  artDecoLithograph: { label: "art deco lithograph", artLock: "art deco lithograph, streamlined geometric forms, fine metallic gold lines, airbrushed gradients", texture: "gouacheMatte", fonts: ["DM Serif Display", "Josefin Sans"], light: "warmDaylight", sat: 0.65 },
   pointillistDots: { label: "pointillist painting", artLock: "pointillist painting, tiny dabs of pure color, luminous optical mixing, soft outdoor light", texture: "canvasWeave", fonts: ["Libre Baskerville", "Work Sans"], light: "warmDaylight", sat: 0.75 },
   scratchboardEtching: { label: "scratchboard etching", artLock: "scratchboard illustration, fine white lines on black, dense hatching, dramatic light", texture: "copperEngraving", fonts: ["Bebas Neue", "IBM Plex Mono"], light: "starkContrast", sat: 0.2 },
 };
 const MEDIUM_IDS = Object.keys(MEDIA);
+
+/**
+ * 2026-12-18 (radical-compassion, phone check): "mid-century gouache TRAVEL POSTER" made Flux print poster titles
+ * ("MNE WEE- TRAYLE …") and corner captions on ~10 of 111 sampled pictures, although every prompt ends with the no-text
+ * suffix — the style phrase named a lettered object and outweighed the suffix. An artLock names a MANNER (a painting, a
+ * print), never a lettered OBJECT. lettering-primers: the words that name one.
+ */
+const LETTERING_PRIMERS = /\b(posters?|covers?|newsprint|newspapers?|magazines?|signs?|signage|labels?|stamps?|tickets?|billboards?|banners?|headlines?|titles?|captions?|typograph\w*|lettering|calligraph\w*)\b/i;
+const letteringPrimers = (artLock) => { const m = String(artLock || "").match(new RegExp(LETTERING_PRIMERS.source, "gi")); return m ? [...new Set(m.map((x) => x.toLowerCase()))] : []; };
 
 // matBoard: the whole picture scaled to 90 % inside the book's textured mat (nothing is covered — a 2.39 matte would hide
 // the top titles of 7 devices; a true anamorphic frame needs per-device safe zones: Phase 5b)
@@ -373,6 +382,7 @@ function planDna({ slug, book = {}, registry = { films: {} }, opts = {} }) {
 function dnaProblems(dna, registry, slug = null) {
   const out = [];
   if (!dna || !MEDIA[dna.medium]) out.push(`visualDna.medium "${dna && dna.medium}" is not one of ${MEDIUM_IDS.join(", ")}`);
+  if (dna && dna.artLock && letteringPrimers(dna.artLock).length) out.push(`visualDna.artLock names a lettered object (${letteringPrimers(dna.artLock).join(", ")}): Flux prints pseudo-letters on the pictures despite the no-text suffix (radical-compassion, 2026-12-18) — name the MANNER (a painting, a print), not an object`);
   if (dna && !FRAMES[dna.frame]) out.push(`visualDna.frame "${dna.frame}" — ${Object.keys(FRAMES).join(" | ")}`);
   if (dna && !CAPTIONS.includes(dna.caption)) out.push(`visualDna.caption "${dna.caption}" — ${CAPTIONS.join(" | ")}`);
   if (dna && dna.captionRecipe) {
@@ -435,4 +445,4 @@ function registerFilm(registry, slug, entry) {
 }
 
 const pigmentName = CS.pigmentName;
-module.exports = { allocateCinematography, voxArtFromDna, EDITING_STYLES, CAMERA_TEMPOS, FLASHBACK_GRADES, colorName, pigmentName, LAYERS, TRIAD_TARGET, WINDOW, paletteOklch, triadOf, triadFromHist, filmTriad, triadDistance, orderedFilms, dnaSimilarity, readRegistryWithWorktrees, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };
+module.exports = { LETTERING_PRIMERS, letteringPrimers, allocateCinematography, voxArtFromDna, EDITING_STYLES, CAMERA_TEMPOS, FLASHBACK_GRADES, colorName, pigmentName, LAYERS, TRIAD_TARGET, WINDOW, paletteOklch, triadOf, triadFromHist, filmTriad, triadDistance, orderedFilms, dnaSimilarity, readRegistryWithWorktrees, MEDIA, MEDIUM_IDS, FRAMES, CAPTIONS, PALETTE_TARGET, ROLE_SHARE, hsl, contrast, fingerprintOf, paletteFrom, readRegistry, REGISTRY_FILE, nearestFilm, allocateUniquePalette, pickMedium, planDna, dnaProblems, artDirectionOf, packWithDna, registerFilm, seedOf };

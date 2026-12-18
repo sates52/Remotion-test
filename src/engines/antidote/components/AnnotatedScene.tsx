@@ -5,7 +5,7 @@ import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDi
 import { SAFE_READ_BOTTOM_Y, frameTopInset, safeReadTop } from "./layoutGrammar";
 import { rackPoint, rackState } from "../rackFocus";
 import { CinemaLight, lightingWorldFilter, useSceneLight } from "./CinemaLight";
-import { fs } from "../legibility";
+import { fs, PILL_PX } from "../legibility";
 
 const HAND_FONT = "Georgia, 'Brush Script MT', cursive";
 
@@ -178,7 +178,7 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
     const len = Math.max(1, Math.hypot(p1.x - p0.x, p1.y - p0.y));
     // bow the line away from the straight path so it never runs through a third subject
     const mx = (p0.x + p1.x) / 2 - Math.sin(ang) * len * 0.16, my = Math.min(780, (p0.y + p1.y) / 2 + Math.cos(ang) * len * 0.16 * -1);
-    const vw = cn.verb ? Math.max(70, cn.verb.length * 15 + 28) : 0;
+    const vw = cn.verb ? Math.max(110, Math.round(cn.verb.length * PILL_PX * 0.6) + 40) : 0;
     return { cp, col, p0, p1, len, mx, my, vw };
   };
   const connectors = (spec as { connectors?: { from: number; to: number; verb?: string; tone?: "neutral" | "accent" | "danger" | "positive"; at?: number }[] }).connectors ?? [];
@@ -466,11 +466,11 @@ export const AnnotatedScene: React.FC<{ spec: AnnotatedSceneSpec; localFrame?: n
           const g = connectorGeom(cn);
           if (!g || !cn.verb || g.cp <= 0.5) return null;
           const m = proj(g.mx, g.my);
-          const cx = clampX(m.x), cy = clampY(m.y, 22);
+          const cx = clampX(m.x), cy = clampY(m.y, 30);
           return (
             <g key={`cv-${ci}`} data-connector-verb={`${cn.from}-${cn.to}`} opacity={interpolate(g.cp, [0.5, 1], [0, 1])}>
-              <rect x={cx - g.vw / 2} y={cy - 22} width={g.vw} height={40} rx={20} fill={palette.surface} stroke={g.col} strokeWidth={2.5} />
-              <text x={cx} y={cy + 7} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={fs(22)} fill={palette.ink}>{cn.verb}</text>
+              <rect x={cx - g.vw / 2} y={cy - 30} width={g.vw} height={60} rx={30} fill={palette.surface} stroke={g.col} strokeWidth={2.5} />
+              <text x={cx} y={cy + 14} textAnchor="middle" fontFamily={fonts.body} fontWeight={800} fontSize={PILL_PX} fill={palette.ink}>{cn.verb}</text>
             </g>
           );
         })}

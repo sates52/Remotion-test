@@ -114,6 +114,15 @@ test("comicStrip: never more columns than panels", () => {
   assert.ok(/grid-template-columns:repeat\(2, 1fr\)/.test(html), "2 panels → 2 columns");
 });
 
+test("connector verb pills are set at PILL_PX (40), never fs(16/22): a verb is the mechanism's word (390 px phone check 2026-12-18)", () => {
+  const L = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "legibility.ts"), "utf8");
+  assert.ok(/export const PILL_PX = (\d+)/.test(L) && Number(L.match(/PILL_PX = (\d+)/)[1]) >= 40, "PILL_PX >= 40");
+  const AS = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "components", "AnnotatedScene.tsx"), "utf8");
+  const CS = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "components", "CutoutStage.tsx"), "utf8");
+  assert.ok(/fontSize=\{PILL_PX\}[^>]*>\{cn\.verb\}/.test(AS), "AnnotatedScene verb pill uses PILL_PX");
+  assert.ok(/fontSize: PILL_PX,\s*color: col/.test(CS), "CutoutStage connector pill uses PILL_PX");
+});
+
 test("source lint: no bare fontSize literal under 46 px in the phone-checked devices (use fs())", () => {
   const bad = [];
   for (const f of PHONE_DEVICES) {

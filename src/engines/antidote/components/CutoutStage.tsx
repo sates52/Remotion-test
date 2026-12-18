@@ -4,7 +4,7 @@ import type { CutoutStageSpec } from "../schema";
 import { isLightPalette, resolveArtFonts, resolveArtPalette, toneColor, useArtDirection, type StageMoodName } from "./artDirection";
 import { CinemaLight, lightingWorldFilter, shotCamera, useSceneLight } from "./CinemaLight";
 import { frameTopInset } from "./layoutGrammar";
-import { fs } from "../legibility";
+import { fs, PILL_PX } from "../legibility";
 import { rackState, rackLook } from "../rackFocus";
 
 /**
@@ -363,13 +363,13 @@ export const CutoutStage: React.FC<{ spec: CutoutStageSpec; localFrame?: number;
               top: Math.max(96, frameTopInset((ad as { frame?: string } | null)?.frame) + 24, Math.min(780, at.y)),
               transform: `translate(-50%, -50%) scale(${0.86 + lp * 0.14})`,
               opacity: lp,
-              padding: "6px 14px",
-              borderRadius: 6,
+              padding: "6px 18px",
+              borderRadius: 8,
               background: palette.surface,
               border: `2px solid ${col}`,
               fontFamily: fonts.display,
               fontWeight: 800,
-              fontSize: fs(16),
+              fontSize: PILL_PX,
               color: col,
               whiteSpace: "nowrap",
               boxShadow: light ? "0 8px 18px rgba(24,24,27,0.12)" : "0 10px 24px rgba(0,0,0,0.45)",
