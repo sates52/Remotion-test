@@ -86,6 +86,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 72 | `bargaining-for-advantage` | **Bargaining for Advantage: Negotiation Strategies for Reasonable People** — G. Richard Shell | 2026-12-09 | 34:47 | *Bargaining for Advantage Summary: The Table-Pounding Shark Is a Myth (G. Richard Shell)* | `THE SHARK IS A MYTH` |
 | 73 | `safe-harbour` | **Safe Harbour** — Danielle Steel | 2026-12-11 | 30:06 | *Safe Harbour by Danielle Steel Summary: Why Pip, Not Matt, Drives the Story* | `PIP CHOSE MATT` |
 | 74 | `meditations` | **Meditations** — Marcus Aurelius | 2026-12-14 | 35:26 | *Meditations Summary (Marcus Aurelius): The Notebook of a Man Who Never Found Peace* | `HE NEVER FOUND PEACE` |
+| 75 | `radical-compassion` | **Radical Compassion** — Tara Brach | 2026-12-18 | 37:34 | *Radical Compassion Summary: Tara Brach on Why RAIN Isn't About Feeling Better* | `NOT TO FEEL BETTER` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1596,3 +1597,14 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles, 13 chapters, thumbnail A/B/C (hook HE NEVER FOUND PEACE) via render-thumbnails --cloud (a missing thumbnail-hero.png was replaced by ld-candle-tent.png). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-14 ("kitap yayında, local ve github dosyalarını silebilirsin."): render-github-cleanup.js (13 artifacts + 15 runs, ~2.5 GB; local mastered m4a, raw mp3, vtt, .orig.bak), purge-render-branches.js --force, render-purge.js --force (film, thumbnails).
 - **Kept:** the book worktree `../wt-book-meditations` (pinned e0f25e27), `books/meditations/` and `public/scenes/meditations/` (NOT committed to git — the only copy is in that worktree), `public/captions/meditations.clean.vtt`.
+
+## Radical Compassion — Tara Brach (`radical-compassion`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-18). Pack title #1 is recorded in the table above; the operator chose the final title and thumbnail variant at upload (not reported back).
+- **Length:** 67,630 frames (about 37:34), 984 MB. Cloud assembly: 67630/67630 frames, full decode clean, -15.5 LUFS. A/V sync FAIL (composition clock OFF, +7.367 s, 169 join holds, join repair NOT_REPAIRED: last chunk -4288 samples): captions were uploaded from `youtube-sync-vtt.js` (`radical-compassion.youtube-sync.vtt`, 12 windows, max residual 0.2 ms), chapter times from `youtube-sync.chapters.txt`.
+- **Render:** 10-worker GitHub split, engine pin 5fc01a5f (worktree wt-book-radical-compassion); tools 55cb6e77. First dispatch (bundle 7b9dd453) failed on all 10 segments: the bundle held a truncated `youtube-meta.json` (4471 bytes) because meta was being rewritten while the bundle was built (my race). Operator-approved `--new-render` re-dispatch (bundle 36d66235) succeeded.
+- **Quality provenance:** painted cinema (cinema 4), 257 scenes. Look-dev approved by the operator (appr-1); a third fix round approved (appr-2). Readcheck CORRECT 210 / NEUTRAL 45 / WRONG 2. Sealed mute test PASS on a fresh holdout (run4): WRONG 0/30, dead 3/30, ADDS 26/30, EXPLAINS 7/30; preview-ready READY.
+- **for-review (not fixed here):** 7 beats of `authored-*.json` were rewritten by an unidentified writer mid-session (assets `r3-*`); CutoutStage default actor width ignores asset aspect; Flux false-positive CONTENT_FILTERED; a mid-transition double-exposure frame sampled as dead; render.js bundles a file written concurrently (no snapshot/atomicity check); render-thumbnails --cloud refuses the 60.7 MB `assets-10x-sheet.png` and a `thumbnail.image` pointing to a never-generated hero.
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles, 16 chapters, thumbnail A/B/C (hook NOT TO FEEL BETTER). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-18 ("Local ve github dosyalarını silebilirsin"): render-github-cleanup.js (13 artifacts + 44 runs, ~1.9 GB; local mastered m4a, raw mp3, vtt, .orig.bak, youtube-sync.vtt), purge-render-branches.js --force (12 refs), render-purge.js --force (film, thumbnails).
+- **Kept:** the book worktree `../wt-book-radical-compassion` (pinned 5fc01a5f) with `books/radical-compassion/` (NOT committed to git — the only copy is in that worktree), `public/captions/radical-compassion.clean.vtt`.
