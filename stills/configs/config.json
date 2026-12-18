@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "slug": "storyworthy",
+    "title": "Storyworthy: Engage, Teach, Persuade, and Change Your Life through the Power of Storytelling",
+    "author": "Matthew Dicks",
+    "genre": "self-help",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1440,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "kilnEditorial",
+      "style": "copperplate engraving, fine cross-hatching, sepia ink on cream laid paper, lamp black, pale cerulean and lead white color palette",
+      "mood": "terracottaEarth",
+      "polarity": "dark",
+      "typography": "slab",
+      "annotationStyle": "pin",
+      "nodeShape": "tornPaper",
+      "layoutGrammar": "diagonalSplit",
+      "transitionFamily": "print",
+      "captionAlign": "center",
+      "captionStyle": "kineticPill",
+      "surfaceFinish": "editorialHalftone",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#221200",
+        "bgAlt": "#321C00",
+        "surface": "#412703",
+        "surfaceBorder": "#58432B",
+        "ink": "#F6E9DB",
+        "muted": "#CFBEAA",
+        "accent": "#73B0EE",
+        "accent2": "#BCB6ED",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"Libre Baskerville\"",
+      "fontBody": "\"Crimson Pro\"",
+      "dnaMedium": "copperEngraving",
+      "dnaTexture": "copperEngraving",
+      "frame": "matBoard",
+      "captionArch": "condensedCaps",
+      "captionRecipe": {
+        "face": "bodyItalic",
+        "size": 44,
+        "block": "strip",
+        "align": "left",
+        "mark": "dimRest",
+        "edge": "cornerTicks"
+      },
+      "cinematography": {
+        "editingStyle": "classicalCut",
+        "cameraTempo": "driving",
+        "colorContract": {
+          "baseLight": "softDaylight",
+          "actShiftHueDelta": 22,
+          "flashbackGrade": "highContrastMono",
+          "spotAccent": "accent"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "a name slip and a canvas bag",
+        "action": "the hand drops the slip, then a stranger reaches in",
+        "payoff": "the story you fear telling is already in the bag"
+      },
+      "hookPoster": {
+        "kicker": "JULY 12, 2011, A CAFE",
+        "setup": "A name goes into the bag.",
+        "payoff": "The stage is not for dramatic lives.",
+        "beforeImage": "scenes/storyworthy/ld-tote-over.png",
+        "afterImage": "scenes/storyworthy/ld-tote-reach.png",
+        "beforeLabel": "The slip drops",
+        "afterLabel": "The hand reaches in",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "twoShot",
+      "lighting": "candlelight",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the two men and the bag",
+        "action": "the host steps to the microphone",
+        "payoff": "one stays seated, one walks on"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/storyworthy/ld-cafe-room.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "dan",
+            "image": "scenes/storyworthy/ld-dan.png",
+            "x": 1380,
+            "y": 560,
+            "height": 560,
+            "enter": "fade"
+          },
+          {
+            "id": "dicks",
+            "image": "scenes/storyworthy/ld-dicks.png",
+            "x": 560,
+            "y": 600,
+            "height": 620,
+            "enter": "left",
+            "at": 20
+          }
+        ],
+        "banner": {
+          "text": "Grip the table.",
+          "at": 40
+        }
+      },
+      "id": "lookdev-ld-cafe",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "nuggets on the floor",
+        "action": "a small mess opens an old wound",
+        "payoff": "the story is the small moment, not the big one"
+      },
+      "annotatedScene": {
+        "image": "scenes/storyworthy/ld-nuggets.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 900,
+            "cy": 700,
+            "rx": 160,
+            "label": "the mess",
+            "at": 30
+          },
+          {
+            "cx": 1300,
+            "cy": 360,
+            "rx": 150,
+            "label": "she knew",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-dinner",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the two-column log",
+        "action": "one new line is written each night",
+        "payoff": "attention, not drama, is the raw material"
+      },
+      "annotatedScene": {
+        "image": "scenes/storyworthy/ld-log.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 760,
+            "cy": 560,
+            "rx": 150,
+            "label": "the date",
+            "at": 30
+          },
+          {
+            "cx": 1180,
+            "cy": 600,
+            "rx": 170,
+            "label": "one moment",
+            "at": 100
+          }
+        ]
+      },
+      "id": "lookdev-ld-notebook",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the propped-open doors",
+        "action": "the doors open on a waiting crowd",
+        "payoff": "the big event is carried by one small door"
+      },
+      "editorialSpread": {
+        "image": "scenes/storyworthy/ld-er-doors.png",
+        "mediaSide": "left",
+        "kicker": "DECEMBER 23, 1988",
+        "headline": "A door held open.",
+        "points": [
+          {
+            "label": "A nurse props the doors",
+            "detail": "the hall is full",
+            "at": 40
+          },
+          {
+            "label": "They chant his name",
+            "detail": "he has a family",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-doors",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the toy on a rope",
+        "action": "each step is one physical thing",
+        "payoff": "the assumption lets the story keep its truth",
+        "mechanismSpec": {
+          "cause": "a toy is tied to a rope",
+          "mechanism": [
+            "the rope drops through the floor",
+            "the toy touches the road"
+          ],
+          "effect": "a car passes: the story fills the gap"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "Tied",
+            "image": "scenes/storyworthy/ld-step-rope.png",
+            "at": 10
+          },
+          {
+            "label": "Dropped",
+            "image": "scenes/storyworthy/ld-step-hole.png",
+            "at": 60
+          },
+          {
+            "label": "Landed",
+            "image": "scenes/storyworthy/ld-step-road.png",
+            "at": 110
+          },
+          {
+            "label": "A car",
+            "image": "scenes/storyworthy/ld-step-car.png",
+            "at": 160
+          }
+        ],
+        "callout": "The listener fills the gap.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-toy",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the briefcase at the door",
+        "action": "the door has not yet opened",
+        "payoff": "the five-second moment is about to arrive"
+      },
+      "annotatedScene": {
+        "image": "scenes/storyworthy/ld-porch-door.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 640,
+            "rx": 150,
+            "label": "the briefcase",
+            "at": 50
+          },
+          {
+            "cx": 1300,
+            "cy": 300,
+            "rx": 170,
+            "label": "a blue door",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-porch",
+      "fromFrame": 1080
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the slip and the bag",
+        "action": "a small moment goes in",
+        "payoff": "any ordinary day has a story"
+      },
+      "thumbnailHero": true,
+      "annotatedScene": {
+        "image": "scenes/storyworthy/ld-thumb-slip.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1000,
+            "cy": 520,
+            "rx": 130,
+            "label": "one moment",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1260
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
