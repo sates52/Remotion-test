@@ -600,6 +600,26 @@ function bookState(slug, root = ROOT) {
   // READY only on a fresh PASS judged on the film as it is now
   if (last.fresh && last.pass && !filmChanged) {
     stage("mute", "done", line(last));
+    // look (2026-12-18, YPP "repetitive content"): how alike does THIS film look to the channel's newest published films?
+    // Measured on the FINAL film (a PASS verdict is on it), bound to the config's SHA; report only — the bar
+    // (quality-policy visualSameness.reviewAlike) flags REVIEW in the line, no stage stops on it. Frames render on Actions.
+    {
+      let VRm = null; try { VRm = require("./lib/visual-record"); } catch {}
+      const pol = (readJSON(path.join(root, "data", "quality-policy.json")) || {}).visualSameness;
+      const refs = VRm && pol ? VRm.pickReferences(root, slug, 5) : [];
+      if (!VRm || !pol) stage("look", "n/a", !VRm ? "no visual-record tool in this code" : "no visualSameness policy in this checkout");
+      else if (!refs.length) stage("look", "n/a", "no published film with a planned config on disk to compare with");
+      else {
+        const rec = VRm.readRecord(root, slug), cfgSha = VRm.configSha(root, slug);
+        if (!rec || !cfgSha || rec.configSha256 !== cfgSha) {
+          stage("look", "todo", rec ? "record older than the film (config changed)" : "not measured");
+          go("look", `Measure how alike this film looks to the channel's newest films (${refs.length}: ${refs.join(", ")}) — stills render on GitHub Actions, minutes: run it in the background`,
+            `node scripts/visual-sameness.js book --slug=${slug}`, "report only: REVIEW (nearest film at or over visualSameness.reviewAlike) is named in the hand-off, never a stop; the operator decides");
+          return finish(st);
+        }
+        stage("look", "done", `${rec.verdict}: ${VRm.summarize(rec)}`);
+      }
+    }
     // READY is ONLY preview-ready's own recorded PASS for this exact config, after this tally (2026-10-26: Do Over was
     // reported HAZIR while preview-ready had exited 1)
     const pr = readJSON(path.join(B, "preview-ready.json"));

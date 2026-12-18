@@ -202,6 +202,22 @@ try {
   Wt(path.join(B, "mute-test.json"), { runs: [runRow("final", 3, 2), runRow("run2", 1, 5)] });
   s = state(R);
   t("fresh PASS (WRONG 1/30, dead 5/30 — the bars) on the current film -> READY_CHECK, READY only from preview-ready", s.state === "READY_CHECK" && /preview-ready/.test(s.next.command), JSON.stringify(s.stages.slice(-1)));
+  // look (2026-12-18): visual sameness is a measured stage on the FINAL film — report only, never a stop
+  {
+    const POL = path.join(R, "data", "quality-policy.json"), REG = path.join(R, "PUBLISHED_BOOKS.md"), REFC = path.join(R, "books", "ref-film", "config.antidote.json");
+    const VRt = require("./lib/visual-record");
+    W(POL, { visualSameness: { reviewAlike: 0.65 } }); W(REG, "| 1 | `ref-film` | **R** | 2026-10-01 | x |\n"); W(REFC, { scenes: [] });
+    s = state(R);
+    t("look: a PASS film not yet measured -> CONTINUE look (visual-sameness.js book), not READY_CHECK", s.state === "CONTINUE" && s.next.stage === "look" && /visual-sameness\.js book --slug=zz-book/.test(s.next.command), JSON.stringify(s.next));
+    const lcfg = VRt.configSha(R, "zz-book");
+    W(VRt.recordPath(R, "zz-book"), { slug: "zz-book", configSha256: "0".repeat(64), refs: ["ref-film"], nearest: { to: "ref-film", alike: 0.7 }, reviewAlike: 0.65, verdict: "REVIEW", pairs: [] }); s = state(R);
+    t("look: a record of another config is stale -> measured again", s.state === "CONTINUE" && s.next.stage === "look", JSON.stringify(s.next));
+    W(VRt.recordPath(R, "zz-book"), { slug: "zz-book", configSha256: lcfg, refs: ["ref-film"], nearest: { to: "ref-film", alike: 0.7 }, reviewAlike: 0.65, verdict: "REVIEW", pairs: [] }); s = state(R);
+    t("look: REVIEW is reported, never a stop -> READY_CHECK", s.state === "READY_CHECK" && s.stages.some((x) => x.key === "look" && x.status === "done" && /REVIEW/.test(x.detail)), JSON.stringify(s.stages.filter((x) => x.key === "look")));
+    for (const p of [POL, REG, REFC, VRt.recordPath(R, "zz-book")]) fs.rmSync(p, { force: true });
+    s = state(R);
+    t("look: no policy / no reference film -> n/a (older pins, fixtures)", s.state === "READY_CHECK" && s.stages.some((x) => x.key === "look" && x.status === "n/a"), JSON.stringify(s.stages.filter((x) => x.key === "look")));
+  }
   // READY = preview-ready's own recorded PASS for this exact config, after the tally (2026-10-26)
   const PR = path.join(B, "preview-ready.json");
   const cfgSha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(B, "config.antidote.json"))).digest("hex");

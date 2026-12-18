@@ -8,6 +8,10 @@
  *        a book produced in its own worktree: `dracula@../wt-book-dracula` (its config is read there, its code is NOT used:
  *        the stills render on this checkout's engine — the look of the planned config, not of its pinned engine)
  *   node scripts/visual-sameness.js cloud   --slugs=a,b,c [--frames=24] [--tag=<name>]      plan + push + fetch + compare, waits
+ *   node scripts/visual-sameness.js book    --slug=<slug> [--against=a,b,c] [--frames=12] [--book-root=<checkout>]
+ *        THE PREVIEW STAGE (preview-state "look", 2026-12-18): this book against the newest published films whose config is
+ *        on disk (lib/visual-record.js), cloud run, then books/<slug>/visual-sameness.json bound to the book's config SHA.
+ *        Report only; takes minutes on Actions — run it in the background. Nothing renders on this PC.
  *   node scripts/visual-sameness.js compare --tag=<name> | --dir=<stills dir> [--json]      the matrix from stills on disk
  * Output: audit/visual-sameness/<tag>/visual-sameness.json + a table: every film's nearest film (layout = pHash,
  * palette = colour histogram, alike = their mean), the pairs, the dark share. Report only; the bar is the operator's
@@ -99,7 +103,7 @@ function report(films, where) {
   const out = { tag: TAG, at: new Date().toISOString(), frames: Object.fromEntries(ids.map((id) => [id, films[id].length])), ...r };
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(path.join(DIR, "visual-sameness.json"), JSON.stringify(out, null, 2));
-  if (args.json) { console.log(JSON.stringify(out, null, 2)); return; }
+  if (args.json) { console.log(JSON.stringify(out, null, 2)); return out; }
   const pct = (x) => `${(x * 100).toFixed(0).padStart(3)} %`;
   // the bar (data/quality-policy.json → visualSameness.reviewAlike, operator 2026-11-23): a film whose nearest film is at
   // or over it looks like the shelf; measured: old films 72–73 % to each other, Dracula (Film Flow) 58–61 % to them
@@ -115,6 +119,7 @@ function report(films, where) {
   { const w2 = r.pairs.filter((p) => p.trueSamenessV2 != null).sort((x, y) => y.trueSamenessV2 - x.trueSamenessV2)[0]; if (w2) console.log(`   trueSamenessV2 (Lab, chance-corrected): highest pair ${w2.a} ↔ ${w2.b} ${pct(w2.trueSamenessV2)} (target ≤ ${pct(VS.TRUE_TARGET_V2)}; report only)`); }
   { const worst = r.pairs.filter((p) => p.trueSameness != null).sort((x, y) => y.trueSameness - x.trueSameness)[0]; if (worst) console.log(`   calibrated trueSameness: highest pair ${worst.a} ↔ ${worst.b} ${pct(worst.trueSameness)} (target ≤ ${pct(TRUE_TARGET)}; report only — the operator decides whether it becomes a bar)`); }
   console.log(`   → ${path.relative(ROOT, path.join(DIR, "visual-sameness.json")).replace(/\\/g, "/")} (report; the bar is quality-policy visualSameness.reviewAlike — no stage stops on it yet)`);
+  return out;
 }
 const run = (label, argv) => { console.log(`\n── ${label}`); const r = spawnSync(process.execPath, [path.join(__dirname, "stills-cloud.js"), ...argv], { cwd: CODE, stdio: "inherit" }); if (r.status !== 0) { console.error(`visual-sameness: ${label} failed (exit ${r.status}). Nothing was rendered on this PC.`); process.exit(r.status || 1); } };
 
@@ -127,7 +132,23 @@ if (cmd === "plan" || cmd === "cloud") {
   for (const m of manifests) run(`push ${m.engine} to GitHub Actions`, ["push", `--manifest=${m.manifest}`, `--tag=${m.tag}`]);
   for (const m of manifests) run(`wait + download ${m.engine}`, ["fetch", `--tag=${m.tag}`, `--out=${m.out}`, "--wait-min=60"]);
   report(collect(manifests.map((m) => m.out)), DIR);
+} else if (cmd === "book") {
+  const VR = require("./lib/visual-record");
+  const slug = String(args.slug || "");
+  if (!slug) { console.error("usage: node scripts/visual-sameness.js book --slug=<slug> [--against=a,b,c] [--frames=12]"); process.exit(2); }
+  if (!VR.configFileOf(ROOT, slug)) { console.error(`✗ ${slug}: no planned config under ${ROOT}/books/${slug} (run make-book first)`); process.exit(2); }
+  const refs = typeof args.against === "string" ? args.against.split(",").map((x) => x.trim()).filter(Boolean) : VR.pickReferences(ROOT, slug, 5);
+  if (!refs.length) { console.error("✗ no published film with a planned config on disk to compare with (PUBLISHED_BOOKS.md register ∩ books/*/config.*.json)"); process.exit(2); }
+  console.log(`── ${slug} against ${refs.length} published film(s): ${refs.join(", ")}`);
+  const manifests = plan([slug, ...refs]);
+  for (const m of manifests) run(`push ${m.engine} to GitHub Actions`, ["push", `--manifest=${m.manifest}`, `--tag=${m.tag}`]);
+  for (const m of manifests) run(`wait + download ${m.engine}`, ["fetch", `--tag=${m.tag}`, `--out=${m.out}`, "--wait-min=60"]);
+  const out = report(collect(manifests.map((m) => m.out)), DIR);
+  const bar = ((read(path.join(ROOT, "data", "quality-policy.json")) || {}).visualSameness || {}).reviewAlike;
+  const rec = VR.buildRecord(ROOT, slug, out, { tag: TAG, refs, frames: FRAMES, bar });
+  fs.writeFileSync(VR.recordPath(ROOT, slug), JSON.stringify(rec, null, 2) + "\n");
+  console.log(`✓ books/${slug}/visual-sameness.json — ${rec.verdict}: ${VR.summarize(rec)}`);
 } else if (cmd === "compare") {
   const dirs = typeof args.dir === "string" ? [path.resolve(args.dir)] : ["antidote", "vox"].map((e) => path.join(DIR, e, "stills"));
   report(collect(dirs), dirs.join(", "));
-} else { console.error("usage: node scripts/visual-sameness.js plan|cloud --slugs=… | compare --tag=<name>|--dir=<stills>"); process.exit(2); }
+} else { console.error("usage: node scripts/visual-sameness.js plan|cloud --slugs=… | book --slug=<slug> | compare --tag=<name>|--dir=<stills>"); process.exit(2); }
