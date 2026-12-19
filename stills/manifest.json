@@ -1,0 +1,75 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev storyworthy",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/storyworthy/ld-tote-over.png",
+  "public/scenes/storyworthy/ld-tote-reach.png",
+  "public/scenes/storyworthy/ld-cafe-room.png",
+  "public/scenes/storyworthy/ld-dan.png",
+  "public/scenes/storyworthy/ld-dicks.png",
+  "public/scenes/storyworthy/ld-nuggets.png",
+  "public/scenes/storyworthy/ld-log.png",
+  "public/scenes/storyworthy/ld-er-doors.png",
+  "public/scenes/storyworthy/ld-step-rope.png",
+  "public/scenes/storyworthy/ld-step-hole.png",
+  "public/scenes/storyworthy/ld-step-road.png",
+  "public/scenes/storyworthy/ld-step-car.png",
+  "public/scenes/storyworthy/ld-porch-door.png",
+  "public/scenes/storyworthy/ld-thumb-slip.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1026,
+    1206,
+    1386
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1080,
+    "to": 1439,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "982e92d81e876d8a",
+ "files": {
+  "stills/configs/config.json": "543d0d7a1e4d9331a06e929cffe36a7a218118f0049834d9076649d15392bc36"
+ },
+ "builtAt": "2026-12-19T08:30:32.961Z"
+}
