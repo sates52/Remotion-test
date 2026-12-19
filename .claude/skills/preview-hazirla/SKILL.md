@@ -213,6 +213,22 @@ the NOT READY preview, nothing else). A changed config or a new finding is never
   storyboard / bible / icons and continue.
 - `judge` stopping with "filed under the wrong images" is a describer error: a NEW fresh describer, never the same
   `blind.json` (counts as a transient attempt of `mute`).
+- **Image generation blocked (hosted Flux refuses / returns black PNGs / endpoint gone) — Colab fallback (2026-12-19).**
+  Symptom: `assets.report.json` says "ok" but the PNGs are ~6 KB and black (generate-assets accepts any base64 and
+  ignores `finishReason`); confirm with ONE harmless prompt ("a red apple on a wooden table") before blaming the book's
+  prompts. If the service itself is the problem (storyworthy: flux.2-klein-4b and flux-3-image-klein, 3 NVIDIA accounts,
+  every prompt CONTENT_FILTERED), do NOT burn calls, do NOT switch provider or spend money on your own: tell the operator
+  (Turkish) to run the open-weights FLUX.2-klein-4B on a free Google Colab GPU, which produced 14/14 real images:
+  1. `python scripts/antidote-v2-pilot/colab-flux.py pack --prompts=<prompts json>` (look-dev: `books/<slug>/lookdev/prompts.lookdev.json`;
+     scenes: the book's Flux prompts file) writes `colab-cell.py` = the exact prompts generate-assets would send, only for
+     jobs with no real image (`--only=id,id`, `--all`; ≤ ~60 per cell).
+  2. Give the operator the two Colab cells (`!pip -q install -U git+https://github.com/huggingface/diffusers transformers accelerate sentencepiece protobuf`,
+     then the file's content), Runtime > GPU. T4 prints `BLACK?` on fp16 overflow → L4/A100. `flux-pack.zip` downloads.
+  3. `colab-flux.py ingest --prompts=<same json> --zip=<zip>`: refuses black images, places the PNGs under `public/<outDir>/`
+     (cutouts via cutout.py); generate-assets then prints `[CACHE]` for them. Replacing the black files is the only overwrite
+     (they are worthless generated artifacts; still say so in the report). Then re-run the step that needed the images.
+  The look can drift from the hosted model (copperplate holds on figures, scenes may turn photographic): look-dev approval
+  is the operator's anyway; report drift honestly, never as a pass. Not a gate bypass — no engine code, no new paid provider.
 - Never edit engine code, gates, thresholds or how a bar is computed; never hand-edit `config.*.json`; never draw a new
   holdout from an open seal or on an unchanged film; never report a FAILED mute test as PASS.
 
