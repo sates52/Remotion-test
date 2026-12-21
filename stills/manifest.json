@@ -1,0 +1,290 @@
+{
+ "schema": "stills/1",
+ "name": "mute storyworthy final",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/storyworthy/blank_laptop_desk.png",
+  "public/scenes/storyworthy/c2_audience_puzzled.png",
+  "public/scenes/storyworthy/c2_crumpled_pages.png",
+  "public/scenes/storyworthy/c2_dinner_table_far.png",
+  "public/scenes/storyworthy/c2_garage_mower.png",
+  "public/scenes/storyworthy/c2_neat_stack.png",
+  "public/scenes/storyworthy/c2_one_card.png",
+  "public/scenes/storyworthy/c2_stage_house_dark.png",
+  "public/scenes/storyworthy/c2_teller_butterfly.png",
+  "public/scenes/storyworthy/c3_car_list_page.png",
+  "public/scenes/storyworthy/c3_crumpled_page.png",
+  "public/scenes/storyworthy/c3_desk_notebook.png",
+  "public/scenes/storyworthy/c3_faded_photo.png",
+  "public/scenes/storyworthy/c3_fancy_dinner.png",
+  "public/scenes/storyworthy/c3_grapes_table.png",
+  "public/scenes/storyworthy/c3_kitchen_timer.png",
+  "public/scenes/storyworthy/c3_letter_notebook.png",
+  "public/scenes/storyworthy/c3_matthew_pen_hover.png",
+  "public/scenes/storyworthy/c3_newcomer_lean.png",
+  "public/scenes/storyworthy/c3_newcomer_pen_ready.png",
+  "public/scenes/storyworthy/c4_empty_highway.png",
+  "public/scenes/storyworthy/c4_empty_table.png",
+  "public/scenes/storyworthy/c4_greeting_card.png",
+  "public/scenes/storyworthy/c4_guests_row.png",
+  "public/scenes/storyworthy/c4_newcomer_glass.png",
+  "public/scenes/storyworthy/c4_newcomer_worried.png",
+  "public/scenes/storyworthy/c4_pitch_hands.png",
+  "public/scenes/storyworthy/c4_stranded_car.png",
+  "public/scenes/storyworthy/c4_toast_table.png",
+  "public/scenes/storyworthy/c4_wallet_hall.png",
+  "public/scenes/storyworthy/c5_back_seat_empty.png",
+  "public/scenes/storyworthy/c5_blank_card.png",
+  "public/scenes/storyworthy/c5_calendar_pages.png",
+  "public/scenes/storyworthy/c5_grandma_stand.png",
+  "public/scenes/storyworthy/c5_report_desk.png",
+  "public/scenes/storyworthy/c5_two_hands_car.png",
+  "public/scenes/storyworthy/c5_windshield.png",
+  "public/scenes/storyworthy/c6_corridor_cup.png",
+  "public/scenes/storyworthy/c6_highway_night.png",
+  "public/scenes/storyworthy/c6_rabbits_home.png",
+  "public/scenes/storyworthy/c7_audience_groan.png",
+  "public/scenes/storyworthy/c7_audience_laugh.png",
+  "public/scenes/storyworthy/c7_mouth_speaking.png",
+  "public/scenes/storyworthy/c7_pen_blank.png",
+  "public/scenes/storyworthy/c7_sheet_row81.png",
+  "public/scenes/storyworthy/c7_tangled_threads.png",
+  "public/scenes/storyworthy/dad_birthday_table.png",
+  "public/scenes/storyworthy/desk_night_bg.png",
+  "public/scenes/storyworthy/newcomer_slumped_typing.png",
+  "public/scenes/storyworthy/newcomer_theatrical_sweep.png",
+  "public/scenes/storyworthy/sw8-charlie-refuse.png",
+  "public/scenes/storyworthy/sw8-charlie-squirm.png",
+  "public/scenes/storyworthy/sw8-dinner-room.png",
+  "public/scenes/storyworthy/sw8-guests-lean.png",
+  "public/scenes/storyworthy/sw8-inhabit-table.png",
+  "public/scenes/storyworthy/sw8-matt-glass.png",
+  "public/scenes/storyworthy/sw8-matt-seated.png",
+  "public/scenes/storyworthy/sw8-perform-pose.png",
+  "public/scenes/storyworthy/sw8-table-easy.png",
+  "public/scenes/storyworthy/sw8-table-stage.png",
+  "public/scenes/storyworthy/sw8-train-bathroom.png",
+  "public/scenes/storyworthy/sw8-train-car.png",
+  "public/scenes/storyworthy/toast_table_bg.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-01",
+   "config": "configs/config.json",
+   "frames": [
+    495
+   ]
+  },
+  {
+   "id": "scene-25",
+   "config": "configs/config.json",
+   "frames": [
+    6826
+   ]
+  },
+  {
+   "id": "scene-29",
+   "config": "configs/config.json",
+   "frames": [
+    7778
+   ]
+  },
+  {
+   "id": "scene-36",
+   "config": "configs/config.json",
+   "frames": [
+    9583
+   ]
+  },
+  {
+   "id": "scene-37",
+   "config": "configs/config.json",
+   "frames": [
+    9881
+   ]
+  },
+  {
+   "id": "scene-47",
+   "config": "configs/config.json",
+   "frames": [
+    12332
+   ]
+  },
+  {
+   "id": "scene-73",
+   "config": "configs/config.json",
+   "frames": [
+    19639
+   ]
+  },
+  {
+   "id": "scene-74",
+   "config": "configs/config.json",
+   "frames": [
+    19874
+   ]
+  },
+  {
+   "id": "scene-86",
+   "config": "configs/config.json",
+   "frames": [
+    22790
+   ]
+  },
+  {
+   "id": "scene-87",
+   "config": "configs/config.json",
+   "frames": [
+    23134
+   ]
+  },
+  {
+   "id": "scene-91",
+   "config": "configs/config.json",
+   "frames": [
+    24169
+   ]
+  },
+  {
+   "id": "scene-97",
+   "config": "configs/config.json",
+   "frames": [
+    25394
+   ]
+  },
+  {
+   "id": "scene-117",
+   "config": "configs/config.json",
+   "frames": [
+    30998
+   ]
+  },
+  {
+   "id": "scene-119",
+   "config": "configs/config.json",
+   "frames": [
+    31403
+   ]
+  },
+  {
+   "id": "scene-133",
+   "config": "configs/config.json",
+   "frames": [
+    35395
+   ]
+  },
+  {
+   "id": "scene-134",
+   "config": "configs/config.json",
+   "frames": [
+    35646
+   ]
+  },
+  {
+   "id": "scene-147",
+   "config": "configs/config.json",
+   "frames": [
+    39018
+   ]
+  },
+  {
+   "id": "scene-165",
+   "config": "configs/config.json",
+   "frames": [
+    43990
+   ]
+  },
+  {
+   "id": "scene-167",
+   "config": "configs/config.json",
+   "frames": [
+    44591
+   ]
+  },
+  {
+   "id": "scene-169",
+   "config": "configs/config.json",
+   "frames": [
+    45092
+   ]
+  },
+  {
+   "id": "scene-178",
+   "config": "configs/config.json",
+   "frames": [
+    47288
+   ]
+  },
+  {
+   "id": "scene-191",
+   "config": "configs/config.json",
+   "frames": [
+    50703
+   ]
+  },
+  {
+   "id": "scene-213",
+   "config": "configs/config.json",
+   "frames": [
+    56613
+   ]
+  },
+  {
+   "id": "scene-223",
+   "config": "configs/config.json",
+   "frames": [
+    59194
+   ]
+  },
+  {
+   "id": "scene-235",
+   "config": "configs/config.json",
+   "frames": [
+    61952
+   ]
+  },
+  {
+   "id": "scene-240",
+   "config": "configs/config.json",
+   "frames": [
+    63360
+   ]
+  },
+  {
+   "id": "scene-242",
+   "config": "configs/config.json",
+   "frames": [
+    63922
+   ]
+  },
+  {
+   "id": "scene-259",
+   "config": "configs/config.json",
+   "frames": [
+    67831
+   ]
+  },
+  {
+   "id": "scene-263",
+   "config": "configs/config.json",
+   "frames": [
+    68685
+   ]
+  },
+  {
+   "id": "scene-271",
+   "config": "configs/config.json",
+   "frames": [
+    70593
+   ]
+  }
+ ],
+ "inputHash": "19d3130f7dcc304b",
+ "files": {
+  "stills/configs/config.json": "065f216de5aecb1fee3bc7be226eae4968a17823a0988c831abb841ecde6c8ab"
+ },
+ "builtAt": "2026-12-21T10:17:11.520Z"
+}
