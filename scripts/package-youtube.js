@@ -19,16 +19,42 @@ if (!slug) {
 
 // YouTube READY gate (2026-10-28): the upload bundle is built only from a pack that passed lint-titles.js --pack —
 // never "TODO" titles, a scaffold description, cut-off chapter labels or a rolling raw VTT (Margery Kempe, TFS).
-// The film is never affected. --allow-unready="<the operator's reason>" packages anyway and says so on every line.
-const { lintPack } = require('./lib/title-lint');
+// The film is never affected. --allow-unready="<the operator's reason>" applies only to non-ProducerNote pack issues
+// and NEVER waives NO_PRODUCER_NOTE or PRODUCER_NOTE_NOT_IN_DESCRIPTION (operator policy 2026-12-21).
+const { lintPack, producerNoteErrors, NON_WAIVABLE_PACK_ERRORS } = require('./lib/title-lint');
 const pack = lintPack(slug, ROOT);
 const allowUnready = typeof args['allow-unready'] === 'string' && args['allow-unready'].trim();
+
+// Operator policy (2026-12-21): Producer's Note is NEVER skippable — not even with --allow-unready ("Notsuz devam").
+// Check directly via producerNoteErrors() even if lintPack() returned early on NO_META so a missing book.json take
+// can never slip through.
+const nonWaivable = pack.errors.filter((e) =>
+  NON_WAIVABLE_PACK_ERRORS.some((code) => e === code || e.startsWith(`${code}:`))
+);
+if (!nonWaivable.length) {
+  for (const e of producerNoteErrors(slug, ROOT)) nonWaivable.push(e);
+}
+if (nonWaivable.length) {
+  console.error(`\n❌ Producer's Note REQUIRED — ${slug} (cannot be skipped with --allow-unready):`);
+  for (const e of nonWaivable) console.error(`   ✗ ${e}`);
+  const others = pack.errors.filter((e) => !nonWaivable.includes(e));
+  if (others.length) {
+    console.error(`\n   Other pack problem(s) (${others.length}):`);
+    for (const e of others) console.error(`   ✗ ${e}`);
+  }
+  console.error(`\n   Record the operator's note first (never skipped):`);
+  console.error(`     1) node scripts/producer-note.js --slug=${slug} --question`);
+  console.error(`     2) node scripts/producer-note.js --slug=${slug} --tr="<operator's Turkish>" --note="<English ≤ 180>"`);
+  console.error(`     3) Put the note in the description (plan-meta / plan-antidote-meta) and run: node scripts/lint-titles.js --slug=${slug} --pack`);
+  process.exit(3);
+}
+
 if (pack.status !== 'READY') {
   console.error(`\n❌ YouTube NOT READY — ${slug} (${pack.errors.length} problem(s)):`);
   for (const e of pack.errors) console.error(`   ✗ ${e}`);
   if (!allowUnready) {
     console.error(`\n   Fix the pack, then: node scripts/lint-titles.js --slug=${slug} --pack`);
-    console.error(`   (only the operator may package it anyway: --allow-unready="<reason>")`);
+    console.error(`   (only the operator may waive non-ProducerNote pack issues: --allow-unready="<reason>")`);
     process.exit(3);
   }
   console.warn(`\n⚠ packaging an UNREADY pack on the operator's reason: "${allowUnready}"`);

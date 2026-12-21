@@ -15,6 +15,8 @@
  * He asks NotebookLM (it has the book), comments on what comes back, and sends his sentence; the agent turns it into
  * English. An agent never records a note of its own: without --tr (his words) this refuses.
  * Record it BEFORE make-book: a note added after the preview was sealed changes the film (a new verdict would be due).
+ * Mandatory on every upload (operator policy 2026-12-21): package-youtube.js refuses NO_PRODUCER_NOTE and
+ * PRODUCER_NOTE_NOT_IN_DESCRIPTION even when --allow-unready is passed.
  */
 const fs = require("fs");
 const path = require("path");

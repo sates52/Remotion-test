@@ -444,11 +444,9 @@ function lintPack(slug, root = ROOT) {
   for (const e of same.errors) errors.push(e);
   for (const w of same.warnings) warnings.push(w);
 
-  // 3c. the human behind the film (operator decision 2026-11-20 / 2026-11-23): the producer's note — the operator's own
-  // sentence (book.json take, recorded by producer-note.js) — opens the description. A pack without it is not uploaded.
-  const take = man.take && man.take.by === "operator" && String(man.take.note || "").trim() ? String(man.take.note).trim() : null;
-  if (!take) errors.push(`NO_PRODUCER_NOTE: book.json has no operator take (node scripts/producer-note.js --slug=${slug} --question=… then --tr=… --note=…) — the producer's note is the human element of every upload`);
-  else if (!norm(desc).includes(norm(take).slice(0, 60))) errors.push(`PRODUCER_NOTE_NOT_IN_DESCRIPTION: the operator's note ("${take.slice(0, 50)}…") is not in the description — regenerate the pack (plan-meta / plan-antidote-meta) or paste it as the first line`);
+  // 3c. the human behind the film (operator decision 2026-11-20 / 2026-11-23 / 2026-12-21): the producer's note — the operator's own
+  // sentence (book.json take, recorded by producer-note.js) — opens the description. Mandatory and non-waivable even with --allow-unready.
+  for (const e of producerNoteErrors(slug, root, desc)) errors.push(e);
 
   // 3d. AI disclosure (operator decision 2026-11-23): synthetic narration → Studio "Altered content = Yes" on every video,
   // and the pack records that it is to be ticked.
@@ -555,7 +553,29 @@ PACK CONTRACT (lint-titles.js --pack, 2026-11-23 — YouTube reads the channel's
   (no "Subscribe for more book breakdowns", no "Best for readers studying … spoilers included"). Chapters + the
   producer's note line are exempt.
 - Tags name the book (its people, places, things, ideas) — at most 2 channel-staple tags (on ≥ 3 other packs); hashtags
-  = #<Title> #<Author> + at most one shared. The producer's note (book.json take, operator) opens the description.
+  = #<Title> #<Author> + at most one shared. The producer's note (book.json take, operator) opens the description and is mandatory on every upload (cannot be skipped even with --allow-unready).
 - youtube-meta.alteredContent = true and the checklist's "Altered content → Yes" line (synthetic narration).`;
 
-module.exports = { lintTitleSet, lintBook, lintPack, lintPackSameness, packSamenessPolicy, PACK_SAMENESS_DEFAULT, descriptionLines, descriptionRuns, placeholderIn, PLACEHOLDER_RE, SCAFFOLD_SENTINELS, channelCorpus, packEntry, narrationOf, shortTitleOf, angleWords, identityWords, TITLE_RULES, STOCK_PHRASES };
+const NON_WAIVABLE_PACK_ERRORS = ["NO_PRODUCER_NOTE", "PRODUCER_NOTE_NOT_IN_DESCRIPTION"];
+
+/** Operator's producer's note in books/<slug>/book.json (mandatory on every upload; non-waivable even with --allow-unready, operator policy 2026-12-21). */
+function readOperatorTake(slug, root = ROOT) {
+  const man = tryJson(path.join(root, rel.manifest(slug))) || {};
+  return man.take && man.take.by === "operator" && String(man.take.note || "").trim()
+    ? String(man.take.note).trim()
+    : null;
+}
+
+/** Returns NO_PRODUCER_NOTE / PRODUCER_NOTE_NOT_IN_DESCRIPTION errors. Pass desc=null to check book.json only. */
+function producerNoteErrors(slug, root = ROOT, desc = null) {
+  const errs = [];
+  const take = readOperatorTake(slug, root);
+  if (!take) {
+    errs.push(`NO_PRODUCER_NOTE: book.json has no operator take (node scripts/producer-note.js --slug=${slug} --question then --tr=… --note=…) — the producer's note is mandatory on every upload and cannot be skipped with --allow-unready`);
+  } else if (desc !== null && !norm(String(desc || "")).includes(norm(take).slice(0, 60))) {
+    errs.push(`PRODUCER_NOTE_NOT_IN_DESCRIPTION: the operator's note ("${take.slice(0, 50)}…") is not in the description — regenerate the pack (plan-meta / plan-antidote-meta) or paste it as the first line`);
+  }
+  return errs;
+}
+
+module.exports = { lintTitleSet, lintBook, lintPack, lintPackSameness, packSamenessPolicy, PACK_SAMENESS_DEFAULT, descriptionLines, descriptionRuns, placeholderIn, PLACEHOLDER_RE, SCAFFOLD_SENTINELS, channelCorpus, packEntry, narrationOf, shortTitleOf, angleWords, identityWords, TITLE_RULES, STOCK_PHRASES, NON_WAIVABLE_PACK_ERRORS, readOperatorTake, producerNoteErrors };

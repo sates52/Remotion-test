@@ -99,3 +99,11 @@ Only a face-intro clip exists. For a faceless channel, brand identity is the mai
 - **`the-remains-of-the-day`** proceeds as-is; a new book starts next (recommend shipping Phase 6A P0 fixes before merging any new Phase 5a/6 book).
 
 ---
+
+## 2026-12-21 — Producer's Note made strictly non-waivable
+
+- Operator policy (following the NexLev Demonetization Risk Checklist review): `ProducerNote` (`NO_PRODUCER_NOTE` and `PRODUCER_NOTE_NOT_IN_DESCRIPTION`) is now mandatory on **every** YouTube upload bundle and **cannot be bypassed with `--allow-unready`** (e.g. `"Notsuz devam"`).
+- `scripts/package-youtube.js` hard-blocks missing or unincluded operator notes via `scripts/lib/title-lint.js` (`NON_WAIVABLE_PACK_ERRORS`, `readOperatorTake`, `producerNoteErrors`) before creating any bundle directory.
+- `scripts/preview-ready.js` reports an early advisory warning when `book.json` or `config.<engine>.json` lacks the operator's note; `.claude/skills/notebooklm-prompt/SKILL.md` no longer permits skipping it.
+
+---
