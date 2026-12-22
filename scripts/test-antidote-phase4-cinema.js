@@ -250,6 +250,18 @@ test("11. cinema-audit + lookdev-preview config: summary of the six measures; fr
   assert.ok(st[1].frame >= 150 && st[1].frame < 350);
 });
 
+test("12. look-dev on a minorHarm book: the frame's scene device reaches the Flux guard (ninth-house, 14/14 rejected)", () => {
+  const src = fs.readFileSync(path.join(__dirname, "lookdev-preview.js"), "utf8");
+  assert.ok(/\.\.\.\(f\.scene \|\| \{\}\), i: k/.test(src), "lookdev-preview spreads f.scene into the beats it gives buildPrompts10x");
+  const B10 = require("./lib/build-10x-prompts");
+  const req = { id: "ld-place", prompt: "an empty stone library at dusk, no people", path: "scenes/x/ld-place.png" };
+  const frame = { assetRequests: [req], scene: { annotatedScene: { image: "scenes/x/ld-place.png" } } };
+  const withScene = B10.buildPrompts10x({ slug: "x", beats: [{ ...frame.scene, i: 0, assetRequests: frame.assetRequests }], pack: { artLock: "gouache" }, minorHarm: true });
+  assert.ok(!withScene.rejected.some((r) => /minorHarm guard rejected "ld-place"/.test(r.reason)), "device beat passes the device guard");
+  const bare = B10.buildPrompts10x({ slug: "x", beats: [{ i: 0, assetRequests: frame.assetRequests }], pack: { artLock: "gouache" }, minorHarm: true });
+  assert.ok(bare.rejected.some((r) => /minorHarm guard rejected "ld-place"/.test(r.reason)), "a beat without a device is still refused");
+});
+
 (async () => {
   for (const [name, fn] of tests) {
     try { await fn(); passed++; console.log(`  PASS  ${name}`); } catch (e) { failed++; console.log(`  FAIL  ${name}\n        ${String(e && e.stack || e).split("\n").slice(0, 4).join("\n        ")}`); }

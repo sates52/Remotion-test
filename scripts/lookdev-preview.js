@@ -113,7 +113,7 @@ function main() {
 
   // 1. Flux assets the frames ask for (cached images are never regenerated; the implied-violence guard applies)
   const B10 = require("./lib/build-10x-prompts");
-  const built = B10.buildPrompts10x({ slug, beats: frames.map((f, k) => ({ i: k, assetRequests: f.assetRequests || [], narration: f.narration || "" })), pack: require("./lib/visual-dna").packWithDna({ artLock: (book.artDirection && book.artDirection.style) || "" }, book),
+  const built = B10.buildPrompts10x({ slug, beats: frames.map((f, k) => ({ ...(f.scene || {}), i: k, assetRequests: f.assetRequests || [], narration: f.narration || "" })), pack: require("./lib/visual-dna").packWithDna({ artLock: (book.artDirection && book.artDirection.style) || "" }, book),
     minorHarm: !!(book.engineProfile && book.engineProfile.minorHarm), violence: book.engineProfile && book.engineProfile.violence, cinema: Number(book.cinema) || 0 });
   built.warnings.forEach((w) => console.warn(`  ⚠ ${w}`));
   if (built.scenes.length) {
