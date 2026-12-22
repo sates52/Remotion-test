@@ -1,0 +1,58 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev ninth-house",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/ninth-house/ld-payne-calm.png",
+  "public/scenes/ninth-house/ld-payne-after.png",
+  "public/scenes/ninth-house/ld-bastone-armory.png",
+  "public/scenes/ninth-house/ld-theater-room.png",
+  "public/scenes/ninth-house/ld-elm-room.png",
+  "public/scenes/ninth-house/ld-phone.png",
+  "public/scenes/ninth-house/ld-cemetery.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1416
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1469,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "7c2adf317a22cfd8",
+ "files": {
+  "stills/configs/config.json": "9ed2d0a37753f678b81b3876c06d88e80450469f17e3495f63cdde46bba59516"
+ },
+ "builtAt": "2026-12-22T16:29:02.921Z"
+}
