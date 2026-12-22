@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "slug": "ninth-house",
+    "title": "Ninth House",
+    "author": "Leigh Bardugo",
+    "genre": "fantasy",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1470,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "storybookNoir",
+      "style": "1960s Swiss risograph print, two spot inks, misregistered overprint, bold geometric shapes, aquamarine, sepia and phthalo green color palette",
+      "mood": "crimsonNight",
+      "polarity": "light",
+      "typography": "condensed",
+      "annotationStyle": "spotlightMask",
+      "nodeShape": "filmStrip",
+      "layoutGrammar": "filmFrame",
+      "transitionFamily": "cinema",
+      "captionAlign": "center",
+      "captionStyle": "cinemaLower",
+      "surfaceFinish": "cinemaGlow",
+      "castMode": "vectorRig",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#A4EEE9",
+        "bgAlt": "#8AE0DA",
+        "surface": "#CCF9F5",
+        "surfaceBorder": "#6AB4AF",
+        "ink": "#001B1A",
+        "muted": "#00413F",
+        "accent": "#524800",
+        "accent2": "#205C0F",
+        "danger": "#B02A2D",
+        "positive": "#067132"
+      },
+      "fontDisplay": "\"Archivo Black\"",
+      "fontBody": "\"Space Grotesk\"",
+      "dnaMedium": "swissRiso",
+      "dnaTexture": "risoSpeckle",
+      "frame": "fullBleed16x9",
+      "captionArch": "serifItalicPlain",
+      "captionRecipe": {
+        "face": "bodyCaps",
+        "size": 44,
+        "block": "tape",
+        "align": "lowerThird",
+        "mark": "highlight",
+        "edge": "leftBar"
+      },
+      "cinematography": {
+        "editingStyle": "kineticEditorial",
+        "cameraTempo": "measured",
+        "colorContract": {
+          "baseLight": "motivated",
+          "actShiftHueDelta": -14,
+          "flashbackGrade": "desaturated",
+          "spotAccent": "accent2"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "Payne Whitney at night",
+        "action": "a quiet campus gains a coroner van",
+        "payoff": "the dean says rest easy"
+      },
+      "hookPoster": {
+        "kicker": "NEW HAVEN, DECEMBER",
+        "setup": "A girl is found dead at Yale.",
+        "payoff": "The dean says: rest easy.",
+        "beforeImage": "scenes/ninth-house/ld-payne-calm.png",
+        "afterImage": "scenes/ninth-house/ld-payne-van.png",
+        "beforeLabel": "Monday night",
+        "afterLabel": "Tuesday night",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "candlelight",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "Darlington and Alex in the armory",
+        "action": "a mentor lifts a box of moths",
+        "payoff": "Lethe scrubs Alex clean"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/ninth-house/ld-bastone-armory.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "darlington",
+            "image": "scenes/ninth-house/ld-darlington.png",
+            "x": 1320,
+            "y": 520,
+            "height": 640,
+            "enter": "fade"
+          },
+          {
+            "id": "alex",
+            "image": "scenes/ninth-house/ld-alex.png",
+            "x": 620,
+            "y": 640,
+            "height": 560,
+            "enter": "left",
+            "at": 20,
+            "action": "stepIn",
+            "actionAt": 70
+          }
+        ],
+        "banner": {
+          "text": "Il Bastone. Lethe at work.",
+          "at": 30
+        }
+      },
+      "id": "lookdev-ld-lethe",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the cracked railing",
+        "action": "ghosts bend a railing",
+        "payoff": "something outside the circle is wrong"
+      },
+      "annotatedScene": {
+        "image": "scenes/ninth-house/ld-theater-room.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 520,
+            "cy": 600,
+            "rx": 200,
+            "label": "the Grays press in",
+            "note": "terrified, all at once",
+            "at": 30
+          },
+          {
+            "cx": 1180,
+            "cy": 520,
+            "rx": 170,
+            "label": "a cracking railing",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-theater",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the Black Elm rite",
+        "action": "bells wake the void",
+        "payoff": "the rescue brings the monster closer",
+        "mechanismSpec": {
+          "cause": "four people ring Aurelian bells on the new moon",
+          "mechanism": [
+            "the bells shake",
+            "a void opens"
+          ],
+          "effect": "a hellbeast says Murder in Darlington's voice"
+        }
+      },
+      "annotatedScene": {
+        "image": "scenes/ninth-house/ld-elm-room.png",
+        "kenBurns": "panRight",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 430,
+            "rx": 200,
+            "label": "the void",
+            "at": 20
+          },
+          {
+            "cx": 520,
+            "cy": 500,
+            "rx": 170,
+            "label": "silver bells",
+            "at": 90
+          }
+        ],
+        "connectors": [
+          {
+            "from": 1,
+            "to": 0,
+            "verb": "wake",
+            "at": 110
+          }
+        ]
+      },
+      "id": "lookdev-ld-elm",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "Dean Sandow's payoff",
+        "action": "a dean pockets an envelope",
+        "payoff": "oversight is for sale"
+      },
+      "editorialSpread": {
+        "image": "scenes/ninth-house/ld-sandow.png",
+        "mediaSide": "left",
+        "kicker": "THE PAYOFF",
+        "headline": "Rest easy. Paid in full.",
+        "points": [
+          {
+            "label": "St. Elmo's needs a new tomb",
+            "detail": "a site with a magical nexus",
+            "at": 40
+          },
+          {
+            "label": "The dean is divorced and broke",
+            "detail": "a payoff solves it",
+            "at": 90
+          }
+        ]
+      },
+      "id": "lookdev-ld-payoff",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "how Lethe buries a murder",
+        "action": "one death becomes silence",
+        "payoff": "the institution sold its watching",
+        "mechanismSpec": {
+          "cause": "a girl is murdered on a nexus plot",
+          "mechanism": [
+            "the dean says rest easy",
+            "the case is closed as a domestic dispute",
+            "an envelope arrives"
+          ],
+          "effect": "Lethe stays silent for money"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "a girl is found dead",
+            "image": "scenes/ninth-house/ld-step-body.png",
+            "at": 10
+          },
+          {
+            "label": "\"rest easy\"",
+            "image": "scenes/ninth-house/ld-step-text.png",
+            "at": 60
+          },
+          {
+            "label": "case closed",
+            "image": "scenes/ninth-house/ld-step-file.png",
+            "at": 110
+          },
+          {
+            "label": "the envelope",
+            "image": "scenes/ninth-house/ld-step-envelope.png",
+            "at": 160
+          }
+        ],
+        "callout": "Oversight, for sale.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-cover",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the recording phone",
+        "action": "a phone records a dean's confession",
+        "payoff": "the case closes on tape"
+      },
+      "annotatedScene": {
+        "image": "scenes/ninth-house/ld-president-office.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 760,
+            "cy": 700,
+            "rx": 190,
+            "label": "recording",
+            "at": 60
+          }
+        ]
+      },
+      "id": "lookdev-ld-hero",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "Grove Street Cemetery",
+        "action": "a girl asks who will follow her into hell",
+        "payoff": "the heist on hell"
+      },
+      "annotatedScene": {
+        "image": "scenes/ninth-house/ld-cemetery.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 480,
+            "rx": 90,
+            "label": "one question",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}

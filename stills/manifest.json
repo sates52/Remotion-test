@@ -1,0 +1,60 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev ninth-house",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1416
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1469,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "6c33889e5d304ce5",
+ "files": {
+  "stills/configs/config.json": "9d39e0fffb50eb9bf764ca4f7811da853df237954ea15677d7fcd728c63eea73"
+ },
+ "builtAt": "2026-12-22T14:39:57.633Z"
+}
