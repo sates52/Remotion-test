@@ -117,7 +117,7 @@ refuses unless all agree within ±30 ms) → upload `public/captions/<slug>.yout
 Then the YouTube pack:
 ```bash
 node scripts/lint-titles.js --slug=<slug> --pack      # YouTube READY (titles, description, chapters, hook, clean.vtt)
-node scripts/package-youtube.js --slug=<slug>          # refuses an unready pack (metadata never blocks the render)
+node scripts/package-youtube.js --slug=<slug>          # refuses an unready pack; never waives NO_PRODUCER_NOTE / PRODUCER_NOTE_NOT_IN_DESCRIPTION even with --allow-unready
 ```
 Report with `.claude/skills/antidote-quality-handoff/SKILL.md` (Vox books: the same three facts).
 

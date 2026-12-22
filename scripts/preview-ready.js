@@ -218,6 +218,21 @@ if (engine) {
   // YouTube pack — ADVISORY, for upload, never part of the preview verdict. One row from title-lint's lintPack(slug, root)
   // when that module offers it (2026-10-28, feature-detected: another change adds it); else the two rows below.
   const tlMod = require("./lib/title-lint");
+  try {
+    const opTake = typeof tlMod.readOperatorTake === "function" ? tlMod.readOperatorTake(slug, ROOT) : null;
+    const cfgForTake = engine ? readJSON(path.join(BOOK, `config.${engine}.json`)) : null;
+    const inCfg = !cfgForTake || !!(cfgForTake.meta && cfgForTake.meta.take && cfgForTake.meta.take.note);
+    rows.push({
+      name: "producer's note (required before upload — cannot be skipped with --allow-unready)",
+      ok: !!opTake && inCfg,
+      advisory: true,
+      detail: !opTake
+        ? `missing in book.json — package-youtube.js will refuse even with --allow-unready; record BEFORE render so the on-screen card is in the film (node scripts/producer-note.js --slug=${slug} --question)`
+        : !inCfg
+          ? `recorded in book.json but missing from config.${engine}.json — re-run make-book so the on-screen card is rendered into the film`
+          : "",
+    });
+  } catch {}
   let packRow = null;
   if (typeof tlMod.lintPack === "function") {
     try {

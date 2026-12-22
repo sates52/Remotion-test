@@ -65,6 +65,16 @@ t("the skill tells every agent the same flow", () => {
   const s = read(".claude", "skills", "notebooklm-prompt", "SKILL.md");
   assert.ok(s.includes("Yapımcının notu") && s.includes("NOT in the audio prompt") && s.includes("producer-note.js --slug=<slug>") && s.includes("CHAT box"));
   assert.ok(s.includes("Never write the note yourself"));
+  assert.ok(!s.includes("If he passes, go on without it") && s.includes("--allow-unready"), "non-waivable policy documented in skill");
+});
+
+t("producer's note is non-waivable in title-lint and package-youtube", () => {
+  const tl = require("./lib/title-lint");
+  assert.deepStrictEqual(tl.NON_WAIVABLE_PACK_ERRORS, ["NO_PRODUCER_NOTE", "PRODUCER_NOTE_NOT_IN_DESCRIPTION"]);
+  assert.strictEqual(typeof tl.readOperatorTake, "function");
+  assert.strictEqual(typeof tl.producerNoteErrors, "function");
+  const pkg = read("scripts", "package-youtube.js");
+  assert.ok(pkg.includes("NON_WAIVABLE_PACK_ERRORS") && pkg.includes("producerNoteErrors") && pkg.includes("cannot be skipped with --allow-unready"));
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -145,7 +145,7 @@ hosts, its own five steps for a part, its own ending and its own on-screen part 
   Overview). Give him both; he uses one, gets three candidate opinions, and sends you the one he chose,
   changed, or his own sentence - in Turkish. Then: `node scripts/producer-note.js --slug=<slug> --tr="<his Turkish
   words, verbatim>" --note="<its English, first person, ≤ 180 characters>"`. Never write the note yourself and never
-  record one without his words (the tool refuses). If he passes, go on without it. Record it BEFORE make-book: it
+  record one without his words (the tool refuses). Mandatory on every upload (operator policy 2026-12-21): `package-youtube.js` refuses `NO_PRODUCER_NOTE` even with `--allow-unready`, so never skip it. Record it BEFORE make-book: it
   becomes a card in the film's first half-minute ("PRODUCER'S NOTE") and the first line of the description - keep that
   line when you hand-refine the YouTube pack. It does not need a new recording.
 

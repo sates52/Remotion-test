@@ -87,6 +87,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 73 | `safe-harbour` | **Safe Harbour** — Danielle Steel | 2026-12-11 | 30:06 | *Safe Harbour by Danielle Steel Summary: Why Pip, Not Matt, Drives the Story* | `PIP CHOSE MATT` |
 | 74 | `meditations` | **Meditations** — Marcus Aurelius | 2026-12-14 | 35:26 | *Meditations Summary (Marcus Aurelius): The Notebook of a Man Who Never Found Peace* | `HE NEVER FOUND PEACE` |
 | 75 | `radical-compassion` | **Radical Compassion** — Tara Brach | 2026-12-18 | 37:34 | *Radical Compassion Summary: Tara Brach on Why RAIN Isn't About Feeling Better* | `NOT TO FEEL BETTER` |
+| 76 | `storyworthy` | **Storyworthy** — Matthew Dicks | 2026-12-22 | 40:12 | *Storyworthy Summary (Matthew Dicks): Why Your Ordinary Life Is Enough* | `5 SECONDS IS ENOUGH` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1608,3 +1609,13 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles, 16 chapters, thumbnail A/B/C (hook NOT TO FEEL BETTER). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-18 ("Local ve github dosyalarını silebilirsin"): render-github-cleanup.js (13 artifacts + 44 runs, ~1.9 GB; local mastered m4a, raw mp3, vtt, .orig.bak, youtube-sync.vtt), purge-render-branches.js --force (12 refs), render-purge.js --force (film, thumbnails).
 - **Kept:** the book worktree `../wt-book-radical-compassion` (pinned 5fc01a5f) with `books/radical-compassion/` (NOT committed to git — the only copy is in that worktree), `public/captions/radical-compassion.clean.vtt`.
+
+## Storyworthy — Matthew Dicks (`storyworthy`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-22). Pack text is `books/storyworthy/youtube.md` in the book worktree.
+- **Length:** 72,366 frames (about 40:12), 1.8 GB. Cloud assembly: 72366/72366 frames, full decode clean, A/V sync PASS, join dropouts 0, -15.4 LUFS.
+- **Render:** 10-worker GitHub split, engine pin 494b58e7 (worktree wt-book-storyworthy); tools from origin/god-mode via `book-start.js --launcher`. Painted cinema (cinema 4), 280 scenes, 426 Flux-style images made on Colab (open-weights FLUX.2-klein-4B) because hosted NVIDIA Flux returned black CONTENT_FILTERED images on 3 accounts.
+- **Quality provenance:** look-dev approved by the operator (appr-1). Readcheck CORRECT 207 / NEUTRAL 73 / WRONG 0. Sealed mute test `final` FAIL: WRONG 1/30, dead 7/30 (bar 5), ADDS 20/30 (67%), EXPLAINS 3/30. preview-ready NOT_READY. The operator accepted the quality debt for this config (render.js `--accept-quality-debt`, "2."); 0 fix rounds used. Dead beats: scene-36, 73, 97, 117, 147, 191, 235 (abstract claims staged by a generic place/object image).
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles (4 titleAngles: 3 myth + 1 insight), 15 chapters, 15 tags, thumbnail A/B/C (hook 5 SECONDS IS ENOUGH). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-22 ("local ve github dosyalarini silip"): render-github-cleanup.js (13 artifacts + 13 runs, ~3.6 GB; raw mp3, mastered m4a, vtt, .orig.bak), purge-render-branches.js --force (12 refs), render-purge.js --force (film 1.8 GB, thumbnails).
+- **Kept:** the book worktree `../wt-book-storyworthy` (pinned 494b58e7) with `books/storyworthy/` (NOT committed to git, the only copy is in that worktree), `public/scenes/storyworthy/` (426 images) and `public/captions/storyworthy.clean.vtt`.

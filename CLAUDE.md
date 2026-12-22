@@ -181,7 +181,7 @@ Every agent that plans, authors, tests or changes the pipeline obeys these. Deta
 - **Pack sameness + the human + the disclosure (2026-11-23, after the YPP "inauthentic content" rejection):** the description
   is compared with every other pack (no copied line, no shared 8-word run — the old "🔔 Subscribe for more book breakdowns."
   and the scaffold summary are gone), tags/hashtags carry at most 2 / 1 channel staples (the rest name THIS book),
-  the operator's producer's note opens the description (`NO_PRODUCER_NOTE`), and `youtube-meta.alteredContent: true`
+  the operator's producer's note opens the description (`NO_PRODUCER_NOTE` / `PRODUCER_NOTE_NOT_IN_DESCRIPTION` — mandatory on every upload, never waivable even with `--allow-unready`; operator policy 2026-12-21), and `youtube-meta.alteredContent: true`
   + the "Altered content → Yes" checklist line record the AI disclosure. Numbers: `data/quality-policy.json → packSameness`.
 - **Upload pace is policy, not habit (operator, 2026-11-23):** ≤ 1 upload per day, ≤ 7 per week (`quality-policy.json →
   uploadPace`). `package-youtube.js` refuses a second bundle on a full day (`--operator-approved="<reason>"` overrides,
