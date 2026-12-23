@@ -267,7 +267,8 @@ test("13. cinema-metrics: a figure scene counts at its own shot-grammar shot (ni
   const fig = (id, shot) => ({ id, durationFrames: 90, shot, characters: [{ id: "a" }], bg: { own: { id: "hall" } } });
   assert.strictEqual(CM.shotOf(fig("a", "twoShot")), "twoShot");
   assert.strictEqual(CM.shotOf(fig("a", "bogus")), "wide", "an unknown shot falls back to wide");
-  assert.strictEqual(CM.shotOf({ ...fig("a", "closeUp"), shotScale: "medium" }), "medium", "an explicit shotScale still wins");
+  assert.strictEqual(CM.shotOf({ ...fig("a", "insert"), shotScale: "wide" }), "insert", "a figure's shotScale frames nothing: its shot decides");
+  assert.strictEqual(CM.shotOf({ ...fig("a", undefined), shotScale: "medium" }), "medium", "a figure without a known shot falls to shotScale");
   const mixed = CM.compositionOf({ scenes: ["medium", "twoShot", "closeUp", "medium", "twoShot"].map((s, k) => fig(`s${k}`, s)) });
   assert.strictEqual(mixed.runs.length, 0, "alternating shots in one place are not one composition");
   const same = CM.compositionOf({ scenes: [0, 1, 2, 3].map((k) => fig(`s${k}`, "medium")) });
