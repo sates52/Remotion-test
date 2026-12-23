@@ -10,10 +10,20 @@ It never calls a hosted API and never edits generate-assets.py: it only
             public/<outDir>/ with the names generate-assets expects (cutouts: .raw.png -> cutout.py -> .png).
 generate-assets.py then finds the files + the matching sha in assets.report.json and prints [CACHE] for them.
 
-  python scripts/antidote-v2-pilot/colab-flux.py pack   --prompts=books/<slug>/lookdev/prompts.lookdev.json [--all] [--only=id,id] [--out=<file>]
+  python scripts/antidote-v2-pilot/colab-flux.py pack   --prompts=books/<slug>/lookdev/prompts.lookdev.json [--all] [--only=id,id] [--out=<file>] [--model=flux2-dev|flux1-dev|klein-4b]
   python scripts/antidote-v2-pilot/colab-flux.py ingest --prompts=<same json> --zip=<downloaded zip> [--force]
 
 "Needs a job" = no file, a file under 10 KB, or an (almost) black file. Overwriting such a file is the only overwrite.
+
+MODEL (2026-12-23, ninth-house: klein-4B at 4 steps / guidance 1.0 drew PHOTOS tinted teal for a "Swiss risograph print"
+book; 24/24 photoreal, 6 with gibberish lettering). The cell now tries, in order, the best model the GPU can hold:
+  flux2-dev  diffusers/FLUX.2-dev-bnb-4bit (Flux2Pipeline, 28 steps, guidance 4)  -- A100 / L4 (bf16 GPUs)
+  flux1-dev  black-forest-labs/FLUX.1-dev   (FluxPipeline, 28 steps, guidance 3.5) -- A100 / L4
+  klein-4b   black-forest-labs/FLUX.2-klein-4B (4 steps, guidance 1.0)             -- any GPU, the old route
+--model picks where the chain STARTS. flux2-dev / flux1-dev are gated on Hugging Face: accept their licence pages once
+and put a token in the Colab secret HF_TOKEN. The model actually used is written to the zip (_model.txt) and recorded
+by ingest as the image's source. The sent prompt puts the book's medium FIRST ("<artLock>, a printed illustration, not
+a photograph. <scene>"): at the end of a long camera-language scene it lost to the photographic words.
 """
 import importlib.util
 import json
@@ -59,7 +69,24 @@ def load(prompts_path):
     return P, os.path.join(ROOT, "public", out_dir)
 
 
+MODELS = ["flux2-dev", "flux1-dev", "klein-4b"]
+NOT_PHOTO = "a printed illustration, not a photograph"
+
+
+def style_first(sent, art_lock):
+    """The book's medium leads the prompt; the scene follows. A sent prompt without the artLock is left as it is."""
+    a = (art_lock or "").strip().rstrip(".")
+    if not a or a not in sent:
+        return sent
+    rest = sent.replace(a, "", 1).strip()
+    rest = rest.replace(" ,", ",").replace("..", ".").strip(" .,")
+    return f"{a}, {NOT_PHOTO}. {rest}"
+
+
 def pack():
+    start = opts.get("model") or MODELS[0]
+    if start not in MODELS:
+        sys.exit(f"--model must be one of {', '.join(MODELS)}")
     ga = load_ga()
     P, OUT = load(opts["prompts"])
     only = set(opts["only"].split(",")) if opts.get("only") else None
@@ -70,15 +97,16 @@ def pack():
         if not opts.get("all") and not needs(os.path.join(OUT, s["id"] + ".png")):
             continue
         sent, _, _ = ga.with_no_text(P, s)
-        jobs.append((s["id"], bool(ga.is_cutout_scene(s)), sent))
+        jobs.append((s["id"], bool(ga.is_cutout_scene(s)), style_first(sent, P.get("artLock"))))
     if not jobs:
         print("Nothing to do: every image already exists and is not black (use --all to redo).")
         return
     lines = [
-        "# Paste into ONE Colab cell (Runtime > GPU). Needs the cell below it first:",
-        "#   !pip -q install -U git+https://github.com/huggingface/diffusers transformers accelerate sentencepiece protobuf",
-        "import torch, os, shutil",
-        "from diffusers import DiffusionPipeline",
+        "# Paste into ONE Colab cell. Runtime > Change runtime type > A100 GPU (or L4). Needs the cell below it first:",
+        "#   !pip -q install -U git+https://github.com/huggingface/diffusers transformers accelerate sentencepiece protobuf bitsandbytes",
+        "# FLUX.2-dev / FLUX.1-dev are gated: accept the licence on huggingface.co/black-forest-labs/FLUX.2-dev (and FLUX.1-dev)",
+        "# once, then Colab (key icon, left) > Secrets > HF_TOKEN = a Hugging Face read token, notebook access ON.",
+        "import torch, os, shutil, gc",
         "",
         "JOBS = [",
     ]
@@ -86,15 +114,46 @@ def pack():
         lines.append("    (%r, %r, %r)," % (jid, cut, prompt))
     lines += [
         "]",
+        "START = %r" % start,
+        "",
+        "try:",
+        "    from google.colab import userdata",
+        "    tok = userdata.get('HF_TOKEN')",
+        "    if tok:",
+        "        from huggingface_hub import login; login(token=tok)",
+        "except Exception as e:",
+        "    print('no HF_TOKEN secret (gated models will fail, klein-4b still works):', e)",
         "",
         "cap = torch.cuda.get_device_capability()[0]",
-        "dtype = torch.bfloat16 if cap >= 8 else torch.float16   # T4 has no bf16; if frames print BLACK? use an L4/A100",
-        "print('GPU:', torch.cuda.get_device_name(0), dtype)",
-        "pipe = DiffusionPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B', torch_dtype=dtype)",
+        "bf16 = cap >= 8",
+        "print('GPU:', torch.cuda.get_device_name(0), 'bf16' if bf16 else 'fp16 (T4: only klein-4b)')",
+        "",
+        "def load(name):",
+        "    if name == 'flux2-dev':",
+        "        from diffusers import Flux2Pipeline",
+        "        return Flux2Pipeline.from_pretrained('diffusers/FLUX.2-dev-bnb-4bit', torch_dtype=torch.bfloat16), 28, 4.0",
+        "    if name == 'flux1-dev':",
+        "        from diffusers import FluxPipeline",
+        "        return FluxPipeline.from_pretrained('black-forest-labs/FLUX.1-dev', torch_dtype=torch.bfloat16), 28, 3.5",
+        "    from diffusers import DiffusionPipeline",
+        "    return DiffusionPipeline.from_pretrained('black-forest-labs/FLUX.2-klein-4B', torch_dtype=torch.bfloat16 if bf16 else torch.float16), 4, 1.0",
+        "",
+        "CHAIN = ['flux2-dev', 'flux1-dev', 'klein-4b']",
+        "CHAIN = CHAIN[CHAIN.index(START):]",
+        "if not bf16: CHAIN = ['klein-4b']",
+        "pipe = None",
+        "for name in CHAIN:",
+        "    try:",
+        "        pipe, STEPS, GUIDE = load(name); MODEL = name; break",
+        "    except Exception as e:",
+        "        print('could not load', name, '->', str(e)[:300]); pipe = None; gc.collect(); torch.cuda.empty_cache()",
+        "if pipe is None: raise SystemExit('no model could be loaded (HF_TOKEN / licence / GPU?)')",
         "pipe.enable_model_cpu_offload()",
+        "print('MODEL:', MODEL, STEPS, 'steps, guidance', GUIDE)",
         "os.makedirs('out', exist_ok=True)",
+        "open('out/_model.txt', 'w').write(MODEL)",
         "for jid, cut, prompt in JOBS:",
-        "    img = pipe(prompt=prompt, height=768, width=1344, num_inference_steps=4, guidance_scale=1.0,",
+        "    img = pipe(prompt=prompt, height=768, width=1344, num_inference_steps=STEPS, guidance_scale=GUIDE,",
         "               generator=torch.Generator('cuda').manual_seed(7)).images[0]",
         "    ext = img.convert('L').getextrema()",
         "    img.save('out/' + jid + ('.raw.png' if cut else '.png'))",
@@ -106,11 +165,13 @@ def pack():
     ]
     out = opts.get("out") or os.path.join(os.path.dirname(os.path.abspath(opts["prompts"])), "colab-cell.py")
     open(out, "w", encoding="utf-8").write("\n".join(lines))
-    print(f"{len(jobs)} image(s) -> {out}")
-    print("Operator: colab.research.google.com -> new notebook -> Runtime > GPU -> cell 1: the !pip line above, "
+    print(f"{len(jobs)} image(s) -> {out}  (model chain starts at {start})")
+    print("Operator: colab.research.google.com -> new notebook -> Runtime > A100 GPU -> cell 1: the !pip line above, "
           "cell 2: the file's content -> run -> flux-pack.zip downloads -> give it to the agent (ingest).")
+    if start != "klein-4b":
+        print(f"  ~{max(1, round(len(jobs) * 50 / 60))} min on an A100 (28 steps); the first run also downloads the model (~10 min).")
     if len(jobs) > 60:
-        print("NOTE: > 60 images: split with --only=... (free Colab sessions time out).")
+        print("NOTE: > 60 images: split with --only=... (Colab sessions time out).")
 
 
 def ingest():
@@ -124,6 +185,9 @@ def ingest():
     rep = json.load(open(REP, encoding="utf-8")) if os.path.exists(REP) else {"images": {}}
     rep.setdefault("images", {})
     zipfile.ZipFile(opts["zip"]).extractall(tmp)
+    mf = os.path.join(tmp, "_model.txt")
+    model = open(mf, encoding="utf-8").read().strip() if os.path.exists(mf) else "klein-4b"  # a zip from the old cell
+    source = {"flux2-dev": "colab-FLUX.2-dev", "flux1-dev": "colab-FLUX.1-dev"}.get(model, "colab-FLUX.2-klein-4B")
     placed, refused = [], []
     for fn in sorted(os.listdir(tmp)):
         if not fn.endswith(".png"):
@@ -158,7 +222,7 @@ def ingest():
         base = ga.full_prompt(P, ids[jid])
         prev = rep["images"].get(jid) or {}
         rec = {"sha": ga.prompt_sha(base), "attempts": [], "prompt": base, "suffixVersion": ver, "outcome": "ok",
-               "source": "colab-FLUX.2-klein-4B", "sentPrompt": sent, "size": "1344x768"}
+               "source": source, "sentPrompt": style_first(sent, P.get("artLock")), "size": "1344x768"}
         if cutout:
             rec["cutout"] = True
         if prev:
