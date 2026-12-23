@@ -1,0 +1,35 @@
+{
+ "schema": "stills/1",
+ "name": "cast sheet ninth-house",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "cast",
+   "config": "configs/cast.json",
+   "frames": [
+    45,
+    105,
+    165,
+    225,
+    285,
+    345,
+    405,
+    465,
+    525,
+    585,
+    645,
+    705,
+    765
+   ]
+  }
+ ],
+ "inputHash": "3237ff85b4749689",
+ "files": {
+  "stills/configs/cast.json": "5888259c2add3b13170f6bf835a37ad6324ac27e90f6da7ce76857fc0d9aa53d"
+ },
+ "builtAt": "2026-12-23T06:50:39.759Z"
+}

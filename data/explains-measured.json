@@ -1,0 +1,13 @@
+{
+  "_doc": "Sealed blind mute-test EXPLAINS rate per 10x device, pooled over the sampled beats of finished previews. explains-lint multiplies each explain-ready beat by its device's smoothed rate = a calibrated estimate next to the raw readyOfAll (which over-predicts ~2x: antifragile lint 40% vs measured 20%; foundation 60/60 vs 1/7 on annotatedScene). REPORT ONLY - never a bar. Add a row's counts after every sealed mute test (device = the beat's staging device; n = sampled beats, explains = judge EXPLAINS yes).",
+  "sources": ["foundation 2026-12-05 (P1-5 note)", "antifragile 2026-12-16 (audit/mute/antifragile/final)"],
+  "devices": {
+    "beforeAfterWipe": { "n": 8, "explains": 7 },
+    "mechanismChain": { "n": 1, "explains": 1 },
+    "annotatedScene": { "n": 14, "explains": 4 },
+    "cutoutStage": { "n": 15, "explains": 1 },
+    "comicStrip": { "n": 4, "explains": 0 },
+    "upClose": { "n": 4, "explains": 0 },
+    "comparisonGrid": { "n": 1, "explains": 0 }
+  }
+}
