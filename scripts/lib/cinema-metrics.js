@@ -101,12 +101,19 @@ function sceneKind(scene) {
   return "figure";
 }
 
-/** the shot scale the scene is drawn at: explicit (scene / cutoutStage / told) else the kind's default */
+// src/engines/antidote/schema.ts shotName (the figure shot grammar) — kept in step by test-antidote-phase4-cinema #13
+const FIGURE_SHOTS = new Set(["wide", "medium", "closeUp", "twoShot", "overShoulder", "insert", "split", "silhouette", "lowAngle", "crowd", "illustration", "diorama", "beforeAfter"]);
+
+/** the shot scale the scene is drawn at: explicit (scene / cutoutStage / told) else the figure's own shot, else the kind's default */
 function shotOf(scene) {
   if (!scene || typeof scene !== "object") return "wide";
   const explicit = str(scene.shotScale) || (scene.cutoutStage && str(scene.cutoutStage.shotScale)) || (scene.told && str(scene.told.shot));
   if (explicit) return explicit;
   const k = sceneKind(scene);
+  // a figure scene is drawn by the shot grammar from its own `shot` (schema.ts shotName): medium / twoShot / closeUp /
+  // insert … are different frames on screen. Reading them all as "wide" made runs of different shots one composition
+  // (ninth-house 2026-12-23: 77 figure scenes, 72 of them not wide, counted wide). Told stages ignore scene.shot.
+  if (k === "figure" && FIGURE_SHOTS.has(str(scene.shot))) return str(scene.shot);
   if (k === "told" || k === "figure") return "wide";
   if (k === "illustrated") return scene.upClose ? "closeUp" : "wide";
   return `device:${deviceOf(scene) || "?"}`;

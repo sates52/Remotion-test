@@ -262,6 +262,23 @@ test("12. look-dev on a minorHarm book: the frame's scene device reaches the Flu
   assert.ok(bare.rejected.some((r) => /minorHarm guard rejected "ld-place"/.test(r.reason)), "a beat without a device is still refused");
 });
 
+test("13. cinema-metrics: a figure scene counts at its own shot-grammar shot (ninth-house: 72 non-wide figures read as wide)", () => {
+  const CM = require("./lib/cinema-metrics");
+  const fig = (id, shot) => ({ id, durationFrames: 90, shot, characters: [{ id: "a" }], bg: { own: { id: "hall" } } });
+  assert.strictEqual(CM.shotOf(fig("a", "twoShot")), "twoShot");
+  assert.strictEqual(CM.shotOf(fig("a", "bogus")), "wide", "an unknown shot falls back to wide");
+  assert.strictEqual(CM.shotOf({ ...fig("a", "closeUp"), shotScale: "medium" }), "medium", "an explicit shotScale still wins");
+  const mixed = CM.compositionOf({ scenes: ["medium", "twoShot", "closeUp", "medium", "twoShot"].map((s, k) => fig(`s${k}`, s)) });
+  assert.strictEqual(mixed.runs.length, 0, "alternating shots in one place are not one composition");
+  const same = CM.compositionOf({ scenes: [0, 1, 2, 3].map((k) => fig(`s${k}`, "medium")) });
+  assert.strictEqual(same.runs.length, 1, "the same shot four times in one place is still a run");
+  // the list mirrors the renderer's enum (minus chapterCard, which is a chapter)
+  const schema = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "schema.ts"), "utf8");
+  const block = schema.slice(schema.indexOf("export const shotName"), schema.indexOf("]);", schema.indexOf("export const shotName")));
+  const names = [...block.matchAll(/"([A-Za-z]+)"/g)].map((m) => m[1]).filter((n) => n !== "chapterCard");
+  for (const n of names) assert.strictEqual(CM.shotOf(fig("a", n)), n, `schema shot "${n}" is read`);
+});
+
 (async () => {
   for (const [name, fn] of tests) {
     try { await fn(); passed++; console.log(`  PASS  ${name}`); } catch (e) { failed++; console.log(`  FAIL  ${name}\n        ${String(e && e.stack || e).split("\n").slice(0, 4).join("\n        ")}`); }
