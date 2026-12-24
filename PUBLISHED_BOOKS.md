@@ -88,6 +88,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 74 | `meditations` | **Meditations** — Marcus Aurelius | 2026-12-14 | 35:26 | *Meditations Summary (Marcus Aurelius): The Notebook of a Man Who Never Found Peace* | `HE NEVER FOUND PEACE` |
 | 75 | `radical-compassion` | **Radical Compassion** — Tara Brach | 2026-12-18 | 37:34 | *Radical Compassion Summary: Tara Brach on Why RAIN Isn't About Feeling Better* | `NOT TO FEEL BETTER` |
 | 76 | `storyworthy` | **Storyworthy** — Matthew Dicks | 2026-12-22 | 40:12 | *Storyworthy Summary (Matthew Dicks): Why Your Ordinary Life Is Enough* | `5 SECONDS IS ENOUGH` |
+| 77 | `ninth-house` | **Ninth House** — Leigh Bardugo | 2026-12-24 | 35:47 | *Ninth House Summary (Leigh Bardugo): Alex Stern Isn't the Victim, She's a Killer* | `ALEX IS A KILLER` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1619,3 +1620,13 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles (4 titleAngles: 3 myth + 1 insight), 15 chapters, 15 tags, thumbnail A/B/C (hook 5 SECONDS IS ENOUGH). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-22 ("local ve github dosyalarini silip"): render-github-cleanup.js (13 artifacts + 13 runs, ~3.6 GB; raw mp3, mastered m4a, vtt, .orig.bak), purge-render-branches.js --force (12 refs), render-purge.js --force (film 1.8 GB, thumbnails).
 - **Kept:** the book worktree `../wt-book-storyworthy` (pinned 494b58e7) with `books/storyworthy/` (NOT committed to git, the only copy is in that worktree), `public/scenes/storyworthy/` (426 images) and `public/captions/storyworthy.clean.vtt`.
+
+## Ninth House — Leigh Bardugo (`ninth-house`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-24). Pack text is `books/ninth-house/youtube.md` in the book worktree.
+- **Length:** 64,414 frames (about 35:47), 882 MB. Cloud assembly: 64414/64414 frames, full decode clean, A/V sync PASS, join dropouts 0, -15.4 LUFS.
+- **Render:** 10-worker GitHub split, engine pin 05f60a1b (worktree wt-book-ninth-house); tools from origin/god-mode via `book-start.js --launcher`. 229 beats, case-file form with 11 exhibits, photoreal look; images made on Colab (open-weights FLUX.2-klein-4B) because hosted NVIDIA Flux returned black images.
+- **Quality provenance:** meta.cinema lowered 4 -> 3 by the operator (figure scenes ignore shotScale; logged for-review). Readcheck CORRECT 176 / NEUTRAL 53 / WRONG 0. Sealed mute test `final` PASS: WRONG 0/30, dead 3/30, ADDS 18/30 (60%), EXPLAINS 2/30. The operator accepted the 67 REVIEW firewall findings as quality debt for render input edc4fa8a29e5bba3.
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles, 16 chapters, thumbnail A/B/C (hook ALEX IS A KILLER). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-24 ("video yayinda local ve github dosyalarini silebilirsin"): render-github-cleanup.js (14 artifacts + 13 runs, ~1.7 GB; raw mp3, mastered m4a, vtt), purge-render-branches.js --force (12 refs), render-purge.js (film 882 MB, thumbnails).
+- **Kept:** the book worktree `../wt-book-ninth-house` (pinned 05f60a1b) with `books/ninth-house/` and `public/captions/ninth-house.clean.vtt`.
