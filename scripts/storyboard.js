@@ -974,6 +974,21 @@ function prep() {
       const garbles = VN.suggestNameMismatches(text, names, { maxDistance: 2, minMentions: 2, singleMaxDistance: 1 }).slice(0, 8);
       if (garbles.length) console.warn(`⚠ ASR names still in the narration: ${garbles.map((m) => `"${m.asrToken}" → "${m.castName}" ×${m.count}`).join(", ")} — they reach the captions and the screen. Add the real ones to books/${SLUG}/names.json and run node scripts/fix-vtt-names.js --slug=${SLUG} before authoring (report only)`);
     } catch { /* a report: never stops prep */ }
+    // 2026-12-24 (ninth-house shipped NotebookLM's nurse "Jean Gatdulla"): names the narration says that the book's own
+    // source does not know — said at prep, while a re-record is still cheap. Report only.
+    try {
+      const briefP = path.join(BOOK, "source-brief.md");
+      if (fs.existsSync(briefP)) {
+        const NF = require("./lib/narration-fidelity");
+        const rd = (p) => { try { return fs.readFileSync(p, "utf8"); } catch { return ""; } };
+        const namesFix = (() => { try { return Object.values(JSON.parse(rd(path.join(BOOK, "names.json")) || "{}")).filter((x) => typeof x === "string").join(" "); } catch { return ""; } })();
+        const known = [rd(briefP), JSON.stringify(bible), namesFix, book.title || "", book.author || ""].join("\n");
+        const res = NF.check({ vtt: fs.readFileSync(vtt, "utf8"), known });
+        fs.writeFileSync(path.join(BOOK, "narration-fidelity.json"), JSON.stringify({ generatedBy: "storyboard.js prep (narration-fidelity)", at: new Date().toISOString(), vtt: path.relative(ROOT, vtt).replace(/\\/g, "/"), unknown: res.unknown }, null, 2) + "\n");
+        const lines = NF.reportLines(res, { slug: SLUG });
+        if (lines.length) console.warn(lines.join("\n"));
+      } else console.warn(`⚠ narration-fidelity: no books/${SLUG}/source-brief.md — the narration's names cannot be checked against the book`);
+    } catch { /* a report: never stops prep */ }
   }
   if (ENGINE === "antidote") {
     const own = ownMotifs();

@@ -394,6 +394,8 @@ function step(n, label, cmd, { optional = false, retries = 0 } = {}) {
         return false;
       }
       console.error(`\n❌ ADIM BAŞARISIZ: ${label}`);
+      // 2026-12-24 (ninth-house): did origin already change the code this failed gate runs? (report only)
+      try { const gd = require("./lib/pin-drift").gateDrift({ slug: SLUG, root: ROOT, cmd, label }); if (gd) console.error(gd.lines.join("\n")); } catch {}
       process.exit(1);
     }
   }

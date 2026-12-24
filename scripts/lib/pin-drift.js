@@ -108,4 +108,66 @@ function pinDrift({ slug, root }) {
   return { pin: head, origin, engine, kind: r.kind, relevant: r.relevant.map(({ sha, subject, feature, own: o }) => ({ sha, subject, own: o, feature: feature.length > 0 })), featureFiles: r.featureFiles, command, lines };
 }
 
-module.exports = { MAINTENANCE_FILES, isMaintenance, parseLog, classify, pinDrift };
+/**
+ * The local code a script runs: scripts/<x>.js and every relative require it reaches inside scripts/ (repo-relative,
+ * forward slashes). Static `require("./…")` / `require("../…")` only — enough to map a gate to the files that compute it.
+ */
+function requireClosure(root, rel) {
+  const seen = new Set();
+  const stack = [String(rel).replace(/\\/g, "/")];
+  while (stack.length) {
+    const f = stack.pop();
+    if (seen.has(f)) continue;
+    let src;
+    try { src = fs.readFileSync(path.join(root, f), "utf8"); } catch { continue; }
+    seen.add(f);
+    for (const m of src.matchAll(/require\(\s*["'](\.{1,2}\/[^"']+)["']\s*\)/g)) {
+      let dep = path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1]));
+      if (!/\.(js|json|ts|tsx)$/.test(dep)) dep += ".js";
+      if (dep.startsWith("scripts/") || dep.startsWith("src/") || dep.startsWith("data/")) stack.push(dep);
+    }
+  }
+  return [...seen];
+}
+
+/** `node scripts/x.js --a …` → "scripts/x.js" (null when the command runs no repo script). */
+function scriptOfCommand(cmd) {
+  const m = String(cmd || "").match(/\bnode\s+(?:"|')?((?:\.\/)?scripts\/[\w./-]+\.js)/);
+  return m ? m[1].replace(/^\.\//, "") : null;
+}
+
+/**
+ * gateDrift — a step FAILED; did origin already change the code that computes it? (2026-12-24, ninth-house: make-book
+ * stopped at the 10x QA variety gate; origin fixed cinema-metrics.js — c74f8ba2, cb3f0c8a — while the book sat 1-2
+ * commits behind, saw the generic pin-drift line, and the operator lowered meta.cinema 4 → 3 instead.)
+ * pure: gateDriftOf({ commits, gateFiles }) → [{ sha, subject, files }] (the commits touching the gate's files)
+ */
+function gateDriftOf({ commits = [], gateFiles = [] }) {
+  const g = new Set(gateFiles);
+  return commits.map((c) => ({ ...c, files: c.files.filter((f) => g.has(f)) })).filter((c) => c.files.length);
+}
+
+/** gateDrift({ slug, root, cmd | script, label }) → null | { script, commits, lines, command } — report only. */
+function gateDrift({ slug, root, cmd = null, script = null, label = null }) {
+  const s = script || scriptOfCommand(cmd);
+  if (!slug || !s) return null;
+  const head = (git(["rev-parse", "HEAD"], root) || "").trim();
+  const origin = (git(["rev-parse", "--verify", "refs/remotes/origin/god-mode"], root) || "").trim();
+  if (!head || !origin || head === origin) return null;
+  if ((git(["merge-base", "--is-ancestor", origin, head], root) ?? null) !== null) return null; // origin already in HEAD
+  const gateFiles = requireClosure(root, s);
+  if (!gateFiles.length) return null;
+  const commits = gateDriftOf({ commits: parseLog(git(["log", "--format=%x01%h %s", "--name-only", `${head}..${origin}`, "--", ...gateFiles], root)), gateFiles });
+  if (!commits.length) return null;
+  const d = (() => { try { return pinDrift({ slug, root }); } catch { return null; } })();
+  const command = d && d.command ? d.command : null;
+  const lines = [
+    `⛔ gate-drift: the step that just failed${label ? ` (${label})` : ""} runs ${s}; origin/god-mode (as last fetched) already changed the code that computes it — ${commits.length} commit(s):`,
+    ...commits.slice(0, 6).map((c) => `     ${c.sha} ${c.subject.slice(0, 100)}  [${c.files.slice(0, 3).join(", ")}${c.files.length > 3 ? ", …" : ""}]`),
+    `   Before you rewrite the book or ask the operator to lower a setting: tell the operator this gate's code changed upstream and ask for the upgrade.`,
+    ...(command ? [`   Check (changes nothing): ${command}`] : d && d.kind === "feature" ? ["   This book's picture is already judged: the pin stays unless the operator decides a re-pin."] : []),
+  ];
+  return { script: s, commits, command, lines };
+}
+
+module.exports = { MAINTENANCE_FILES, isMaintenance, parseLog, classify, pinDrift, requireClosure, scriptOfCommand, gateDriftOf, gateDrift };

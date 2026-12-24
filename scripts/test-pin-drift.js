@@ -100,6 +100,52 @@ test("end to end on a real git repo: pinned book behind origin → commit + exac
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+// 2026-12-24 gate-drift (ninth-house: the 10x QA gate failed; origin had fixed cinema-metrics.js; cinema was lowered instead)
+test("scriptOfCommand + requireClosure map a gate command to the files that compute it", () => {
+  assert.strictEqual(P.scriptOfCommand("node scripts/qa-antidote-10x.js --slug=x"), "scripts/qa-antidote-10x.js");
+  assert.strictEqual(P.scriptOfCommand("npx remotion still X"), null);
+  const c = P.requireClosure(path.join(__dirname, ".."), "scripts/qa-antidote-10x.js");
+  assert.ok(c.includes("scripts/lib/cinema-metrics.js"), "the 10x QA gate reaches cinema-metrics");
+});
+
+test("gateDriftOf keeps only commits that touch the gate's files", () => {
+  const r = P.gateDriftOf({ gateFiles: ["scripts/lib/cinema-metrics.js"], commits: [
+    { sha: "c74f8ba2", subject: "cinema-metrics fix", files: ["scripts/lib/cinema-metrics.js", "AGENT_LOG.md"] },
+    { sha: "aaaa0000", subject: "colab", files: ["scripts/antidote-v2-pilot/colab-flux.py"] }] });
+  assert.deepStrictEqual(r.map((x) => [x.sha, x.files]), [["c74f8ba2", ["scripts/lib/cinema-metrics.js"]]]);
+});
+
+test("gateDrift on a real repo: names the upstream fix of the failed gate, silent when origin is merged", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gate-drift-"));
+  const g = (...a) => execFileSync("git", a, { cwd: dir, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  const w = (f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
+  try {
+    g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t");
+    w("scripts/gate.js", 'require("./lib/metric");\n'); w("scripts/lib/metric.js", "a\n"); w("scripts/other.js", "a\n"); w("scripts/still.js", "a\n");
+    g("add", "-A"); g("commit", "-qm", "base");
+    const pin = g("rev-parse", "HEAD");
+    w("scripts/lib/metric.js", "b\n"); g("add", "-A"); g("commit", "-qm", "metric: counts the right thing");
+    w("scripts/other.js", "b\n"); g("add", "-A"); g("commit", "-qm", "unrelated");
+    const origin = g("rev-parse", "HEAD");
+    g("update-ref", "refs/remotes/origin/god-mode", origin); g("checkout", "-q", pin);
+    w("books/demo/production-base.json", JSON.stringify({ productionBase: pin }));
+    w("books/demo/book.json", JSON.stringify({ engine: "antidote" }));
+    const r = P.gateDrift({ slug: "demo", root: dir, cmd: "node scripts/gate.js --slug=demo", label: "QA" });
+    assert.ok(r, "gate drift found");
+    assert.deepStrictEqual(r.commits.map((c) => c.subject), ["metric: counts the right thing"]);
+    assert.ok(r.lines[0].includes("scripts/gate.js") && r.lines.join("\n").includes("lower a setting"));
+    assert.ok(r.command && r.command.includes("--before-preview"), "the upgrade check is offered before a judged picture");
+    assert.strictEqual(P.gateDrift({ slug: "demo", root: dir, cmd: "node scripts/still.js" }), null, "a gate whose code did not change");
+    g("checkout", "-q", origin);
+    assert.strictEqual(P.gateDrift({ slug: "demo", root: dir, cmd: "node scripts/gate.js" }), null, "origin already in HEAD");
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("make-book prints gate-drift when a step fails", () => {
+  const src = fs.readFileSync(path.join(__dirname, "make-book.js"), "utf8");
+  assert.ok(/ADIM BAŞARISIZ[\s\S]{0,400}gateDrift\(\{ slug: SLUG, root: ROOT, cmd, label \}\)/.test(src));
+});
+
 const failed = results.filter((r) => !r).length;
 if (failed) { console.log(`\n${failed} of ${results.length} pin-drift tests FAILED.`); process.exit(1); }
 console.log(`\nAll ${results.length} pin-drift tests passed.`);
