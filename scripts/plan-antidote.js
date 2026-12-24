@@ -34,6 +34,20 @@ const CHAR_ACTIONS = new Set(charAction.options);
 const HAND_PROPS = new Set(handProp.options);
 const SHOT_NAMES = new Set(shotName.options);
 const SET_NAMES = new Set(setName.options);
+// 2026-12-24 (ninth-house 120-123: shotScale "wide", an insert on screen): a FIGURE scene is framed by its `shot`;
+// an authored `shotScale` only reached the light context, so the author's framing never showed and cinema-metrics
+// counted a frame nobody saw. The author's `shotOverride` wins; otherwise an authored shotScale (wide / medium /
+// closeUp / twoShot / overShoulder — all shotName values) frames a figure scene whose cast is authored. Told stages read shotScale
+// themselves (ToldStage), and a full-stage 10x device draws no figure, so neither is touched here.
+function authoredShotOf(a) {
+  if (!a || typeof a !== "object") return null;
+  if (typeof a.shotOverride === "string" && a.shotOverride) return a.shotOverride;
+  if (a.told || typeof a.shotScale !== "string" || !SHOT_NAMES.has(a.shotScale)) return null;
+  // only a beat whose PEOPLE are authored: an icon / insert beat (no cast, or cast: []) keeps its own framing
+  if (!Array.isArray(a.cast) || !a.cast.length) return null;
+  if (require("./lib/antidote-10x-keys").isFullStage10x(a)) return null;
+  return a.shotScale;
+}
 const { createCopywriter } = require("./lib/antidote-copy");
 const { castBook, WORLD_NAMES } = require("./lib/antidote-costume");
 const { applyContractRepair } = require("./lib/visual-contract");
@@ -686,13 +700,14 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
       const a = ART[i];
       // `shot` in the emit file is the director's own first guess (informational);
       // an authored framing goes in `shotOverride`.
-      if (typeof a.shotOverride === "string" && a.shotOverride && a.shotOverride !== d.shot) {
-        if (SHOT_NAMES.has(a.shotOverride)) d.shot = a.shotOverride;
-        else console.warn(`  ⚠ art shotOverride "${a.shotOverride}" is not a renderable shot — ignored (scene ${i})`);
+      const own0 = authoredShotOf(a);
+      if (own0 && own0 !== d.shot) {
+        if (SHOT_NAMES.has(own0)) d.shot = own0;
+        else console.warn(`  ⚠ art shotOverride "${own0}" is not a renderable shot — ignored (scene ${i})`);
       }
       // A CONTINUED stage keeps its framing (2026-10-20): the director re-picked a shot per beat, so 15-secrets 75
       // ("still holding the phone") became a closeUp with the phone out of frame. Unless the author re-frames it.
-      if (a.continue === true && !(typeof a.shotOverride === "string" && a.shotOverride) && lastPlannedShot && SHOT_NAMES.has(lastPlannedShot) && lastPlannedShot !== "chapterCard") d.shot = lastPlannedShot;
+      if (a.continue === true && !own0 && lastPlannedShot && SHOT_NAMES.has(lastPlannedShot) && lastPlannedShot !== "chapterCard") d.shot = lastPlannedShot;
       // …and its PLACE (2026-10-24): the director built d.bg for its OWN shot pick, so a kept stage could change place
       // under the same people, and a director-picked split left its two-tone field behind a single person on the
       // carried shot (island 16, inside-out 8 — blind: "the split-colour room has no clear meaning", place read NO).
@@ -851,7 +866,7 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
     // lookAt, motif timing, the lock and the next beat's lastPlannedShot all follow the people-holding shot.
     // The author's own shotOverride always wins (invariant 1); a diagram beat shows nobody by design.
     if (ART && ART[i] && !isTitle && !diagram && Array.isArray(ART[i].cast) && ART[i].cast.length
-      && !(typeof ART[i].shotOverride === "string" && ART[i].shotOverride) && shotPreset(d.shot).dropsCast) {
+      && !authoredShotOf(ART[i]) && shotPreset(d.shot).dropsCast) {
       const was = d.shot;
       d.shot = ART[i].cast.length >= 2 ? "twoShot" : "medium";
       // leaving a castless shot: a split's half-and-half backdrop does not follow a person shot (as on every other
@@ -915,7 +930,7 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
     // unauthored two-person shot becomes a one-person medium. An authored cast
     // keeps the legacy resolution (the authored list overwrites the slots below).
     const artCastAuthored = !!(ART && ART[i] && Array.isArray(ART[i].cast));
-    const artShotAuthored = !!(ART && ART[i] && typeof ART[i].shotOverride === "string" && ART[i].shotOverride);
+    const artShotAuthored = !!(ART && ART[i] && authoredShotOf(ART[i]));
     // An authored EMPTY cast is final: no slot is filled (cast-slots.js) and a
     // person-shot the author did not pick becomes a people-free one.
     const artCastEmpty = !isTitle && isEmptyAuthoredCast(ART && ART[i]);
@@ -1609,7 +1624,7 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
         propTypes: [],
         fullStage10x: true,
       };
-    } else if (A && !isTitle && out._authorship && !(Array.isArray(A.cast) || A.expression || A.action || A.holds || A.set || A.shotOverride || A.conceptMotion || authorContinue)) {
+    } else if (A && !isTitle && out._authorship && !(Array.isArray(A.cast) || A.expression || A.action || A.holds || A.set || authoredShotOf(A) || A.conceptMotion || authorContinue)) {
       // ICON + CALLOUT only (no staging authored): seal the icon and the callout, never the engine's shot/set/cast.
       out._authorship.lock = {
         ...beatSeal,
@@ -1617,7 +1632,7 @@ const { roleIndex, castSlots, lockedCast, isEmptyAuthoredCast, castFreeShot } = 
         props: JSON.parse(JSON.stringify(out.props || [])),
         propTypes: (out.props || []).map((p) => p && p.type).filter(Boolean),
       };
-    } else if (A && !isTitle && out._authorship && (Array.isArray(A.cast) || A.expression || A.action || A.holds || A.set || A.shotOverride || A.conceptMotion || authorContinue)) {
+    } else if (A && !isTitle && out._authorship && (Array.isArray(A.cast) || A.expression || A.action || A.holds || A.set || authoredShotOf(A) || A.conceptMotion || authorContinue)) {
       const c0 = (out.characters || [])[0] || {};
       out._authorship.lock = {
         ...beatSeal,
