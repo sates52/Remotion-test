@@ -274,8 +274,12 @@ const MINOR_RULE = MINOR_HARM ? `## ⛔ Safety rule — this book centres on har
   grabbing are not in its vocabulary. Carry violence with consequences, a set, or a callout.
 - Show the NARRATOR's manipulation instead: the unreliable voice (strike his euphemisms), the
   adult world (roads, motels as empty places), consequences, and the critical analysis itself.
-- When in doubt: concept null + a callout that names the harm plainly ("a child, not a romance").
+- When in doubt: a callout that names the harm plainly ("a child, not a romance") over what the harm LEFT —
+  an object, an emptied place ("Trace and absence", below) — never over a bare face.
 ` : "";
+// Trace & absence (2026-12-24, ninth-house): a harm book shows what the deed left, never face + callout alone.
+const HARM_TRACE = require("./lib/harm-trace");
+const TRACE_RULE = HARM_TRACE.traceRule(book);
 // ── rules sheet (the one authoring round) ───────────────────────────────────
 function iconReadingLines(v) {
   const R = (readJSON(path.join(ROOT, "data/icon-readings.json"), {}) || {}).icons || {};
@@ -520,7 +524,7 @@ ${toolRoute(v)}
 - cast (story-bible keys):
 ${castLines || "- (no cast in the story bible — add one before authoring)"}
 
-${MINOR_RULE}## The icon test (most important)
+${MINOR_RULE}${TRACE_RULE}## The icon test (most important)
 Pick a \`concept\` only if a muted viewer seeing that icon WITHOUT the callout would guess the right
 meaning. The icon's LITERAL reading must be the beat's claim — a metaphor the viewer has to decode
 is read literally (Fahrenheit 451: chains for "numbness" read as "links", a medical cross for an
@@ -1225,6 +1229,8 @@ function merge() {
     const IS_10X_ILLUSTRATED = !!BOOK_PACK && BOOK_PACK.castMode === "illustrated" && !(book.engineProfile && book.engineProfile.minorHarm);
     const { DEVICE_10X_KEYS, ALL_10X_KEYS, hasAny10xDevice, isFullStage10x } = require("./lib/antidote-10x-keys");
     const { sceneSchema: AN_SCENE_SCHEMA, bgSchema: AN_BG_SCHEMA, transitionType: AN_TRANSITION_TYPE } = require("../src/engines/antidote/schema.ts");
+    const HARM_TRACE_BOOK = HARM_TRACE.isHarmTraceBook(book);
+    const mhFluxIds = new Set(), noTraceBeats = [], soloFaceBeats = [];
     for (let k = 0; k < emitted.beats.length; k++) {
       const e = emitted.beats[k];
       const i = e.i, a = authored.get(i), narration = e.narration;
@@ -1253,13 +1259,20 @@ function merge() {
       }
       if (a.assetRequests != null) {
         if (!Array.isArray(a.assetRequests)) P(i, "assetRequests must be an array");
-        else if (book.engineProfile && book.engineProfile.minorHarm && a.assetRequests.length) P(i, "minorHarm: true forbids Flux assetRequests");
         else {
           for (const req of a.assetRequests) {
             if (!req || !req.id || !req.prompt) P(i, "assetRequests item requires non-empty id and prompt");
             else if (/\b(TODO|TBD|FIXME)\b/.test(req.prompt)) P(i, `assetRequests "${req.id}" contains placeholder`);
           }
+          // minorHarm (2026-12-24): merge refused EVERY request although the rules allow 25 place / object pictures —
+          // ninth-house's authors could not write one. Now the same guards build-10x-prompts applies, at merge.
+          if (HARM_TRACE.isMinorHarmBook(book)) for (const m of HARM_TRACE.minorHarmAssetProblems(a, mhFluxIds)) P(i, m);
         }
+      }
+      if (HARM_TRACE_BOOK && !a.told) {
+        if (HARM_TRACE.traceDodge(a)) P(i, HARM_TRACE.dodgeMessage(book));
+        else if (HARM_TRACE.isNoTrace(a)) noTraceBeats.push(i);
+        else if (HARM_TRACE.soloFaceBeat(a)) soloFaceBeats.push(i);
       }
       // Phase 4 Single-World Cinema: a painted (illustrated) cinema book has no flat-rig told stage either
       if (IS_10X_ILLUSTRATED && CINEMA4 && a.told) P(i, `castMode "illustrated" (${BOOK_PACK.id}) is a painted world: no told stage — stage it as cutoutStage (shotScale) / annotatedScene / editorialSpread / upClose / comicStrip (rules.md "Single-World Cinema")`);
@@ -1530,6 +1543,12 @@ function merge() {
         ...Object.fromEntries(require("./lib/antidote-10x-keys").CINEMA_OBJECT_KEYS.filter((ck) => a[ck] != null).map((ck) => [ck, a[ck]])),
         storyboard: sb,
       });
+    }
+    // 2026-12-24 trace & absence: what a harm book still carries with a face only
+    if (HARM_TRACE_BOOK) {
+      if (noTraceBeats.length) warnings.push(`"no trace:" beats (face / words only, author-declared — nothing the deed left may be shown): ${noTraceBeats.length} — ${noTraceBeats.join(", ")}`);
+      if (soloFaceBeats.length) warnings.push(`lone idle faces with nothing in frame (ninth-house: the firewall's IDLE_ACTOR_WALLPAPER shape): ${soloFaceBeats.length} — ${soloFaceBeats.join(", ")}; keep them only where the sentence IS a reaction, else stage what the deed left (rules.md "Trace and absence")`);
+      if (mhFluxIds.size) warnings.push(`minorHarm Flux pictures requested: ${mhFluxIds.size} / ${HARM_TRACE.MINOR_HARM_MAX_FLUX}`);
     }
     // 2026-11-23 — the lists the author works from: per place the beats whose narration is there, the empty beats, and
     // where each PART of the narrative form opens (a reviewer jumping to minute 5, 18, 35 must land in different places)

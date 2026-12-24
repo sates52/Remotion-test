@@ -409,6 +409,7 @@ module.exports = {
   buildPrompts10x,
   computeFluxBudget,
   validateMinorHarmSafePrompt,
+  beatAllowedForMinorHarmFlux,
   conciseArtLock,
   fitArtLock,
   splitArtLock,
