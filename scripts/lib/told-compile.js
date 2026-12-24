@@ -175,6 +175,11 @@ function entityItem(id, e, colorOf, state) {
   return null;
 }
 
+/** A place whose backdrop stands aside after its blind rounds (own-drawings.js applyFallbacks): the shared set stands in. */
+function isFallbackPlace(e) {
+  return !!(e && e.kind === "place" && e.backdrop && !Array.isArray(e.backdrop.paths) && Array.isArray(e.backdrop.pathsFallback));
+}
+
 function validateEntities(entities) {
   const errors = [];
   const homes = Object.entries(entities || {}).filter(([, e]) => e && e.home === true);
@@ -203,6 +208,7 @@ function compileTold(beats, written = {}, opts = {}) {
   const colorOf = (id) => PALETTE[ids.filter((k) => KINDS[entities[k].kind] === "emblem").indexOf(id) % PALETTE.length] || PALETTE[0];
   let carried = [], cam = { x: 960, y: 540, s: 1 }, seq = 0, beatNo = 0;
   const stages = [];
+  const fallbackNoted = new Set();
   // A CHANGED THING STAYS CHANGED: the state a drawing was last given, for the rest of the film (the ship that was
   // wrecked in act two is not whole again in act three because a new stage was set)
   const stateOf = {};
@@ -382,11 +388,16 @@ function compileTold(beats, written = {}, opts = {}) {
       // where the film is (continuity); the home only when nothing is set yet
       const id = id0 || (V5S && place ? place : HOME);
       if ((id || null) === place) return;
-      if (id) { if (!entities[id]) return err(`at: "${id}" is not in entities.json`); if (!backdropOf(id)) return err(`at: "${id}" is not a place with a drawing (kind "place" + paths, or a "backdrop")`); }
+      // 2026-12-24 (ninth-house "yale"): a place whose backdrop failed its blind rounds keeps the drawing under
+      // pathsFallback and "the shared set stands in" (own-drawings.js) — merge accepts it as a place, so here it is
+      // the place with no backdrop of its own (the shared set shows), not an error on every beat set there
+      const standIn = id && !backdropOf(id) && isFallbackPlace(written[id]);
+      if (id) { if (!entities[id]) return err(`at: "${id}" is not in entities.json`); if (!backdropOf(id) && !standIn) return err(`at: "${id}" is not a place with a drawing (kind "place" + paths, or a "backdrop")`); }
+      if (standIn && !fallbackNoted.has(id)) { fallbackNoted.add(id); warnings.push({ beat: beat.id, message: `at: "${id}" — its backdrop stands aside after its blind rounds (pathsFallback): the shared set stands in` }); }
       if (V5S && place && id) leavePlace(place, id, at, keepIds);
       const cur = backdrops.find((b) => !b.exit); if (cur) cur.exit = { at: Math.max(12, at), dur: 12 };
       // a stage that starts at a place is there from its first frame (as its things are); a change of place fades
-      if (id) backdrops.push({ ...backdropOf(id), ...(at > 0 || cur ? { enter: { at: Math.max(12, at), dur: 12 } } : {}) });
+      if (id && !standIn) backdrops.push({ ...backdropOf(id), ...(at > 0 || cur ? { enter: { at: Math.max(12, at), dur: 12 } } : {}) });
       place = id || null;
     };
     /**
@@ -885,4 +896,4 @@ function compileTold(beats, written = {}, opts = {}) {
   return { stages, errors, warnings };
 }
 
-module.exports = { compileTold, validateEntities, CAM_SAFE_BOTTOM, SAFE, camSafeY, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };
+module.exports = { compileTold, validateEntities, isFallbackPlace, CAM_SAFE_BOTTOM, SAFE, camSafeY, wordFrame, slots, drawnAs, handOf, HELD, VERBS, REACH, GLYPHS, KINDS, LAYOUTS, DOS, PALETTE, TTL, TTL_DECO, LABELS_PER_THING, FIG_TOP, FIG_TOP_HARD, figH, fitS, tileW };

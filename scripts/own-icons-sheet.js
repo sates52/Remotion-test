@@ -52,7 +52,7 @@ if (args.judge) {
   // the previous verdict counts the rounds: the FALLBACK_AFTER-th miss of a drawing records its fallback (lib/own-drawings.js)
   const verdict = { ...OD.judge(drawings, readJSON(args.judge, {}) || {}, own.verdict), slug: SLUG, at: new Date().toISOString() };
   fs.writeFileSync(own.verdictFile, JSON.stringify(verdict, null, 2));
-  for (const [k, r] of Object.entries(verdict.drawings)) console.log(`  ${r.ok ? "✓" : r.fallback ? "↩" : "✗"} ${String(r.n).padStart(2)}  ${k.padEnd(28)} read as "${r.answer == null ? "— (no answer)" : r.answer}"${r.ok ? "" : `   wanted: ${r.accepted.join(" / ")}${r.rounds ? ` (round ${r.rounds} of ${OD.FALLBACK_AFTER})` : ""}`}`);
+  for (const [k, r] of Object.entries(verdict.drawings)) console.log(`  ${r.ok ? "✓" : r.fallback ? "↩" : "✗"} ${String(r.n).padStart(2)}  ${k.padEnd(28)} read as "${r.answer == null ? "— (no answer)" : r.answer}"${r.ok ? "" : `   wanted: ${r.accepted.join(" / ")}${r.rounds ? ` (round ${r.rounds} of ${OD.FALLBACK_AFTER})` : ""}`}${r.near ? `\n       ~ near miss: names the thing, lacks only "${r.near.missing.join(" ")}" of "${r.near.reading}" — still a miss; if that detail is not what a stranger names, the reading over-asks (fix "reads" from the look, never from this answer alone)` : ""}`);
   console.log(`${verdict.named} of ${verdict.total} drawings named as intended → ${rel(own.verdictFile)}`);
   const fb = OD.applyFallbacks(own.entities, verdict);
   if (fb.applied.length) {

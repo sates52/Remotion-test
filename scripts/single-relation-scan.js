@@ -90,18 +90,27 @@ function scan() {
   if (!fs.existsSync(cfgPath)) { console.log(`${P.slug}: no config.antidote.json yet (storyboard not built) — 0 candidates`); return writeOut(P, [], [], { reason: "no config" }); }
   const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
   const cands = [], rejected = [];
+  // 2026-12-24 (ninth-house: 11 candidates, 11 skipped by the authors — 6 "the authored device already shows it", 2 a
+  // killing on a book that never draws the deed): a 10x device or a told stage with things on it IS something on screen
+  // that carries the effect, and on a harm book a violent act is never staged as a relation. Filtered before an author.
+  const { hasAny10xDevice } = require("./lib/antidote-10x-keys");
+  const bookJson = (() => { try { return JSON.parse(fs.readFileSync(path.join(P.B, "book.json"), "utf8")); } catch { return {}; } })();
+  const HARM_BOOK = require("./lib/harm-trace").isHarmTraceBook(bookJson);
+  const { VIOLENT_ACT_RE } = require("./lib/build-10x-prompts");
   cfg.scenes.forEach((sc, i) => {
     if (sc.shot === "chapterCard" || sc.chapterCard) return;
     const narration = sc._narration || "";
-    const visible = (sc.props || []).length > 0 || !!sc.concept || !!sc.diagram;
+    const toldShows = !!(sc.told && Array.isArray(sc.told.items) && sc.told.items.length);
+    const visible = (sc.props || []).length > 0 || !!sc.concept || !!sc.diagram || hasAny10xDevice(sc) || toldShows;
     for (const s of sentences(narration)) {
       const rel = splitRelation(s);
       if (!rel) continue;
       const hard = R.HARD.find((h) => h.re.test(s)) || (REPORTED.test(s) ? { kind: "reported / rejected-premise", re: REPORTED } : null)
-        || AUTHOR_REJECTS.find((h) => h.test(s, rel));
+        || AUTHOR_REJECTS.find((h) => h.test(s, rel))
+        || (HARM_BOOK && VIOLENT_ACT_RE.test(s) ? { kind: "violent act on a harm book (the deed is never drawn)", re: VIOLENT_ACT_RE } : null);
       const base = { sceneIndex: i, sceneId: sc.id, evidence: s, cause: rel.cause, effect: rel.effect, cue: rel.cue, inputHash: sha({ narration, shot: sc.shot, props: sc.props, concept: sc.concept, diagram: sc.diagram }) };
       if (hard) { rejected.push({ ...base, rejectClass: hard.kind, reason: `${hard.kind} cue${hard.re ? ` ("${(s.match(hard.re) || [""])[0]}")` : ""} — not an asserted, drawable relation; stays as authored (or a quote card)` }); continue; }
-      if (visible) { rejected.push({ ...base, reason: "the scene already shows an object / diagram that can carry the effect — keep the authored storyboard" }); continue; }
+      if (visible) { rejected.push({ ...base, reason: `the scene already shows ${toldShows ? "a told stage" : hasAny10xDevice(sc) ? "an authored 10x device" : "an object / diagram"} that can carry the effect — keep the authored storyboard` }); continue; }
       cands.push({ ...base,
         currentLimitation: `people${(sc.texts || []).length ? " + on-screen words" : ""} only (shot ${sc.shot}) — no object or diagram shows the effect; a muted viewer gets it from words or a face`,
         proposedRepresentation: "B cause → effect: the cause marked, a token, a pause, the effect visibly changes another entity (one locked frame)",

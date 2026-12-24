@@ -146,6 +146,17 @@ function main() {
   fs.writeFileSync(P.audit, JSON.stringify({ at: new Date().toISOString(), lookdev: true, ...audit }, null, 2) + "\n");
   const missing = imagesOf(config).filter((r) => !fs.existsSync(path.join(ROOT, "public", r)));
   if (missing.length) console.warn(`  ⚠ ${missing.length} image(s) not on disk: ${missing.slice(0, 5).join(", ")}`);
+  // 2026-12-24 (ninth-house, storyworthy): hosted Flux returned BLACK PNGs, generate-assets.py kept them and the look-dev
+  // went to the cloud and reported "ok" on black frames. A black image stops here, before any Actions minute is spent.
+  const onDisk = imagesOf(config).filter((r) => fs.existsSync(path.join(ROOT, "public", r)));
+  const bk = require("./lib/black-images").blackImages(onDisk.map((r) => path.join(ROOT, "public", r)));
+  if (bk.unknown && onDisk.length) console.warn("  ⚠ black-image check skipped (python + PIL not available) — look at the images before the cloud run");
+  if (bk.black.length && !args["allow-black"]) {
+    console.error(`✗ ${bk.black.length} of ${onDisk.length} look-dev image(s) are black (the hosted Flux refused or failed silently):`);
+    for (const f of bk.black.slice(0, 12)) console.error(`    ${rel(f)}`);
+    console.error(`  Route: python scripts/antidote-v2-pilot/colab-flux.py pack --prompts=${rel(path.join(P.dir, "prompts.lookdev.json"))} → run the cell on Colab → colab-flux.py ingest (it refuses black images). Then run this again. (--allow-black only to look at the layout without the pictures.)`);
+    process.exit(1);
+  }
 
   // 3. the manifest: 8 stills + the 15 s cold-open clip (from frame 0)
   const frac = Number(args["frame-at"]) || 0.7;

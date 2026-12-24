@@ -888,6 +888,18 @@ function prep() {
     console.log(`✓ visual DNA: ${book.visualDna.medium} (${book.visualDna.label}) · ${book.visualDna.polarity} palette ${book.visualDna.palette.bg}/${book.visualDna.palette.accent} · ${book.visualDna.frame} · caption ${book.visualDna.caption} — nearest film ${book.visualDna.nearest.slug || "-"} ${book.visualDna.nearest.deltaE != null ? `ΔE2000 ${book.visualDna.nearest.deltaE}` : `${Math.round((book.visualDna.nearest.cosine || 0) * 100)} %`}`);
   }
   const NO_RIG = IS_10X_ILLUSTRATED && CINEMA4; // a painted book draws no flat rig: no entities heads / cast sheet to impose
+  // 2026-12-24 (ninth-house): prep / merge took camelCase entity ids, told-compile (make-book) and cast-sheet refuse them
+  // — the ids were renamed by hand in entities.json AND every authored beat. Said here, before a beat names them.
+  if (ENGINE === "antidote" && Object.keys(TOLD_ENTITIES).length) {
+    const bad = Object.keys(TOLD_ENTITIES).filter((id) => !/^[a-z][a-z0-9-]*$/.test(id));
+    if (bad.length) {
+      const kebab = (id) => id.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+      console.error(`❌ ${bad.length} id(s) in books/${SLUG}/storyboard/entities.json are not lower-case letters, digits and "-" — told-compile and cast-sheet refuse them later, after every beat has named them:`);
+      console.error(`   ${bad.map((id) => `"${id}" → "${kebab(id)}"`).join(", ")}`);
+      console.error("   Rename them in entities.json now (and in story-bible / motifs references), then run prep again.");
+      process.exit(1);
+    }
+  }
   if (ENGINE === "antidote" && book.skin && typeof book.skin === "object" && !IS_10X_ILLUSTRATED) {
     const gaps = require("./lib/own-drawings").ownGaps(TOLD_ENTITIES), why = typeof args["own-incomplete"] === "string" ? args["own-incomplete"].trim() : "";
     if (gaps.any && why.length < 30) {

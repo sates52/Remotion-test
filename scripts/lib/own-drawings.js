@@ -266,8 +266,16 @@ function drawingProblems(drawings) {
  * stored `accepted` strings stay as written (gate compares them as written).
  */
 const STOP = new Set(["a", "an", "the"]);
+// 2026-12-24 (ninth-house: "gray" judged a miss against "grey"): British / American SPELLINGS of one word are one word.
+// Spelling only — still no synonyms.
+const SPELLING = {
+  grey: "gray", colour: "color", coloured: "colored", armour: "armor", harbour: "harbor", theatre: "theater", centre: "center",
+  metre: "meter", jewellery: "jewelry", pyjama: "pajama", pyjamas: "pajamas", moustache: "mustache", tyre: "tire", kerb: "curb",
+  aeroplane: "airplane", plough: "plow", mould: "mold", sabre: "saber", sceptre: "scepter", spectre: "specter", catalogue: "catalog",
+  doughnut: "donut", whisky: "whiskey", cheque: "check", storey: "story", axe: "ax", neighbour: "neighbor", parlour: "parlor",
+};
 function contentWords(s) {
-  const all = norm(s).split(" ").filter(Boolean).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  const all = norm(s).split(" ").filter(Boolean).map((w) => SPELLING[w] || w).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w)).map((w) => SPELLING[w] || w);
   const kept = all.filter((w) => !STOP.has(w));
   return kept.length ? kept : all;
 }
@@ -275,6 +283,22 @@ function readsAs(answer, accepted) {
   const words = contentWords;
   const a = new Set(words(answer));
   return (accepted || []).some((r) => { const w = words(r); return w.length > 0 && w.every((x) => a.has(x)); });
+}
+/**
+ * A miss that names the THING but not one detail of an accepted reading (ninth-house: "baseball bat" against "wooden
+ * baseball bat"). Still a miss — the verdict is unchanged; it is reported so the agent sees the reading may ask for
+ * more than a stranger says. → null | { reading, missing: [word] }
+ */
+function nearMiss(answer, accepted) {
+  if (answer == null) return null;
+  const a = new Set(contentWords(answer));
+  for (const r of accepted || []) {
+    const w = contentWords(r);
+    if (w.length < 2 || !a.has(w[w.length - 1])) continue; // the head noun (last word) must be named
+    const missing = w.filter((x) => !a.has(x));
+    if (missing.length === 1) return { reading: r, missing };
+  }
+  return null;
 }
 
 /**
@@ -301,7 +325,8 @@ function judge(drawings, answers = {}, previous = null) {
     const p = prev[d.key];
     const before = p && !p.ok && p.answer != null ? Math.max(0, (p.rounds || 1) - (p.hash === d.hash ? 1 : 0)) : 0;
     const rounds = ok ? 0 : before + 1;
-    rows[d.key] = { n: n + 1, hash: d.hash, intended: d.intended, accepted: d.accepted, answer: answer == null ? null : String(answer), ok, ...(rounds ? { rounds } : {}), ...(rounds >= FALLBACK_AFTER ? { fallback: true } : {}) };
+    const near = ok ? null : nearMiss(answer, d.accepted);
+    rows[d.key] = { n: n + 1, hash: d.hash, intended: d.intended, accepted: d.accepted, answer: answer == null ? null : String(answer), ok, ...(rounds ? { rounds } : {}), ...(rounds >= FALLBACK_AFTER ? { fallback: true } : {}), ...(near ? { near } : {}) };
   });
   return { schema: "own-drawings/1", drawings: rows, named: Object.values(rows).filter((r) => r.ok).length, total: drawings.length, fallbacks: Object.values(rows).filter((r) => r.fallback).length };
 }
@@ -731,4 +756,4 @@ function readBook(bookDir) {
   return { entities, motifs, palette, verdictFile, verdict: read(verdictFile, null), people: peopleOf(entities), peopleVerdictFile, peopleVerdict: read(peopleVerdictFile, null), resolved: own.entities, drawings: [...own.drawings, ...rawDrawings(beats, { palette })], errors: own.errors };
 }
 
-module.exports = { iconsOfEntities, ownIcons, ownGaps, iconShare, channelStaples, readBook, peopleOf, peopleProblems, gatePeople, signature, CAST, castPalette, lintCast, resolveLook, castGuide, drawnShare, drawingGuide, RULES, DEFAULT_PALETTE, paletteOf, color, luminance, pathBox, lintDrawing, resolveEntities, drawingProblems, readsAs, contentWords, STOP, sharedReads, rawItemsOf, rawDrawings, judge, gate, usedBy, sha, FALLBACK_AFTER, applyFallbacks, fallbacksOf, redrawNote, drawingReadings, REDRAW_HINTS };
+module.exports = { iconsOfEntities, ownIcons, ownGaps, iconShare, channelStaples, readBook, peopleOf, peopleProblems, gatePeople, signature, CAST, castPalette, lintCast, resolveLook, castGuide, drawnShare, drawingGuide, RULES, DEFAULT_PALETTE, paletteOf, color, luminance, pathBox, lintDrawing, resolveEntities, drawingProblems, readsAs, nearMiss, SPELLING, contentWords, STOP, sharedReads, rawItemsOf, rawDrawings, judge, gate, usedBy, sha, FALLBACK_AFTER, applyFallbacks, fallbacksOf, redrawNote, drawingReadings, REDRAW_HINTS };
