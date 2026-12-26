@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "slug": "do-androids-dream-of-electric-sheep",
+    "title": "Do Androids Dream of Electric Sheep?",
+    "author": "Philip K. Dick",
+    "genre": "science-fiction",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1470,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "monocleEditorial",
+      "style": "silkscreen pop art print, halftone dots, bold flat color blocks, offset registration, celadon sage, cerulean and phthalo green color palette",
+      "mood": "monoclePrint",
+      "polarity": "light",
+      "typography": "serif",
+      "annotationStyle": "underline",
+      "nodeShape": "arch",
+      "layoutGrammar": "editorialRight",
+      "transitionFamily": "paper",
+      "captionAlign": "left",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#CDE9B1",
+        "bgAlt": "#BADA9C",
+        "surface": "#E4F6D3",
+        "surfaceBorder": "#94AF7A",
+        "ink": "#0D1B00",
+        "muted": "#274100",
+        "accent": "#007B96",
+        "accent2": "#1D4993",
+        "danger": "#0065B0",
+        "positive": "#067132"
+      },
+      "fontDisplay": "\"Archivo Black\"",
+      "fontBody": "\"Inter\"",
+      "dnaMedium": "silkscreenPop",
+      "dnaTexture": "silkscreenDots",
+      "frame": "fullBleed16x9",
+      "captionArch": "typewriterStrip",
+      "captionRecipe": {
+        "face": "bodyItalic",
+        "size": 41,
+        "block": "rule",
+        "align": "lowerThird",
+        "mark": "outline",
+        "edge": "none"
+      },
+      "cinematography": {
+        "editingStyle": "classicalCut",
+        "cameraTempo": "driving",
+        "colorContract": {
+          "baseLight": "motivated",
+          "actShiftHueDelta": 12,
+          "flashbackGrade": "highContrastMono",
+          "spotAccent": "accent"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "the sheep on the roof",
+        "action": "a sheep's wool opens on wires",
+        "payoff": "the title's sheep is a fake"
+      },
+      "hookPoster": {
+        "kicker": "SAN FRANCISCO, 2021",
+        "setup": "A sheep on the roof.",
+        "payoff": "Under the wool: wires.",
+        "beforeImage": "scenes/do-androids-dream-of-electric-sheep/ld-roof-sheep.png",
+        "afterImage": "scenes/do-androids-dream-of-electric-sheep/ld-roof-panel.png",
+        "beforeLabel": "grazing",
+        "afterLabel": "panel open",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "shotScale": "twoShot",
+      "lighting": "coldFluorescent",
+      "cast": [],
+      "concept": null,
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the test across the table",
+        "action": "a hunter measures a woman's eyes",
+        "payoff": "the test the book turns on"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/do-androids-dream-of-electric-sheep/ld-rosen-office.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "rachael",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-rachael.png",
+            "x": 1350,
+            "y": 560,
+            "height": 580,
+            "enter": "fade"
+          },
+          {
+            "id": "rick",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-rick.png",
+            "x": 580,
+            "y": 600,
+            "height": 620,
+            "enter": "left",
+            "at": 20,
+            "action": "stepIn",
+            "actionAt": 70
+          }
+        ],
+        "connectors": [
+          {
+            "fromActor": "rick",
+            "toActor": "rachael",
+            "verb": "tests",
+            "at": 100
+          }
+        ],
+        "banner": {
+          "text": "Human, or not?",
+          "at": 40
+        }
+      },
+      "id": "lookdev-ld-test",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the mood organ",
+        "action": "feelings are dialled by number",
+        "payoff": "even sadness is chosen"
+      },
+      "annotatedScene": {
+        "image": "scenes/do-androids-dream-of-electric-sheep/ld-bedroom.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 1180,
+            "cy": 620,
+            "rx": 200,
+            "label": "feelings by number",
+            "at": 30
+          },
+          {
+            "cx": 1650,
+            "cy": 430,
+            "rx": 160,
+            "label": "always on",
+            "at": 95
+          }
+        ]
+      },
+      "id": "lookdev-ld-organ",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the Munch gallery",
+        "action": "an android looks at art",
+        "payoff": "the one who loves art is hunted in front of it"
+      },
+      "annotatedScene": {
+        "image": "scenes/do-androids-dream-of-electric-sheep/ld-museum.png",
+        "kenBurns": "panRight",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 620,
+            "cy": 440,
+            "rx": 190,
+            "label": "what she loved",
+            "at": 25
+          },
+          {
+            "cx": 1500,
+            "cy": 560,
+            "rx": 170,
+            "label": "the way out",
+            "at": 95
+          }
+        ]
+      },
+      "id": "lookdev-ld-munch",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the test in the hovercar",
+        "action": "the test is turned on a hunter",
+        "payoff": "evidence that points the other way"
+      },
+      "editorialSpread": {
+        "image": "scenes/do-androids-dream-of-electric-sheep/ld-hovercar.png",
+        "mediaSide": "left",
+        "kicker": "EXHIBIT SIX",
+        "headline": "He enjoys it. He's human.",
+        "points": [
+          {
+            "label": "Resch kills without a pause",
+            "detail": "no empathy needed",
+            "at": 40
+          },
+          {
+            "label": "The gauges say: human",
+            "detail": "so what is the test for?",
+            "at": 95
+          }
+        ]
+      },
+      "id": "lookdev-ld-resch",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "how Mercerism survives its exposure",
+        "action": "a faith is shown to be a set",
+        "payoff": "the fusion is real anyway",
+        "mechanismSpec": {
+          "cause": "people grip the empathy box",
+          "mechanism": [
+            "they climb with Mercer",
+            "Buster shows a painted set"
+          ],
+          "effect": "Rick climbs a real hill anyway"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "grip the handles",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-empathy-box.png",
+            "at": 10
+          },
+          {
+            "label": "climb with Mercer",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-empathy-box.png",
+            "at": 60
+          },
+          {
+            "label": "a painted set",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-tv-studio.png",
+            "at": 110
+          },
+          {
+            "label": "a real hill",
+            "image": "scenes/do-androids-dream-of-electric-sheep/ld-barren-hill.png",
+            "at": 160
+          }
+        ],
+        "callout": "Fake. Still felt.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-mercer",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "starkContrast",
+      "heroMoment": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the toad in the dust",
+        "action": "a man kneels for an animal thought extinct",
+        "payoff": "the fake is cared for anyway"
+      },
+      "annotatedScene": {
+        "image": "scenes/do-androids-dream-of-electric-sheep/ld-toad.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 820,
+            "cy": 640,
+            "rx": 200,
+            "label": "alive?",
+            "at": 60
+          }
+        ]
+      },
+      "id": "lookdev-ld-toad",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "neonNight",
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the electric sheep",
+        "action": "wool opens on a circuit",
+        "payoff": "what is real enough to love?"
+      },
+      "annotatedScene": {
+        "image": "scenes/do-androids-dream-of-electric-sheep/ld-sheep-close.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1020,
+            "cy": 560,
+            "rx": 110,
+            "label": "real enough?",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
