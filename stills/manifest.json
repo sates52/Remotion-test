@@ -1,0 +1,36 @@
+{
+ "schema": "stills/1",
+ "name": "cast sheet do-androids-dream-of-electric-sheep",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "cast",
+   "config": "configs/cast.json",
+   "frames": [
+    45,
+    105,
+    165,
+    225,
+    285,
+    345,
+    405,
+    465,
+    525,
+    585,
+    645,
+    705,
+    765,
+    825
+   ]
+  }
+ ],
+ "inputHash": "772067c094388b4e",
+ "files": {
+  "stills/configs/cast.json": "3b51eb77fa9a29178cb1d02dc4dceee000487c576d70d0372c069f81049ec28a"
+ },
+ "builtAt": "2026-12-26T13:37:48.302Z"
+}
