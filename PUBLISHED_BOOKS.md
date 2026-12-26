@@ -89,6 +89,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 75 | `radical-compassion` | **Radical Compassion** — Tara Brach | 2026-12-18 | 37:34 | *Radical Compassion Summary: Tara Brach on Why RAIN Isn't About Feeling Better* | `NOT TO FEEL BETTER` |
 | 76 | `storyworthy` | **Storyworthy** — Matthew Dicks | 2026-12-22 | 40:12 | *Storyworthy Summary (Matthew Dicks): Why Your Ordinary Life Is Enough* | `5 SECONDS IS ENOUGH` |
 | 77 | `ninth-house` | **Ninth House** — Leigh Bardugo | 2026-12-24 | 35:47 | *Ninth House Summary (Leigh Bardugo): Alex Stern Isn't the Victim, She's a Killer* | `ALEX IS A KILLER` |
+| 78 | `the-forty-rules-of-love` | **The Forty Rules of Love** — Elif Shafak | 2026-12-26 | 43:07 | *The Forty Rules of Love Summary: Shams Isn't a Saint, and Kimya Pays the Price* | `WHO PAYS FOR LOVE?` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1630,3 +1631,13 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles, 16 chapters, thumbnail A/B/C (hook ALEX IS A KILLER). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-24 ("video yayinda local ve github dosyalarini silebilirsin"): render-github-cleanup.js (14 artifacts + 13 runs, ~1.7 GB; raw mp3, mastered m4a, vtt), purge-render-branches.js --force (12 refs), render-purge.js (film 882 MB, thumbnails).
 - **Kept:** the book worktree `../wt-book-ninth-house` (pinned 05f60a1b) with `books/ninth-house/` and `public/captions/ninth-house.clean.vtt`.
+
+## The Forty Rules of Love — Elif Shafak (`the-forty-rules-of-love`, Vox)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-26). Pack text is `books/the-forty-rules-of-love/youtube.md` in the book worktree.
+- **Length:** 77,614 frames (about 43:07), 1925 MB. Cloud assembly: 77614/77614 frames, full decode clean, audio present.
+- **Render:** 10-worker GitHub split, engine pin 96a637c4 (worktree wt-book-the-forty-rules-of-love); tools from origin/god-mode via `wt-production-base --book-root`. Vox portraits form, 11 portraits, 337 images + 10 places, all made on Colab (open-weights Flux) because hosted NVIDIA Flux returned solid-black PNGs. seg7/8/9 pushes failed (422 "No ref found") and were reassigned to idle workers.
+- **Quality provenance:** preview NOT READY. Sealed mute test `final` FAIL (WRONG 2, dead 4, ADDS 53%); fresh holdout `run2` FAIL on dead frames: WRONG 0/30, dead 8/30 (limit 5), ADDS 18/30 (60%), EXPLAINS 4/30. Fix round 2 was authored but its 32 Colab images were never generated. The operator accepted this as quality debt and authorized the render ("b", 2026-12-25, render input 67bec34a4c868273).
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles (4 titleAngles), 14 chapters, 18 tags, thumbnail A/B/C rendered on Actions (hook WHO PAYS FOR LOVE?). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-26 ("videı yayında local ve github dosyalarını sil"): render-github-cleanup.js (14 artifacts + 12 runs, ~3.8 GB; raw mp3, mastered m4a, split state), purge-render-branches.js --force (12 refs), render-purge.js (film 1925 MB, thumbnails).
+- **Kept:** the book worktree `../wt-book-the-forty-rules-of-love` (pinned 96a637c4) with `books/the-forty-rules-of-love/`, `public/scenes/the-forty-rules-of-love/` and `public/captions/the-forty-rules-of-love.clean.vtt`.
