@@ -1,0 +1,74 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev do-androids-dream-of-electric-sheep",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-roof-sheep.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-roof-panel.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-rosen-office.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-rachael.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-rick.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-bedroom.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-museum.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-hovercar.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-empathy-box.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-tv-studio.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-barren-hill.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-toad.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-sheep-close.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1416
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1469,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "ff7aaa35e25a60d8",
+ "files": {
+  "stills/configs/config.json": "24dacd5c0af4dc861741fccd35b9b546a125aad21e49491617edbbfc85dfa9c5"
+ },
+ "builtAt": "2026-12-28T06:42:06.996Z"
+}
