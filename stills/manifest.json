@@ -1,0 +1,300 @@
+{
+ "schema": "stills/1",
+ "name": "mute do-androids-dream-of-electric-sheep final",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-bedroom-wide.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-catalog-page.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-dial-close.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-dust-city.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-empty-flat.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-kitchen.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-rick-catalog.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-rick-codpiece.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-rick-kneel.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-roof-wide.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-sheep-closed.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-sheep-fence.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a1-sheep-open.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-buffy-cage.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-dressing-room.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-elevator-corner.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-elevator-shut.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-gauges-resch.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-goat-roof.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-hotel-empty.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-hotel-tower.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-hovercar-reverse.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-luba-face.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-luba-pamina.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-luba-spin.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-luba-stage.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-nexus-face.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-opera-seats.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-rachael-calc.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-resch-portrait.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-resch-seat.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a3-rick-audience.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-box-twine.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-building-ext.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-conapt-kitchen.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-desert-hill.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-desert-slope.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-door-hall.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-eldon.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-empathy-box.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-empty-stairs.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-hotel-night.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-iran-phone.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-iran.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-isidore-living.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-mars-colony.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-pris.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rachael.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rick-asleep.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rick-ear.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rick-sit.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rick-toad.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-rosen-office.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-roy-grief-scene.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-scissors-bottle.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-stone.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-toad-cut.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-toad-dust.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-toad-kitchen.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/a4-toad-panel.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-briefcase.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-gauges-swing.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-hallway.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-hill.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-isidore-stairs.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-mercer.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-pris-door.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-rachael-wary.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-rick-briefcase.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-rosen-table.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/c2-stopwatch.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-hovercar.png",
+  "public/scenes/do-androids-dream-of-electric-sheep/ld-rick.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-01",
+   "config": "configs/config.json",
+   "frames": [
+    494
+   ]
+  },
+  {
+   "id": "scene-19",
+   "config": "configs/config.json",
+   "frames": [
+    5253
+   ]
+  },
+  {
+   "id": "scene-22",
+   "config": "configs/config.json",
+   "frames": [
+    5986
+   ]
+  },
+  {
+   "id": "scene-27",
+   "config": "configs/config.json",
+   "frames": [
+    7215
+   ]
+  },
+  {
+   "id": "scene-28",
+   "config": "configs/config.json",
+   "frames": [
+    7573
+   ]
+  },
+  {
+   "id": "scene-35",
+   "config": "configs/config.json",
+   "frames": [
+    9778
+   ]
+  },
+  {
+   "id": "scene-60",
+   "config": "configs/config.json",
+   "frames": [
+    16650
+   ]
+  },
+  {
+   "id": "scene-61",
+   "config": "configs/config.json",
+   "frames": [
+    16933
+   ]
+  },
+  {
+   "id": "scene-74",
+   "config": "configs/config.json",
+   "frames": [
+    20284
+   ]
+  },
+  {
+   "id": "scene-76",
+   "config": "configs/config.json",
+   "frames": [
+    20857
+   ]
+  },
+  {
+   "id": "scene-80",
+   "config": "configs/config.json",
+   "frames": [
+    21860
+   ]
+  },
+  {
+   "id": "scene-87",
+   "config": "configs/config.json",
+   "frames": [
+    23739
+   ]
+  },
+  {
+   "id": "scene-100",
+   "config": "configs/config.json",
+   "frames": [
+    27439
+   ]
+  },
+  {
+   "id": "scene-103",
+   "config": "configs/config.json",
+   "frames": [
+    28246
+   ]
+  },
+  {
+   "id": "scene-104",
+   "config": "configs/config.json",
+   "frames": [
+    28581
+   ]
+  },
+  {
+   "id": "scene-110",
+   "config": "configs/config.json",
+   "frames": [
+    30635
+   ]
+  },
+  {
+   "id": "scene-116",
+   "config": "configs/config.json",
+   "frames": [
+    32234
+   ]
+  },
+  {
+   "id": "scene-123",
+   "config": "configs/config.json",
+   "frames": [
+    34191
+   ]
+  },
+  {
+   "id": "scene-126",
+   "config": "configs/config.json",
+   "frames": [
+    34969
+   ]
+  },
+  {
+   "id": "scene-130",
+   "config": "configs/config.json",
+   "frames": [
+    36145
+   ]
+  },
+  {
+   "id": "scene-131",
+   "config": "configs/config.json",
+   "frames": [
+    36430
+   ]
+  },
+  {
+   "id": "scene-138",
+   "config": "configs/config.json",
+   "frames": [
+    38267
+   ]
+  },
+  {
+   "id": "scene-152",
+   "config": "configs/config.json",
+   "frames": [
+    42068
+   ]
+  },
+  {
+   "id": "scene-157",
+   "config": "configs/config.json",
+   "frames": [
+    43581
+   ]
+  },
+  {
+   "id": "scene-160",
+   "config": "configs/config.json",
+   "frames": [
+    44228
+   ]
+  },
+  {
+   "id": "scene-161",
+   "config": "configs/config.json",
+   "frames": [
+    44427
+   ]
+  },
+  {
+   "id": "scene-162",
+   "config": "configs/config.json",
+   "frames": [
+    44687
+   ]
+  },
+  {
+   "id": "scene-166",
+   "config": "configs/config.json",
+   "frames": [
+    45878
+   ]
+  },
+  {
+   "id": "scene-167",
+   "config": "configs/config.json",
+   "frames": [
+    46125
+   ]
+  },
+  {
+   "id": "scene-168",
+   "config": "configs/config.json",
+   "frames": [
+    46391
+   ]
+  }
+ ],
+ "inputHash": "5ab153d100c4ea68",
+ "files": {
+  "stills/configs/config.json": "8f2cb493da845571bb27138cdcabf09a88d96ba5402f0d2d7132c563ee509615"
+ },
+ "builtAt": "2026-12-28T15:52:48.637Z"
+}
