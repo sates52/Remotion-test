@@ -1,0 +1,39 @@
+{
+ "schema": "stills/1",
+ "name": "cast sheet cant-hurt-me",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "gl": "default",
+ "shards": 1,
+ "jobs": [
+  {
+   "id": "cast",
+   "config": "configs/cast.json",
+   "frames": [
+    45,
+    105,
+    165,
+    225,
+    285,
+    345,
+    405,
+    465,
+    525,
+    585,
+    645,
+    705,
+    765,
+    825,
+    885,
+    945,
+    1005
+   ]
+  }
+ ],
+ "inputHash": "feb51a85fc5e6b1c",
+ "files": {
+  "stills/configs/cast.json": "f232da359b93478351867ea3ba017d3ea692081a02d12a4e460327b63832e224"
+ },
+ "builtAt": "2026-12-29T16:34:01.542Z"
+}
