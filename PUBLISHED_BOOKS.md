@@ -90,6 +90,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 76 | `storyworthy` | **Storyworthy** — Matthew Dicks | 2026-12-22 | 40:12 | *Storyworthy Summary (Matthew Dicks): Why Your Ordinary Life Is Enough* | `5 SECONDS IS ENOUGH` |
 | 77 | `ninth-house` | **Ninth House** — Leigh Bardugo | 2026-12-24 | 35:47 | *Ninth House Summary (Leigh Bardugo): Alex Stern Isn't the Victim, She's a Killer* | `ALEX IS A KILLER` |
 | 78 | `the-forty-rules-of-love` | **The Forty Rules of Love** — Elif Shafak | 2026-12-26 | 43:07 | *The Forty Rules of Love Summary: Shams Isn't a Saint, and Kimya Pays the Price* | `WHO PAYS FOR LOVE?` |
+| 79 | `do-androids-dream-of-electric-sheep` | **Do Androids Dream of Electric Sheep?** — Philip K. Dick | 2026-12-29 | 26:10 | *Do Androids Dream of Electric Sheep? Summary & Analysis: Why the Voigt-Kampff Test Fails* | `THE TOAD IS ELECTRIC` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1641,3 +1642,13 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles (4 titleAngles), 14 chapters, 18 tags, thumbnail A/B/C rendered on Actions (hook WHO PAYS FOR LOVE?). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-26 ("videı yayında local ve github dosyalarını sil"): render-github-cleanup.js (14 artifacts + 12 runs, ~3.8 GB; raw mp3, mastered m4a, split state), purge-render-branches.js --force (12 refs), render-purge.js (film 1925 MB, thumbnails).
 - **Kept:** the book worktree `../wt-book-the-forty-rules-of-love` (pinned 96a637c4) with `books/the-forty-rules-of-love/`, `public/scenes/the-forty-rules-of-love/` and `public/captions/the-forty-rules-of-love.clean.vtt`.
+
+## Do Androids Dream of Electric Sheep? — Philip K. Dick (`do-androids-dream-of-electric-sheep`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed live, 2026-12-29). Pack text is `books/do-androids-dream-of-electric-sheep/youtube.md` in the book worktree.
+- **Length:** 47,091 frames (about 26:10), 1291 MB. Cloud assembly: 47091/47091 frames, full decode clean, audio present; A/V sync PASS (composition clock ON, join repair REPAIRED, 0 dropouts); -15.3 LUFS.
+- **Render:** 10-worker GitHub split, engine pin f677272c (worktree wt-book-do-androids-dream-of-electric-sheep); tools from origin/god-mode via `wt-production-base --book-root`. Antidote painted 10x (form "case", 10 exhibits), 209 images made on Colab (open-weights FLUX klein-4b) because hosted NVIDIA Flux was unusable.
+- **Quality provenance:** preview READY (render input c022a7e6426d83fd). Sealed mute test `final` PASS: WRONG 1/30, dead 2/30, ADDS 23/30 (77%), EXPLAINS 5/30; readcheck WRONG 0/171; firewall PREVIEW-PASS. Render authorized by the operator ("bütün github hesaplarında render başlat", 2026-12-29).
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles (3 titleAngles), 13 chapters, 16 tags, thumbnail A/B/C rendered on Actions (hook THE TOAD IS ELECTRIC). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-29 ("video yayında, local ve github doslayarını silebilirsin"): render-github-cleanup.js (13 artifacts + 13 runs, ~2.6 GB; raw mp3, mastered m4a, vtt, split state), purge-render-branches.js --force (12 refs), render-purge.js (film 1291 MB, thumbnails). upload-pace.js --record done (book worktree).
+- **Kept:** the book worktree `../wt-book-do-androids-dream-of-electric-sheep` (pinned f677272c) with `books/do-androids-dream-of-electric-sheep/`, its scenes and `public/captions/do-androids-dream-of-electric-sheep.clean.vtt`.
