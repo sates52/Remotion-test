@@ -1,0 +1,1264 @@
+{
+ "schema": "stills/1",
+ "name": "look1",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 10,
+ "extra": [
+  "public/scenes/cant-hurt-me/ch1-leafy-street.png",
+  "public/scenes/cant-hurt-me/ld-house-day.png",
+  "public/scenes/cant-hurt-me/ld-house-night.png",
+  "public/scenes/cant-hurt-me/ch1-skate-counter.png",
+  "public/scenes/cant-hurt-me/ch1-motel-lobby.png",
+  "public/scenes/cant-hurt-me/ld-lions-drive.png",
+  "public/scenes/cant-hurt-me/tv-alone-night.png",
+  "public/scenes/cant-hurt-me/ld-mirror-notes.png",
+  "public/scenes/cant-hurt-me/kitchen-ceiling.png",
+  "public/scenes/cant-hurt-me/alley-two-ends.png",
+  "public/scenes/cant-hurt-me/ld-recruiting.png",
+  "public/scenes/cant-hurt-me/bike-before-dawn.png",
+  "public/scenes/cant-hurt-me/a3-night-surf.png",
+  "public/scenes/cant-hurt-me/ld-boat-beach.png",
+  "public/scenes/cant-hurt-me/a3-pool-knot.png",
+  "public/scenes/cant-hurt-me/a3-couch-choice.png",
+  "public/scenes/cant-hurt-me/a3-boots-sand.png",
+  "public/scenes/cant-hurt-me/ld-jar-chair.png",
+  "public/scenes/cant-hurt-me/a4-boots-asphalt.png",
+  "public/scenes/cant-hurt-me/a4-dialysis-room.png",
+  "public/scenes/cant-hurt-me/a4-desert-fork.png",
+  "public/scenes/cant-hurt-me/ld-gauge.png",
+  "public/scenes/cant-hurt-me/ld-gauge-high.png",
+  "public/scenes/cant-hurt-me/a4-badge-tray.png",
+  "public/scenes/cant-hurt-me/ld-ultrasound.png",
+  "public/scenes/cant-hurt-me/a5-plaza-bar.png",
+  "public/scenes/cant-hurt-me/a5-gym-bar.png",
+  "public/scenes/cant-hurt-me/a5-mat-window.png",
+  "public/scenes/cant-hurt-me/a5-rain-drive.png"
+ ],
+ "jobs": [
+  {
+   "id": "b000",
+   "config": "configs/config.json",
+   "frames": [
+    275
+   ]
+  },
+  {
+   "id": "b002",
+   "config": "configs/config.json",
+   "frames": [
+    850
+   ]
+  },
+  {
+   "id": "b003",
+   "config": "configs/config.json",
+   "frames": [
+    1090
+   ]
+  },
+  {
+   "id": "b004",
+   "config": "configs/config.json",
+   "frames": [
+    1285
+   ]
+  },
+  {
+   "id": "b005",
+   "config": "configs/config.json",
+   "frames": [
+    1500
+   ]
+  },
+  {
+   "id": "b006",
+   "config": "configs/config.json",
+   "frames": [
+    1823
+   ]
+  },
+  {
+   "id": "b007",
+   "config": "configs/config.json",
+   "frames": [
+    2131
+   ]
+  },
+  {
+   "id": "b008",
+   "config": "configs/config.json",
+   "frames": [
+    2377
+   ]
+  },
+  {
+   "id": "b009",
+   "config": "configs/config.json",
+   "frames": [
+    2681
+   ]
+  },
+  {
+   "id": "b010",
+   "config": "configs/config.json",
+   "frames": [
+    2912
+   ]
+  },
+  {
+   "id": "b011",
+   "config": "configs/config.json",
+   "frames": [
+    3120
+   ]
+  },
+  {
+   "id": "b012",
+   "config": "configs/config.json",
+   "frames": [
+    3421
+   ]
+  },
+  {
+   "id": "b013",
+   "config": "configs/config.json",
+   "frames": [
+    3675
+   ]
+  },
+  {
+   "id": "b014",
+   "config": "configs/config.json",
+   "frames": [
+    3996
+   ]
+  },
+  {
+   "id": "b015",
+   "config": "configs/config.json",
+   "frames": [
+    4189
+   ]
+  },
+  {
+   "id": "b017",
+   "config": "configs/config.json",
+   "frames": [
+    4656
+   ]
+  },
+  {
+   "id": "b019",
+   "config": "configs/config.json",
+   "frames": [
+    5227
+   ]
+  },
+  {
+   "id": "b020",
+   "config": "configs/config.json",
+   "frames": [
+    5533
+   ]
+  },
+  {
+   "id": "b021",
+   "config": "configs/config.json",
+   "frames": [
+    5724
+   ]
+  },
+  {
+   "id": "b022",
+   "config": "configs/config.json",
+   "frames": [
+    5980
+   ]
+  },
+  {
+   "id": "b025",
+   "config": "configs/config.json",
+   "frames": [
+    6939
+   ]
+  },
+  {
+   "id": "b026",
+   "config": "configs/config.json",
+   "frames": [
+    7206
+   ]
+  },
+  {
+   "id": "b027",
+   "config": "configs/config.json",
+   "frames": [
+    7442
+   ]
+  },
+  {
+   "id": "b028",
+   "config": "configs/config.json",
+   "frames": [
+    7685
+   ]
+  },
+  {
+   "id": "b029",
+   "config": "configs/config.json",
+   "frames": [
+    7923
+   ]
+  },
+  {
+   "id": "b031",
+   "config": "configs/config.json",
+   "frames": [
+    8574
+   ]
+  },
+  {
+   "id": "b032",
+   "config": "configs/config.json",
+   "frames": [
+    8774
+   ]
+  },
+  {
+   "id": "b033",
+   "config": "configs/config.json",
+   "frames": [
+    8980
+   ]
+  },
+  {
+   "id": "b034",
+   "config": "configs/config.json",
+   "frames": [
+    9281
+   ]
+  },
+  {
+   "id": "b035",
+   "config": "configs/config.json",
+   "frames": [
+    9616
+   ]
+  },
+  {
+   "id": "b036",
+   "config": "configs/config.json",
+   "frames": [
+    9887
+   ]
+  },
+  {
+   "id": "b037",
+   "config": "configs/config.json",
+   "frames": [
+    10067
+   ]
+  },
+  {
+   "id": "b038",
+   "config": "configs/config.json",
+   "frames": [
+    10382
+   ]
+  },
+  {
+   "id": "b039",
+   "config": "configs/config.json",
+   "frames": [
+    10673
+   ]
+  },
+  {
+   "id": "b040",
+   "config": "configs/config.json",
+   "frames": [
+    10914
+   ]
+  },
+  {
+   "id": "b041",
+   "config": "configs/config.json",
+   "frames": [
+    11221
+   ]
+  },
+  {
+   "id": "b042",
+   "config": "configs/config.json",
+   "frames": [
+    11549
+   ]
+  },
+  {
+   "id": "b043",
+   "config": "configs/config.json",
+   "frames": [
+    11757
+   ]
+  },
+  {
+   "id": "b044",
+   "config": "configs/config.json",
+   "frames": [
+    12059
+   ]
+  },
+  {
+   "id": "b047",
+   "config": "configs/config.json",
+   "frames": [
+    12786
+   ]
+  },
+  {
+   "id": "b048",
+   "config": "configs/config.json",
+   "frames": [
+    13037
+   ]
+  },
+  {
+   "id": "b049",
+   "config": "configs/config.json",
+   "frames": [
+    13383
+   ]
+  },
+  {
+   "id": "b050",
+   "config": "configs/config.json",
+   "frames": [
+    13739
+   ]
+  },
+  {
+   "id": "b051",
+   "config": "configs/config.json",
+   "frames": [
+    14095
+   ]
+  },
+  {
+   "id": "b052",
+   "config": "configs/config.json",
+   "frames": [
+    14461
+   ]
+  },
+  {
+   "id": "b055",
+   "config": "configs/config.json",
+   "frames": [
+    15420
+   ]
+  },
+  {
+   "id": "b057",
+   "config": "configs/config.json",
+   "frames": [
+    16083
+   ]
+  },
+  {
+   "id": "b058",
+   "config": "configs/config.json",
+   "frames": [
+    16411
+   ]
+  },
+  {
+   "id": "b059",
+   "config": "configs/config.json",
+   "frames": [
+    16694
+   ]
+  },
+  {
+   "id": "b061",
+   "config": "configs/config.json",
+   "frames": [
+    17395
+   ]
+  },
+  {
+   "id": "b062",
+   "config": "configs/config.json",
+   "frames": [
+    17657
+   ]
+  },
+  {
+   "id": "b063",
+   "config": "configs/config.json",
+   "frames": [
+    17986
+   ]
+  },
+  {
+   "id": "b064",
+   "config": "configs/config.json",
+   "frames": [
+    18205
+   ]
+  },
+  {
+   "id": "b065",
+   "config": "configs/config.json",
+   "frames": [
+    18497
+   ]
+  },
+  {
+   "id": "b066",
+   "config": "configs/config.json",
+   "frames": [
+    18776
+   ]
+  },
+  {
+   "id": "b067",
+   "config": "configs/config.json",
+   "frames": [
+    19071
+   ]
+  },
+  {
+   "id": "b068",
+   "config": "configs/config.json",
+   "frames": [
+    19265
+   ]
+  },
+  {
+   "id": "b069",
+   "config": "configs/config.json",
+   "frames": [
+    19568
+   ]
+  },
+  {
+   "id": "b070",
+   "config": "configs/config.json",
+   "frames": [
+    19898
+   ]
+  },
+  {
+   "id": "b071",
+   "config": "configs/config.json",
+   "frames": [
+    20090
+   ]
+  },
+  {
+   "id": "b072",
+   "config": "configs/config.json",
+   "frames": [
+    20372
+   ]
+  },
+  {
+   "id": "b073",
+   "config": "configs/config.json",
+   "frames": [
+    20662
+   ]
+  },
+  {
+   "id": "b074",
+   "config": "configs/config.json",
+   "frames": [
+    20919
+   ]
+  },
+  {
+   "id": "b076",
+   "config": "configs/config.json",
+   "frames": [
+    21423
+   ]
+  },
+  {
+   "id": "b078",
+   "config": "configs/config.json",
+   "frames": [
+    21894
+   ]
+  },
+  {
+   "id": "b079",
+   "config": "configs/config.json",
+   "frames": [
+    22125
+   ]
+  },
+  {
+   "id": "b080",
+   "config": "configs/config.json",
+   "frames": [
+    22457
+   ]
+  },
+  {
+   "id": "b081",
+   "config": "configs/config.json",
+   "frames": [
+    22684
+   ]
+  },
+  {
+   "id": "b082",
+   "config": "configs/config.json",
+   "frames": [
+    22869
+   ]
+  },
+  {
+   "id": "b083",
+   "config": "configs/config.json",
+   "frames": [
+    23181
+   ]
+  },
+  {
+   "id": "b084",
+   "config": "configs/config.json",
+   "frames": [
+    23561
+   ]
+  },
+  {
+   "id": "b085",
+   "config": "configs/config.json",
+   "frames": [
+    23802
+   ]
+  },
+  {
+   "id": "b086",
+   "config": "configs/config.json",
+   "frames": [
+    23984
+   ]
+  },
+  {
+   "id": "b087",
+   "config": "configs/config.json",
+   "frames": [
+    24284
+   ]
+  },
+  {
+   "id": "b088",
+   "config": "configs/config.json",
+   "frames": [
+    24570
+   ]
+  },
+  {
+   "id": "b089",
+   "config": "configs/config.json",
+   "frames": [
+    24826
+   ]
+  },
+  {
+   "id": "b090",
+   "config": "configs/config.json",
+   "frames": [
+    25157
+   ]
+  },
+  {
+   "id": "b093",
+   "config": "configs/config.json",
+   "frames": [
+    26041
+   ]
+  },
+  {
+   "id": "b094",
+   "config": "configs/config.json",
+   "frames": [
+    26301
+   ]
+  },
+  {
+   "id": "b095",
+   "config": "configs/config.json",
+   "frames": [
+    26556
+   ]
+  },
+  {
+   "id": "b096",
+   "config": "configs/config.json",
+   "frames": [
+    26810
+   ]
+  },
+  {
+   "id": "b097",
+   "config": "configs/config.json",
+   "frames": [
+    27021
+   ]
+  },
+  {
+   "id": "b098",
+   "config": "configs/config.json",
+   "frames": [
+    27249
+   ]
+  },
+  {
+   "id": "b099",
+   "config": "configs/config.json",
+   "frames": [
+    27436
+   ]
+  },
+  {
+   "id": "b100",
+   "config": "configs/config.json",
+   "frames": [
+    27619
+   ]
+  },
+  {
+   "id": "b101",
+   "config": "configs/config.json",
+   "frames": [
+    27865
+   ]
+  },
+  {
+   "id": "b102",
+   "config": "configs/config.json",
+   "frames": [
+    28182
+   ]
+  },
+  {
+   "id": "b103",
+   "config": "configs/config.json",
+   "frames": [
+    28416
+   ]
+  },
+  {
+   "id": "b104",
+   "config": "configs/config.json",
+   "frames": [
+    28674
+   ]
+  },
+  {
+   "id": "b106",
+   "config": "configs/config.json",
+   "frames": [
+    29187
+   ]
+  },
+  {
+   "id": "b107",
+   "config": "configs/config.json",
+   "frames": [
+    29488
+   ]
+  },
+  {
+   "id": "b108",
+   "config": "configs/config.json",
+   "frames": [
+    29775
+   ]
+  },
+  {
+   "id": "b109",
+   "config": "configs/config.json",
+   "frames": [
+    30134
+   ]
+  },
+  {
+   "id": "b110",
+   "config": "configs/config.json",
+   "frames": [
+    30510
+   ]
+  },
+  {
+   "id": "b111",
+   "config": "configs/config.json",
+   "frames": [
+    30772
+   ]
+  },
+  {
+   "id": "b112",
+   "config": "configs/config.json",
+   "frames": [
+    31070
+   ]
+  },
+  {
+   "id": "b113",
+   "config": "configs/config.json",
+   "frames": [
+    31328
+   ]
+  },
+  {
+   "id": "b114",
+   "config": "configs/config.json",
+   "frames": [
+    31650
+   ]
+  },
+  {
+   "id": "b115",
+   "config": "configs/config.json",
+   "frames": [
+    31839
+   ]
+  },
+  {
+   "id": "b116",
+   "config": "configs/config.json",
+   "frames": [
+    32139
+   ]
+  },
+  {
+   "id": "b117",
+   "config": "configs/config.json",
+   "frames": [
+    32335
+   ]
+  },
+  {
+   "id": "b118",
+   "config": "configs/config.json",
+   "frames": [
+    32528
+   ]
+  },
+  {
+   "id": "b119",
+   "config": "configs/config.json",
+   "frames": [
+    32855
+   ]
+  },
+  {
+   "id": "b120",
+   "config": "configs/config.json",
+   "frames": [
+    33180
+   ]
+  },
+  {
+   "id": "b121",
+   "config": "configs/config.json",
+   "frames": [
+    33474
+   ]
+  },
+  {
+   "id": "b122",
+   "config": "configs/config.json",
+   "frames": [
+    33829
+   ]
+  },
+  {
+   "id": "b124",
+   "config": "configs/config.json",
+   "frames": [
+    34354
+   ]
+  },
+  {
+   "id": "b126",
+   "config": "configs/config.json",
+   "frames": [
+    34918
+   ]
+  },
+  {
+   "id": "b128",
+   "config": "configs/config.json",
+   "frames": [
+    35392
+   ]
+  },
+  {
+   "id": "b129",
+   "config": "configs/config.json",
+   "frames": [
+    35735
+   ]
+  },
+  {
+   "id": "b130",
+   "config": "configs/config.json",
+   "frames": [
+    36099
+   ]
+  },
+  {
+   "id": "b131",
+   "config": "configs/config.json",
+   "frames": [
+    36357
+   ]
+  },
+  {
+   "id": "b132",
+   "config": "configs/config.json",
+   "frames": [
+    36533
+   ]
+  },
+  {
+   "id": "b133",
+   "config": "configs/config.json",
+   "frames": [
+    36863
+   ]
+  },
+  {
+   "id": "b134",
+   "config": "configs/config.json",
+   "frames": [
+    37117
+   ]
+  },
+  {
+   "id": "b136",
+   "config": "configs/config.json",
+   "frames": [
+    37559
+   ]
+  },
+  {
+   "id": "b137",
+   "config": "configs/config.json",
+   "frames": [
+    37822
+   ]
+  },
+  {
+   "id": "b138",
+   "config": "configs/config.json",
+   "frames": [
+    38128
+   ]
+  },
+  {
+   "id": "b139",
+   "config": "configs/config.json",
+   "frames": [
+    38449
+   ]
+  },
+  {
+   "id": "b140",
+   "config": "configs/config.json",
+   "frames": [
+    38722
+   ]
+  },
+  {
+   "id": "b141",
+   "config": "configs/config.json",
+   "frames": [
+    38992
+   ]
+  },
+  {
+   "id": "b142",
+   "config": "configs/config.json",
+   "frames": [
+    39281
+   ]
+  },
+  {
+   "id": "b143",
+   "config": "configs/config.json",
+   "frames": [
+    39626
+   ]
+  },
+  {
+   "id": "b144",
+   "config": "configs/config.json",
+   "frames": [
+    39819
+   ]
+  },
+  {
+   "id": "b145",
+   "config": "configs/config.json",
+   "frames": [
+    40025
+   ]
+  },
+  {
+   "id": "b146",
+   "config": "configs/config.json",
+   "frames": [
+    40232
+   ]
+  },
+  {
+   "id": "b148",
+   "config": "configs/config.json",
+   "frames": [
+    40866
+   ]
+  },
+  {
+   "id": "b149",
+   "config": "configs/config.json",
+   "frames": [
+    41182
+   ]
+  },
+  {
+   "id": "b150",
+   "config": "configs/config.json",
+   "frames": [
+    41543
+   ]
+  },
+  {
+   "id": "b151",
+   "config": "configs/config.json",
+   "frames": [
+    41927
+   ]
+  },
+  {
+   "id": "b152",
+   "config": "configs/config.json",
+   "frames": [
+    42227
+   ]
+  },
+  {
+   "id": "b153",
+   "config": "configs/config.json",
+   "frames": [
+    42572
+   ]
+  },
+  {
+   "id": "b154",
+   "config": "configs/config.json",
+   "frames": [
+    42855
+   ]
+  },
+  {
+   "id": "b155",
+   "config": "configs/config.json",
+   "frames": [
+    43203
+   ]
+  },
+  {
+   "id": "b156",
+   "config": "configs/config.json",
+   "frames": [
+    43561
+   ]
+  },
+  {
+   "id": "b157",
+   "config": "configs/config.json",
+   "frames": [
+    43777
+   ]
+  },
+  {
+   "id": "b158",
+   "config": "configs/config.json",
+   "frames": [
+    44103
+   ]
+  },
+  {
+   "id": "b159",
+   "config": "configs/config.json",
+   "frames": [
+    44388
+   ]
+  },
+  {
+   "id": "b160",
+   "config": "configs/config.json",
+   "frames": [
+    44672
+   ]
+  },
+  {
+   "id": "b161",
+   "config": "configs/config.json",
+   "frames": [
+    44927
+   ]
+  },
+  {
+   "id": "b162",
+   "config": "configs/config.json",
+   "frames": [
+    45272
+   ]
+  },
+  {
+   "id": "b163",
+   "config": "configs/config.json",
+   "frames": [
+    45550
+   ]
+  },
+  {
+   "id": "b164",
+   "config": "configs/config.json",
+   "frames": [
+    45883
+   ]
+  },
+  {
+   "id": "b165",
+   "config": "configs/config.json",
+   "frames": [
+    46149
+   ]
+  },
+  {
+   "id": "b166",
+   "config": "configs/config.json",
+   "frames": [
+    46442
+   ]
+  },
+  {
+   "id": "b168",
+   "config": "configs/config.json",
+   "frames": [
+    46847
+   ]
+  },
+  {
+   "id": "b169",
+   "config": "configs/config.json",
+   "frames": [
+    47052
+   ]
+  },
+  {
+   "id": "b170",
+   "config": "configs/config.json",
+   "frames": [
+    47275
+   ]
+  },
+  {
+   "id": "b171",
+   "config": "configs/config.json",
+   "frames": [
+    47466
+   ]
+  },
+  {
+   "id": "b172",
+   "config": "configs/config.json",
+   "frames": [
+    47726
+   ]
+  },
+  {
+   "id": "b173",
+   "config": "configs/config.json",
+   "frames": [
+    48015
+   ]
+  },
+  {
+   "id": "b174",
+   "config": "configs/config.json",
+   "frames": [
+    48373
+   ]
+  },
+  {
+   "id": "b175",
+   "config": "configs/config.json",
+   "frames": [
+    48714
+   ]
+  },
+  {
+   "id": "b177",
+   "config": "configs/config.json",
+   "frames": [
+    49365
+   ]
+  },
+  {
+   "id": "b178",
+   "config": "configs/config.json",
+   "frames": [
+    49626
+   ]
+  },
+  {
+   "id": "b179",
+   "config": "configs/config.json",
+   "frames": [
+    49887
+   ]
+  },
+  {
+   "id": "b180",
+   "config": "configs/config.json",
+   "frames": [
+    50242
+   ]
+  },
+  {
+   "id": "b183",
+   "config": "configs/config.json",
+   "frames": [
+    51156
+   ]
+  },
+  {
+   "id": "b184",
+   "config": "configs/config.json",
+   "frames": [
+    51483
+   ]
+  },
+  {
+   "id": "b186",
+   "config": "configs/config.json",
+   "frames": [
+    52046
+   ]
+  },
+  {
+   "id": "b187",
+   "config": "configs/config.json",
+   "frames": [
+    52355
+   ]
+  },
+  {
+   "id": "b188",
+   "config": "configs/config.json",
+   "frames": [
+    52720
+   ]
+  },
+  {
+   "id": "b189",
+   "config": "configs/config.json",
+   "frames": [
+    53092
+   ]
+  },
+  {
+   "id": "b190",
+   "config": "configs/config.json",
+   "frames": [
+    53451
+   ]
+  },
+  {
+   "id": "b191",
+   "config": "configs/config.json",
+   "frames": [
+    53774
+   ]
+  },
+  {
+   "id": "b192",
+   "config": "configs/config.json",
+   "frames": [
+    54139
+   ]
+  },
+  {
+   "id": "b193",
+   "config": "configs/config.json",
+   "frames": [
+    54483
+   ]
+  },
+  {
+   "id": "b195",
+   "config": "configs/config.json",
+   "frames": [
+    55118
+   ]
+  },
+  {
+   "id": "b197",
+   "config": "configs/config.json",
+   "frames": [
+    55743
+   ]
+  },
+  {
+   "id": "b198",
+   "config": "configs/config.json",
+   "frames": [
+    56069
+   ]
+  },
+  {
+   "id": "b200",
+   "config": "configs/config.json",
+   "frames": [
+    56539
+   ]
+  },
+  {
+   "id": "b201",
+   "config": "configs/config.json",
+   "frames": [
+    56806
+   ]
+  },
+  {
+   "id": "b202",
+   "config": "configs/config.json",
+   "frames": [
+    57115
+   ]
+  },
+  {
+   "id": "b203",
+   "config": "configs/config.json",
+   "frames": [
+    57376
+   ]
+  }
+ ],
+ "inputHash": "23376817978f05a2",
+ "files": {
+  "stills/configs/config.json": "db4568ac0175045a0b0dbd0071f4ff551a2583e2b73079d0cd00715a0a6282e7"
+ },
+ "builtAt": "2026-12-30T10:38:46.894Z"
+}
