@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "slug": "cant-hurt-me",
+    "title": "Can't Hurt Me: Master Your Mind and Defy the Odds",
+    "author": "David Goggins",
+    "genre": "self-help",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1650,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "storybookKraft",
+      "style": "charcoal and red sanguine chalk drawing on toned paper, expressive smudged strokes, phthalo green, pale slate blue and lead white color palette",
+      "mood": "ochreKraft",
+      "polarity": "dark",
+      "typography": "slab",
+      "annotationStyle": "pin",
+      "nodeShape": "tornPaper",
+      "layoutGrammar": "magazineMasthead",
+      "transitionFamily": "print",
+      "captionAlign": "left",
+      "captionStyle": "kineticPill",
+      "surfaceFinish": "editorialHalftone",
+      "castMode": "vectorRig",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#061B14",
+        "bgAlt": "#13261F",
+        "surface": "#20322C",
+        "surfaceBorder": "#3D4B46",
+        "ink": "#E5EDEA",
+        "muted": "#B8C4BF",
+        "accent": "#9488D7",
+        "accent2": "#DCABD7",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"EB Garamond\"",
+      "fontBody": "\"Lora\"",
+      "dnaMedium": "charcoalSanguine",
+      "dnaTexture": "charcoalTooth",
+      "frame": "matBoard",
+      "captionArch": "typewriterStrip",
+      "captionRecipe": {
+        "face": "displayCaps",
+        "size": 46,
+        "block": "rule",
+        "align": "left",
+        "mark": "underline",
+        "edge": "topRule"
+      },
+      "cinematography": {
+        "editingStyle": "kineticEditorial",
+        "cameraTempo": "driving",
+        "colorContract": {
+          "baseLight": "warmPractical",
+          "actShiftHueDelta": -14,
+          "flashbackGrade": "sepia",
+          "spotAccent": "accent2"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "the corner house",
+        "action": "a perfect morning turns to night",
+        "payoff": "the lawn hides a frightened family"
+      },
+      "hookPoster": {
+        "kicker": "BUFFALO, NEW YORK, 1981",
+        "setup": "The perfect house on Paradise Road.",
+        "payoff": "Behind the door: fear.",
+        "beforeImage": "scenes/cant-hurt-me/ld-house-day.png",
+        "afterImage": "scenes/cant-hurt-me/ld-house-night.png",
+        "beforeLabel": "7 a.m.",
+        "afterLabel": "after dark",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the driveway with two lions",
+        "action": "tracks lead in and none come out",
+        "payoff": "the first safe man is gone"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-lions-drive.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 525,
+            "cy": 440,
+            "rx": 170,
+            "label": "a promised home",
+            "at": 25
+          },
+          {
+            "cx": 990,
+            "cy": 560,
+            "rx": 180,
+            "label": "he never comes out",
+            "at": 95
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-lions",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the weigh-in",
+        "action": "the needle stops far past the limit",
+        "payoff": "106 pounds in under three months"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-recruiting.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 945,
+            "cy": 360,
+            "rx": 140,
+            "label": "297 pounds",
+            "at": 30
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-scale",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "candlelight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the Accountability Mirror",
+        "action": "excuses come off, notes go up",
+        "payoff": "the truth becomes a starting line"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-mirror-notes.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 966,
+            "cy": 417,
+            "rx": 120,
+            "label": "no more hiding",
+            "at": 30
+          },
+          {
+            "cx": 1125,
+            "cy": 500,
+            "rx": 55,
+            "label": "one task per note",
+            "at": 95
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-mirror",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "heroMoment": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the crew's boat",
+        "action": "the boat stands where the bell never rang",
+        "payoff": "the instructor has nothing left to take"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-boat-beach.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 720,
+            "cy": 700,
+            "rx": 200,
+            "label": "You can't hurt us",
+            "at": 60
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-boat",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "close",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "the governor",
+        "action": "a small pin holds the needle low",
+        "payoff": "the engine has more to give"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-gauge.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 810,
+            "cy": 410,
+            "rx": 170,
+            "label": "held near 40 percent",
+            "at": 35
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-gauge",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 210,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "the 40% Rule",
+        "action": "a warning is mistaken for the end",
+        "payoff": "there is more, and it has a price",
+        "mechanismSpec": {
+          "cause": "effort rises",
+          "mechanism": [
+            "pain arrives early",
+            "the brain holds the needle"
+          ],
+          "effect": "most people stop near 40 percent"
+        }
+      },
+      "mechanismChain": {
+        "variant": "linearChain",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "Effort rises",
+            "image": "scenes/cant-hurt-me/ld-boat-beach.png",
+            "at": 10
+          },
+          {
+            "label": "The brain holds the needle",
+            "image": "scenes/cant-hurt-me/ld-gauge.png",
+            "at": 65
+          },
+          {
+            "label": "There is more",
+            "image": "scenes/cant-hurt-me/ld-gauge-high.png",
+            "at": 125
+          }
+        ],
+        "callout": "The first \"I'm done\" comes early.",
+        "calloutAt": 165
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-governor",
+      "fromFrame": 1080
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the heart on the monitor",
+        "action": "the technician goes silent",
+        "payoff": "he was never built for this"
+      },
+      "editorialSpread": {
+        "image": "scenes/cant-hurt-me/ld-ultrasound.png",
+        "mediaSide": "left",
+        "kicker": "BALBOA HOSPITAL",
+        "headline": "A hole in his heart.",
+        "points": [
+          {
+            "label": "There since birth",
+            "detail": "nobody had looked",
+            "at": 40
+          },
+          {
+            "label": "About half the oxygen",
+            "detail": "through every race",
+            "at": 95
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-heart",
+      "fromFrame": 1290
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "noirSpotlight",
+      "thumbnailHero": true,
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the cookie jar at mile 70",
+        "action": "a broken runner reaches for a memory",
+        "payoff": "he feels all of it"
+      },
+      "annotatedScene": {
+        "image": "scenes/cant-hurt-me/ld-jar-chair.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 1230,
+            "cy": 470,
+            "rx": 230,
+            "label": "what he already survived",
+            "at": 40
+          }
+        ]
+      },
+      "bg": {
+        "type": "gradient",
+        "colors": [
+          "#13261F",
+          "#061B14"
+        ],
+        "set": "none",
+        "texture": "grain",
+        "accent": "#9488D7",
+        "act": "setup"
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1470
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
