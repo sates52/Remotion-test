@@ -1,0 +1,240 @@
+{
+ "schema": "stills/1",
+ "name": "mute cant-hurt-me run2",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 4,
+ "extra": [
+  "public/scenes/cant-hurt-me/a3-couch-choice.png",
+  "public/scenes/cant-hurt-me/a3-night-surf.png",
+  "public/scenes/cant-hurt-me/a4-badge-tray.png",
+  "public/scenes/cant-hurt-me/a5-plaza-bar.png",
+  "public/scenes/cant-hurt-me/a5-rain-drive.png",
+  "public/scenes/cant-hurt-me/ch1-skate-counter.png",
+  "public/scenes/cant-hurt-me/ld-gauge-high.png",
+  "public/scenes/cant-hurt-me/ld-house-night.png",
+  "public/scenes/cant-hurt-me/ld-jar-chair.png",
+  "public/scenes/cant-hurt-me/ld-mirror-notes.png",
+  "public/scenes/cant-hurt-me/ld-recruiting.png",
+  "public/scenes/cant-hurt-me/ld-ultrasound.png",
+  "public/scenes/cant-hurt-me/tv-alone-night.png"
+ ],
+ "jobs": [
+  {
+   "id": "scene-04",
+   "config": "configs/config.json",
+   "frames": [
+    1271
+   ]
+  },
+  {
+   "id": "scene-09",
+   "config": "configs/config.json",
+   "frames": [
+    2656
+   ]
+  },
+  {
+   "id": "scene-14",
+   "config": "configs/config.json",
+   "frames": [
+    3969
+   ]
+  },
+  {
+   "id": "scene-19",
+   "config": "configs/config.json",
+   "frames": [
+    5206
+   ]
+  },
+  {
+   "id": "scene-27",
+   "config": "configs/config.json",
+   "frames": [
+    7425
+   ]
+  },
+  {
+   "id": "scene-35",
+   "config": "configs/config.json",
+   "frames": [
+    9590
+   ]
+  },
+  {
+   "id": "scene-38",
+   "config": "configs/config.json",
+   "frames": [
+    10354
+   ]
+  },
+  {
+   "id": "scene-39",
+   "config": "configs/config.json",
+   "frames": [
+    10652
+   ]
+  },
+  {
+   "id": "scene-43",
+   "config": "configs/config.json",
+   "frames": [
+    11743
+   ]
+  },
+  {
+   "id": "scene-50",
+   "config": "configs/config.json",
+   "frames": [
+    13711
+   ]
+  },
+  {
+   "id": "scene-57",
+   "config": "configs/config.json",
+   "frames": [
+    16055
+   ]
+  },
+  {
+   "id": "scene-62",
+   "config": "configs/config.json",
+   "frames": [
+    17638
+   ]
+  },
+  {
+   "id": "scene-71",
+   "config": "configs/config.json",
+   "frames": [
+    20078
+   ]
+  },
+  {
+   "id": "scene-83",
+   "config": "configs/config.json",
+   "frames": [
+    23154
+   ]
+  },
+  {
+   "id": "scene-89",
+   "config": "configs/config.json",
+   "frames": [
+    24806
+   ]
+  },
+  {
+   "id": "scene-96",
+   "config": "configs/config.json",
+   "frames": [
+    26790
+   ]
+  },
+  {
+   "id": "scene-107",
+   "config": "configs/config.json",
+   "frames": [
+    29463
+   ]
+  },
+  {
+   "id": "scene-116",
+   "config": "configs/config.json",
+   "frames": [
+    32112
+   ]
+  },
+  {
+   "id": "scene-129",
+   "config": "configs/config.json",
+   "frames": [
+    35708
+   ]
+  },
+  {
+   "id": "scene-146",
+   "config": "configs/config.json",
+   "frames": [
+    40216
+   ]
+  },
+  {
+   "id": "scene-161",
+   "config": "configs/config.json",
+   "frames": [
+    44908
+   ]
+  },
+  {
+   "id": "scene-166",
+   "config": "configs/config.json",
+   "frames": [
+    46418
+   ]
+  },
+  {
+   "id": "scene-168",
+   "config": "configs/config.json",
+   "frames": [
+    46832
+   ]
+  },
+  {
+   "id": "scene-173",
+   "config": "configs/config.json",
+   "frames": [
+    47992
+   ]
+  },
+  {
+   "id": "scene-179",
+   "config": "configs/config.json",
+   "frames": [
+    49866
+   ]
+  },
+  {
+   "id": "scene-191",
+   "config": "configs/config.json",
+   "frames": [
+    53750
+   ]
+  },
+  {
+   "id": "scene-193",
+   "config": "configs/config.json",
+   "frames": [
+    54457
+   ]
+  },
+  {
+   "id": "scene-200",
+   "config": "configs/config.json",
+   "frames": [
+    56515
+   ]
+  },
+  {
+   "id": "scene-201",
+   "config": "configs/config.json",
+   "frames": [
+    56786
+   ]
+  },
+  {
+   "id": "scene-203",
+   "config": "configs/config.json",
+   "frames": [
+    57357
+   ]
+  }
+ ],
+ "inputHash": "a02022468a962427",
+ "files": {
+  "stills/configs/config.json": "26ec6be25fb45e0300fb335b056f15224e4973d619c64686720f1b4e96a7aee1"
+ },
+ "builtAt": "2026-12-30T11:56:57.267Z"
+}
