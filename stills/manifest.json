@@ -1,0 +1,62 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev cant-hurt-me",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/cant-hurt-me/ld-house-day.png",
+  "public/scenes/cant-hurt-me/ld-house-night.png",
+  "public/scenes/cant-hurt-me/ld-lions-drive.png",
+  "public/scenes/cant-hurt-me/ld-recruiting.png",
+  "public/scenes/cant-hurt-me/ld-mirror-notes.png",
+  "public/scenes/cant-hurt-me/ld-boat-beach.png",
+  "public/scenes/cant-hurt-me/ld-gauge.png",
+  "public/scenes/cant-hurt-me/ld-gauge-high.png",
+  "public/scenes/cant-hurt-me/ld-ultrasound.png",
+  "public/scenes/cant-hurt-me/ld-jar-chair.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1026,
+    1227,
+    1416,
+    1596
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 720,
+    "to": 1169,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "a929e8a3d362dac2",
+ "files": {
+  "stills/configs/config.json": "68e52da85736a13060c9cb7ed253c7f3032059c95333d3ef6cff57c287b3d49a"
+ },
+ "builtAt": "2026-12-30T08:10:15.660Z"
+}
