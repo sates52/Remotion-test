@@ -36,8 +36,8 @@ const AXES = {
   },
   music: {
     dry: "none; dry studio voice from 0:00",
-    stings: "speech from 0:00; soft 2s sting only at part names, else none",
-    pulse: "speech from 0:00; low pulse in first 12s and 2s at parts, else none",
+    stings: "speech from 0:00; soft 2s sting between parts, silent under speech",
+    pulse: "speech from 0:00; low pulse first 12s, 2s between parts; else none",
   },
 };
 const KEYS = Object.keys(AXES);

@@ -120,7 +120,7 @@ non-obvious lens + one arguable thesis, then the numbered PARTS of this book in 
 printed (exhibits / rounds / stations / portraits …), each with the book's own scene, evidence or
 number, the honest criticism and the ending this form asks for; keep THE FORM, HOW EACH … IS
 DEVELOPED, SPEECH and LENGTH blocks (28-40 min band, floor 25, no padding); English only; ~4.5-5k characters
-(the fixed blocks alone are ~3.9k; `--check` warns above 5000, so keep each part to one tight sentence).
+(the fixed blocks alone are ~4.0-4.5k with AUDIO DIRECTION; `--check` warns above 5000, so keep each part to one tight sentence).
 
 **The body is this book's own NARRATIVE FORM (2026-11-18, YPP "generic or repetitive content").** Until then every
 book was told on one spine (cold open → thesis → setup → 8 beats → counterpoint → payoff) with one recipe per beat,

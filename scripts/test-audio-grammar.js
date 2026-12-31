@@ -66,6 +66,7 @@ t("the prompt block: three lines, at most 260 characters in every combination", 
     assert.ok(b.startsWith("AUDIO DIRECTION:\n- VOICE & TONE: ") && b.includes("\n- PACE: ") && b.includes("\n- MUSIC: "));
     assert.ok(b.length <= 260, `${key(c)}: ${b.length}`);
     if (c.hosts === "solo") assert.ok(!TWO_PEOPLE.test(b) && !/\btwo\b/.test(b));
+    if (c.music === "stings") assert.ok(b.includes("between parts, silent under speech"), "a sting never covers the spoken part name (the on-screen labels are read from it)");
     max = Math.max(max, b.length);
   }
   console.log(`      longest block: ${max}`);
