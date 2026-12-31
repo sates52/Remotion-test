@@ -149,6 +149,14 @@ hosts, its own five steps for a part, its own ending and its own on-screen part 
   becomes a card in the film's first half-minute ("PRODUCER'S NOTE") and the first line of the description - keep that
   line when you hand-refine the YouTube pack. It does not need a new recording.
 
+**The voices are this book's own too (2026-12-31, `scripts/lib/audio-grammar.js`).** make-prompt picks one narrator or two
+hosts, the voice and tone, the pace and the music, farthest from the last 8 books, records it in book.json (`audio`) and
+writes `AUDIO DIRECTION` — keep that block as it is. `solo` exists only on case / journey / question / anatomy and never
+with the `confession` opening. On a solo book write everything for ONE narrator (name the narrator's role instead of the
+two hosts' roles); `--check` refuses "two hosts" anywhere in its paste block. Another choice: `--audio=hosts/voice/pacing/music`
+(e.g. `solo/investigative/deliberate/stings`) or `--reaudio`. The length of a solo recording is not measured yet: read
+the `narration-form-check.js` LENGTH line on the first ones.
+
 **Two blocks come from the channel's own analytics (2026-11-11, skill `channel-analytics`) — keep them and make them
 book-specific; `--check` refuses a prompt without them:**
 - **FIRST MINUTE — this book's own opening, never a stock intro (YPP: repetitive content).** Half the viewers leave
@@ -186,8 +194,15 @@ Shape the beats for the engine:
 book.json). NOT READY lists what is missing — fix it and re-check; never hand over a scaffold.
 
 ## 4. Hand-off
-After `--check` READY, tell the operator (Turkish): the prompt file path, the engine line from step 2, and the next step —
-record the Audio Overview, upload it to YouTube (unlisted) for the word-timed auto-caption VTT, drop `public/audio/<slug>.mp3` (download the **MP3** — a .m4a of a 50-min book can pass GitHub's 100 MB file limit and every render worker refuses it) + `public/captions/<slug>.vtt`, then say
+After `--check` READY, tell the operator (Turkish): the prompt file path, the engine line from step 2, and how to record it in
+NotebookLM's **"Sesli Özet'i özelleştirin"** window:
+- `Önerilen programlar` kısmından **`Özel`** kartını seç
+- **`Dil seçin`:** `English`
+- **`Uzunluk`:** açılır menüden **en yüksek süreyi** seç (**varsayılan `5 dk.` seçili kalmasın**; 25 dk tabanı geçerli)
+- **`Kaynaklar`:** defterde Deep Research / dış notlar varsa yalnızca **kitabın ana kaynağını** seçili bırak
+- **`Özel İstem`** kutusuna SADECE kod bloğunu yapıştır → **Hemen oluştur**
+
+Then the next step: upload the recording to YouTube (unlisted) for the word-timed auto-caption VTT, drop `public/audio/<slug>.mp3` (download the **MP3** — a .m4a of a 50-min book can pass GitHub's 100 MB file limit and every render worker refuses it) + `public/captions/<slug>.vtt`, then say
 "dosyalar hazır, preview hazırla" in this session (skill `preview-hazirla`).
 
 ## The film's look (automatic)

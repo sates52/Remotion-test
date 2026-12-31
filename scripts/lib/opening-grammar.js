@@ -32,6 +32,8 @@ const PROMISES = {
   map: "lay out the journey in one breath: where it starts, where it turns, where it ends",
   stake: "say in one concrete sentence what the listener will see or do differently afterwards",
 };
+// a single narrator (lib/audio-grammar.js) has nobody to be corrected by and no conversation to refer to
+const SOLO_CONFESSION = "admit in a single sentence what is easy to get wrong about this book at first glance, then correct it with a scene from the book";
 const AXES = { hook: HOOKS, naming: NAMINGS, promise: PROMISES };
 
 const hash = (s) => parseInt(crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 8), 16);
@@ -81,15 +83,18 @@ function parseOpening(s) {
   return validOpening(o) ? o : null;
 }
 
-/** The FIRST MINUTE block of the NotebookLM prompt for this opening. */
-function openingBlock(o) {
+/** The FIRST MINUTE block of the NotebookLM prompt for this opening (opts.hosts "solo" = worded for one narrator). */
+function openingBlock(o, opts = {}) {
   if (!validOpening(o)) throw new Error(`unknown opening ${JSON.stringify(o)}`);
+  const solo = !!opts && opts.hosts === "solo";
+  const open = solo && o.hook === "confession" ? SOLO_CONFESSION : HOOKS[o.hook].say;
+  const promise = solo ? PROMISES[o.promise].replace("this conversation", "this film") : PROMISES[o.promise];
   return [
     "FIRST MINUTE (this book's own opening — never a standard intro):",
-    `- OPEN: ${HOOKS[o.hook].say}.`,
+    `- OPEN: ${open}.`,
     `- NAME IT: ${NAMINGS[o.naming]}; say plainly that this is an analysis of the whole book, its ending included.`,
-    `- PROMISE (by 0:50): ${PROMISES[o.promise]}, then start at once.`,
-    "- In the first minute: no greetings, no banter, no praise of the book, no talk about the conversation itself.",
+    `- PROMISE (by 0:50): ${promise}, then start at once.`,
+    "- In the first minute: no greetings, no banter, no praise of the book, no talk about the " + (solo ? "recording" : "conversation") + " itself.",
   ].join("\n");
 }
 

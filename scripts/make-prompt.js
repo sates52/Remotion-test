@@ -83,7 +83,7 @@ if (args.check) {
   try { book = JSON.parse(fs.readFileSync(abs.manifest(slug), "utf8")); } catch {}
   if (!md) { console.error(`STEP 0 NOT READY ${slug}: no ${rel.prompt(slug)}`); process.exit(1); }
   let briefText = null; try { briefText = fs.readFileSync(path.join(path.dirname(abs.manifest(slug)), "source-brief.md"), "utf8"); } catch {}
-  const r = checkNotebookPrompt(md, { title: book.title || null, engine: book.engine || null, form: (book.form && book.form.key) || null, brief: briefText });
+  const r = checkNotebookPrompt(md, { title: book.title || null, engine: book.engine || null, form: (book.form && book.form.key) || null, brief: briefText, audio: book.audio || null });
   if (!book.engine) r.errors.push("book.json has no engine (Step 0 decides it)");
   if (briefText === null && !book.briefSkipped) r.errors.push("no source brief (books/" + slug + "/source-brief.md): hand the operator the block from `make-prompt.js --brief`, WAIT for NotebookLM's answer, save it, then rewrite the prompt from it (only the operator may waive: --skip-brief=\"<his words>\")");
   const ok = r.errors.length === 0;
@@ -145,6 +145,8 @@ const { pickOpening, parseOpening, validOpening, openingBlock } = require("./lib
 const { FORMS, SPEECH, pickForm, validForm, formBlock, menu: formMenu } = require("./lib/narrative-form");
 // … and the film's graphic hand (subtitles, name plates, typeface) — lib/book-skin.js
 const { pickSkin, validSkin, parseSkin, describe: describeSkin } = require("./lib/book-skin");
+// … and its voices (one narrator or two, tone, pace, music) — lib/audio-grammar.js
+const { SOLO_FORMS, candidates: audioCandidates, distance: audioDistance, pickAudio, validAudio, parseAudio, describe: describeAudio, audioBlock } = require("./lib/audio-grammar");
 function lengthTier(pages) {
   const n = Number(pages) || 0;
   // parts by the book's length. Measured 2026-11-18 (Dracula, 10 parts): 3.3 minutes per part → 33 minutes. The
@@ -197,6 +199,16 @@ function recentSkins(slug) {
   booksIn(path.join(parent, "test"));
   return [...seen.values()].sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, 8);
 }
+/** The audio profiles of the books made before this one, newest first (same places as recentOpenings). */
+function recentAudios(slug) {
+  const root = path.join(__dirname, ".."), parent = path.dirname(root), seen = new Map();
+  const take = (file) => { try { const b = JSON.parse(fs.readFileSync(file, "utf8")); if (b.slug && b.slug !== slug && validAudio(b.audio) && !seen.has(b.slug)) seen.set(b.slug, b.audio); } catch {} };
+  const booksIn = (r) => { try { for (const d of fs.readdirSync(path.join(r, "books"))) take(path.join(r, "books", d, "book.json")); } catch {} };
+  booksIn(root);
+  try { for (const d of fs.readdirSync(parent)) { const m = /^wt-book-(.+)$/.exec(d); if (m) take(path.join(parent, d, "books", m[1], "book.json")); } } catch {}
+  booksIn(path.join(parent, "test"));
+  return [...seen.values()].sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, 8);
+}
 /** The narrative forms of the books made before this one, newest first (same places as recentOpenings). */
 function recentForms(slug) {
   const root = path.join(__dirname, ".."), parent = path.dirname(root), seen = new Map();
@@ -226,13 +238,15 @@ ${formBlock(form, tier)}
 
 ${SPEECH}
 
+${audioBlock(tier.audio)}
+
 HARD RULES:
-- English only (US audience). Two hosts in real conversation, in the roles this form gives them.
+- English only (US audience).${tier.hosts === "solo" ? " One documentary narrator, in the role this form gives you." : " Two hosts in real conversation, in the roles this form gives them."}
 - ONLY facts from the book and its well-documented cases. NEVER invent quotes, numbers, studies or events; if unsure, stay general.
 - NEVER mention "sources", "notebook", "documents" or AI; never break character.
 - No generic praise: names, concrete scenes, numbers.
 
-${openingBlock(opening)}
+${openingBlock(opening, tier)}
 
 ${PICTURE_FIRST[engine] || PICTURE_FIRST.antidote}
 `.trim();
@@ -393,8 +407,8 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
     ...(args._briefSkipped ? { briefSkipped: args._briefSkipped } : {}),
     bgTint: manifest.bgTint ?? true };
   // The opening is this book's own (lib/opening-grammar.js): chosen once, farthest from the last 8 books, kept on a re-run.
-  const TIER = lengthTier(args.pages || manifest.pages);
-  if (TIER.pages) manifest.pages = TIER.pages;
+  const LENGTH_TIER = lengthTier(args.pages || manifest.pages);
+  if (LENGTH_TIER.pages) manifest.pages = LENGTH_TIER.pages;
   const asked = args.opening ? parseOpening(args.opening) : null;
   if (args.opening && !asked) { console.error(`❌ --opening="${args.opening}" — use hook/naming/promise from scripts/lib/opening-grammar.js`); process.exit(1); }
   const kind = (profile && profile.kind) || (manifest.engineProfile && manifest.engineProfile.kind) || null;
@@ -412,6 +426,17 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
   if (args.skin && !askedSkin) { console.error(`❌ --skin="${args.skin}" — caption/plate/font from scripts/lib/book-skin.js (e.g. paper/sharp/serif)`); process.exit(1); }
   const SKIN = askedSkin || (validSkin(manifest.skin) && !args.reskin ? manifest.skin : pickSkin({ slug: SLUG, recent: recentSkins(SLUG) }));
   manifest.skin = { caption: SKIN.caption, plate: SKIN.plate, font: SKIN.font, at: (manifest.skin && !args.reskin && !askedSkin && manifest.skin.at) || new Date().toISOString(), by: askedSkin ? "agent" : "book-skin" };
+  // The film's voices (lib/audio-grammar.js): chosen once, farthest from the last 8 books, kept on a re-run while this
+  // form and opening still allow it (a solo pick on a book that became a trial is picked again).
+  const audioAllowed = (a) => audioCandidates({ form: FORM, opening: OPENING }).some((c) => audioDistance(c, a) === 0);
+  const askedAudio = args.audio ? parseAudio(args.audio) : null;
+  if (args.audio && !askedAudio) { console.error(`❌ --audio="${args.audio}" — hosts/voice/pacing/music from scripts/lib/audio-grammar.js (e.g. solo/investigative/deliberate/stings)`); process.exit(1); }
+  if (askedAudio && !audioAllowed(askedAudio)) { console.error(`❌ --audio=${args.audio}: a solo narrator needs a form that one speaker can carry (${[...SOLO_FORMS].join(", ")}) and an opening other than "confession" — this book is ${FORM} / ${OPENING.hook}. Use duo/…, or change --form / --opening`); process.exit(1); }
+  const keptAudio = !askedAudio && !args.reaudio && validAudio(manifest.audio) && audioAllowed(manifest.audio) ? manifest.audio : null;
+  const AUDIO = askedAudio || keptAudio || pickAudio({ slug: SLUG, kind, form: FORM, opening: OPENING, engine: picked.engine, recent: recentAudios(SLUG) });
+  manifest.audio = { hosts: AUDIO.hosts, voice: AUDIO.voice, pacing: AUDIO.pacing, music: AUDIO.music, at: (keptAudio && keptAudio.at) || new Date().toISOString(), by: askedAudio ? "agent" : (keptAudio && keptAudio.by) || "audio-grammar" };
+  const AUDIO_KEY = `${AUDIO.hosts}/${AUDIO.voice}/${AUDIO.pacing}/${AUDIO.music}`, SOLO = AUDIO.hosts === "solo";
+  const TIER = { ...LENGTH_TIER, hosts: AUDIO.hosts, audio: AUDIO };
   if (picked.engine === "antidote") {
     const spLib = require("./lib/style-packs");
     const minorHarm = Boolean((profile && profile.minorHarm) || (manifest.engineProfile && manifest.engineProfile.minorHarm) || manifest.minorHarm);
@@ -445,6 +470,7 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
   console.log(`🎭 BİÇİM → ${FORM} (${FORMS[FORM].label}; ekranda "${FORMS[FORM].part} n / N")  ${manifest.form.by === "agent" ? "— ajan kitaptan seçti" : "— kitabın türüne uyan, son 8 kitaptan en uzak biçim"}`);
   if (manifest.form.by !== "agent") console.log(`   Kitaba bak ve uygun olanı SEN seç (--form=<key> --form-why="…"):\n   ${formMenu(kind).join("\n   ")}`);
   console.log(`🎨 GÖRÜNÜM → ${SKIN.caption}/${SKIN.plate}/${SKIN.font} (${describeSkin(SKIN)}) — son 8 kitaptan en uzak; değiştir: --skin=caption/plate/font veya --reskin`);
+  console.log(`🎙 SES & TON → ${AUDIO.hosts}/${AUDIO.voice}/${AUDIO.pacing}/${AUDIO.music} (${describeAudio(AUDIO)}) — son 8 kitaptan en uzak; değiştir: --audio=hosts/voice/pacing/music veya --reaudio`);
   console.log(manifest.take && manifest.take.by === "operator" ? `🗣  YAPIMCI NOTU kayıtlı: "${manifest.take.note}"` : `🗣  Yapımcı notu yok — operatöre NotebookLM sohbet sorusunu ver: node scripts/producer-note.js --slug=${SLUG} --question  (notebooklm-prompt skill, "Yapımcının notu")`);
   console.log(`⏱  UZUNLUK → ${TIER.target} dk, ${TIER.beats} beat${TIER.pages ? ` (${TIER.pages} sayfa)` : " (sayfa sayısı verilmedi: --pages=<n>; 300+ sayfa 32-40, 500+ sayfa 35-40 dk — her kitap 28-40 bandında)"}
 `);
@@ -475,7 +501,7 @@ THE ENDING: ${angle.closer}`
     : `THE ANGLE:
 - Build the discussion around one arguable thesis about how "${TITLE}" works as ${GENRE}, not a summary.`;
 
-  const prompt = `You are two hosts doing a deep, original analysis of "${TITLE}"${AUTHOR ? ` by ${AUTHOR}` : ""}.
+  const prompt = `You are ${SOLO ? "a documentary narrator" : "two hosts"} doing a deep, original analysis of "${TITLE}"${AUTHOR ? ` by ${AUTHOR}` : ""}.
 
 ${lengthBlock(TIER, FORM)}
 
@@ -485,9 +511,16 @@ ${spineFor(ENGINE, OPENING, TIER, FORM)}`;
 
   const md = `# NotebookLM prompt — ${TITLE}${AUTHOR ? " (" + AUTHOR + ")" : ""}
 
-**Slug:** \`${SLUG}\` · **Genre:** ${GENRE} · **Engine:** ${ENGINE} · **Target:** ${TIER.target} min · **Opening:** ${OPENING.hook}/${OPENING.naming}/${OPENING.promise} · **Form:** ${FORM} · **Market:** US (English)
+**Slug:** \`${SLUG}\` · **Genre:** ${GENRE} · **Engine:** ${ENGINE} · **Target:** ${TIER.target} min · **Opening:** ${OPENING.hook}/${OPENING.naming}/${OPENING.promise} · **Form:** ${FORM} · **Audio:** ${AUDIO_KEY} · **Market:** US (English)
 
-**Nasıl kullanılır:** NotebookLM → kitabın kaynaklarını yükle → **Audio Overview → Customize** → uzunluğu **"Longer"** seç → SADECE aşağıdaki bloğu yapıştır → Generate. (Blok kompakt tutuldu ki karakter limitinde kesilmesin. Ses **25 dakikayı geçiyorsa yeterlidir** (operatör kararı, 2026-11-23: 25 dk üstü her kayıt kabul; 2026-12-02: bant 28-40 dk, 45-65 dk şişirme yok); **25 dk'nın altına düşerse** tekrar üret — prompt ${TIER.beats} ${FORMS[FORM].part.toLowerCase()} + beş adımlı geliştirme ile ${TIER.target} dk hedefler. Süreyi zorla doldurtmaz: tekrar/dolgu yasak, derinleşerek uzar, gerçek insan sohbeti gibi.)
+**Nasıl kullanılır:** NotebookLM → kitabın kaynağını yükle → Sesli Özet → **"Sesli Özet'i özelleştirin"** penceresinde:
+1. \`Önerilen programlar\` kısmından **\`Özel\`** kartını seç
+2. **\`Dil seçin\`:** \`English\`
+3. **\`Uzunluk\`:** açılır menüden **en yüksek süreyi** seç (**varsayılan \`5 dk.\` seçili kalmasın**; 25 dk tabanı geçerli)
+4. **\`Kaynaklar\`:** defterde Deep Research / dış notlar varsa yalnızca **kitabın ana kaynağını** seçili bırak
+5. **\`Özel İstem\`** kutusuna SADECE aşağıdaki kod bloğunu yapıştır → **Hemen oluştur**
+
+(Blok kompakt tutuldu ki karakter limitinde kesilmesin. Ses **25 dakikayı geçiyorsa yeterlidir** (operatör kararı, 2026-11-23: 25 dk üstü her kayıt kabul; 2026-12-02: bant 28-40 dk, 45-65 dk şişirme yok); **25 dk'nın altına düşerse** tekrar üret — prompt ${TIER.beats} ${FORMS[FORM].part.toLowerCase()} + beş adımlı geliştirme ile ${TIER.target} dk hedefler. Süreyi zorla doldurtmaz: tekrar/dolgu yasak, derinleşerek uzar, ${SOLO ? "gerçek bir belgesel anlatıcısı gibi" : "gerçek insan sohbeti gibi"}.)
 
 \`\`\`
 ${prompt}
@@ -511,9 +544,9 @@ ${prompt}
     console.log(`⚠  AÇI YAZILMADI (scaffold) — CLAUDE ŞİMDİ YAZMALI (tercih edilen, en kaliteli yol):`);
     console.log(`   ${OUT} içindeki bloğu, kitaba özgü açıyla YENİDEN yaz:`);
     console.log(`     • non-obvious lens + tek arguable thesis + mid-thought cold-open`);
-    console.log(`     • BİÇİM ${FORM} (${FORMS[FORM].label}): "THE ${FORMS[FORM].part}S OF THIS BOOK" altına ${TIER.beats} numaralı ${FORMS[FORM].part.toLowerCase()} yaz (her biri kitaptan somut sahne/kanıt/sayı), dürüst eleştiriyi ve bu biçimin bitişini kitabın kendi içeriğiyle yaz; iki sunucunun bu kitaptaki rollerini adlandır`);
+    console.log(`     • BİÇİM ${FORM} (${FORMS[FORM].label}): "THE ${FORMS[FORM].part}S OF THIS BOOK" altına ${TIER.beats} numaralı ${FORMS[FORM].part.toLowerCase()} yaz (her biri kitaptan somut sahne/kanıt/sayı), dürüst eleştiriyi ve bu biçimin bitişini kitabın kendi içeriğiyle yaz; ${SOLO ? "tek anlatıcının bu kitaptaki rolünü adlandır (blokta \"two hosts\" geçmesin)" : "iki sunucunun bu kitaptaki rollerini adlandır"}`);
     console.log(`     • FIRST MINUTE bu kitaba özgü seçildi (${OPENING.hook}/${OPENING.naming}/${OPENING.promise}): OPEN / NAME IT / PROMISE satırlarının altına kitabın KENDİ sahnesini, cümlesini ve vaadini yaz`);
-    console.log(`     • PICTURE FIRST: her beat'in altına çizilebilir TEK resim yaz (nesne, kim ne yapıyor, ne değişiyor) — kitabın kendi sahnesinden`);
+    console.log(`     • AUDIO DIRECTION (${AUDIO_KEY}) olduğu gibi kalır; PICTURE FIRST: her beat'in altına çizilebilir TEK resim yaz (nesne, kim ne yapıyor, ne değişiyor) — kitabın kendi sahnesinden`);
     console.log(`     • THE FORM / HOW EACH … IS DEVELOPED / SPEECH + LENGTH blokları korunur (${TIER.min} dk floor, ${TIER.target} hedef; dolgu/tekrar YOK, derinleşerek uzar), tam İngilizce, ~2.5–3.5k char`);
     console.log(`     • MOTORA GÖRE (${ENGINE}): ${ENGINE === "vox"
       ? "beat'leri gerçek/isimlendirilebilir figürler + belgesel sahneler üzerine kur (Flux cut-out'a uygun)"

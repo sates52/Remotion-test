@@ -80,12 +80,14 @@ function tc(t) {
 
 // ── VTT word-level parse ─────────────────────────────────────────────────
 function parseWords(vttText) {
+  const { stripAsrNoise } = require("./lib/vtt"); // [Music] / ♪ are never karaoke words
   const lines = vttText.split(/\r?\n/);
   const words = [];
   let cueStart = 0;
   const cueHeader = /(\d+:\d+:\d+\.\d+)\s+-->\s+(\d+:\d+:\d+\.\d+)/;
   const inlineRe = /<(\d+:\d+:\d+\.\d+)><c>\s*([^<]+?)\s*<\/c>/g;
-  for (const line of lines) {
+  for (const rawLine of lines) {
+    const line = stripAsrNoise(rawLine);
     const h = line.match(cueHeader);
     if (h) { cueStart = tc(h[1]); continue; }
     if (!line.includes("<c>")) continue;

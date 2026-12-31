@@ -6,7 +6,7 @@
  *   node scripts/export-ypp-dossier.js [--slugs=a,b,c | --published | --all] [--root=<checkout>] [--out=<dir>]
  *
  * Per book (from books/<slug>/ in --root and in every sibling ../wt-book-<slug>/ — the newest record wins): engine,
- * narrative form + opening + graphic skin, BookVisualDNA (medium, palette in pigment words, caption recipe, frame), the
+ * narrative form + opening + graphic skin + audio profile, BookVisualDNA (medium, palette in pigment words, caption recipe, frame), the
  * number of the book's OWN images the film draws, authored storyboard beats, the sealed blind mute test (WRONG / dead /
  * ADDS / EXPLAINS), explain-ready beats (explains-lint), the producer's note, the title angles, the film length.
  * Channel: distinct media / caption recipes and the smallest palette ΔE2000 between DNA films, and the latest
@@ -80,6 +80,7 @@ function record(slug) {
     slug, source: path.relative(PARENT, dir).replace(/\\/g, "/"), title: book.title || null, author: book.author || null, engine: book.engine || null,
     form: (book.form && book.form.key) || null, opening: book.opening ? [book.opening.hook, book.opening.naming, book.opening.promise].filter(Boolean).join("/") : null,
     skin: book.skin ? [book.skin.caption, book.skin.plate, book.skin.font].filter(Boolean).join("/") : null,
+    audio: book.audio ? [book.audio.hosts, book.audio.voice, book.audio.pacing, book.audio.music].filter(Boolean).join("/") : null,
     dna: dna ? { medium: dna.medium, palette: dna.paletteWords || null, caption: dna.captionRecipe ? Object.values(dna.captionRecipe).join(".") : dna.caption || null, frame: dna.frame } : null,
     ownImages: cfg ? imagesOf(cfg) : 0, authoredBeats: authoredBeats(dir), mute: muteOf(dir), explains,
     producerNote: !!(cfg && cfg.meta && cfg.meta.take && cfg.meta.take.note), titleAngles: Array.isArray(meta.titleAngles) ? meta.titleAngles.length : 0,
@@ -102,13 +103,13 @@ function channel(rows) {
     const top = pairs.filter((p) => typeof p.trueSamenessV2 === "number").sort((a, b) => b.trueSamenessV2 - a.trueSamenessV2)[0];
     if (top) sameness = { report: path.relative(ROOT, files[0]).replace(/\\/g, "/"), pair: [top.a, top.b], trueSamenessV2: top.trueSamenessV2 };
   } catch { /* no report */ }
-  return { books: rows.length, dnaBooks: dnaRows.length, media: new Set(dnaRows.map((r) => r.dna.medium)).size, captionRecipes: new Set(dnaRows.map((r) => r.dna.caption)).size, minPaletteDeltaE: minDE === null ? null : Math.round(minDE * 10) / 10, closestPalettes: pair, sameness };
+  return { books: rows.length, dnaBooks: dnaRows.length, media: new Set(dnaRows.map((r) => r.dna.medium)).size, captionRecipes: new Set(dnaRows.map((r) => r.dna.caption)).size, audioProfiles: new Set(rows.map((r) => r.audio).filter(Boolean)).size, soloBooks: rows.filter((r) => r.audio && r.audio.startsWith("solo/")).length, minPaletteDeltaE: minDE === null ? null : Math.round(minDE * 10) / 10, closestPalettes: pair, sameness };
 }
 
 function md(rows, ch) {
   const pct = (x) => (x == null ? "—" : `${Math.round(x * 100)} %`);
   const L = [`# YPP dossier — what is original in each film (${today})`, "", "Read-only export (scripts/export-ypp-dossier.js). Every number below is read from the book's own records.", "",
-    "## Channel", "", `- Books: ${ch.books} · with their own BookVisualDNA: ${ch.dnaBooks} · distinct media: ${ch.media} · distinct caption hands: ${ch.captionRecipes}`,
+    "## Channel", "", `- Books: ${ch.books} · with their own BookVisualDNA: ${ch.dnaBooks} · distinct media: ${ch.media} · distinct caption hands: ${ch.captionRecipes} · distinct audio profiles: ${ch.audioProfiles} (solo narrator: ${ch.soloBooks})`,
     `- Smallest palette distance between two DNA films: ${ch.minPaletteDeltaE == null ? "—" : `ΔE2000 ${ch.minPaletteDeltaE}`}${ch.closestPalettes ? ` (${ch.closestPalettes.join(" ↔ ")})` : ""}`,
     `- Closest pair in the latest frame-sameness report: ${ch.sameness ? `${ch.sameness.pair.join(" ↔ ")} — trueSamenessV2 ${pct(ch.sameness.trueSamenessV2)} (${ch.sameness.report})` : "—"}`, "",
     "## Films", "", "| Book | Engine | Form / opening | Own visual identity | Own images | Authored beats | Blind mute test (sealed) | Explain-ready | Note | Angles | Min |", "|---|---|---|---|---|---|---|---|---|---|---|"];

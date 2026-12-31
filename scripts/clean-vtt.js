@@ -13,6 +13,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { stripAsrNoise, countAsrNoise } = require("./lib/vtt");
 const { loadNameMap, applyNamesToText } = require("./lib/vtt-names");
 
 const ROOT = path.join(__dirname, "..");
@@ -61,7 +62,7 @@ for (const b of blocks) {
   const lastLine = payload.filter((l) => l.trim()).slice(-1);
   if (ROLLING && !tagged.length && toSec(m[2]) - toSec(m[1]) < 0.05) continue; // the carry block: nothing new
   const src = tagged.length ? tagged.join(" ") : ROLLING ? lastLine.join(" ") : payload.join(" ");
-  let text = stripTags(src);
+  let text = stripAsrNoise(stripTags(src)); // after the line is chosen: a pure [Music] cue is dropped, never replaced by the line above it
   if (!text) continue;
   if (namePairs.length) {
     const fixed = applyNamesToText(text, namePairs);
@@ -100,5 +101,6 @@ clean.forEach((c, i) => {
 fs.writeFileSync(outPath, out);
 const v = require("./lib/vtt-validate").validateUploadVtt(out);
 if (!v.ok) { console.error(`✗ ${outPath} — written, but NOT an upload file:\n  ${v.errors.join("\n  ")}`); process.exit(1); }
+const noise = countAsrNoise(raw), noiseNote = noise ? `, ${noise} non-speech tag(s) ([Music] / ♪) stripped` : "";
 const nameNote = namePairs.length ? `, ${nameFixCount} name fix(es) via ${path.basename(namesFile)}` : "";
-console.log(`✓ ${outPath} — ${clean.length} clean cues (from ${cues.length} raw${nameNote}), upload-valid`);
+console.log(`✓ ${outPath} — ${clean.length} clean cues (from ${cues.length} raw${nameNote}${noiseNote}), upload-valid`);

@@ -7,7 +7,7 @@
  *   - it is book-specific: the scaffold sentence is gone, and either an authored ANGLE (thesis + numbered beats) is
  *     present or the spine's generic COLD OPEN / SETUP / BEATS lines were rewritten with the book's own content;
  *   - it is English (the US channel) and the engine in its header is the engine in book.json.
- * Pure: checkNotebookPrompt(md, { title, engine }) → { ok, errors[], warnings[], chars }.
+ * Pure: checkNotebookPrompt(md, { title, engine, form, brief, audio }) → { ok, errors[], warnings[], chars }.
  */
 const GENERIC = {
   coldOpen: "open mid-thought on the single most provocative idea.",
@@ -15,7 +15,7 @@ const GENERIC = {
   beats: "BEATS: 8 beats, each ONE specific claim from the book.",
 };
 
-function checkNotebookPrompt(md, { title = null, engine = null, form = null, brief = null } = {}) {
+function checkNotebookPrompt(md, { title = null, engine = null, form = null, brief = null, audio = null } = {}) {
   const errors = [], warnings = [];
   const text = String(md || "");
   const m = text.match(/```\r?\n([\s\S]*?)\r?\n```/);
@@ -44,6 +44,16 @@ function checkNotebookPrompt(md, { title = null, engine = null, form = null, bri
   if (want && block.includes("PICTURE FIRST") && !want.test(block)) errors.push(`PICTURE FIRST is not the ${engine} version — the audio is recorded for the engine that renders`);
   // the opening is the book's own (lib/opening-grammar.js): its three lines must still be there, never a stock intro
   if (block.includes("FIRST MINUTE") && !["- OPEN:", "- NAME IT:", "- PROMISE"].every((k) => block.includes(k))) errors.push("FIRST MINUTE lost its OPEN / NAME IT / PROMISE lines — they carry this book's own opening (re-run make-prompt.js and write under them)");
+  // 2026-12-31: the voices are the book's own too (lib/audio-grammar.js). A prompt written before that has no block and
+  // no book.json audio, and is not asked for either.
+  if (audio || block.includes("AUDIO DIRECTION")) {
+    const lost = ["AUDIO DIRECTION:", "- VOICE & TONE:", "- PACE:", "- MUSIC:"].filter((k) => !block.includes(k));
+    if (lost.length) errors.push(`the prompt lost its AUDIO DIRECTION (${lost.join(", ")}) — re-run make-prompt.js and keep the block`);
+    const ah = (text.match(/\*\*Audio:\*\*\s*([a-z]+(?:\/[a-z]+){3})/i) || [])[1];
+    const want = audio && [audio.hosts, audio.voice, audio.pacing, audio.music].join("/");
+    if (want && ah && ah.toLowerCase() !== want) errors.push(`the prompt is written for audio "${ah}" but book.json says "${want}" — re-run make-prompt.js`);
+    if ((audio ? audio.hosts === "solo" : /^solo\//i.test(ah || "")) && /\btwo hosts\b/i.test(block)) errors.push('a single-narrator prompt still says "two hosts" — NotebookLM would record two; write it for THE NARRATOR');
+  }
   if (/audio\s?book/i.test(block)) warnings.push('the paste block says "audiobook" — the film is an analysis; viewers who search for the audiobook leave in seconds');
   if (title && !block.toLowerCase().includes(String(title).toLowerCase())) errors.push(`the paste block never names "${title}"`);
   if (/[ğĞşŞıİ]/.test(block)) errors.push("the paste block is not English (Turkish characters inside it) — the channel is US / English");

@@ -51,7 +51,7 @@ try {
   // 2026-11-11: the first minute and one drawable picture per beat are part of the spine, written for the engine
   t("spine: the scaffold carries FIRST MINUTE and the antidote PICTURE FIRST", /FIRST MINUTE \(this book's own opening/.test(md) && /- OPEN: /.test(md) && /- NAME IT: /.test(md) && /- PROMISE \(by 0:50\): /.test(md) && /PICTURE FIRST \(this becomes animation/.test(md));
   // 2026-11-18: the body is the book's own narrative form (lib/narrative-form.js), never the one spine
-  const NF = require("./lib/narrative-form"), form1 = book().form;
+  const NF = require("./lib/narrative-form"), form1 = book().form, audio1 = book().audio;
   t("form: chosen for the book, recorded in book.json, written into the prompt (no fixed spine, no Depth Engine)", form1 && NF.FORMS[form1.key] && NF.candidates("fiction").includes(form1.key) && form1.part === NF.FORMS[form1.key].part && form1.by === "narrative-form" && md.includes(`**Form:** ${form1.key}`) && /THE FORM OF THIS FILM/.test(md) && new RegExp(`HOW EACH ${form1.part} IS DEVELOPED`).test(md) && /SPEECH \(/.test(md) && !/DEPTH ENGINE|STRUCTURE \(follow strictly\)/.test(md), JSON.stringify(form1));
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`);
   t("form: a re-run keeps the book's form (same choice, same date)", JSON.stringify(book().form) === JSON.stringify(form1));
@@ -64,7 +64,7 @@ try {
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--take=I think the uncle is let off far too lightly.");
   t("take: make-prompt no longer writes a producer's view into the audio prompt (producer-note.js records the operator's note)", r.status === 1 && /producer-note\.js/.test(r.stderr) && !book().take && !/READER'S VIEW/.test(fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8")), r.stderr);
   // back to the book's first form: the checks below edit the prompt that was written in it
-  run(...base, `--profile=${JSON.stringify(PORTAL)}`, `--form=${form1.key}`, "--form-why=the first form again, for the checks that follow this one");
+  run(...base, `--profile=${JSON.stringify(PORTAL)}`, `--form=${form1.key}`, "--form-why=the first form again, for the checks that follow this one", `--audio=${audio1.hosts}/${audio1.voice}/${audio1.pacing}/${audio1.music}`); // (the trial above re-picks a solo audio)
   fs.writeFileSync(path.join(DIR, "prompt.notebooklm.md"), md.replace("FIRST MINUTE", "OPENING"));
   r = run("--check", `--slug=${SLUG}`);
   t("spine: a prompt without the FIRST MINUTE block is NOT READY", r.status === 1 && /no FIRST MINUTE block/.test(r.stdout), r.stdout);

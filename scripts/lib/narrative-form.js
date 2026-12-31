@@ -40,6 +40,8 @@ const FORMS = {
     fits: "a book with something that does not add up: a crime, a collapse, a mystery, a decision nobody can explain",
     is: "This is a CASE FILE. Something in this book does not add up; the film works it like investigators, exhibit by exhibit, until a verdict can be given.",
     hosts: "One host has worked this case and lays the evidence on the table. The other accepts NO conclusion until the evidence for it has been shown, and says what else it could mean.",
+    soloHosts: "One investigator works this case alone: lays the evidence on the table, accepts NO conclusion until the evidence for it has been shown, and says what else it could mean.",
+    soloDevelop: ["put the exhibit in front of us as a scene: who holds it, where, when", "say what it seems to prove", "voice the other way to read it, as a skeptic would", "bring a second piece from the book that settles it or makes it worse", "close it in your own words: what you now accept happened, and what it still cannot explain"],
     parts: (n) => `${n} EXHIBITS — each ONE piece of evidence from the book (an object, a line, a date, a decision). One of them must point the other way.`,
     develop: ["put the exhibit in front of us as a scene: who holds it, where, when", "say what it seems to prove", "the second host gives the other way to read it", "bring a second piece from the book that settles it or makes it worse", "close it in your own words: what the two of you now agree happened, and what it still cannot explain"],
     ending: "THE VERDICT: say flatly what happened and who or what was responsible. A statement, not a question.",
@@ -58,6 +60,7 @@ const FORMS = {
     fits: "a story or a life that changes one person: a novel with a clear protagonist, a memoir, a biography",
     is: "This is a JOURNEY. The film follows ONE person through the book in order, station by station, and never jumps ahead of what that person knows.",
     hosts: "One host walks us through each station as if it were happening now. The other keeps asking what that person knew, wanted and had already lost at that moment — never what happens later.",
+    soloHosts: "One narrator walks us through each station as if it were happening now, and keeps asking what that person knew, wanted and had already lost at that moment — never what happens later.",
     parts: (n) => `${n} STATIONS in the book's own order — each ONE place and time where that person makes a choice.`,
     develop: ["where we are and what is in their hands", "the choice in front of them, in their own terms", "what it costs them at once", "what a reader only understands about this moment later", "the one thing they carry to the next station"],
     ending: "THE LAST STATION: its final image, then one sentence on what is different in that person. No lesson for the listener.",
@@ -94,6 +97,7 @@ const FORMS = {
     fits: "a book written to answer one hard question: philosophy, a novel of ideas, a big-theory book",
     is: "This is ONE QUESTION. The book was written to answer it; the film tries the book's answers one after another, and each one fails better than the last.",
     hosts: "One host proposes each answer and means it. The other tests it against a case from the book until it gives way.",
+    soloHosts: "One narrator proposes each answer and means it, then tests it against a case from the book until it gives way.",
     parts: (n) => `${n} ATTEMPTS at an answer — each taken from the book, each better than the one before.`,
     develop: ["the answer, shown working in one scene", "why a sensible person would stop here", "the case from the book that breaks it", "what survives of it", "the question asked again, sharper"],
     ending: "THE ANSWER THAT HOLDS: one sentence, and in one more sentence what it costs to believe it.",
@@ -103,6 +107,7 @@ const FORMS = {
     fits: "a book that explains how something works: a system, a market, a mind, a science",
     is: "This is an ANATOMY. The book explains how one thing works; the film takes that thing apart piece by piece and puts it back together.",
     hosts: "One host is the builder who knows where each piece goes. The other keeps trying to break the machine: remove a piece, overload it, use it wrong.",
+    soloHosts: "One narrator is the builder who knows where each piece goes, and keeps trying to break the machine: remove a piece, overload it, use it wrong.",
     parts: (n) => `${n} PARTS of the mechanism, in the order they act on each other.`,
     develop: ["what this part does, shown on one real case from the book", "watch it work once, step by step", "take it out: what stops working", "how people misuse it, with the book's example", "what it hands to the next part"],
     ending: "REASSEMBLY: the whole mechanism in three sentences, in order, with nothing left out.",
@@ -140,14 +145,21 @@ function pickForm({ slug, kind = null, recent = [] } = {}) {
   return pool.map((k) => ({ k, s: score(k), t: hash(`${slug}|${k}`) })).sort((a, b) => b.s - a.s || b.t - a.t)[0].k;
 }
 
-/** The body blocks of the NotebookLM prompt for this form: what the film is, the hosts, the parts, how a part is developed, the ending, the speech. */
+/**
+ * The body blocks of the NotebookLM prompt for this form: what the film is, the hosts, the parts, how a part is developed,
+ * the ending, the speech. tier.hosts "solo" (lib/audio-grammar.js) writes it for one narrator — only on a form that has
+ * `soloHosts`; the other forms ARE two people.
+ */
 function formBlock(key, tier = { beats: 8 }) {
   const f = FORMS[key];
   if (!f) throw new Error(`unknown narrative form "${key}" — one of ${Object.keys(FORMS).join(", ")}`);
+  const solo = !!tier && tier.hosts === "solo";
+  if (solo && !f.soloHosts) throw new Error(`the form "${key}" needs two hosts — it cannot be told by a solo narrator`);
+  const develop = (solo && f.soloDevelop) || f.develop;
   return [
     `THE FORM OF THIS FILM — the whole book, told as a story, arranged like this (never a list of insights):`,
     f.is,
-    `- THE TWO HOSTS: ${f.hosts}`,
+    solo ? `- THE NARRATOR: ${f.soloHosts}` : `- THE TWO HOSTS: ${f.hosts}`,
     `- THE PARTS: ${f.parts(tier.beats)} Say each one's number and name aloud as it starts ("${f.part.charAt(0) + f.part.slice(1).toLowerCase()} three: …"); finish one before the next.`,
     `- ONE HONEST CRITICISM of the book is argued inside this form.`,
     `- ${f.ending}`,
@@ -158,7 +170,7 @@ function formBlock(key, tier = { beats: 8 }) {
     `- Never repeat the thesis in its key words; at most two comparisons to today.`,
     "",
     `HOW EACH ${f.part} IS DEVELOPED (all five, every time):`,
-    ...f.develop.map((d, i) => `${"abcde"[i]}) ${d};`.replace(/;$/, i === f.develop.length - 1 ? "." : ";")),
+    ...develop.map((d, i) => `${"abcde"[i]}) ${d};`.replace(/;$/, i === develop.length - 1 ? "." : ";")),
     `Step a is the longest. TWICE: before step e, tell a SECOND scene from the book in full, then b-d on it.`,
     `The steps are directions, never lines: do not say their words, and never end two ${f.part.toLowerCase()}s alike.`,
   ].join("\n");

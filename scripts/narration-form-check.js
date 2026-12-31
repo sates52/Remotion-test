@@ -11,12 +11,14 @@
  *   - the words every earlier film of the channel answered itself with, per 1000 words, next to the channel's
  *     measured level (13 whole caption files, 178 000 words, 2026-11-18): right 5.3, exactly 3.3, yeah 1.7,
  *     absolutely 1.0 per 1000 words;
+ *   - the [Music] / ♪ tags YouTube's ASR heard, and whether music plays before the first word;
  *   - "deep dive" and the sign-offs the prompt forbids, with the sentence they are in.
  * Report only. No model call, no render.
  */
 const fs = require("fs");
 const path = require("path");
 const { FORMS, partBadges } = require("./lib/narrative-form");
+const { stripAsrNoise, countAsrNoise } = require("./lib/vtt");
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const m = a.match(/^--([^=]+)=(.*)$/); return m ? [m[1], m[2]] : [a.replace(/^--/, ""), true]; }));
 const ROOT = path.resolve(typeof args["book-root"] === "string" ? args["book-root"] : path.join(__dirname, ".."));
@@ -32,13 +34,16 @@ const BASELINE = { right: 5.3, exactly: 3.3, yeah: 1.7, absolutely: 1.0, precise
 const FORBIDDEN = ["deep dive", "unpack", "which brings us to", "we have to look at", "i have to push back", "a great way to put it", "i want to leave you with", "thanks for joining", "thank you for joining", "until next time", "see you next time", "catch you next time", "keep questioning", "keep diving"];
 
 // captions → cues [{ t (seconds), text }] with the word-timing tags and the rolling duplicates of auto-captions removed
-const raw = fs.readFileSync(vtt, "utf8").replace(/^﻿/, "").split(/\r?\n\r?\n/);
+const rawText = fs.readFileSync(vtt, "utf8").replace(/^﻿/, ""), raw = rawText.split(/\r?\n\r?\n/);
 const sec = (s) => { const p = s.split(":").map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
 const cues = [];
+let musicFirst = false; // a non-speech tag before the first spoken word
 for (const block of raw) {
   const m = block.match(/(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3})\s*-->\s*(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3})[^\n]*\n([\s\S]*)/);
   if (!m) continue;
-  const lines = m[3].split(/\r?\n/).map((l) => l.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+  const said = m[3].replace(/<[^>]+>/g, "").trim(), spoken = stripAsrNoise(said);
+  if (!cues.length && said && !(spoken && said.startsWith(spoken.split(/\s/)[0]))) musicFirst = true;
+  const lines = m[3].split(/\r?\n/).map((l) => stripAsrNoise(l.replace(/<[^>]+>/g, "")).trim()).filter(Boolean);
   const last = lines[lines.length - 1];
   if (last && (!cues.length || cues[cues.length - 1].text !== last)) cues.push({ t: sec(m[1].replace(",", ".")), end: sec(m[2].replace(",", ".")), text: last });
 }
@@ -52,7 +57,8 @@ console.log(`${path.basename(vtt)} — ${minutes.toFixed(1)} min, ${words} words
 // the operator's rule (2026-11-18, floor eased 2026-11-23): any recording over 25 minutes is long enough — nobody
 // chases a longer one; the prompt still asks for more, which is what keeps a recording there
 const FLOOR_MIN = 25;
-console.log(minutes >= FLOOR_MIN ? `LENGTH: over ${FLOOR_MIN} minutes — enough (operator's rule; the prompt's higher target is only what keeps it there)` : `LENGTH: ${minutes.toFixed(1)} minutes — UNDER the ${FLOOR_MIN}-minute floor: record again (same prompt, "Longer"); twice under → tell the operator`);
+console.log(minutes >= FLOOR_MIN ? `LENGTH: over ${FLOOR_MIN} minutes — enough (operator's rule; the prompt's higher target is only what keeps it there)` : `LENGTH: ${minutes.toFixed(1)} minutes — UNDER the ${FLOOR_MIN}-minute floor: record again (same prompt, the longest duration in the list); twice under → tell the operator`);
+{ const n = countAsrNoise(rawText); console.log(`MUSIC / NON-SPEECH: ${n ? `${n} [Music] / ♪ tag(s) heard by YouTube's ASR (kept out of the captions)` : "none tagged"}${musicFirst ? ` — ⚠ one comes before the first spoken word (${mmss(cues[0].t)}): the prompt asks for speech from 0:00, listen for a musical intro` : ""}`); }
 
 if (form && FORMS[form]) {
   const f = FORMS[form];
