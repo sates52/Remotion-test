@@ -91,6 +91,7 @@ This log preserves full publishing packs, SEO metadata, chapters, and production
 | 77 | `ninth-house` | **Ninth House** — Leigh Bardugo | 2026-12-24 | 35:47 | *Ninth House Summary (Leigh Bardugo): Alex Stern Isn't the Victim, She's a Killer* | `ALEX IS A KILLER` |
 | 78 | `the-forty-rules-of-love` | **The Forty Rules of Love** — Elif Shafak | 2026-12-26 | 43:07 | *The Forty Rules of Love Summary: Shams Isn't a Saint, and Kimya Pays the Price* | `WHO PAYS FOR LOVE?` |
 | 79 | `do-androids-dream-of-electric-sheep` | **Do Androids Dream of Electric Sheep?** — Philip K. Dick | 2026-12-29 | 26:10 | *Do Androids Dream of Electric Sheep? Summary & Analysis: Why the Voigt-Kampff Test Fails* | `THE TOAD IS ELECTRIC` |
+| 80 | `cant-hurt-me` | **Can't Hurt Me** — David Goggins | 2026-12-31 | 31:54 | *Can't Hurt Me Summary & Analysis: Goggins Changes at the Mirror, Not in the Pain* | `HALF THE OXYGEN` |
 ---
 
 ## 📖 Detailed Book Records
@@ -1652,3 +1653,13 @@ ready player one, ready player one summary, ready player one explained, ready pl
 - **YouTube metadata:** Claude-refined English pack, five book-specific titles (3 titleAngles), 13 chapters, 16 tags, thumbnail A/B/C rendered on Actions (hook THE TOAD IS ELECTRIC). lint-titles --pack: YouTube READY.
 - **Cleanup:** operator-ordered post-upload cleanup 2026-12-29 ("video yayında, local ve github doslayarını silebilirsin"): render-github-cleanup.js (13 artifacts + 13 runs, ~2.6 GB; raw mp3, mastered m4a, vtt, split state), purge-render-branches.js --force (12 refs), render-purge.js (film 1291 MB, thumbnails). upload-pace.js --record done (book worktree).
 - **Kept:** the book worktree `../wt-book-do-androids-dream-of-electric-sheep` (pinned f677272c) with `books/do-androids-dream-of-electric-sheep/`, its scenes and `public/captions/do-androids-dream-of-electric-sheep.clean.vtt`.
+
+## Can't Hurt Me — David Goggins (`cant-hurt-me`, Antidote)
+
+- **Status:** Published on YouTube (operator-confirmed uploaded, 2026-12-31). Pack text is `books/cant-hurt-me/youtube.md` in the book worktree.
+- **Length:** 57,430 frames (31:54), 514 MB. Cloud assembly: 57430/57430 frames, full decode clean, audio present; A/V sync PASS (composition clock ON, join repair REPAIRED, 0 dropouts); -15.3 LUFS.
+- **Render:** 10-worker GitHub split, engine pin 1de259db (worktree wt-book-cant-hurt-me); tools from `wt-production-base --book-root`. Antidote cinema 4, form "journey" (11 stations), minorHarm policy.
+- **Quality provenance:** preview READY (render input 17f21c0f570601c4). Sealed mute test `final` FAIL (WRONG 5/30), fix round 1, fresh `run2` PASS: WRONG 0/30, dead 1/30, ADDS 25/30 (83%), EXPLAINS 6/30; readcheck WRONG 0/204; firewall 0 BLOCK / 12 REVIEW, debt accepted and render authorized by the operator 2026-12-30.
+- **YouTube metadata:** Claude-refined English pack, five book-specific titles (3 titleAngles), 13 chapters, 18 tags, thumbnails A/B/C rendered on Actions (hook HALF THE OXYGEN, a film painting in all three). lint-titles --pack: YouTube READY.
+- **Cleanup:** operator-ordered post-upload cleanup 2026-12-31 ("youtbe a yükledim. Y erel ve github sdosyalarını sil"): render-github-cleanup.js (14 artifacts + 46 runs, ~1.0 GB; raw mp3, mastered m4a, raw vtt, split state), purge-render-branches.js --force (12 refs), render-purge.js (film, thumbnails, upload folder, ~1.5 GB). upload-pace.js --record done.
+- **Kept:** the book worktree `../wt-book-cant-hurt-me` (pinned 1de259db) with `books/cant-hurt-me/`, `public/scenes/cant-hurt-me/` and `public/captions/cant-hurt-me.clean.vtt`.
