@@ -12,6 +12,8 @@ const t = (name, ok, info) => { console.log(`${ok ? "✓" : "✗"} ${name}${!ok 
 const S1 = `zz-package-youtube-${process.pid}`, S2 = `zz-package-youtube-raw-${process.pid}`;
 const S3 = `zz-package-youtube-roll-${process.pid}`;
 const S4 = `zz-package-youtube-notake-${process.pid}`, S5 = `zz-package-youtube-nodesc-${process.pid}`, S6 = `zz-package-youtube-agenttake-${process.pid}`;
+// the real upload register may already hold an upload for today: these fixtures test packaging, not the pace policy
+const PACE = "--operator-approved=test fixture";
 const created = [];
 const write = (rel, data) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); created.push(p); };
 const CLEAN = "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello there.\n";
@@ -30,7 +32,7 @@ try {
   // an unrefined throwaway pack is NOT READY: refused (exit 3), nothing written to out/<slug>/
   const r0 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S1}`], { encoding: "utf8" });
   t("NOT READY pack: refused (exit 3) with the problems listed, no bundle made", r0.status === 3 && /YouTube NOT READY/.test(r0.stderr) && /NOT_REFINED/.test(r0.stderr) && !fs.existsSync(path.join(ROOT, "out", S1)), r0.status + " " + r0.stderr.slice(0, 200));
-  const r1 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S1}`, "--allow-unready=test fixture"], { encoding: "utf8" });
+  const r1 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S1}`, "--allow-unready=test fixture", PACE], { encoding: "utf8" });
   const D1 = path.join(ROOT, "out", S1);
   const files = fs.existsSync(D1) ? fs.readdirSync(D1).sort() : [];
   t("runs (exit 0)", r1.status === 0, r1.stderr);
@@ -44,7 +46,7 @@ try {
   // only the raw word-timed VTT exists: nothing is packaged under the clean name
   write(`public/captions/${S2}.vtt`, RAW);
   write(`books/${S2}/book.json`, BOOK_WITH_TAKE);
-  const r2 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S2}`, "--allow-unready=test fixture"], { encoding: "utf8" });
+  const r2 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S2}`, "--allow-unready=test fixture", PACE], { encoding: "utf8" });
   const D2 = path.join(ROOT, "out", S2);
   const files2 = fs.existsSync(D2) ? fs.readdirSync(D2) : [];
   t("raw VTT only: exit 0, no caption file packaged, a warning names the missing clean.vtt", r2.status === 0 && !files2.some((f) => /\.(vtt|srt)$/i.test(f)) && /clean\.vtt not found/.test(r2.stdout + r2.stderr), files2.join(",") + " | " + (r2.stdout + r2.stderr).slice(-200));
@@ -52,7 +54,7 @@ try {
   // a rolling raw VTT saved under the clean name: never packaged, even with --allow-unready
   write(`public/captions/${S3}.clean.vtt`, "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nSo, a bat and a ball\n\n00:00:02.000 --> 00:00:04.000\nSo, a bat and a ball\ncost a dollar ten\n");
   write(`books/${S3}/book.json`, BOOK_WITH_TAKE);
-  const r3 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S3}`, "--allow-unready=test fixture"], { encoding: "utf8" });
+  const r3 = spawnSync(process.execPath, [path.join(__dirname, "package-youtube.js"), `--slug=${S3}`, "--allow-unready=test fixture", PACE], { encoding: "utf8" });
   const D3 = path.join(ROOT, "out", S3);
   t("rolling VTT under the clean name: not packaged, the validator's reason printed", !(fs.existsSync(D3) && fs.readdirSync(D3).some((f) => /.vtt$/.test(f))) && /ROLLING_CUES/.test(r3.stderr), r3.stderr.slice(-300));
 
