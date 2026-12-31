@@ -29,6 +29,8 @@ function fmt(sec) {
   return `${m}:${String(s % 60).padStart(2, "0")}`;
 }
 
+const { stripAsrNoise } = require("./vtt"); // "[Music]" is not a name the narration says
+
 /** VTT → { text, at(offset) → seconds } — cues joined, so a name split across two cues is one name. */
 function readVtt(raw) {
   const lines = String(raw || "").split(/\r?\n/);
@@ -39,7 +41,7 @@ function readVtt(raw) {
     const t = l.match(/^\s*([\d:.,]+)\s*-->/);
     if (t) { cur = tsToSec(t[1]); continue; }
     if (!l.trim() || /^WEBVTT|^NOTE\b|^\d+$/.test(l.trim())) continue;
-    const clean = l.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    const clean = stripAsrNoise(l.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
     if (!clean) continue;
     if (cur != null) marks.push([text.length, cur]);
     text += clean + " ";

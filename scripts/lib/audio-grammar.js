@@ -9,7 +9,7 @@
  * SOLO only where the form survives one speaker: a trial, a duel, a practice run and a gallery of portraits ARE two
  * people opposing or swapping sides, and the "confession" opening is one host corrected by the other.
  * MUSIC only in modes the pipeline survives: speech starts at 0:00 (first-30s.js hook ≤ 10 s) and nothing plays under
- * speech for long (caption accuracy, -14 LUFS mastering, split-render joins).
+ * speech (caption accuracy, -14 LUFS mastering, split-render joins).
  * The block is SHORT (≤ 260 characters, tested): the paste block has a 5000-character ceiling.
  * Pure and deterministic: no LLM, no clock (the caller passes the history). Tested by test-audio-grammar.js.
  */
@@ -31,13 +31,13 @@ const AXES = {
   pacing: {
     deliberate: "measured; a clean 1s breath after key reveals",
     brisk: "brisk, dense; crisp transitions, no dead air",
-    dynamic: "slow on physical scenes, faster on counter-arguments",
-    taut: "controlled suspense; short declarative sentences",
+    dynamic: "slow on physical scenes, faster on objections",
+    taut: "controlled suspense; short declarative lines",
   },
   music: {
     dry: "none; dry studio voice from 0:00",
     stings: "speech from 0:00; soft 2s sting between parts, silent under speech",
-    pulse: "speech from 0:00; low pulse first 12s, 2s between parts; else none",
+    pulse: "speech from 0:00; low 2s rhythmic pulse between parts, silent under speech",
   },
 };
 const KEYS = Object.keys(AXES);

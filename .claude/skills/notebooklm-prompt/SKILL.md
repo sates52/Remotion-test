@@ -153,7 +153,7 @@ hosts, its own five steps for a part, its own ending and its own on-screen part 
 hosts, the voice and tone, the pace and the music, farthest from the last 8 books, records it in book.json (`audio`) and
 writes `AUDIO DIRECTION` — keep that block as it is. `solo` exists only on case / journey / question / anatomy and never
 with the `confession` opening. On a solo book write everything for ONE narrator (name the narrator's role instead of the
-two hosts' roles); `--check` refuses "two hosts" anywhere in its paste block. Another choice: `--audio=hosts/voice/pacing/music`
+two hosts' roles); `--check` refuses "two hosts", "one host", "the hosts" or "Host A" in its paste block. Another choice: `--audio=hosts/voice/pacing/music`
 (e.g. `solo/investigative/deliberate/stings`) or `--reaudio`. The length of a solo recording is not measured yet: read
 the `narration-form-check.js` LENGTH line on the first ones.
 
@@ -186,7 +186,7 @@ book-specific; `--check` refuses a prompt without them:**
 Shape the beats for the engine:
 - **Vox** — build beats on named people, real/period places and scenes a camera could photograph.
 - **Antidote** — build beats on the characters' situations and the ideas; everyman moments.
-- `violence: central` or `minorHarm` — ask the hosts to analyse critically, never to glamorise or
+- `violence: central` or `minorHarm` — ask the speaker(s) to analyse critically, never to glamorise or
   dwell on graphic detail.
 
 **Step 0 is done only when `node scripts/make-prompt.js --check --slug=<slug>` prints STEP 0 READY**

@@ -24,6 +24,7 @@ const crypto = require("crypto");
 
 const ROOT = path.join(__dirname, "..", "..");
 const CP = require("./channel-phrases");
+const { stripAsrNoise } = require("./vtt");
 // MEASURED 2026-11-23 on the channel (56 narrations, .scratch calibration): no cheap cosine proxy separates the formed
 // Dracula recordings from the templated films — function-word skeleton 5-grams put them at 0.65 against an old-film
 // median of 0.58 (the two NotebookLM hosts talk the same way in every recording); content trigrams put everything at
@@ -44,14 +45,14 @@ function policyOf(root = ROOT) {
 const clean = (t) => String(t || "").toLowerCase().replace(/[’`]/g, "'").replace(/<[^>]+>/g, " ").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const tokens = (t) => clean(t).split(" ").filter(Boolean);
 
-/** VTT → narration text (cue text, word-timing tags and the rolling duplicates of auto-captions removed). */
+/** VTT → narration text (cue text, word-timing tags, [Music] / ♪ and the rolling duplicates of auto-captions removed). */
 function vttText(raw) {
   const blocks = String(raw || "").replace(/^﻿/, "").split(/\r?\n\r?\n/);
   const out = [];
   for (const block of blocks) {
     const m = block.match(/\d{1,2}:\d{2}(?::\d{2})?[.,]\d{3}\s*-->[^\n]*\n([\s\S]*)/);
     if (!m) continue;
-    const lines = m[1].split(/\r?\n/).map((l) => l.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+    const lines = m[1].split(/\r?\n/).map((l) => stripAsrNoise(l.replace(/<[^>]+>/g, "")).trim()).filter(Boolean);
     const last = lines[lines.length - 1];
     if (last && out[out.length - 1] !== last) out.push(last);
   }

@@ -66,7 +66,7 @@ t("the prompt block: three lines, at most 260 characters in every combination", 
     assert.ok(b.startsWith("AUDIO DIRECTION:\n- VOICE & TONE: ") && b.includes("\n- PACE: ") && b.includes("\n- MUSIC: "));
     assert.ok(b.length <= 260, `${key(c)}: ${b.length}`);
     if (c.hosts === "solo") assert.ok(!TWO_PEOPLE.test(b) && !/\btwo\b/.test(b));
-    if (c.music === "stings") assert.ok(b.includes("between parts, silent under speech"), "a sting never covers the spoken part name (the on-screen labels are read from it)");
+    if (c.music !== "dry") assert.ok(b.includes("between parts, silent under speech"), "music never covers the spoken part name (the on-screen labels are read from it)");
     max = Math.max(max, b.length);
   }
   console.log(`      longest block: ${max}`);
@@ -123,6 +123,8 @@ t("Step 0 end to end: a solo prompt is READY and one-voiced, a solo trial is ref
     r = run("--check");
     assert.ok(r.status === 1 && /still says "two hosts"/.test(r.stdout), r.stdout);
     assert.ok(/still says "two hosts"/.test(bad(md.replace("- THE NARRATOR:", "- THE TWO HOSTS:"))));
+    for (const leak of ["One host walks", "the hosts argue", "Host A opens", "the other host objects"]) assert.ok(/still says "two hosts"/.test(bad(md.replace("the mill at dawn", leak))), leak);
+    for (const own of ["the party host at the mill", "the couple host a dinner"]) assert.strictEqual(bad(md.replace("the mill at dawn", own)), "", own);
     assert.ok(/lost its AUDIO DIRECTION \(- PACE:\)/.test(bad(md.replace("- PACE:", "- SPEED:"))));
     assert.ok(/lost its AUDIO DIRECTION/.test(bad(md.replace(/AUDIO DIRECTION:[\s\S]*?\n\n/, ""))));
     assert.ok(/book\.json says "duo\/wry\/taut\/dry"/.test(bad(md, A.parseAudio("duo/wry/taut/dry"))));
@@ -199,6 +201,13 @@ t("clean.vtt, the first 30 seconds and the recording report", () => {
     const b = report("WEBVTT\n\n" + cue("00.000", "02.000", "She hides [Music] it") + "\n" + cue("02.000", "04.000", "♪ again"));
     assert.ok(/NON-SPEECH: 2 /.test(b) && !/before the first spoken word/.test(b), b);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+t("the source check and the transcript measure never hear [Music]", () => {
+  const vtt = "WEBVTT\n\n" + cue("00.000", "02.000", "[Music]") + "\n" + cue("02.000", "04.000", "she waits for Zebulon [Applause] here ♪");
+  assert.deepStrictEqual(require("./lib/narration-fidelity").check({ vtt, known: "" }).unknown.map((u) => u.name), ["Zebulon"]);
+  assert.strictEqual(require("./lib/transcript-sameness").vttText(vtt), "she waits for Zebulon here");
+  assert.strictEqual(require("./lib/transcript-sameness").vttText(RAW), SPOKEN);
 });
 
 t("the YPP dossier counts the audio profiles", () => {

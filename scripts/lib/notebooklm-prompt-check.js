@@ -52,7 +52,9 @@ function checkNotebookPrompt(md, { title = null, engine = null, form = null, bri
     const ah = (text.match(/\*\*Audio:\*\*\s*([a-z]+(?:\/[a-z]+){3})/i) || [])[1];
     const want = audio && [audio.hosts, audio.voice, audio.pacing, audio.music].join("/");
     if (want && ah && ah.toLowerCase() !== want) errors.push(`the prompt is written for audio "${ah}" but book.json says "${want}" — re-run make-prompt.js`);
-    if ((audio ? audio.hosts === "solo" : /^solo\//i.test(ah || "")) && /\btwo hosts\b/i.test(block)) errors.push('a single-narrator prompt still says "two hosts" — NotebookLM would record two; write it for THE NARRATOR');
+    // "Host A" is matched with its capital: "the couple host a dinner" and "the party host" are the book's own words
+    const leak = (audio ? audio.hosts === "solo" : /^solo\//i.test(ah || "")) && (block.match(/\b(?:two|both|one|other|second)\s+hosts?\b|\bthe\s+hosts\b|-\s*THE TWO HOSTS:/i) || block.match(/\b(?:[Hh]ost|HOST)\s+[AB12]\b/));
+    if (leak) errors.push(`a single-narrator prompt still says "two hosts" or speaks of one of them ("${leak[0]}") — NotebookLM would record two; write it for THE NARRATOR`);
   }
   if (/audio\s?book/i.test(block)) warnings.push('the paste block says "audiobook" — the film is an analysis; viewers who search for the audiobook leave in seconds');
   if (title && !block.toLowerCase().includes(String(title).toLowerCase())) errors.push(`the paste block never names "${title}"`);
