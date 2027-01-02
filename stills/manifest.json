@@ -1,0 +1,75 @@
+{
+ "schema": "stills/1",
+ "name": "lookdev hatchet",
+ "composition": "Antidote-lab",
+ "entry": "src/index.ts",
+ "silent": true,
+ "shards": 1,
+ "extra": [
+  "public/scenes/hatchet/ld-cockpit-two.png",
+  "public/scenes/hatchet/ld-cockpit-one.png",
+  "public/scenes/hatchet/ld-park-pit.png",
+  "public/scenes/hatchet/ld-terry.png",
+  "public/scenes/hatchet/ld-brian.png",
+  "public/scenes/hatchet/ld-inventory.png",
+  "public/scenes/hatchet/ld-yellow-tail.png",
+  "public/scenes/hatchet/ld-red-berries.png",
+  "public/scenes/hatchet/ld-strike.png",
+  "public/scenes/hatchet/ld-bark-nest.png",
+  "public/scenes/hatchet/ld-ember.png",
+  "public/scenes/hatchet/ld-flame.png",
+  "public/scenes/hatchet/ld-bluff.png",
+  "public/scenes/hatchet/ld-hatchet-close.png"
+ ],
+ "jobs": [
+  {
+   "id": "lookdev",
+   "config": "configs/config.json",
+   "frames": [
+    126,
+    306,
+    486,
+    666,
+    846,
+    1047,
+    1236,
+    1416
+   ]
+  },
+  {
+   "id": "cold-open",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 0,
+    "to": 449,
+    "audio": false
+   }
+  },
+  {
+   "id": "people",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 180,
+    "to": 629,
+    "audio": false
+   }
+  },
+  {
+   "id": "hero",
+   "config": "configs/config.json",
+   "frames": [],
+   "clip": {
+    "from": 1110,
+    "to": 1469,
+    "audio": false
+   }
+  }
+ ],
+ "inputHash": "088c4a7b273e8115",
+ "files": {
+  "stills/configs/config.json": "887d175ba25ee44da15022e7f1121fd82e6db6321a4cbccd5d0dddbb6f4ce533"
+ },
+ "builtAt": "2027-01-02T11:24:26.612Z"
+}

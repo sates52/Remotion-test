@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "slug": "hatchet",
+    "title": "Hatchet",
+    "author": "Gary Paulsen",
+    "genre": "fiction",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 1470,
+    "multiplane": true,
+    "cinema": 4,
+    "lookdev": true,
+    "hud": {
+      "enabled": false
+    },
+    "artDirection": {
+      "stylePack": "midCenturyEditorial",
+      "style": "mid-century gouache painting, matte flat shapes, limited palette, soft gradients, lamp black, olive ochre and lead white color palette",
+      "mood": "obsidianGrid",
+      "polarity": "dark",
+      "typography": "poppins",
+      "annotationStyle": "circle",
+      "nodeShape": "circle",
+      "layoutGrammar": "centered",
+      "transitionFamily": "editorial",
+      "captionAlign": "center",
+      "captionStyle": "editorialBar",
+      "surfaceFinish": "studioClean",
+      "castMode": "illustrated",
+      "captions": "minimal",
+      "hud": "off",
+      "motionDoctrine": true,
+      "palette": {
+        "bg": "#001B1C",
+        "bgAlt": "#00282A",
+        "surface": "#003538",
+        "surfaceBorder": "#1E5053",
+        "ink": "#D8F1F2",
+        "muted": "#A6C9CA",
+        "accent": "#9B9C00",
+        "accent2": "#8BD19A",
+        "danger": "#EF6661",
+        "positive": "#62BB78"
+      },
+      "fontDisplay": "\"Syne\"",
+      "fontBody": "\"Work Sans\"",
+      "dnaMedium": "gouachePoster",
+      "dnaTexture": "gouacheMatte",
+      "frame": "matBoard",
+      "captionArch": "typewriterStrip",
+      "captionRecipe": {
+        "face": "displayRoman",
+        "size": 46,
+        "block": "shadow",
+        "align": "lowerThird",
+        "mark": "highlight",
+        "edge": "cornerTicks"
+      },
+      "cinematography": {
+        "editingStyle": "contemplativeHold",
+        "cameraTempo": "observational",
+        "colorContract": {
+          "baseLight": "softDaylight",
+          "actShiftHueDelta": -24,
+          "flashbackGrade": "desaturated",
+          "spotAccent": "accent"
+        }
+      }
+    }
+  },
+  "scenes": [
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "cold-open",
+        "subject": "the boy in the passenger seat",
+        "action": "the seat beside him empties",
+        "payoff": "a child is flying alone"
+      },
+      "hookPoster": {
+        "kicker": "7,000 FEET OVER CANADA",
+        "setup": "A boy in the passenger seat.",
+        "payoff": "Nobody at the controls.",
+        "beforeImage": "scenes/hatchet/ld-cockpit-two.png",
+        "afterImage": "scenes/hatchet/ld-cockpit-one.png",
+        "beforeLabel": "a lesson",
+        "afterLabel": "minutes later",
+        "changeAt": 90,
+        "revealMode": "wipe"
+      },
+      "id": "lookdev-ld-hook",
+      "fromFrame": 0
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "twoShot",
+      "lighting": "candlelight",
+      "shotIntent": {
+        "job": "establish",
+        "subject": "the dream at the barbecue pit",
+        "action": "a friend keeps pointing at fire",
+        "payoff": "the answer is already in his memory"
+      },
+      "cutoutStage": {
+        "backdrop": {
+          "image": "scenes/hatchet/ld-park-pit.png",
+          "dim": 0.15,
+          "kenBurns": "pushIn"
+        },
+        "actors": [
+          {
+            "id": "terry",
+            "image": "scenes/hatchet/ld-terry.png",
+            "x": 520,
+            "y": 590,
+            "height": 600,
+            "enter": "left"
+          },
+          {
+            "id": "brian",
+            "image": "scenes/hatchet/ld-brian.png",
+            "x": 1400,
+            "y": 590,
+            "height": 600,
+            "enter": "fade",
+            "at": 20
+          }
+        ],
+        "connectors": [
+          {
+            "fromActor": "terry",
+            "toActor": "brian",
+            "verb": "points: fire",
+            "at": 100
+          }
+        ],
+        "banner": {
+          "text": "The dream knows first.",
+          "at": 40
+        }
+      },
+      "id": "lookdev-ld-dream",
+      "fromFrame": 180
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "medium",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "detail",
+        "subject": "everything he owns",
+        "action": "money and a dead watch beside one tool",
+        "payoff": "only one of these things matters now"
+      },
+      "annotatedScene": {
+        "image": "scenes/hatchet/ld-inventory.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "circle",
+        "spotlights": [
+          {
+            "cx": 600,
+            "cy": 560,
+            "rx": 250,
+            "label": "worth nothing here",
+            "at": 30
+          },
+          {
+            "cx": 1392,
+            "cy": 560,
+            "rx": 220,
+            "label": "worth everything",
+            "at": 95
+          }
+        ]
+      },
+      "id": "lookdev-ld-pockets",
+      "fromFrame": 360
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "coldFluorescent",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the plane's tail",
+        "action": "the storm lifts what the lake had hidden",
+        "payoff": "destruction uncovers the survival pack"
+      },
+      "annotatedScene": {
+        "image": "scenes/hatchet/ld-yellow-tail.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "bracket",
+        "spotlights": [
+          {
+            "cx": 960,
+            "cy": 500,
+            "rx": 230,
+            "label": "the storm gave this back",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-tail",
+      "fromFrame": 540
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "warmDaylight",
+      "shotIntent": {
+        "job": "reveal",
+        "subject": "the gut cherries",
+        "action": "the easy food turns on him",
+        "payoff": "wild does not mean safe"
+      },
+      "editorialSpread": {
+        "image": "scenes/hatchet/ld-red-berries.png",
+        "mediaSide": "left",
+        "kicker": "ATTEMPT FOUR",
+        "headline": "The birds can eat them.",
+        "points": [
+          {
+            "label": "Day: he swallows them whole",
+            "detail": "pits and all",
+            "at": 40
+          },
+          {
+            "label": "Night: they make him sick",
+            "detail": "so he learns to choose",
+            "at": 95
+          }
+        ]
+      },
+      "id": "lookdev-ld-cherries",
+      "fromFrame": 720
+    },
+    {
+      "durationFrames": 210,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "candlelight",
+      "shotIntent": {
+        "job": "mechanism-flow",
+        "subject": "how sparks become fire",
+        "action": "each step keeps the spark alive a little longer",
+        "payoff": "fire is patience, not force",
+        "mechanismSpec": {
+          "cause": "steel strikes dark stone",
+          "mechanism": [
+            "the spark lands in birch fluff",
+            "a gentle breath feeds the glow"
+          ],
+          "effect": "a flame"
+        }
+      },
+      "mechanismChain": {
+        "variant": "dominoBreak",
+        "progressiveStep": true,
+        "steps": [
+          {
+            "label": "steel on stone",
+            "image": "scenes/hatchet/ld-strike.png",
+            "at": 10
+          },
+          {
+            "label": "birch-bark fluff",
+            "image": "scenes/hatchet/ld-bark-nest.png",
+            "at": 60
+          },
+          {
+            "label": "one soft breath",
+            "image": "scenes/hatchet/ld-ember.png",
+            "at": 110
+          },
+          {
+            "label": "fire",
+            "image": "scenes/hatchet/ld-flame.png",
+            "at": 160
+          }
+        ],
+        "callout": "Money wouldn't burn. Bark did.",
+        "calloutAt": 185
+      },
+      "id": "lookdev-ld-fire",
+      "fromFrame": 900
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "wide",
+      "lighting": "starkContrast",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the signal fire",
+        "action": "the plane turns back before it sees him",
+        "payoff": "hope leaves with the sound"
+      },
+      "heroMoment": true,
+      "annotatedScene": {
+        "image": "scenes/hatchet/ld-bluff.png",
+        "kenBurns": "pullOut",
+        "markerStyle": "spotlightMask",
+        "spotlights": [
+          {
+            "cx": 576,
+            "cy": 150,
+            "rx": 110,
+            "label": "turning back",
+            "at": 60
+          }
+        ]
+      },
+      "id": "lookdev-ld-signal",
+      "fromFrame": 1110
+    },
+    {
+      "durationFrames": 180,
+      "cast": [],
+      "concept": null,
+      "shotScale": "closeUp",
+      "lighting": "noirSpotlight",
+      "shotIntent": {
+        "job": "hero",
+        "subject": "the hatchet",
+        "action": "the famous tool stands alone by the lake",
+        "payoff": "it kept him alive; it did not bring him home"
+      },
+      "thumbnailHero": true,
+      "annotatedScene": {
+        "image": "scenes/hatchet/ld-hatchet-close.png",
+        "kenBurns": "pushIn",
+        "markerStyle": "pin",
+        "spotlights": [
+          {
+            "cx": 940,
+            "cy": 650,
+            "rx": 150,
+            "label": "not what saved him?",
+            "at": 40
+          }
+        ]
+      },
+      "id": "lookdev-ld-thumb",
+      "fromFrame": 1290
+    }
+  ],
+  "captions": [],
+  "promises": [],
+  "audioEvents": []
+}
