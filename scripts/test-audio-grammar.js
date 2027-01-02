@@ -114,6 +114,8 @@ t("Step 0 end to end: a solo prompt is READY and one-voiced, a solo trial is ref
     assert.ok(md0.includes("**Audio:** solo/investigative/deliberate/stings") && md0.includes("Hemen oluştur") && md0.includes("**`Özel İstem`**"));
     assert.ok(block(md0).startsWith("You are a documentary narrator doing") && block(md0).includes("- THE NARRATOR:") && block(md0).includes("AUDIO DIRECTION:"));
     assert.ok(block(md0).includes("English only (US audience). One documentary narrator, in the role this form gives you."));
+    const order = ["LENGTH (", "THE ANGLE", "FIRST MINUTE (", "AUDIO DIRECTION:", "PICTURE FIRST (", "THE FORM OF THIS FILM", "HARD RULES:", "SPEECH ("].map((k) => block(md0).indexOf(k));
+    assert.ok(order.every((x, i) => x > (i ? order[i - 1] : 0)) && /the ending above\.$/.test(block(md0)), `block order in the generated prompt: ${order}`);
     assert.ok(!TWO_PEOPLE.test(block(md0)), (block(md0).match(TWO_PEOPLE) || [])[0]);
     // finished as an agent does: a thesis and the twelve stations of a 640-page book
     const stations = ["the mill at dawn, an empty lunch pail", "the letter hidden in the flour tin", "a bus ticket bought with ring money", "the boarding house with one shared key", "a borrowed coat at the job interview", "the ledger that does not add up", "her brother's boots on the porch", "a hospital corridor, two paper cups", "the strike line in the first snow", "a house sold with its piano inside", "the courtroom bench and a folded map", "the mill again, its windows boarded"];

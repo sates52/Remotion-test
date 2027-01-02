@@ -169,7 +169,7 @@ book-specific; `--check` refuses a prompt without them:**
   before 0:50, so the first minute has rules; a fixed formula would make every film open the same way. make-prompt
   therefore picks the opening per book on three axes (`scripts/lib/opening-grammar.js`: how it hooks / when the book
   is named / what is promised), farthest from the last 8 books, records it in `book.json` → `opening`, and writes
-  its `OPEN` / `NAME IT` / `PROMISE` lines. Under each line write THIS book's content: the actual scene, object,
+  its `OPEN` / `NAME IT` / `PROMISE` lines. Rewrite each line in place with THIS book's content (keep the label, replace the generic sentence — text added below it eats the character budget): the actual scene, object,
   number or belief; the sentence that names the book; the promise in the book's own terms (never "key ideas" or
   "main themes"). If the chosen hook truly cannot be honest for this book, choose another yourself:
   `--opening=<hook>/<naming>/<promise>` (recorded as the agent's) — never the same as the previous book's.

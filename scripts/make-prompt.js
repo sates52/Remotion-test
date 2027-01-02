@@ -234,7 +234,7 @@ const PICTURE_FIRST = {
 // five-step development (a stated target alone gave 17 minutes once before), so it is said first, in full, and a
 // prompt cut off by the Customize box cannot lose it.
 const lengthBlock = (tier, form) => `LENGTH (target ${tier.target} minutes, minimum ${tier.min} — a recording under ${tier.min} has FAILED): a LONG-FORM episode. ${tier.beats} ${FORMS[form].part.toLowerCase()}s, ${tier.perBeat} real minutes EACH — stay inside one until it has had its minutes. Earn them by TELLING MORE of the book, never by repeating: another full scene, a second example or number, a sharper objection. Do NOT signal an ending early ("to wrap up", "in short").`;
-// 2027-01-02 (hatchet): its 6,040-character block had FIRST MINUTE and PICTURE FIRST at the very end, where NotebookLM's
+// 2027-01-02 (hatchet): its block of over 6,000 characters had FIRST MINUTE and PICTURE FIRST at the very end, where NotebookLM's
 // box cuts. What only this book has (its opening, its voices, its pictures) now stands right under the parts; the
 // general rules come last. The fixed text was cut with it (measured by test-audio-grammar.js): a new prompt may not
 // pass MAX_PASTE_CHARS (lib/notebooklm-prompt-check.js).
@@ -560,13 +560,14 @@ ${prompt}
     console.log(`   ${OUT} içindeki bloğu, kitaba özgü açıyla YENİDEN yaz:`);
     console.log(`     • non-obvious lens + tek arguable thesis + mid-thought cold-open`);
     console.log(`     • BİÇİM ${FORM} (${FORMS[FORM].label}): "THE ${FORMS[FORM].part}S OF THIS BOOK" altına ${TIER.beats} numaralı ${FORMS[FORM].part.toLowerCase()} yaz (her biri kitaptan somut sahne/kanıt/sayı), dürüst eleştiriyi ve bu biçimin bitişini kitabın kendi içeriğiyle yaz; ${SOLO ? "tek anlatıcının bu kitaptaki rolünü adlandır (blokta \"two hosts\" geçmesin)" : "iki sunucunun bu kitaptaki rollerini adlandır"}`);
-    console.log(`     • FIRST MINUTE bu kitaba özgü seçildi (${OPENING.hook}/${OPENING.naming}/${OPENING.promise}): OPEN / NAME IT / PROMISE satırlarının altına kitabın KENDİ sahnesini, cümlesini ve vaadini yaz`);
+    console.log(`     • FIRST MINUTE bu kitaba özgü seçildi (${OPENING.hook}/${OPENING.naming}/${OPENING.promise}): OPEN / NAME IT / PROMISE satırlarını YERİNDE yeniden yaz (etiketler kalır, genel cümle gider): kitabın KENDİ sahnesi, cümlesi ve vaadi`);
     console.log(`     • AUDIO DIRECTION (${AUDIO_KEY}) olduğu gibi kalır; PICTURE FIRST: her beat'in altına çizilebilir TEK resim yaz (nesne, kim ne yapıyor, ne değişiyor) — kitabın kendi sahnesinden`);
     console.log(`     • THE FORM / HOW EACH … IS DEVELOPED / SPEECH + LENGTH blokları korunur (${TIER.min} dk floor, ${TIER.target} hedef; dolgu/tekrar YOK, derinleşerek uzar), tam İngilizce`);
-    // what is left for the book's own text: the thesis, the criticism and the headings take about 250 characters of it
+    // what is left for the book's own text: the thesis, opening, criticism, ending and
+    // headings take about 500 characters of it (measured on hatchet: 541), the rest is for the part lines
     const fixedChars = prompt.length - body.length, left = TARGET_PASTE_CHARS - fixedChars, leftHard = MAX_PASTE_CHARS - fixedChars;
-    const perPart = (room) => Math.max(0, Math.floor((room - 250) / TIER.beats));
-    console.log(`     • KARAKTER BÜTÇESİ: sabit bloklar ${fixedChars}; kitaba kalan ${left} (hedef ≤ ${TARGET_PASTE_CHARS}) / ${leftHard} (sert sınır ${MAX_PASTE_CHARS}, --check reddeder) → tez + eleştiri + başlıklara ~250 ayrılınca ${FORMS[FORM].part.toLowerCase()} satırı başına ~${perPart(left)}-${perPart(leftHard)} karakter: TEK kısa cümle`);
+    const perPart = (room) => Math.max(0, Math.floor((room - 500) / TIER.beats));
+    console.log(`     • KARAKTER BÜTÇESİ: sabit bloklar ${fixedChars}; kitaba kalan ${left} (hedef ≤ ${TARGET_PASTE_CHARS}) / ${leftHard} (sert sınır ${MAX_PASTE_CHARS}, --check reddeder) → tez + açılış + eleştiri + bitiş + başlıklara ~500 ayrılınca ${FORMS[FORM].part.toLowerCase()} satırı başına ~${perPart(left)}-${perPart(leftHard)} karakter: TEK kısa cümle`);
     console.log(`     • MOTORA GÖRE (${ENGINE}): ${ENGINE === "vox"
       ? "beat'leri gerçek/isimlendirilebilir figürler + belgesel sahneler üzerine kur (Flux cut-out'a uygun)"
       : "beat'leri soyut/everyman durumlar üzerine kur (vektör rig gerçek kişi canlandıramaz)"}`);

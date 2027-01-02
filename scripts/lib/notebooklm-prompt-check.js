@@ -45,7 +45,7 @@ function checkNotebookPrompt(md, { title = null, engine = null, form = null, bri
   const want = engine && { vox: /photoreal scenes/, antidote: /becomes animation/ }[String(engine).toLowerCase()];
   if (want && block.includes("PICTURE FIRST") && !want.test(block)) errors.push(`PICTURE FIRST is not the ${engine} version — the audio is recorded for the engine that renders`);
   // the opening is the book's own (lib/opening-grammar.js): its three lines must still be there, never a stock intro
-  if (block.includes("FIRST MINUTE") && !["- OPEN:", "- NAME IT:", "- PROMISE"].every((k) => block.includes(k))) errors.push("FIRST MINUTE lost its OPEN / NAME IT / PROMISE lines — they carry this book's own opening (re-run make-prompt.js and write under them)");
+  if (block.includes("FIRST MINUTE") && !["- OPEN:", "- NAME IT:", "- PROMISE"].every((k) => block.includes(k))) errors.push("FIRST MINUTE lost its OPEN / NAME IT / PROMISE lines — they carry this book's own opening (re-run make-prompt.js and rewrite the lines in place, labels kept)");
   // 2026-12-31: the voices are the book's own too (lib/audio-grammar.js). A prompt written before that has no block and
   // no book.json audio, and is not asked for either.
   if (audio || block.includes("AUDIO DIRECTION")) {
