@@ -15,6 +15,12 @@ const ROOT = path.join(__dirname, "..");
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log(`ok  ${name}`); };
 const key = (a) => [a.hosts, a.voice, a.pacing, a.music].join("/");
+/** Eight earlier books newer than any real one, so "the books before" are the same on every machine. Newest first. */
+const PREV = ["duo/wry/taut/dry", "duo/clinical/brisk/dry", "duo/newsroom/dynamic/stings", "duo/urgent/dynamic/pulse", "duo/literary/deliberate/dry", "duo/clinical/taut/pulse", "duo/newsroom/brisk/pulse", "duo/urgent/taut/stings"];
+const prevDir = (i) => path.join(ROOT, "books", `zz-audio-prev-${process.pid}-${i}`);
+const seed = (list = PREV) => list.forEach((a, i) => { fs.mkdirSync(prevDir(i), { recursive: true }); fs.writeFileSync(path.join(prevDir(i), "book.json"), JSON.stringify({ slug: path.basename(prevDir(i)), audio: { ...A.parseAudio(a), at: `2999-01-${String(20 - i).padStart(2, "0")}T00:00:00.000Z` } })); });
+const unseed = () => PREV.forEach((_, i) => fs.rmSync(prevDir(i), { recursive: true, force: true }));
+const WHY = "--audio-why=the operator asked for this sound in the test";
 const TWO_PEOPLE = /\bhosts\b|\bhost\b|two of you|conversation/i;
 
 t("deterministic for a book; explicit choices parse strictly", () => {
@@ -96,13 +102,15 @@ t("Step 0 end to end: a solo prompt is READY and one-voiced, a solo trial is ref
   const book = () => JSON.parse(fs.readFileSync(path.join(DIR, "book.json"), "utf8"));
   const read = () => fs.readFileSync(P, "utf8"), block = (md) => md.match(/```\r?\n([\s\S]*?)\r?\n```/)[1];
   try {
-    let r = run(...base, "--form=trial", why, "--audio=solo/investigative/deliberate/stings");
+    seed();
+    let r = run(...base, "--form=trial", why, WHY, "--audio=solo/investigative/deliberate/stings");
     assert.ok(r.status === 1 && /solo narrator needs a form/.test(r.stderr) && !fs.existsSync(path.join(DIR, "book.json")), r.stderr);
-    r = run(...base, "--form=journey", why, "--audio=solo/investigative/deliberate/stings");
+    r = run(...base, "--form=journey", why, WHY, "--audio=solo/investigative/deliberate/stings");
     assert.strictEqual(r.status, 0, r.stderr);
+    assert.ok(/KARAKTER BÜTÇESİ: sabit bloklar \d{4};/.test(r.stdout), r.stdout);
     assert.ok(/SES & TON → solo\/investigative\/deliberate\/stings/.test(r.stdout));
     const md0 = read(), a1 = book().audio;
-    assert.strictEqual(a1.by, "agent");
+    assert.deepStrictEqual([a1.by, a1.why, "operatorApproved" in a1], ["agent", WHY.slice(12), false]);
     assert.ok(md0.includes("**Audio:** solo/investigative/deliberate/stings") && md0.includes("Hemen oluştur") && md0.includes("**`Özel İstem`**"));
     assert.ok(block(md0).startsWith("You are a documentary narrator doing") && block(md0).includes("- THE NARRATOR:") && block(md0).includes("AUDIO DIRECTION:"));
     assert.ok(block(md0).includes("English only (US audience). One documentary narrator, in the role this form gives you."));
@@ -134,7 +142,86 @@ t("Step 0 end to end: a solo prompt is READY and one-voiced, a solo trial is ref
     run(...base, "--form=trial", why);
     assert.ok(book().audio.hosts === "duo" && book().audio.by === "audio-grammar" && block(read()).startsWith("You are two hosts doing"), JSON.stringify(book().audio));
     assert.ok(block(read()).includes("English only (US audience). Two hosts in real conversation, in the roles this form gives them."));
-  } finally { fs.rmSync(DIR, { recursive: true, force: true }); }
+  } finally { fs.rmSync(DIR, { recursive: true, force: true }); unseed(); }
+});
+
+t("--audio by hand: a reason always, the operator's words to repeat a recent sound", () => {
+  const rec = PREV.map(A.parseAudio), c = (s, r = rec) => A.repeatConflict(A.parseAudio(s), r);
+  assert.ok(/"wry" voice/.test(c("duo/wry/deliberate/stings")));
+  assert.ok(/used 4 books ago/.test(c("duo/urgent/dynamic/pulse")));
+  assert.ok(/solo narrator too/.test(c("solo/urgent/brisk/dry", [A.parseAudio("solo/wry/taut/dry"), ...rec])));
+  for (const ok of ["solo/investigative/deliberate/stings", "duo/urgent/dynamic/dry"]) assert.strictEqual(c(ok), null, ok);
+  assert.strictEqual(c("duo/wry/taut/dry", []), null, "the first book has nothing to repeat");
+
+  const SLUG = `zz-audio-guard-${process.pid}`, DIR = path.join(ROOT, "books", SLUG), at = path.join(DIR, "book.json");
+  const run = (...a) => spawnSync(process.execPath, [path.join(__dirname, "make-prompt.js"), `--slug=${SLUG}`, "--title=Zz Guard", "--author=A. Writer", "--genre=memoir", "--skip-brief=test", "--engine=antidote", "--engine-why=a staged everyman cast carries every scene of this probe book", "--opening=scene/after/bet", "--form=journey", "--form-why=one person followed through the book from start to end", ...a], { cwd: ROOT, encoding: "utf8", env: { ...process.env, USE_NVIDIA: "0" } });
+  const refused = (re, ...a) => { const r = run(...a); assert.ok(r.status === 1 && re.test(r.stderr) && !fs.existsSync(at), `${a.join(" ")}: ${r.status} ${r.stderr}`); };
+  try {
+    seed();
+    refused(/needs --audio-why=.*automatic/, "--audio=duo/literary/brisk/stings");
+    refused(/needs --audio-why=/, "--audio=duo/literary/brisk/stings", "--audio-why=it fits the book");
+    refused(/already has the "wry" voice/, "--audio=duo/wry/brisk/stings", WHY);
+    refused(/inside the last 8/, "--audio=duo/urgent/dynamic/pulse", WHY);
+    refused(/already has the "wry" voice/, "--audio=duo/wry/brisk/stings", WHY, "--operator-approved");
+    let r = run("--audio=duo/wry/brisk/stings", WHY, "--operator-approved=wry olsun");
+    assert.strictEqual(r.status, 0, r.stderr);
+    const a = JSON.parse(fs.readFileSync(at, "utf8")).audio;
+    assert.deepStrictEqual([a.voice, a.by, a.why, a.operatorApproved], ["wry", "operator", WHY.slice(12), "wry olsun"]);
+    r = run();
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(at, "utf8")).audio, a, "a re-run keeps the choice and its record");
+    fs.rmSync(DIR, { recursive: true, force: true });
+    seed(["solo/wry/taut/dry"]);
+    refused(/solo narrator too/, "--audio=solo/literary/brisk/stings", WHY);
+    r = run();
+    assert.ok(r.status === 0 && /otomatik/.test(r.stdout.match(/SES & TON.*/)[0]) && JSON.parse(fs.readFileSync(at, "utf8")).audio.by === "audio-grammar", r.stderr);
+  } finally { fs.rmSync(DIR, { recursive: true, force: true }); unseed(); }
+});
+
+t("the fixed blocks: this book's own ones first, SPEECH last, at most 4080 characters in every combination of a 12-part book", () => {
+  // make-prompt.js has no exports: its two builders are read from the source
+  const src = fs.readFileSync(path.join(__dirname, "make-prompt.js"), "utf8").replace(/\r\n/g, "\n");
+  const cut = (a, b) => { const i = src.indexOf(a); assert.ok(i > 0, a); return src.slice(i, src.indexOf(b, i) + b.length); };
+  const make = new Function("FORMS", "SPEECH", "formBlock", "openingBlock", "audioBlock", `${cut("const PICTURE_FIRST = {", "\n};")}\n${cut("const lengthBlock =", "`;\n")}\n${cut("const spineFor =", "`.trim();")}\nreturn { lengthBlock, spineFor };`)(F.FORMS, F.SPEECH, F.formBlock, O.openingBlock, A.audioBlock);
+  const ORDER = ["FIRST MINUTE (", "AUDIO DIRECTION:", "PICTURE FIRST (", "THE FORM OF THIS FILM", "TELL THE WHOLE BOOK:", "HARD RULES:", "SPEECH ("];
+  let max = 0, seen = 0, where = "";
+  for (const form of Object.keys(F.FORMS)) for (const engine of ["vox", "antidote"]) for (const opening of O.candidates()) for (const audio of A.candidates({ form, opening })) {
+    const tier = { target: "35-40", min: 25, beats: 12, perBeat: "3-4", hosts: audio.hosts, audio };
+    const fixed = `You are ${audio.hosts === "solo" ? "a documentary narrator" : "two hosts"} doing a deep, original analysis of "Zz Long Road" by A. Writer.\n\n${make.lengthBlock(tier, form)}\n\n\n\n${make.spineFor(engine, opening, tier, form)}`;
+    const at = ORDER.map((k) => fixed.indexOf(k));
+    if (!at.every((x, i) => x > (i ? at[i - 1] : 0))) assert.fail(`${form}/${engine}: ${at}`);
+    if (fixed.length > max) { max = fixed.length; where = `${form}/${engine}/${key(audio)}`; }
+    seen++;
+  }
+  console.log(`      longest fixed text: ${max} (${where}; ${seen} combinations, title and author included)`);
+  assert.ok(max <= 4080, String(max));
+});
+
+t("--check refuses a new-order block over 5400 characters; an old-order one only warns", () => {
+  const audio = A.parseAudio("duo/wry/taut/dry"), o = { hook: "scene", naming: "after", promise: "bet" };
+  const parts = "THE ANGLE:\n- Thesis to prove: nobody in The Book leaves for free.\n\nTHE EXHIBITS OF THIS BOOK:\n" + Array.from({ length: 10 }, (_, i) => `${i + 1}. exhibit ${i + 1} of the book`).join("\n");
+  const file = (reordered, size) => {
+    const own = [O.openingBlock(o), A.audioBlock(audio), "PICTURE FIRST (this becomes animation): one thing."], form = F.formBlock("case", { beats: 10 });
+    const text = ['You are two hosts doing an analysis of "The Book".', "LENGTH (target 28-40 minutes)", parts, ...(reordered ? [...own, form] : [form, ...own]), "HARD RULES:\n- x", F.SPEECH].join("\n\n");
+    return "# x\n\n**Engine:** antidote · **Form:** case · **Audio:** duo/wry/taut/dry\n\n```\n" + text + " ".repeat(size - text.length - 1) + ".\n```\n";
+  };
+  const check = (md) => checkNotebookPrompt(md, { title: "The Book", engine: "antidote", form: "case", audio });
+  const over = check(file(true, 5401)), edge = check(file(true, 5400)), old = check(file(false, 5800));
+  assert.ok(over.chars === 5401 && over.errors.length === 1 && /over the 5400 limit by 1/.test(over.errors[0]), over.errors.join(" | "));
+  for (const [r, n] of [[edge, 5400], [old, 5800]]) { assert.deepStrictEqual([r.chars, r.errors], [n, []]); assert.ok(r.warnings.some((w) => new RegExp(`${n} chars`).test(w))); }
+  assert.ok(!check(file(true, 5000)).warnings.some((w) => /chars/.test(w)));
+});
+
+t("the room tone stays opt-in, and under the hook only when NotebookLM brings its own music", () => {
+  const m = (musicBed, music) => A.resolveMusicBed({ musicBed, ...(music ? { audio: { music } } : {}), visualDna: { bed: "warmPad" } });
+  for (const off of [undefined, null, false, "", true, {}, { gain: 0.2 }]) assert.strictEqual(m(off, "stings"), null, JSON.stringify(off));
+  for (const none of [null, undefined, {}]) assert.strictEqual(A.resolveMusicBed(none), null);
+  for (const music of ["dry", null]) assert.strictEqual(m("noirLow", music), "noirLow");
+  for (const music of ["stings", "pulse"]) {
+    assert.deepStrictEqual(m("noirLow", music), { bed: "noirLow", mode: "hookOnly" });
+    assert.deepStrictEqual(m({ bed: "noirLow", gain: 0.2 }, music), { bed: "noirLow", gain: 0.2, mode: "hookOnly" });
+    assert.deepStrictEqual(m({ bed: "noirLow", mode: "full" }, music), { bed: "noirLow", mode: "full" });
+  }
+  for (const f of ["plan-antidote.js", "plan-vox.js"]) assert.ok(fs.readFileSync(path.join(__dirname, f), "utf8").includes('require("./lib/audio-grammar").resolveMusicBed(man)'), f);
 });
 
 t("every prompt already in the repo is judged as before: nothing about audio is asked of it", () => {
@@ -203,6 +290,26 @@ t("clean.vtt, the first 30 seconds and the recording report", () => {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+t("the recording report: pace, breaths and a second speaker on a solo book; it never refuses", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "audio-check-")), f = path.join(dir, "zz.vtt");
+  const run = (text, audio) => { fs.writeFileSync(f, text); const r = spawnSync(process.execPath, [path.join(__dirname, "narration-form-check.js"), `--vtt=${f}`, ...(audio ? [`--audio=${audio}`] : [])], { cwd: ROOT, encoding: "utf8" }); assert.strictEqual(r.status, 0, r.stderr); return r.stdout; };
+  const SOLO = "solo/investigative/deliberate/stings";
+  try {
+    const two = "WEBVTT\n\n" + cue("00.000", "04.000", "He left the mill at dawn.") + "\n" + cue("04.000", "08.000", "What do you think? Right. Exactly.");
+    const a = run(two, SOLO);
+    assert.ok(a.includes(`AUDIO CHECK (declared ${SOLO}, report only):`) && /⚠ solo check: two-host turn markers heard \("what do you think", right \/ exactly/.test(a) && /not measurable/.test(a), a);
+    assert.ok(!/solo check/.test(run(two, "duo/wry/taut/dry")), "two hosts may take turns");
+    assert.ok(!/AUDIO CHECK/.test(run(two)), "nothing declared, nothing checked");
+    assert.ok(/no audio check/.test(run(two, "solo/nope")));
+    // 20 words in 8 s (150 a minute), one pause of 1.25 s before the last word
+    const w = Array.from({ length: 19 }, (_, i) => `<00:00:0${(0.3 + i * 0.33).toFixed(3)}><c> word${i}</c>`).join("");
+    const one = "WEBVTT\n\n" + cue("00.000", "08.000", `He${w.replace(/<00:00:0[\d.]+>(?=<c> word18)/, "<00:00:07.160>")}`);
+    const b = run(one, SOLO);
+    assert.ok(/solo check: clean/.test(b) && /pace: 150 words per minute \(deliberate: ~130-162\) · breaths ≥ 0\.8 s: 1 /.test(b), b);
+    assert.ok(/pace: 150 .*⚠ pace outside expected band/.test(run(one, "duo/wry/brisk/dry")));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 t("the source check and the transcript measure never hear [Music]", () => {
   const vtt = "WEBVTT\n\n" + cue("00.000", "02.000", "[Music]") + "\n" + cue("02.000", "04.000", "she waits for Zebulon [Applause] here ♪");
   assert.deepStrictEqual(require("./lib/narration-fidelity").check({ vtt, known: "" }).unknown.map((u) => u.name), ["Zebulon"]);
@@ -215,6 +322,10 @@ t("the YPP dossier counts the audio profiles", () => {
   const ch = D.channel([{ slug: "a", audio: "solo/wry/taut/dry" }, { slug: "b", audio: "duo/wry/taut/dry" }, { slug: "c", audio: "duo/wry/taut/dry" }, { slug: "d", audio: null }]);
   assert.deepStrictEqual([ch.audioProfiles, ch.soloBooks], [2, 1]);
   assert.ok(D.md([], ch).includes("distinct audio profiles: 2 (solo narrator: 1)"));
+  const table = D.md([{ slug: "a", title: "A", author: "B", engine: "vox", form: "case", audio: "solo/wry/taut/dry", ownImages: 1, authoredBeats: 2, titleAngles: 2 }, { slug: "b", title: "B", ownImages: 0, authoredBeats: 0, titleAngles: 0 }, { slug: "c", missing: true }], ch).split("\n").filter((l) => l.startsWith("|"));
+  assert.strictEqual(table.length, 5);
+  for (const l of table) assert.strictEqual(l.split("|").length - 2, 12, l);
+  assert.ok(/\| Form \/ opening \| Audio \| Own visual identity \|/.test(table[0]) && table[2].includes("| case | solo/wry/taut/dry |") && table[3].includes("| — | — | — |"));
 });
 
 console.log(`\n${n} checks passed`);

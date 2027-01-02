@@ -12,20 +12,23 @@
  *     measured level (13 whole caption files, 178 000 words, 2026-11-18): right 5.3, exactly 3.3, yeah 1.7,
  *     absolutely 1.0 per 1000 words;
  *   - the [Music] / ♪ tags YouTube's ASR heard, and whether music plays before the first word;
+ *   - AUDIO CHECK: the pace, the breaths and (on a solo book) a second speaker's turns, against the audio the prompt
+ *     asked for (book.json `audio`, or --audio=hosts/voice/pacing/music);
  *   - "deep dive" and the sign-offs the prompt forbids, with the sentence they are in.
  * Report only. No model call, no render.
  */
 const fs = require("fs");
 const path = require("path");
 const { FORMS, partBadges } = require("./lib/narrative-form");
-const { stripAsrNoise, countAsrNoise } = require("./lib/vtt");
+const { stripAsrNoise, countAsrNoise, parseWords } = require("./lib/vtt");
+const { validAudio, parseAudio } = require("./lib/audio-grammar");
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const m = a.match(/^--([^=]+)=(.*)$/); return m ? [m[1], m[2]] : [a.replace(/^--/, ""), true]; }));
 const ROOT = path.resolve(typeof args["book-root"] === "string" ? args["book-root"] : path.join(__dirname, ".."));
-let vtt = typeof args.vtt === "string" ? args.vtt : null, form = typeof args.form === "string" ? args.form : null;
+let vtt = typeof args.vtt === "string" ? args.vtt : null, form = typeof args.form === "string" ? args.form : null, audio = args.audio ? parseAudio(args.audio) : null;
 if (typeof args.slug === "string") {
   vtt = vtt || path.join(ROOT, "public", "captions", `${args.slug}.vtt`);
-  try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "books", args.slug, "book.json"), "utf8")); form = form || (b.form && b.form.key) || null; } catch {}
+  try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "books", args.slug, "book.json"), "utf8")); form = form || (b.form && b.form.key) || null; if (!args.audio && validAudio(b.audio)) audio = b.audio; } catch {}
 }
 if (!vtt || !fs.existsSync(vtt)) { console.error("usage: node scripts/narration-form-check.js --vtt=<file.vtt> --form=<key> | --slug=<slug> [--book-root=<checkout>]"); process.exit(2); }
 
@@ -59,6 +62,22 @@ console.log(`${path.basename(vtt)} — ${minutes.toFixed(1)} min, ${words} words
 const FLOOR_MIN = 25;
 console.log(minutes >= FLOOR_MIN ? `LENGTH: over ${FLOOR_MIN} minutes — enough (operator's rule; the prompt's higher target is only what keeps it there)` : `LENGTH: ${minutes.toFixed(1)} minutes — UNDER the ${FLOOR_MIN}-minute floor: record again (same prompt, the longest duration in the list); twice under → tell the operator`);
 { const n = countAsrNoise(rawText); console.log(`MUSIC / NON-SPEECH: ${n ? `${n} [Music] / ♪ tag(s) heard by YouTube's ASR (kept out of the captions)` : "none tagged"}${musicFirst ? ` — ⚠ one comes before the first spoken word (${mmss(cues[0].t)}): the prompt asks for speech from 0:00, listen for a musical intro` : ""}`); }
+
+if (args.audio && !audio) console.log(`(--audio="${args.audio}" is not hosts/voice/pacing/music — no audio check)`);
+if (audio) { // did the recording keep the AUDIO DIRECTION? Bands are expectations, not limits.
+  const BAND = { deliberate: [130, 162], taut: [130, 162], brisk: [155, 190], dynamic: [135, 180] }[audio.pacing];
+  const wpm = Math.round(words / minutes), timed = /<c>/.test(rawText) ? parseWords(rawText) : [];
+  // a word lasts about 0.25 s; the parser stretches a word to the next one, so the pause is read from the two onsets
+  const breaths = timed.filter((w, i) => i + 1 < timed.length && timed[i + 1].t - w.t - 0.25 >= 0.8).length;
+  console.log(`\nAUDIO CHECK (declared ${[audio.hosts, audio.voice, audio.pacing, audio.music].join("/")}, report only):`);
+  console.log(`  pace: ${wpm} words per minute (${audio.pacing}: ~${BAND[0]}-${BAND[1]})${wpm < BAND[0] || wpm > BAND[1] ? " ⚠ pace outside expected band" : ""} · breaths ≥ 0.8 s: ${timed.length ? `${breaths} (${(breaths / minutes).toFixed(1)} per minute)` : "not measurable (no word timings in this VTT)"}`);
+  if (audio.hosts === "solo") {
+    const turns = [...new Set(text.match(/\b(?:what do you think|as you (?:just )?said|you mentioned|i agree with you|fair point|let me jump in)\b/g) || [])];
+    const yes = (text.match(/\b(?:right|exactly|yeah|absolutely)\b/g) || []).length, heard = turns.map((x) => `"${x}"`);
+    if ((yes / words) * 1000 > 2.5) heard.push(`right / exactly / yeah / absolutely ${per1000(yes)} per 1000 words`);
+    console.log(heard.length ? `  ⚠ solo check: two-host turn markers heard (${heard.join(", ")}) — verify NotebookLM used 1 narrator` : "  solo check: clean (no two-host turn markers)");
+  }
+}
 
 if (form && FORMS[form]) {
   const f = FORMS[form];

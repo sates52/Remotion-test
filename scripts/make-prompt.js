@@ -145,8 +145,9 @@ const { pickOpening, parseOpening, validOpening, openingBlock } = require("./lib
 const { FORMS, SPEECH, pickForm, validForm, formBlock, menu: formMenu } = require("./lib/narrative-form");
 // … and the film's graphic hand (subtitles, name plates, typeface) — lib/book-skin.js
 const { pickSkin, validSkin, parseSkin, describe: describeSkin } = require("./lib/book-skin");
+const { MAX_PASTE_CHARS, TARGET_PASTE_CHARS } = require("./lib/notebooklm-prompt-check");
 // … and its voices (one narrator or two, tone, pace, music) — lib/audio-grammar.js
-const { SOLO_FORMS, candidates: audioCandidates, distance: audioDistance, pickAudio, validAudio, parseAudio, describe: describeAudio, audioBlock } = require("./lib/audio-grammar");
+const { SOLO_FORMS, candidates: audioCandidates, distance: audioDistance, repeatConflict, pickAudio, validAudio, parseAudio, describe: describeAudio, audioBlock } = require("./lib/audio-grammar");
 function lengthTier(pages) {
   const n = Number(pages) || 0;
   // parts by the book's length. Measured 2026-11-18 (Dracula, 10 parts): 3.3 minutes per part → 33 minutes. The
@@ -220,7 +221,7 @@ function recentForms(slug) {
   return [...seen.values()].sort((a, b) => String(b.at || "").localeCompare(String(a.at || ""))).slice(0, 8);
 }
 const PICTURE_FIRST = {
-  antidote: `PICTURE FIRST (this becomes animation): build every part on ONE physical thing and say it BEFORE its meaning — the object, who does what to it, what changes — and return to it when the part ends.`,
+  antidote: `PICTURE FIRST (this becomes animation): build every part on ONE physical thing, said BEFORE its meaning — the object, who does what to it, what changes — and return to it when the part ends.`,
   vox: `PICTURE FIRST (this is illustrated with photoreal scenes): build every part on ONE scene a camera could photograph — a named person in a named place doing one thing — said BEFORE its meaning.`,
 };
 // Until 2026-11-18 every book got ONE spine here (cold open → thesis → setup → N beats → counterpoint → payoff) and one
@@ -232,23 +233,27 @@ const PICTURE_FIRST = {
 // recording came back at 17 minutes for a 60-75 target. It is the measured lever with the number of parts and the
 // five-step development (a stated target alone gave 17 minutes once before), so it is said first, in full, and a
 // prompt cut off by the Customize box cannot lose it.
-const lengthBlock = (tier, form) => `LENGTH (target ${tier.target} minutes, minimum ${tier.min} — a recording under ${tier.min} minutes has FAILED): this is a LONG-FORM episode. ${tier.beats} ${FORMS[form].part.toLowerCase()}s, ${tier.perBeat} real minutes EACH — stay inside one until it has had its minutes. Earn them by TELLING MORE of the book, never by repeating: another scene told in full, a second example or number, a sharper objection. Do NOT signal an ending ("to wrap up", "in short") before the ending this form names.`;
+const lengthBlock = (tier, form) => `LENGTH (target ${tier.target} minutes, minimum ${tier.min} — a recording under ${tier.min} has FAILED): a LONG-FORM episode. ${tier.beats} ${FORMS[form].part.toLowerCase()}s, ${tier.perBeat} real minutes EACH — stay inside one until it has had its minutes. Earn them by TELLING MORE of the book, never by repeating: another full scene, a second example or number, a sharper objection. Do NOT signal an ending early ("to wrap up", "in short").`;
+// 2027-01-02 (hatchet): its 6,040-character block had FIRST MINUTE and PICTURE FIRST at the very end, where NotebookLM's
+// box cuts. What only this book has (its opening, its voices, its pictures) now stands right under the parts; the
+// general rules come last. The fixed text was cut with it (measured by test-audio-grammar.js): a new prompt may not
+// pass MAX_PASTE_CHARS (lib/notebooklm-prompt-check.js).
 const spineFor = (engine, opening, tier, form) => `
-${formBlock(form, tier)}
-
-${SPEECH}
+${openingBlock(opening, tier)}
 
 ${audioBlock(tier.audio)}
 
+${PICTURE_FIRST[engine] || PICTURE_FIRST.antidote}
+
+${formBlock(form, tier)}
+
 HARD RULES:
 - English only (US audience).${tier.hosts === "solo" ? " One documentary narrator, in the role this form gives you." : " Two hosts in real conversation, in the roles this form gives them."}
-- ONLY facts from the book and its well-documented cases. NEVER invent quotes, numbers, studies or events; if unsure, stay general.
-- NEVER mention "sources", "notebook", "documents" or AI; never break character.
-- No generic praise: names, concrete scenes, numbers.
+- NEVER invent quotes, numbers, studies or events.
+- NEVER mention "sources", "notebook", "documents" or AI.
+- No generic praise.
 
-${openingBlock(opening, tier)}
-
-${PICTURE_FIRST[engine] || PICTURE_FIRST.antidote}
+${SPEECH}
 `.trim();
 
 async function llmAngle() {
@@ -432,9 +437,19 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
   const askedAudio = args.audio ? parseAudio(args.audio) : null;
   if (args.audio && !askedAudio) { console.error(`❌ --audio="${args.audio}" — hosts/voice/pacing/music from scripts/lib/audio-grammar.js (e.g. solo/investigative/deliberate/stings)`); process.exit(1); }
   if (askedAudio && !audioAllowed(askedAudio)) { console.error(`❌ --audio=${args.audio}: a solo narrator needs a form that one speaker can carry (${[...SOLO_FORMS].join(", ")}) and an opening other than "confession" — this book is ${FORM} / ${OPENING.hook}. Use duo/…, or change --form / --opening`); process.exit(1); }
+  // 2027-01-02 (hatchet): the first book after the grammar shipped passed --audio out of habit and undid its rotation.
+  // A choice by hand needs its reason, and one that sounds like the books before it needs the operator's own words.
+  const audioWhy = typeof args["audio-why"] === "string" ? args["audio-why"].trim() : "";
+  const audioWords = typeof args["operator-approved"] === "string" ? args["operator-approved"].trim() : "";
+  if (askedAudio && audioWhy.length < 25) { console.error(`❌ --audio=${args.audio} needs --audio-why="<reason>" (≥ 25 chars). The audio is automatic (scripts/lib/audio-grammar.js, like book-skin.js): leave --audio out. It is only for the operator's explicit request, or for re-recording a solo book that came back under 25 minutes`); process.exit(1); }
+  if (askedAudio && !audioWords) {
+    const conflict = repeatConflict(askedAudio, recentAudios(SLUG));
+    if (conflict) { console.error(`❌ --audio=${args.audio} repeats the channel: ${conflict}. Leave --audio out (the automatic pick avoids this); only the operator may repeat it: --operator-approved="<the operator's words>"`); process.exit(1); }
+  }
   const keptAudio = !askedAudio && !args.reaudio && validAudio(manifest.audio) && audioAllowed(manifest.audio) ? manifest.audio : null;
   const AUDIO = askedAudio || keptAudio || pickAudio({ slug: SLUG, kind, form: FORM, opening: OPENING, engine: picked.engine, recent: recentAudios(SLUG) });
-  manifest.audio = { hosts: AUDIO.hosts, voice: AUDIO.voice, pacing: AUDIO.pacing, music: AUDIO.music, at: (keptAudio && keptAudio.at) || new Date().toISOString(), by: askedAudio ? "agent" : (keptAudio && keptAudio.by) || "audio-grammar" };
+  manifest.audio = { hosts: AUDIO.hosts, voice: AUDIO.voice, pacing: AUDIO.pacing, music: AUDIO.music, at: (keptAudio && keptAudio.at) || new Date().toISOString(), by: askedAudio ? (audioWords ? "operator" : "agent") : (keptAudio && keptAudio.by) || "audio-grammar",
+    ...(askedAudio ? { why: audioWhy, ...(audioWords ? { operatorApproved: audioWords } : {}) } : keptAudio ? { ...(keptAudio.why ? { why: keptAudio.why } : {}), ...(keptAudio.operatorApproved ? { operatorApproved: keptAudio.operatorApproved } : {}) } : {}) };
   const AUDIO_KEY = `${AUDIO.hosts}/${AUDIO.voice}/${AUDIO.pacing}/${AUDIO.music}`, SOLO = AUDIO.hosts === "solo";
   const TIER = { ...LENGTH_TIER, hosts: AUDIO.hosts, audio: AUDIO };
   if (picked.engine === "antidote") {
@@ -470,7 +485,7 @@ Make the angle SPECIFIC to this book and non-generic — it should be impossible
   console.log(`🎭 BİÇİM → ${FORM} (${FORMS[FORM].label}; ekranda "${FORMS[FORM].part} n / N")  ${manifest.form.by === "agent" ? "— ajan kitaptan seçti" : "— kitabın türüne uyan, son 8 kitaptan en uzak biçim"}`);
   if (manifest.form.by !== "agent") console.log(`   Kitaba bak ve uygun olanı SEN seç (--form=<key> --form-why="…"):\n   ${formMenu(kind).join("\n   ")}`);
   console.log(`🎨 GÖRÜNÜM → ${SKIN.caption}/${SKIN.plate}/${SKIN.font} (${describeSkin(SKIN)}) — son 8 kitaptan en uzak; değiştir: --skin=caption/plate/font veya --reskin`);
-  console.log(`🎙 SES & TON → ${AUDIO.hosts}/${AUDIO.voice}/${AUDIO.pacing}/${AUDIO.music} (${describeAudio(AUDIO)}) — son 8 kitaptan en uzak; değiştir: --audio=hosts/voice/pacing/music veya --reaudio`);
+  console.log(`🎙 SES & TON → ${AUDIO.hosts}/${AUDIO.voice}/${AUDIO.pacing}/${AUDIO.music} (${describeAudio(AUDIO)}) — ${{ operator: "operatör seçti", agent: "elle seçildi (gerekçe book.json'da)" }[manifest.audio.by] || "otomatik, son 8 kitaptan en uzak"}; DEĞİŞTİRME (yalnızca operatör isterse ya da solo kayıt 25 dk altında kaldıysa: --audio=... --audio-why="...")`);
   console.log(manifest.take && manifest.take.by === "operator" ? `🗣  YAPIMCI NOTU kayıtlı: "${manifest.take.note}"` : `🗣  Yapımcı notu yok — operatöre NotebookLM sohbet sorusunu ver: node scripts/producer-note.js --slug=${SLUG} --question  (notebooklm-prompt skill, "Yapımcının notu")`);
   console.log(`⏱  UZUNLUK → ${TIER.target} dk, ${TIER.beats} beat${TIER.pages ? ` (${TIER.pages} sayfa)` : " (sayfa sayısı verilmedi: --pages=<n>; 300+ sayfa 32-40, 500+ sayfa 35-40 dk — her kitap 28-40 bandında)"}
 `);
@@ -547,7 +562,11 @@ ${prompt}
     console.log(`     • BİÇİM ${FORM} (${FORMS[FORM].label}): "THE ${FORMS[FORM].part}S OF THIS BOOK" altına ${TIER.beats} numaralı ${FORMS[FORM].part.toLowerCase()} yaz (her biri kitaptan somut sahne/kanıt/sayı), dürüst eleştiriyi ve bu biçimin bitişini kitabın kendi içeriğiyle yaz; ${SOLO ? "tek anlatıcının bu kitaptaki rolünü adlandır (blokta \"two hosts\" geçmesin)" : "iki sunucunun bu kitaptaki rollerini adlandır"}`);
     console.log(`     • FIRST MINUTE bu kitaba özgü seçildi (${OPENING.hook}/${OPENING.naming}/${OPENING.promise}): OPEN / NAME IT / PROMISE satırlarının altına kitabın KENDİ sahnesini, cümlesini ve vaadini yaz`);
     console.log(`     • AUDIO DIRECTION (${AUDIO_KEY}) olduğu gibi kalır; PICTURE FIRST: her beat'in altına çizilebilir TEK resim yaz (nesne, kim ne yapıyor, ne değişiyor) — kitabın kendi sahnesinden`);
-    console.log(`     • THE FORM / HOW EACH … IS DEVELOPED / SPEECH + LENGTH blokları korunur (${TIER.min} dk floor, ${TIER.target} hedef; dolgu/tekrar YOK, derinleşerek uzar), tam İngilizce, ~2.5–3.5k char`);
+    console.log(`     • THE FORM / HOW EACH … IS DEVELOPED / SPEECH + LENGTH blokları korunur (${TIER.min} dk floor, ${TIER.target} hedef; dolgu/tekrar YOK, derinleşerek uzar), tam İngilizce`);
+    // what is left for the book's own text: the thesis, the criticism and the headings take about 250 characters of it
+    const fixedChars = prompt.length - body.length, left = TARGET_PASTE_CHARS - fixedChars, leftHard = MAX_PASTE_CHARS - fixedChars;
+    const perPart = (room) => Math.max(0, Math.floor((room - 250) / TIER.beats));
+    console.log(`     • KARAKTER BÜTÇESİ: sabit bloklar ${fixedChars}; kitaba kalan ${left} (hedef ≤ ${TARGET_PASTE_CHARS}) / ${leftHard} (sert sınır ${MAX_PASTE_CHARS}, --check reddeder) → tez + eleştiri + başlıklara ~250 ayrılınca ${FORMS[FORM].part.toLowerCase()} satırı başına ~${perPart(left)}-${perPart(leftHard)} karakter: TEK kısa cümle`);
     console.log(`     • MOTORA GÖRE (${ENGINE}): ${ENGINE === "vox"
       ? "beat'leri gerçek/isimlendirilebilir figürler + belgesel sahneler üzerine kur (Flux cut-out'a uygun)"
       : "beat'leri soyut/everyman durumlar üzerine kur (vektör rig gerçek kişi canlandıramaz)"}`);

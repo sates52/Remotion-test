@@ -112,12 +112,12 @@ function md(rows, ch) {
     "## Channel", "", `- Books: ${ch.books} · with their own BookVisualDNA: ${ch.dnaBooks} · distinct media: ${ch.media} · distinct caption hands: ${ch.captionRecipes} · distinct audio profiles: ${ch.audioProfiles} (solo narrator: ${ch.soloBooks})`,
     `- Smallest palette distance between two DNA films: ${ch.minPaletteDeltaE == null ? "—" : `ΔE2000 ${ch.minPaletteDeltaE}`}${ch.closestPalettes ? ` (${ch.closestPalettes.join(" ↔ ")})` : ""}`,
     `- Closest pair in the latest frame-sameness report: ${ch.sameness ? `${ch.sameness.pair.join(" ↔ ")} — trueSamenessV2 ${pct(ch.sameness.trueSamenessV2)} (${ch.sameness.report})` : "—"}`, "",
-    "## Films", "", "| Book | Engine | Form / opening | Own visual identity | Own images | Authored beats | Blind mute test (sealed) | Explain-ready | Note | Angles | Min |", "|---|---|---|---|---|---|---|---|---|---|---|"];
+    "## Films", "", "| Book | Engine | Form / opening | Audio | Own visual identity | Own images | Authored beats | Blind mute test (sealed) | Explain-ready | Note | Angles | Min |", "|---|---|---|---|---|---|---|---|---|---|---|---|"];
   for (const r of rows) {
-    if (r.missing) { L.push(`| \`${r.slug}\` | — | not found in any checkout | | | | | | | | |`); continue; }
+    if (r.missing) { L.push(`| \`${r.slug}\` | — | not found in any checkout | | | | | | | | | |`); continue; }
     const m = r.mute ? `${r.mute.pass ? "PASS" : "FAIL"} · WRONG ${r.mute.wrong} · dead ${r.mute.dead ?? "—"} · ADDS ${r.mute.adds}/${r.mute.n} · EXPLAINS ${r.mute.explains ?? "—"}` : "—";
     const id = r.dna ? `${r.dna.medium}; ${r.dna.palette || ""}; caption ${r.dna.caption}; ${r.dna.frame}` : r.skin ? `skin ${r.skin}` : "—";
-    L.push(`| **${r.title || r.slug}** — ${r.author || ""} | ${r.engine || "—"} | ${[r.form, r.opening].filter(Boolean).join(" · ") || "—"} | ${id} | ${r.ownImages} | ${r.authoredBeats} | ${m} | ${r.explains ? pct(r.explains.readyOfAll) : "—"} | ${r.producerNote ? "yes" : "—"} | ${r.titleAngles} | ${r.minutes ?? "—"} |`);
+    L.push(`| **${r.title || r.slug}** — ${r.author || ""} | ${r.engine || "—"} | ${[r.form, r.opening].filter(Boolean).join(" · ") || "—"} | ${r.audio || "—"} | ${id} | ${r.ownImages} | ${r.authoredBeats} | ${m} | ${r.explains ? pct(r.explains.readyOfAll) : "—"} | ${r.producerNote ? "yes" : "—"} | ${r.titleAngles} | ${r.minutes ?? "—"} |`);
   }
   L.push("", "_Nothing here is a verdict: the bars live in data/quality-policy.json; this is the evidence of what each film made for itself._");
   return L.join("\n");

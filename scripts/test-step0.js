@@ -64,7 +64,7 @@ try {
   r = run(...base, `--profile=${JSON.stringify(PORTAL)}`, "--take=I think the uncle is let off far too lightly.");
   t("take: make-prompt no longer writes a producer's view into the audio prompt (producer-note.js records the operator's note)", r.status === 1 && /producer-note\.js/.test(r.stderr) && !book().take && !/READER'S VIEW/.test(fs.readFileSync(path.join(DIR, "prompt.notebooklm.md"), "utf8")), r.stderr);
   // back to the book's first form: the checks below edit the prompt that was written in it
-  run(...base, `--profile=${JSON.stringify(PORTAL)}`, `--form=${form1.key}`, "--form-why=the first form again, for the checks that follow this one", `--audio=${audio1.hosts}/${audio1.voice}/${audio1.pacing}/${audio1.music}`); // (the trial above re-picks a solo audio)
+  run(...base, `--profile=${JSON.stringify(PORTAL)}`, `--form=${form1.key}`, "--form-why=the first form again, for the checks that follow this one", `--audio=${audio1.hosts}/${audio1.voice}/${audio1.pacing}/${audio1.music}`, "--audio-why=restore the book's first audio pick after the trial check"); // (the trial above re-picks a solo audio)
   fs.writeFileSync(path.join(DIR, "prompt.notebooklm.md"), md.replace("FIRST MINUTE", "OPENING"));
   r = run("--check", `--slug=${SLUG}`);
   t("spine: a prompt without the FIRST MINUTE block is NOT READY", r.status === 1 && /no FIRST MINUTE block/.test(r.stdout), r.stdout);

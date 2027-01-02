@@ -94,7 +94,7 @@ function openingBlock(o, opts = {}) {
     `- OPEN: ${open}.`,
     `- NAME IT: ${NAMINGS[o.naming]}; say plainly that this is an analysis of the whole book, its ending included.`,
     `- PROMISE (by 0:50): ${promise}, then start at once.`,
-    "- In the first minute: no greetings, no banter, no praise of the book, no talk about the " + (solo ? "recording" : "conversation") + " itself.",
+    "- No greetings, no banter, no praise, no talk about the " + (solo ? "recording" : "conversation") + " itself.",
   ].join("\n");
 }
 

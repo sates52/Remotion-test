@@ -116,7 +116,7 @@ const FORMS = {
 
 /** What a listener heard in every film (measured, see the header): the hosts may not answer themselves with these. */
 const SPEECH = [
-  'SPEECH (keep out of this film): never reply with a bare "Exactly.", "Right." or "Absolutely." — add a fact, an objection or a picture. Never say "deep dive", "unpack", "which brings us to", "we have to look at", "I have to push back", "a great way to put it" or "I want to leave you with": move on by naming the next thing itself. No sign-off: the last sentence is the ending above.',
+  'SPEECH (keep out of this film): never reply with a bare "Exactly.", "Right." or "Absolutely." — add a fact or an objection. Never say "deep dive", "unpack", "which brings us to", "we have to look at", "I have to push back", "a great way to put it" or "I want to leave you with": name the next thing itself. No sign-off: the last sentence is the ending above.',
 ].join("\n");
 
 const hash = (s) => parseInt(crypto.createHash("sha1").update(String(s)).digest("hex").slice(0, 8), 16);
@@ -157,22 +157,22 @@ function formBlock(key, tier = { beats: 8 }) {
   if (solo && !f.soloHosts) throw new Error(`the form "${key}" needs two hosts — it cannot be told by a solo narrator`);
   const develop = (solo && f.soloDevelop) || f.develop;
   return [
-    `THE FORM OF THIS FILM — the whole book, told as a story, arranged like this (never a list of insights):`,
+    `THE FORM OF THIS FILM (a story, never a list of insights):`,
     f.is,
     solo ? `- THE NARRATOR: ${f.soloHosts}` : `- THE TWO HOSTS: ${f.hosts}`,
-    `- THE PARTS: ${f.parts(tier.beats)} Say each one's number and name aloud as it starts ("${f.part.charAt(0) + f.part.slice(1).toLowerCase()} three: …"); finish one before the next.`,
+    `- THE PARTS: ${f.parts(tier.beats)} Say each one's number and name aloud as it starts ("${f.part.charAt(0) + f.part.slice(1).toLowerCase()} three: …").`,
     `- ONE HONEST CRITICISM of the book is argued inside this form.`,
     `- ${f.ending}`,
     "",
-    `TELL THE WHOLE BOOK: someone who never read it must finish knowing what happens from its first page to its last — who, what, in the book's order, how it ends. The ${f.part.toLowerCase()}s together cover all of it; bridge each gap in one sentence.`,
-    `- TWO THIRDS of every ${f.part.toLowerCase()} is telling: the book's events (in a book of ideas: its cases) as scenes — present tense, what is seen, said and done. Argument is the last third: an objection takes two lines, then the story goes on.`,
-    `- ACCURATE: only what the sources say — names, order, numbers, outcomes. No invented quotation; when unsure, say less.`,
+    `TELL THE WHOLE BOOK: someone who never read it must finish knowing what happens, first page to last, in the book's order, and how it ends. The ${f.part.toLowerCase()}s together cover it all; bridge each gap in one sentence.`,
+    `- TWO THIRDS of every ${f.part.toLowerCase()} is telling: the book's events (in a book of ideas: its cases) as scenes, present tense: what is seen, said, done. Argument is the last third: an objection takes two lines.`,
+    `- ACCURATE: only what the sources say — names, order, numbers, outcomes; when unsure, say less.`,
     `- Never repeat the thesis in its key words; at most two comparisons to today.`,
     "",
     `HOW EACH ${f.part} IS DEVELOPED (all five, every time):`,
     ...develop.map((d, i) => `${"abcde"[i]}) ${d};`.replace(/;$/, i === develop.length - 1 ? "." : ";")),
     `Step a is the longest. TWICE: before step e, tell a SECOND scene from the book in full, then b-d on it.`,
-    `The steps are directions, never lines: do not say their words, and never end two ${f.part.toLowerCase()}s alike.`,
+    `Steps are directions, never lines: do not say their words; never end two ${f.part.toLowerCase()}s alike.`,
   ].join("\n");
 }
 

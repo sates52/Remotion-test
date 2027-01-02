@@ -9,6 +9,8 @@
  *   - it is English (the US channel) and the engine in its header is the engine in book.json.
  * Pure: checkNotebookPrompt(md, { title, engine, form, brief, audio }) → { ok, errors[], warnings[], chars }.
  */
+/** The paste block: above the target --check warns; above the maximum a prompt of the 2027-01-02 block order is refused. */
+const TARGET_PASTE_CHARS = 5000, MAX_PASTE_CHARS = 5400;
 const GENERIC = {
   coldOpen: "open mid-thought on the single most provocative idea.",
   setup: "who/what the book puts in play (concrete names, stakes).",
@@ -71,8 +73,12 @@ function checkNotebookPrompt(md, { title = null, engine = null, form = null, bri
     if (orphans.length) warnings.push(`people of the source brief with a scene of their own and no part line: ${orphans.map((o) => `${o.name} (${o.scenes} scene${o.scenes > 1 ? "s" : ""})`).join(", ")} — give each a part or name them inside one, so the hosts do not tell their story under another name`);
   }
   if (block.length < 1500) errors.push(`the paste block is ${block.length} chars — too thin to carry 8 developed beats`);
-  if (block.length > 5000) warnings.push(`the paste block is ${block.length} chars — NotebookLM's Customize box may cut it off`);
+  if (block.length > TARGET_PASTE_CHARS) warnings.push(`the paste block is ${block.length} chars — NotebookLM's Customize box may cut it off`);
+  // only prompts written in the truncation-safe order (FIRST MINUTE above THE FORM): the earlier ones were made without this limit
+  const at = (k) => block.indexOf(k);
+  const reorderedAudio = (audio || at("AUDIO DIRECTION") >= 0) && at("FIRST MINUTE") >= 0 && at("THE FORM OF THIS FILM") >= 0 && at("FIRST MINUTE") < at("THE FORM OF THIS FILM");
+  if (reorderedAudio && block.length > MAX_PASTE_CHARS) errors.push(`the paste block is ${block.length} chars — over the ${MAX_PASTE_CHARS} limit by ${block.length - MAX_PASTE_CHARS}: shorten the numbered parts to one tight sentence each (never the fixed blocks)`);
   return { ok: !errors.length, errors, warnings, chars: block.length };
 }
 
-module.exports = { checkNotebookPrompt, GENERIC };
+module.exports = { checkNotebookPrompt, GENERIC, TARGET_PASTE_CHARS, MAX_PASTE_CHARS };

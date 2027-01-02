@@ -119,8 +119,10 @@ Rewrite the block in `books/<slug>/prompt.notebooklm.md` exactly as make-prompt 
 non-obvious lens + one arguable thesis, then the numbered PARTS of this book in the form make-prompt
 printed (exhibits / rounds / stations / portraits …), each with the book's own scene, evidence or
 number, the honest criticism and the ending this form asks for; keep THE FORM, HOW EACH … IS
-DEVELOPED, SPEECH and LENGTH blocks (28-40 min band, floor 25, no padding); English only; ~4.5-5k characters
-(the fixed blocks alone are ~4.0-4.5k with AUDIO DIRECTION; `--check` warns above 5000, so keep each part to one tight sentence).
+DEVELOPED, SPEECH and LENGTH blocks (28-40 min band, floor 25, no padding); English only; at most 5000 characters
+(the fixed blocks alone are ~3.6-4.1k; `--check` warns above 5000 and REFUSES above 5400, because NotebookLM's box cuts a
+longer block). make-prompt prints what is left per part (KARAKTER BÜTÇESİ): one tight sentence each. Keep the block
+order: FIRST MINUTE, AUDIO DIRECTION and PICTURE FIRST stand above THE FORM so a cut can never take them.
 
 **The body is this book's own NARRATIVE FORM (2026-11-18, YPP "generic or repetitive content").** Until then every
 book was told on one spine (cold open → thesis → setup → 8 beats → counterpoint → payoff) with one recipe per beat,
@@ -153,9 +155,13 @@ hosts, its own five steps for a part, its own ending and its own on-screen part 
 hosts, the voice and tone, the pace and the music, farthest from the last 8 books, records it in book.json (`audio`) and
 writes `AUDIO DIRECTION` — keep that block as it is. `solo` exists only on case / journey / question / anatomy and never
 with the `confession` opening. On a solo book write everything for ONE narrator (name the narrator's role instead of the
-two hosts' roles); `--check` refuses "two hosts", "one host", "the hosts" or "Host A" in its paste block. Another choice: `--audio=hosts/voice/pacing/music`
-(e.g. `solo/investigative/deliberate/stings`) or `--reaudio`. The length of a solo recording is not measured yet: read
-the `narration-form-check.js` LENGTH line on the first ones.
+two hosts' roles); `--check` refuses "two hosts", "one host", "the hosts" or "Host A" in its paste block. The length of a solo recording is not measured yet: read
+the `narration-form-check.js` LENGTH and AUDIO CHECK lines on the first ones.
+**`audio` is automatic like `skin`: NEVER override it out of personal or genre taste** (hatchet, 2027-01-02: the first book
+after this shipped passed a favourite by hand and undid the rotation). `--audio=hosts/voice/pacing/music
+--audio-why="<reason, ≥ 25 chars>"` is ONLY for the operator's explicit request, or for re-recording a `solo` book that
+came back under the 25-minute floor (then `duo/…`). make-prompt refuses a choice that repeats the newest book's voice, a
+second solo in a row or a recent combination, unless the operator said so: `--operator-approved="<his words>"`.
 
 **Two blocks come from the channel's own analytics (2026-11-11, skill `channel-analytics`) — keep them and make them
 book-specific; `--check` refuses a prompt without them:**
@@ -209,6 +215,8 @@ Then the next step: upload the recording to YouTube (unlisted) for the word-time
 
 `make-prompt.js` also picks the book's skin (subtitle style / name-plate cut / typeface — the 🎨 GÖRÜNÜM line) and
 records it in book.json. Nothing to decide: leave it unless the operator asks for another (`--skin=caption/plate/font`).
+The same holds for the voices (`audio`, the 🎙 SES & TON line): automatic, never changed out of taste; `--audio=… --audio-why="…"`
+only when the operator asks or a `solo` recording came back under 25 minutes (§3).
 
 ## What every prompt asks for (2026-11-20)
 

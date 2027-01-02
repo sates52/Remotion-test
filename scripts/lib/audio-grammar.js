@@ -77,6 +77,32 @@ function pickAudio({ slug, form = null, opening = null, engine = null, recent = 
   return { hosts: best.hosts, voice: best.voice, pacing: best.pacing, music: best.music };
 }
 
+/**
+ * Why an audio chosen by hand would sound like the books before it, or null. recent: newest first. The newest book's
+ * voice, a second single narrator in a row, and a whole combination from the window are refused.
+ */
+function repeatConflict(a, recent = []) {
+  const win = recent.filter(validAudio).slice(0, 8), last = win[0], name = (r) => KEYS.map((k) => r[k]).join("/");
+  if (!last) return null;
+  if (a.voice === last.voice) return `the newest book (${name(last)}) already has the "${a.voice}" voice`;
+  if (a.hosts === "solo" && last.hosts === "solo") return `the newest book (${name(last)}) is a solo narrator too`;
+  const same = win.findIndex((r) => distance(r, a) === 0);
+  return same < 0 ? null : `the same four choices were used ${same + 1} books ago, inside the last ${win.length} (newest: ${name(last)})`;
+}
+
+/**
+ * The book's room tone (MusicBed.tsx) for the film's meta, or null. OFF unless book.json `musicBed` names one (operator
+ * 2026-12-01; the DNA's suggested bed is never read here). When NotebookLM was asked for music of its own, an opted-in
+ * bed stays under the hook only, so two musics never run side by side; a mode written in book.json is kept.
+ */
+function resolveMusicBed(manifest) {
+  const raw = manifest && manifest.musicBed;
+  if (!(typeof raw === "string" && raw) && !(raw && typeof raw === "object" && raw.bed)) return null;
+  const music = manifest.audio && manifest.audio.music;
+  if (!music || music === "dry" || raw.mode) return raw;
+  return typeof raw === "string" ? { bed: raw, mode: "hookOnly" } : { ...raw, mode: "hookOnly" };
+}
+
 /** "solo/investigative/deliberate/stings" → an audio choice (the agent's or the operator's), or null */
 function parseAudio(s) {
   const parts = String(s || "").split(/[\/:,]/).map((x) => x.trim());
@@ -97,4 +123,4 @@ function audioBlock(a) {
   return ["AUDIO DIRECTION:", `- VOICE & TONE: ${voiceLine(a)}`, `- PACE: ${AXES.pacing[a.pacing]}`, `- MUSIC: ${AXES.music[a.music]}`].join("\n");
 }
 
-module.exports = { SOLO_FORMS, AXES, candidates, distance, pickAudio, validAudio, parseAudio, describe, audioBlock };
+module.exports = { SOLO_FORMS, AXES, candidates, distance, repeatConflict, pickAudio, resolveMusicBed, validAudio, parseAudio, describe, audioBlock };
