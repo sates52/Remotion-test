@@ -13,6 +13,9 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
+// the bundles are written to the temp folder: react / remotion resolve from this checkout
+process.env.NODE_PATH = path.join(ROOT, "node_modules");
+require("module").Module._initPaths();
 
 // Use tsx / ts-node via npx or esbuild-register if available; fallback to Remotion's bundled esbuild
 const esbuild = require(path.join(ROOT, "node_modules", "esbuild"));
@@ -210,8 +213,10 @@ test("all 19 stage moods resolve complete art palettes + WCAG light-mood contras
   assert.strictEqual(artDir.isLightPalette(artDir.resolveArtPalette({ mood: "ivoryBroadsheet" })), true);
   assert.strictEqual(artDir.isLightPalette(artDir.resolveArtPalette({ mood: "obsidianGrid" })), false);
   assert.ok(artDir.resolveArtFonts({ typography: "serif" }).display.includes("Playfair"));
-  const overridden = artDir.resolveArtPalette({ mood: "obsidianGrid", palette: { accent: "#123456" } });
-  assert.strictEqual(overridden.accent, "#123456");
+  const overridden = artDir.resolveArtPalette({ mood: "obsidianGrid", palette: { accent: "#12D4F6" } });
+  assert.strictEqual(overridden.accent, "#12D4F6", "a book accent readable on the drawn bg is kept");
+  const darkOnDark = artDir.resolveArtPalette({ mood: "obsidianGrid", palette: { accent: "#123456" } });
+  assert.strictEqual(darkOnDark.accent, artDir.resolveArtPalette({ mood: "obsidianGrid" }).accent, "a dark accent on a dark bg falls back to the mood's");
   const lightSafe = artDir.resolveArtPalette({ mood: "obsidianGrid", palette: { accent: "#F5B73B" } }, "warmParchment");
   assert.strictEqual(lightSafe.accent, "#C2410C");
 });

@@ -57,14 +57,17 @@ const RENDERER_PROP_TYPES = new Set([
 // generated from src/engines/antidote/motifs.tsx by
 // scripts/lib/motif-capability-scan.js (which motif bodies literally contain
 // `useCurrentFrame()` → the motif animates; `spec.stateIndex` → the motif
-// consumes state) and frozen into data/visual-capability.json. P10.2a review
+// consumes state) and frozen into data/motif-capability.json. P10.2a review
 // fix: the hand-copied sets had drifted ("mythOfEr" was falsely stateful,
 // storm/water falsely absent, counter/stack/ladder/dominoCascade/icebergDepth/
 // funnelTrap falsely stateful). Regenerate the JSON whenever motifs.tsx
 // changes; the compiler fails closed (throws) if the file is missing.
 const CAPABILITY_DATA = JSON.parse(
-  require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "visual-capability.json"), "utf8"),
+  require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data", "motif-capability.json"), "utf8"),
 );
+if (!Array.isArray(CAPABILITY_DATA.animated) || !Array.isArray(CAPABILITY_DATA.stateful)) {
+  throw new Error("data/motif-capability.json has no animated / stateful lists — run: node scripts/lib/motif-capability-scan.js");
+}
 const ANIMATED_MOTIFS = new Set(CAPABILITY_DATA.animated);    // C2 visibleAction
 const STATEFUL_MOTIFS = new Set(CAPABILITY_DATA.stateful);    // C3 stateTransition
 

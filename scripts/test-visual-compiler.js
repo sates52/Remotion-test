@@ -32,6 +32,11 @@ t("T1 stateTransition only for stateIndex consumers", () => {
   assert.equal(capabilitiesOf("storm").stateTransition, false);
 });
 
+t("T1 data/motif-capability.json is what the scan of motifs.tsx says today", () => {
+  const { data, OUT } = require("./lib/motif-capability-scan.js");
+  assert.deepEqual(JSON.parse(require("fs").readFileSync(OUT, "utf8")), data, "stale: run node scripts/lib/motif-capability-scan.js");
+});
+
 // ── T2 type purity (REGISTRY/schema contract, NOT SCENE_ICONS)
 t("T2 every compiled prop type is in the renderer vocabulary", () => {
   const brief = { relation: "none", claims: ["storm", "water", "door", "mirror"] };

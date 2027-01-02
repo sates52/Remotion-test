@@ -33,7 +33,9 @@ const VERITY = "verity"; // Test A subject (measured contamination; no slug logi
 // Frozen pre-0719298 copy: Test A must not depend on live book data, which gets
 // cleaned (0719298 fixed verity and silently broke 8 Test A assertions).
 const VERITY_FIXTURE = "fixtures/bible-integrity/verity-contaminated";
-const HEALTHY = ["the-republic", "the-myth-of-sisyphus"]; // Test B subjects
+const HEALTHY = ["wonder", "the-second-mountain"]; // Test B subjects (published, frozen)
+// Planned before the action gate (2026-10-01): "gesture" / "push" are not renderer actions and are refused. Nothing else may be.
+const OLD_ACTIONS = ["the-republic", "the-myth-of-sisyphus"];
 
 let passed = 0;
 let failed = 0;
@@ -158,6 +160,18 @@ for (const slug of HEALTHY) {
   const hard = report.violations.filter((v) => v.severity !== "diagnostic");
   assert(`B healthy book '${slug}' is PASS with 0 hard violations`, report.status === "PASS" && hard.length === 0,
     `${report.status}: ${hard.slice(0, 3).map((v) => v.reasonCode + " " + v.message).join(" | ")}`);
+}
+
+for (const slug of OLD_ACTIONS) {
+  const report = validateConfig({
+    config: loadJson(`books/${slug}/config.antidote.json`),
+    bible: loadJson(`books/${slug}/story-bible.json`),
+    slug,
+  });
+  const hard = report.violations.filter((v) => v.severity !== "diagnostic");
+  assert(`B2 '${slug}' is refused ONLY for actions the renderer does not have (its world is clean)`,
+    hard.length > 0 && hard.every((v) => v.reasonCode === "STRATEGY_ACTION_SCHEMA_EXTERNAL"),
+    hard.filter((v) => v.reasonCode !== "STRATEGY_ACTION_SCHEMA_EXTERNAL").slice(0, 3).map((v) => v.reasonCode + " " + v.message).join(" | ") || "no violation");
 }
 
 // B3: fresh unseen book — minimal, fully grounded, no registries touched.

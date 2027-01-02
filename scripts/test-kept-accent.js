@@ -19,6 +19,6 @@ t("no colour anywhere -> the Scene default", C.keptAccents([{}])[0] === "#E23B57
 const ix = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "index.tsx"), "utf8");
 t("index.tsx: a kept scene is drawn with the kept accent", /continues \? \{ \.\.\.scene, transition: \{ \.\.\.transition, type: "cut" as const, frames: 0, color: keptAccent\[i\] \} \}/.test(ix));
 const sc = fs.readFileSync(path.join(__dirname, "..", "src", "engines", "antidote", "components", "Scene.tsx"), "utf8");
-t("Scene.tsx still derives its accent from transition.color || bg.accent (so the kept colour reaches every element)", /const accent = transition\.color \|\| bg\.accent/.test(sc));
+t("Scene.tsx still derives its accent from transition.color || bg.accent (so the kept colour reaches every element); a dark stage mood uses its own readable accent", /const accent = darkStageMood && stagePal \? stagePal\.accent : \(transition\.color \|\| bg\.accent/.test(sc));
 console.log(failed ? `\n${failed} FAILED` : "\nall kept-accent tests passed");
 process.exit(failed ? 1 : 0);

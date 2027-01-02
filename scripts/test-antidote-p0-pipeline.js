@@ -39,6 +39,19 @@ function loadTs(relPath) {
   return mod;
 }
 
+// Phase 4 day-1 look-dev gate: the fixture's own look, approved through the real recorder (the gate itself is tested in
+// test-antidote-phase4-cinema.js)
+function approveLookdev() {
+  const LD = require("./lib/lookdev");
+  const P = LD.paths(ROOT, SLUG);
+  const frames = LD.ROLES.map((role) => ({ id: role, role, scene: { statSlam: { value: "82%" } } }));
+  fs.mkdirSync(P.dir, { recursive: true });
+  fs.writeFileSync(P.spec, JSON.stringify(frames));
+  fs.writeFileSync(P.report, JSON.stringify({ frames, specSha256: LD.identity(ROOT, SLUG).specSha256 }));
+  fs.writeFileSync(P.sheet, "png");
+  require("./lib/operator-approvals").record(ROOT, SLUG, { scope: "lookdev", limits: LD.identity(ROOT, SLUG), words: "p0 integration test fixture look" });
+}
+
 const ENV = {
   ...process.env,
   PRODUCTION_ALLOW_DIRTY: "p0 integration test",
@@ -124,7 +137,7 @@ try {
   }, null, 2));
 
   // 1. Prep on illustrated 10x pack (NO entities.json, NO cast variants)
-  runNode("scripts/storyboard.js", ["prep", `--slug=${SLUG}`, "--chunk=4", "--skip-own-icons=test"]);
+  runNode("scripts/storyboard.js", ["prep", `--slug=${SLUG}`, "--chunk=4", "--skip-own-icons=test", "--skip-hero-moments=integration fixture has no real iconic moments"]);
   const rulesMd = fs.readFileSync(path.join(SB_DIR, "rules.md"), "utf8");
   assert.ok(rulesMd.includes("vennMerge") && rulesMd.includes("assetRequests"), "rules.md must document Phase 2 10x devices");
 
@@ -165,6 +178,8 @@ try {
     }));
     fs.writeFileSync(path.join(SB_DIR, cf.replace("chunk-", "authored-")), JSON.stringify(authored, null, 2));
   }
+
+  approveLookdev();
 
   // 2. Merge + auto prompts.10x.json + dry-run assets
   runNode("scripts/storyboard.js", ["merge", `--slug=${SLUG}`, "--write"]);

@@ -64,6 +64,9 @@ function makeRepo({ slug = "bk", engine = "antidote", audio = {}, seconds = SEC,
   fs.writeFileSync(path.join(root, "package.json"), "{}\n");
   fs.writeFileSync(path.join(root, ".gitignore"), "public/audio/\npublic/scenes/\n*.m4a\n*.mp3\n*.bin\nrender-accounts.json\n");
   for (const s of ["whoosh", "tick", "ding", "thud", "pop"]) fs.copyFileSync(path.join(A, "sfx.wav"), path.join(root, `public/sfx/${s}.wav`));
+  // every bundle carries the foley pack (render-bundle.js SHARED_ASSETS): the same names as this checkout's folder
+  fs.mkdirSync(path.join(root, "public/sfx/foley"), { recursive: true });
+  for (const f of fs.readdirSync(path.join(__dirname, "..", "public/sfx/foley")).filter((x) => x.endsWith(".wav"))) fs.copyFileSync(path.join(A, "sfx.wav"), path.join(root, "public/sfx/foley", f));
   fs.writeFileSync(path.join(root, "public/broll-ocean-tanker/mo-photoshop-background.png"), "png");
   for (const [ext, src] of Object.entries(audio)) fs.copyFileSync(path.join(A, src), path.join(root, `public/audio/${slug}.${ext}`));
   fs.writeFileSync(path.join(root, `public/captions/${slug}.vtt`), vtt(vttSec));

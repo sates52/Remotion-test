@@ -269,16 +269,23 @@ console.log("\n═══ P9-A.1: authored icon lost to the vocab gate is a HARD 
   assert("(b) detector-only relation unstaged -> PASS (the gate judges authored meaning only)", evaluateAuthorship(c4, ctx).status === "PASS");
   assert("(b) the UNSTAGED class P9-B will emit stays report-only by policy", require("./lib/proposition-loss").severityFor("PROPOSITION_UNSTAGED") === "REPORT");
 
-  // director-level wiring: the refusal is reported, not swallowed. Uses the
-  // REAL lolita story-bible (read-only) — the exact book where the measured
-  // bug lived. P9-A A3 fix: the director's world gate now reads the SAME
+  // director-level wiring: the refusal is reported, not swallowed. The measured
+  // bug lived on lolita, whose story-bible is not in git (without one the director
+  // has no world to refuse from) — so a throwaway book declares such a world. P9-A A3 fix: the director's world gate now reads the SAME
   // vocabulary the authoring sheet offers (provenance + shared-generic pool),
   // so "crash" and "coin" — offered, authored, then silently refused — now
   // stage; a genuinely vocab-foreign concept ("subway" is not in lolita's
   // world) is still refused, but now REPORTED via onConceptRefused.
   const { createDirector } = require("./lib/antidote-director");
   const PAL = { paper: "#FAF9F5", ink: "#18181B", red: "#E11D48", gold: "#F59E0B" };
-  const d = createDirector({ palette: PAL, genre: "drama", slug: "lolita", bible: null });
+  const worldSlug = `zz-authorship-world-${process.pid}`;
+  const worldDir = require("path").join(__dirname, "..", "books", worldSlug);
+  let d;
+  try {
+    require("fs").mkdirSync(worldDir, { recursive: true });
+    require("fs").writeFileSync(require("path").join(worldDir, "story-bible.json"), JSON.stringify({ visualProvenance: { worldId: "lolita-1950s", allowedMotifs: ["car"], allowedProps: [] } }));
+    d = createDirector({ palette: PAL, genre: "drama", slug: worldSlug, bible: null }); // reads the bible here, once
+  } finally { require("fs").rmSync(worldDir, { recursive: true, force: true }); }
   const base = { index: 9, isTitle: false, calloutAt: null, total: 20, durationFrames: 360 };
   const refusals = [];
   const ok0 = d.direct({ ...base, text: "She was violently struck and killed by a car.", concept: "crash", onConceptRefused: (r) => refusals.push(r) });
