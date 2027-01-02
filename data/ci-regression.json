@@ -1,0 +1,12 @@
+{
+  "note": "Deterministic regression suite for CI (scripts/ci-run-tests.js, .github/workflows/regression.yml). No model call, no render, no network, no credential. Measured 2026-10-30 on origin d2570e1a: 101 tests, none renders or touches gh / credentials; 9 need ffmpeg. A known baseline failure is reported apart from a NEW failure: only a new one fails the job. Remove an entry the day its test is fixed.",
+  "args": {
+    "test-agent-entrypoints.js": [
+      "--structure-only"
+    ]
+  },
+  "argsWhy": {
+    "test-agent-entrypoints.js": "its behaviour half re-runs 7 other suites (600 s+); those run as themselves here"
+  },
+  "knownBaseline": {}
+}
