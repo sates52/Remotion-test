@@ -21,6 +21,12 @@ const esbuild = require(path.join(ROOT, "node_modules", "esbuild"));
 const SLUG = "__test-p0-fullbook";
 const BOOK_DIR = path.join(ROOT, "books", SLUG);
 const SB_DIR = path.join(BOOK_DIR, "storyboard");
+const IMG_DIR = path.join(ROOT, "public", "scenes", SLUG);
+const N_BEATS = 20; // one device per beat (see devices)
+// stand-in pictures: the QA step checks that every referenced image exists
+const IMAGES = [];
+const img = (name) => { const rel = `scenes/${SLUG}/${name}.png`; if (!IMAGES.includes(rel)) IMAGES.push(rel); return rel; };
+const PNG_1PX = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 const VTT_PATH = path.join(ROOT, "public", "captions", `${SLUG}.vtt`);
 
 function loadTs(relPath) {
@@ -80,7 +86,7 @@ function fmtTime(sec) {
   return `${h}:${m}:${s}`;
 }
 
-function makeVtt(nBeats = 12) {
+function makeVtt(nBeats) {
   const lines = ["WEBVTT", ""];
   for (let i = 0; i < nBeats; i++) {
     const t0 = i * 8;
@@ -97,7 +103,7 @@ function makeVtt(nBeats = 12) {
 try {
   fs.mkdirSync(SB_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(VTT_PATH), { recursive: true });
-  fs.writeFileSync(VTT_PATH, makeVtt(12));
+  fs.writeFileSync(VTT_PATH, makeVtt(N_BEATS));
 
   fs.writeFileSync(path.join(BOOK_DIR, "book.json"), JSON.stringify({
     slug: SLUG,
@@ -143,7 +149,7 @@ try {
 
   const beatsJson = JSON.parse(fs.readFileSync(path.join(SB_DIR, "beats.json"), "utf8"));
   const beats = beatsJson.beats;
-  const devices = [
+  const diagrams = [
     (b) => ({ statSlam: { kicker: "CORE", value: "82%", label: "Signal" } }),
     (b) => ({ vennMerge: { title: "Overlap", circles: [{ label: "Skill" }, { label: "Need" }], intersection: { label: "Edge" } } }),
     (b) => ({ explodedView: { title: "Stack", expandCue: "when you", layers: [{ label: "Top" }, { label: "Base" }] } }),
@@ -151,10 +157,19 @@ try {
     (b) => ({ crumpleToss: { myth: { headline: "Myth" }, tossCue: "discard the myth", truth: { headline: "Truth" } }, transitionOverride: "paperTear" }),
     (b) => ({ analyticsFunnel: { title: "Funnel", stages: [{ label: "In", value: "82%", share: 0.82 }, { label: "Out", value: "12%", share: 0.12 }] } }),
     (b) => ({ barRace: { title: "Race", epochs: [{ label: "Y1", bars: [{ id: "a", label: "A", value: 30 }, { id: "b", label: "B", value: 60 }] }, { label: "Y2", bars: [{ id: "a", label: "A", value: 82 }, { id: "b", label: "B", value: 40 }] }] } }),
-    (b) => ({ upClose: { image: "scenes/essentialism-10x-pilot/e1_marble_chisel.png", zoomTarget: { x: 0.5, y: 0.5, scale: 2.0 } }, assetRequests: [{ id: "hero_chisel", prompt: "marble chisel studio" }] }),
+    (b) => ({ upClose: { image: img("marble_chisel"), zoomTarget: { x: 0.5, y: 0.5, scale: 2.0 } }, assetRequests: [{ id: "hero_chisel", prompt: "marble chisel studio" }] }),
     (b) => ({ spatialJourney: { variant: "topoExpedition", stations: [{ label: "Start" }, { label: "End" }] } }),
     (b) => ({ kineticManifesto: { lines: [{ text: "LESS" }, { text: "BETTER", emphasis: true }] } }),
   ];
+  // a cinema book is a painted world: at least half of its scenes show a picture (lib/cinema-metrics.js) — every diagram
+  // is followed by an illustrated scene with its own image
+  const illustrated = [
+    (b) => ({ annotatedScene: { image: img(`scene_${b.i}`) } }),
+    (b) => ({ editorialSpread: { image: img(`spread_${b.i}`), mediaSide: "left", headline: "Carve Away" } }),
+    (b) => ({ beforeAfterWipe: { before: { label: "Before", headline: "Hustle", image: img(`before_${b.i}`) }, after: { label: "After", headline: "Focus", image: img(`after_${b.i}`) } } }),
+  ];
+  const devices = diagrams.flatMap((d, k) => [d, illustrated[k % illustrated.length]]);
+  assert.strictEqual(devices.length, N_BEATS);
 
   const chunkFiles = fs.readdirSync(SB_DIR).filter((f) => /^chunk-\d+\.json$/.test(f)).sort();
   assert.ok(chunkFiles.length >= 1, "chunks must be emitted");
@@ -179,6 +194,8 @@ try {
     fs.writeFileSync(path.join(SB_DIR, cf.replace("chunk-", "authored-")), JSON.stringify(authored, null, 2));
   }
 
+  fs.mkdirSync(IMG_DIR, { recursive: true });
+  for (const rel of IMAGES) fs.writeFileSync(path.join(ROOT, "public", rel), PNG_1PX);
   approveLookdev();
 
   // 2. Merge + auto prompts.10x.json + dry-run assets
@@ -214,4 +231,5 @@ try {
 } finally {
   fs.rmSync(BOOK_DIR, { recursive: true, force: true });
   fs.rmSync(VTT_PATH, { force: true });
+  fs.rmSync(IMG_DIR, { recursive: true, force: true });
 }

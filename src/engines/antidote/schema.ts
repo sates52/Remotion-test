@@ -1973,7 +1973,8 @@ export const antidoteConfigSchema = z.object({
      *  hookEndSec, default 75 s, fading over fadeOutSec, default 6 s). Absent = no bed. */
     musicBed: z.union([z.string(), z.object({ bed: z.string(), gain: z.number().optional(), mode: z.enum(["full", "hookOnly"]).optional(), hookEndSec: z.number().optional(), fadeOutSec: z.number().optional() })]).optional(),
     /** Melies 2A: the film's cinematography contract (editing style / camera tempo / colour) - read by the edit director (2B) */
-    cinematography: z.object({ editingStyle: z.string().optional(), cameraTempo: z.string().optional(), colorContract: z.string().optional() }).passthrough().optional(),
+    cinematography: z.object({ editingStyle: z.string().optional(), cameraTempo: z.string().optional(), // the planner writes the object (visual-dna.js allocateCinematography); a string was the 2A draft
+      colorContract: z.union([z.string(), z.object({ baseLight: z.string().optional(), actShiftHueDelta: z.number().optional(), flashbackGrade: z.string().optional(), spotAccent: z.string().optional() }).passthrough()]).optional() }).passthrough().optional(),
     /** THE PRODUCER'S NOTE (2026-11-20, src/components/ProducerNote.tsx): the operator's approved sentence about the
      *  book, shown once near the start. Absent: nothing is drawn. */
     take: z.object({ note: z.string() }).optional(),

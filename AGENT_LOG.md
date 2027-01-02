@@ -8980,6 +8980,12 @@ ninth-house 120-123: the authors wrote `shotScale: "wide"` on figure beats and a
 - LESSON: the first dispatch failed on 10/10 segments because the agent wrote `books/<slug>/youtube-meta.json` while render.js was building the bundle (truncated JSON in the bundle). Write nothing into the book worktree until the runs are confirmed.
 - for-review (engine, unchanged): (1) `lib/render-bundle.js` could parse the bundled `books/<slug>/*.json` before the push; (2) `render-github-redispatch.js --new-bundle` does not write the new sha to `split.bundleSha`, which its run matching reads (read in code, not run); (3) `plan-antidote-meta.js` still declares `thumbnail.image` = thumbnail-hero.png that nothing generated, so the cloud thumbnail job fails; (4) `Thumbnail.tsx` `tenxActiveHeroImg` drops the hero for sceneRank > 0: B/C showed a near-empty dark room while the hook check passed (sceneRank 0 set on B/C with the operator's approval); (5) on-screen captions touch the thin inner frame line at the bottom (cosmetic).
 
+### 🧪 2027-01-02 — Regression suite: the 8 known-baseline failures fixed (`data/ci-regression.json` knownBaseline is empty)
+- **Motif capability lists in their own file.** `visual-compiler.js` read `animated` / `stateful` from `data/visual-capability.json`, which `build-capability-map.js` writes without them: every motif counted as a still drawing. `lib/motif-capability-scan.js` now writes `data/motif-capability.json`; a test fails when it is older than `motifs.tsx`. No authored brief used the `visual` block yet, so no film changed.
+- **Schema:** `meta.cinematography.colorContract` is the object the planner writes (it was declared a string, so `antidoteConfigSchema.parse` refused planned configs).
+- **Pipeline test** (`test-antidote-p0-pipeline.js`) runs prep → merge → plan → gates → QA → schema again: 20 beats, half of them illustrated, its own stand-in images, look-dev approved through the recorder.
+- The other six were stale assertions or fixtures. `the-republic` / `the-myth-of-sisyphus` still carry actions the renderer does not have (`gesture`, `push`): re-plan them before any render.
+
 ### 🎙 2026-12-31 — audio grammar: every book sounds its own way; [Music] never reaches a caption (dev/audio-grammar)
 
 NotebookLM's Audio Overview dialog now takes a single narrator, a tone, a pace and music; until now every film was the same two hosts (YPP "repetitive content").
